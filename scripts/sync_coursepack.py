@@ -4,6 +4,7 @@ Paid Markdown never enters web/public or the client bundle. --check verifies
 exports without writing. Runs with Python's standard library.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -12,6 +13,12 @@ CONTENT = ROOT / "server/content"
 
 
 def exports():
+    source_index = CONTENT / "source-index.json"
+    if source_index.is_file():
+        for course in json.loads(source_index.read_text(encoding="utf-8"))["courses"]:
+            for source in course["sources"]:
+                actual = hashlib.sha256((ROOT / source["path"]).read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest()
+                assert actual == source["sha256"], f"Refreshed source not connected: {source['path']}; run sync_course_sources.py first"
     catalog = json.loads((CONTENT / "academy.json").read_text(encoding="utf-8"))
     units = catalog["units"]
     seen = set()

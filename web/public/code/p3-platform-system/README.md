@@ -10,11 +10,11 @@ billing.py / tco.py 成本工具、dcgm-exporter / 告警 / 多租户 K8s 清单
 python run_all.py
 ```
 
-Windows 也可双击 `run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
+Windows 可在 PowerShell 执行 `./run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
 
 ## 本次会自动运行（CPU 可跑）
 
-- `python scripts/billing.py --file pods.json --price 12` — 按 namespace 估算卡小时与金额（样例数据）
+- `python scripts/billing.py --file scripts/pods.json --price 12` — 按 namespace 估算卡小时与金额（样例数据）
 - `python scripts/tco.py --gpus 32 --gpu_price 120000` — 自建 vs 云租 3 年 TCO（无需 GPU）
 
 ## 通用起步实验 labs/

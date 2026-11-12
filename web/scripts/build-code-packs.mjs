@@ -12,7 +12,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, cpSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -90,7 +90,7 @@ const PACKS = {
     md: "p3-platform-system.md",
     labs: true,
     cpu: [
-      { cmd: "python scripts/billing.py --file pods.json --price 12", note: "按 namespace 估算卡小时与金额（样例数据）" },
+      { cmd: "python scripts/billing.py --file scripts/pods.json --price 12", note: "按 namespace 估算卡小时与金额（样例数据）" },
       { cmd: "python scripts/tco.py --gpus 32 --gpu_price 120000", note: "自建 vs 云租 3 年 TCO（无需 GPU）" },
     ],
     links: [
@@ -139,7 +139,7 @@ const PACKS = {
       { cmd: "python 05_eval_rag.py", cwd: "rag", note: "TF-IDF / BM25 基线评测" },
     ],
     links: [
-      ["RAG 配套代码说明（materials/rag）", "https://github.com/ai-infra-academy/materials"],
+      ["RAG 配套代码与说明", "/courses/rag-production/code#files"],
       ["LangChain 文档", "https://python.langchain.com/"],
       ["Chroma 文档", "https://docs.trychroma.com/"],
       ["sentence-transformers", "https://www.sbert.net/"],
@@ -385,7 +385,7 @@ function writeReadme(pack, scriptMeta) {
   lines.push("```bash");
   lines.push("python run_all.py");
   lines.push("```");
-  lines.push("", "Windows 也可双击 `run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。", "");
+  lines.push("", "Windows 可在 PowerShell 执行 `./run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。", "");
   if (pack.cpu.length) {
     lines.push("## 本次会自动运行（CPU 可跑）", "");
     for (const c of pack.cpu) lines.push(`- \`${c.cmd}\` — ${c.note}`);
@@ -425,23 +425,20 @@ function buildRunAll(pack, scriptMeta) {
   const push = (cmd, note, cwd, run) => entries.push({ cmd, note, cwd: cwd || ".", run: !!run });
   for (const c of pack.cpu) push(c.cmd, c.note, c.cwd || ".", true);
   if (pack.labs) for (const l of LABS_RUN) push(`python ${l.cmd.replace(/^python /, "")}`, l.note, "labs", l.run);
-  if (pack.rag) for (const c of pack.cpu) if (c.cwd === "rag") push(c.cmd, c.note, "rag", true);
+  for (const script of scriptMeta.filter(s => s.lang === "python")) {
+    if (!pack.cpu.some(c => c.cmd.includes(script.name))) push(`python scripts/${script.name}`, `${script.desc || script.name}（参数与环境见讲义）`, ".", false);
+  }
 
-  const rows = entries.map((e) =>
-    JSON.stringify({ cmd: e.cmd, note: e.note, cwd: e.cwd, run: e.run })
-      .replace(/"run":true\b/, '"run":True')   // JS 布尔 → Python 布尔，否则 run_all.py 无法运行
-      .replace(/"run":false\b/, '"run":False')
-  );
-  const plan = `[\n${rows.map((r) => "    " + r).join(",\n")}\n  ]`;
+  const plan = JSON.stringify(entries, null, 2);
   return `#!/usr/bin/env python3
 """${pack.title} · 一键运行
 CPU 可跑脚本依次执行并打印结果；需要 GPU / 服务 / 依赖的只打印启动命令。
 用法：python run_all.py
 """
-import os, subprocess, sys
+import os, subprocess, sys, json, shlex, importlib.util
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-PLAN = ${plan}
+PLAN = json.loads(r'''${plan}''')
 
 def main():
     ok = fail = 0
@@ -452,17 +449,26 @@ def main():
         if not e["run"]:
             print("  （跳过：需要环境，命令见上；按 README 自测）")
             continue
+        if e["cwd"] == "rag":
+            missing = [name for name in ("jieba", "numpy", "rank_bm25") if importlib.util.find_spec(name) is None]
+            if missing:
+                print("  [需依赖] 先执行 python -m pip install -r rag/requirements-basic.txt；缺少：" + ", ".join(missing))
+                continue
         try:
-            subprocess.run(e["cmd"], shell=True, cwd=os.path.join(BASE, e["cwd"]), check=True)
+            args = shlex.split(e["cmd"])
+            if args and args[0] in ("python", "python3", "python.exe"):
+                args[0] = sys.executable
+            subprocess.run(args, cwd=os.path.join(BASE, e["cwd"]), check=True)
             ok += 1
         except subprocess.CalledProcessError:
             print("  [失败] 退出码非 0 —— 检查依赖与参数后重试（常见：pip install -r requirements-basic.txt）")
             fail += 1
     print()
     print(f"完成：{ok} 个通过，{fail} 个失败；GPU/服务类脚本请按 README 在对应环境运行。")
+    return 1 if fail else 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
 `;
 }
 
@@ -489,6 +495,7 @@ function zipPack(packDir, zipPath) {
 /* ---------------------------------- 主流程 ---------------------------------- */
 
 function main() {
+  if (resolve(PUBLIC) !== resolve(ROOT, "web", "public", "code")) throw new Error("Unexpected generated-code directory");
   rmSync(PUBLIC, { recursive: true, force: true });
   mkdirSync(PUBLIC, { recursive: true });
   const manifest = { generatedAt: GENERATED_AT, packs: {} };
@@ -523,7 +530,6 @@ function main() {
     writeFileSync(join(dir, "run.ps1"), ps1, "utf8");
 
     const zipPath = join(PUBLIC, slug + ".zip");
-    zipPack(dir, zipPath);
 
     // 给 billing.py 配样例数据
     if (slug === "p3-platform-system") {
@@ -559,9 +565,9 @@ function main() {
     }));
     const cpuNames = pack.cpu.map((c) => c.cmd);
     const cpuShown = [
-      ...pack.cpu.map((c) => ({ cmd: c.cmd, note: c.note })),
+      ...pack.cpu.map((c) => ({ cmd: c.cmd, note: c.note, cwd: c.cwd || "." })),
       ...(pack.labs
-        ? LABS_RUN.map((l) => ({ cmd: `python ${l.cmd.replace(/^python /, "")}`, note: l.note, cwd: "labs" }))
+        ? LABS_RUN.filter(l => l.run).map((l) => ({ cmd: `python ${l.cmd.replace(/^python /, "")}`, note: l.note, cwd: "labs" }))
         : []),
     ];
     manifest.packs[slug] = {
@@ -578,8 +584,18 @@ function main() {
       rag: ragMeta.length ? ragMeta : null,
       links: pack.links.map(([label, url]) => ({ label, url })),
     };
-    const n = manifest.packs[slug].scripts.length + (manifest.packs[slug].labs ? manifest.packs[slug].labs.length : 0) + (manifest.packs[slug].rag ? manifest.packs[slug].rag.length : 0) + 4;
+    const files = [];
+    const inventory = (folder) => {for (const entry of readdirSync(folder)) {
+      const file = join(folder, entry);
+      if (statSync(file).isDirectory()) inventory(file);
+      else files.push({name: relative(dir, file).replaceAll("\\", "/"), bytes: statSync(file).size});
+    }};
+    inventory(dir);
+    manifest.packs[slug].files = files.sort((a,b) => a.name.localeCompare(b.name));
+    const n = files.length;
     manifest.packs[slug].totalFiles = n;
+    // Include fixtures and metadata before producing the downloadable archive.
+    zipPack(dir, zipPath);
     console.log(`[ok] ${slug}: scripts=${scriptMeta.length} labs=${labMeta.length} rag=${ragMeta.length} total=${n}`);
   }
 

@@ -10,7 +10,7 @@
 python run_all.py
 ```
 
-Windows 也可双击 `run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
+Windows 可在 PowerShell 执行 `./run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
 
 ## 通用起步实验 labs/
 

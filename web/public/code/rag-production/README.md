@@ -10,7 +10,7 @@ RAG 五件套：最小检索原型、Embedding 检索、混合检索+重排、La
 python run_all.py
 ```
 
-Windows 也可双击 `run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
+Windows 可在 PowerShell 执行 `./run.ps1`，macOS/Linux 可执行 `sh run.sh`（等价调用 run_all.py）。
 
 ## 本次会自动运行（CPU 可跑）
 
@@ -37,7 +37,7 @@ python 05_eval_rag.py
 
 ## 参考资料（可在课程代码页点击）
 
-- [RAG 配套代码说明（materials/rag）](https://github.com/ai-infra-academy/materials)
+- [RAG 配套代码与说明](/courses/rag-production/code#files)
 - [LangChain 文档](https://python.langchain.com/)
 - [Chroma 文档](https://docs.trychroma.com/)
 - [sentence-transformers](https://www.sbert.net/)

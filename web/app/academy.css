@@ -307,3 +307,4 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .ac-guide-books:before{inset:10% 0}.ac-guide-book h2{font-size:24px;line-height:1.5;margin-top:20px}.ac-guide-book strong{position:absolute;bottom:20px;left:26px}.ac-guide-book-side strong{left:20px}.ac-guide-book-side h3{font-size:21px}
 @media(max-width:800px){.ac-guide-books{overflow:hidden;height:400px;padding-top:10px}.ac-guide-book-main{left:14px;width:205px;padding:24px 18px;top:25px}.ac-guide-book-main h2{font-size:22px}.ac-guide-book-side{right:20px;width:165px;padding:22px 15px;top:76px}.ac-guide-book-side h3{font-size:18px}.ac-guide-book>span{font-size:7px}.ac-guide-book>div{font-size:7px}.ac-guide-cover-note{bottom:0}.ac-guide-map{bottom:30px;right:15px}}
 .ac-detail-main{min-width:0}.ac-detail-main .ac-table-wrap{max-width:100%}
+.player-main,.player-aside{min-width:0}.md-table-scroll{max-width:100%;overflow-x:auto}

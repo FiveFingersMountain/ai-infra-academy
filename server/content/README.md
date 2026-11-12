@@ -17,6 +17,10 @@
 
 ## 再生成
 
-常规改课：`create_coursepack.py` → `sync_coursepack.py` → `write_curriculum_docs.py` → 备份数据库后 `import_coursepack.py --apply`。
+常规改课：修改 `courses/*.md` → `sync_course_sources.py` → `sync_coursepack.py` → `write_curriculum_docs.py` → 备份数据库后 `import_coursepack.py --apply`。重建基础课程时先运行 `create_coursepack.py`，再执行这条同步链。
+
+`source-index.json` 记录完整讲义与学习安排的内容哈希。改了源文档而未同步时，`sync_coursepack.py --check` 会报错，避免只刷新文档却仍向学员展示旧正文。
+
+代码包：`node web/scripts/build-code-packs.mjs` → `python scripts/verify_code_packs.py`，校验实际 ZIP 内全部文件与样例，并运行 CPU 入口。
 
 重新收录原始 RAG 时：先 `reuse_rag.py <作者原目录>`，再 `review_rag.py`、`finish_rag_assets.py`、`sync_coursepack.py`。后两步不可省略，否则会重新带入原稿中的示例收益、环境说明问题，或遗漏代码数据目录。

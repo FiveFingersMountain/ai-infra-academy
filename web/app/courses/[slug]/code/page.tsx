@@ -10,7 +10,8 @@ type Pack = {
   summary: string;
   zip: string;
   dir: string;
-  cpu: { cmd: string; note: string }[];
+  cpu: { cmd: string; note: string; cwd?: string }[];
+  files: { name: string; bytes: number }[];
   scripts: { name: string; lang: string; desc: string; cpu: boolean }[];
   labs: string[] | null;
   rag: string[] | null;
@@ -93,12 +94,12 @@ async function CodePackBody({ params }: { params: Promise<{ slug: string }> }) {
         <section>
           <p className="ac-eyebrow">GET THE PACK</p>
           <h2>下载并一键运行</h2>
-          <p>下载 zip 后解压，在目录内执行 <code>python run_all.py</code>；Windows 也可双击 <code>run.ps1</code>，macOS / Linux 可执行 <code>sh run.sh</code>。CPU 可跑的脚本会自动依次运行并打印结果，需要 GPU / 运行中服务 / 额外依赖的脚本会打印启动命令。</p>
+          <p>下载 zip 后解压，进入包含 run_all.py 的目录，执行 <code>python run_all.py</code>；Windows 可在 PowerShell 执行 <code>./run.ps1</code>，macOS / Linux 可执行 <code>sh run.sh</code>。使用虚拟环境时，子脚本沿用当前 Python。CPU 示例会自动运行；缺少依赖或需要 GPU、运行中服务的部分会明确提示，不会自动启动长驻服务。</p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 20 }}>
             <a href={pack.zip} download className="btn btn-primary" style={{ textDecoration: "none" }}>
               ⬇ 下载 {slug}-code-pack.zip
             </a>
-            <a href={pack.dir} className="btn btn-ghost" style={{ textDecoration: "none" }}>浏览包内文件</a>
+            <a href="#files" className="btn btn-ghost" style={{ textDecoration: "none" }}>浏览包内文件</a>
             <Link href={courseHref} className="btn btn-ghost" style={{ textDecoration: "none" }}>返回课程介绍</Link>
           </div>
           <pre style={monospace}>python run_all.py</pre>
@@ -110,16 +111,25 @@ async function CodePackBody({ params }: { params: Promise<{ slug: string }> }) {
             <h2>run_all.py 会自动运行</h2>
             <div className="ac-table-wrap">
               <table className="ac-comparison">
-                <thead><tr><th style={{ width: "40%" }}>命令</th><th>说明</th></tr></thead>
+                <thead><tr><th style={{ width: "40%" }}>命令</th><th>工作目录</th><th>说明</th></tr></thead>
                 <tbody>
                   {pack.cpu.map((c) => (
-                    <tr key={c.cmd}><td><code>{c.cmd}</code></td><td>{c.note}</td></tr>
+                    <tr key={c.cmd}><td><code>{c.cmd}</code></td><td><code>{c.cwd === "." || !c.cwd ? "解压后的包目录" : `${c.cwd}/`}</code></td><td>{c.note}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </section>
         )}
+
+        <section id="files">
+          <p className="ac-eyebrow">COMPLETE FILE INVENTORY</p>
+          <h2>包内文件，逐个查看或下载</h2>
+          <p>下面列出 ZIP 内的全部 {pack.totalFiles} 个文件，包括说明、启动器、数据样例与代码；不依赖浏览器打开静态目录。</p>
+          <div className="ac-table-wrap"><table className="ac-comparison"><thead><tr><th>文件</th><th>大小</th><th>操作</th></tr></thead><tbody>
+            {pack.files.map(file => <tr key={file.name}><td><code>{file.name}</code></td><td>{file.bytes.toLocaleString()} B</td><td><a href={`${pack.dir}${file.name}`} target="_blank" rel="noreferrer">查看 ↗</a>{" · "}<a href={`${pack.dir}${file.name}`} download>下载 ↓</a></td></tr>)}
+          </tbody></table></div>
+        </section>
 
         {pack.scripts.length > 0 && (
           <section>
@@ -161,7 +171,7 @@ async function CodePackBody({ params }: { params: Promise<{ slug: string }> }) {
           <section>
             <p className="ac-eyebrow">RAG MATERIALS</p>
             <h2>RAG 配套代码 rag/</h2>
-            <p>先 <code>pip install -r requirements-basic.txt</code>，再跑 <code>01_minimal_rag.py</code> 与 <code>05_eval_rag.py</code> 离线基线；02~04 需要本地 Embedding 模型或第三方 API。</p>
+            <p>在解压后的包目录先执行 <code>python -m pip install -r rag/requirements-basic.txt</code>，再运行 <code>python run_all.py</code>。单独运行 01 / 05 时先进入 rag/ 目录；02~04 需要本地 Embedding 模型或第三方 API。</p>
             <ul style={{ color: "var(--text-dim)", fontSize: 14, lineHeight: 2, columns: 2 }}>
               {pack.rag.map((f) => (
                 <li key={f}><a href={`${pack.dir}rag/${f}`} download style={{ color: "var(--accent-bright)", textDecoration: "none" }}>{f}</a></li>

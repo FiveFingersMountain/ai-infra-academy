@@ -98,7 +98,7 @@ export function Markdown({ source }: { source: string }) {
         i += 1;
       }
       blocks.push(
-        <table className="md-table" key={`k${key++}`}>
+        <div className="md-table-scroll" key={`k${key++}`}><table className="md-table">
           <thead>
             <tr>{header.map((c, ci) => <th key={ci}>{inline(c, `th${key}-${ci}`)}</th>)}</tr>
           </thead>
@@ -109,7 +109,7 @@ export function Markdown({ source }: { source: string }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       );
       continue;
     }

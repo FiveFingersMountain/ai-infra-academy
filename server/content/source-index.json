@@ -1,0 +1,158 @@
+{
+  "courses": [
+    {
+      "slug": "u2-foundation-camp",
+      "unit": "source-u2-handbook",
+      "sources": [
+        {
+          "path": "courses/u2-foundation-camp.md",
+          "sha256": "aed76b825cd576e25fa0c8b422621d5dc3ca299e74c750cd2094f161d0a3e701"
+        },
+        {
+          "path": "courses/u2-weekly-map.md",
+          "sha256": "e5855992193d4340357703e29a86d589a992a9c6d76be26a17c09956a836d0f6"
+        }
+      ]
+    },
+    {
+      "slug": "p1-inference-specialty",
+      "unit": "source-p1-handbook",
+      "sources": [
+        {
+          "path": "courses/p1-inference-specialty.md",
+          "sha256": "70a8e72d974e10c6072359e3c78c1d0d70609dce073bc3955bc4a332409f82df"
+        },
+        {
+          "path": "courses/p1-weekly-map.md",
+          "sha256": "0edd17a592e6036d9088c04c138d5cb9b38e9aa6b0473a95963570144770fa44"
+        }
+      ]
+    },
+    {
+      "slug": "p3-platform-system",
+      "unit": "source-p3-handbook",
+      "sources": [
+        {
+          "path": "courses/p3-platform-system.md",
+          "sha256": "8f1d9bd2b7ee7207481c21881b6f0861509be1d2051270ba9f633ea9b1e002aa"
+        },
+        {
+          "path": "courses/p3-weekly-map.md",
+          "sha256": "f80a43c2cb129c859a5610d819ff151568706d865e2b5d6ede25bbda1b622ff5"
+        }
+      ]
+    },
+    {
+      "slug": "u3-employment-camp",
+      "unit": "source-u3-handbook",
+      "sources": [
+        {
+          "path": "courses/u3-employment-camp.md",
+          "sha256": "63fb3bf916c85cffadfa431edd3b41631e94faedca0b65c3bdd11328716dec3e"
+        },
+        {
+          "path": "courses/u3-weekly-map.md",
+          "sha256": "bfdc10f19a1d54a40270ec93802fd030ffe1f17f247d97010aff76febab4c8c3"
+        }
+      ]
+    },
+    {
+      "slug": "p2-inference-system",
+      "unit": "source-p2-handbook",
+      "sources": [
+        {
+          "path": "courses/p2-inference-system.md",
+          "sha256": "d1958f5f841dbb322c839e4ad33b22d435cc0e3609ec4a5335971a7f92e57842"
+        },
+        {
+          "path": "courses/p2-weekly-map.md",
+          "sha256": "6a6839fd136ca9d0cfda31fad0c201b951e915bda674219dda63d16c1736a50f"
+        }
+      ]
+    },
+    {
+      "slug": "u4-advanced-track",
+      "unit": "source-u4-handbook",
+      "sources": [
+        {
+          "path": "courses/u4-advanced-track.md",
+          "sha256": "8ff5c210e73608b48bfcbd84e5880fa997c3c951eaac009ceaee7fb89f933d23"
+        },
+        {
+          "path": "courses/u4-weekly-map.md",
+          "sha256": "672202618745a2bd3d4119f847e2f76b82af5451d3e343622a4235f7365c4fdd"
+        }
+      ]
+    },
+    {
+      "slug": "p4-training-rl-infra",
+      "unit": "source-p4-handbook",
+      "sources": [
+        {
+          "path": "courses/p4-training-rl-infra.md",
+          "sha256": "970dab118886c3da2fb08677302551a2f7649609c3966445a93dd9aecc83f563"
+        },
+        {
+          "path": "courses/p4-weekly-map.md",
+          "sha256": "8dd33f49a2aa19171d464da6978d717e28d61ffcd2f54046cf6f4036b4c0ba4f"
+        }
+      ]
+    },
+    {
+      "slug": "g1-major-map",
+      "unit": "source-g1-handbook",
+      "sources": [
+        {
+          "path": "courses/g1-major-map.md",
+          "sha256": "e1bc5bf2502cdb924a3725ee52b52d987a099d06c5740fc839541d46f88db91b"
+        },
+        {
+          "path": "courses/g1-learning-pace.md",
+          "sha256": "83ebcea4da16d29fc9b324320e1c2099af08edf2e93062c7a6b12932278dabba"
+        }
+      ]
+    },
+    {
+      "slug": "g2-prep-camp",
+      "unit": "source-g2-handbook",
+      "sources": [
+        {
+          "path": "courses/g2-prep-camp.md",
+          "sha256": "fb9429db0f2dae98b499266b39ea47976fac13236bd06fc1db559559d90b1986"
+        },
+        {
+          "path": "courses/g2-weekly-map.md",
+          "sha256": "b3e0d42741e8448f7411f8d038bb7fb3b71776e8f44b3ffba14f74c580f94552"
+        }
+      ]
+    },
+    {
+      "slug": "u1-job-map",
+      "unit": "source-u1-handbook",
+      "sources": [
+        {
+          "path": "courses/u1-job-map.md",
+          "sha256": "2dc1116a610329bd11c83dcd0cc3b7678e10e806e9fc3a1eeea5b631841ea2ed"
+        },
+        {
+          "path": "courses/u1-learning-pace.md",
+          "sha256": "cb2e2fb72a1b9cc60d56c15263b3a5b305e68536fa7581c8099bf5fffb43db3f"
+        }
+      ]
+    },
+    {
+      "slug": "b1-enterprise",
+      "unit": "source-b1-handbook",
+      "sources": [
+        {
+          "path": "courses/b1-enterprise.md",
+          "sha256": "a3df3d105e82fef05f9bc56fd0d6216e4351d51153029ec34d66277c8e7f15cc"
+        },
+        {
+          "path": "courses/b1-delivery-pace.md",
+          "sha256": "543c46852f0443bfa9ca9b6df5da481bc17ed2cc2aff94cf081b293223959abd"
+        }
+      ]
+    }
+  ]
+}

@@ -9,11 +9,13 @@
       "cpu": [
         {
           "cmd": "python scripts/kv_memory.py --layers 28 --kv_heads 4 --head_dim 128 --context 4096 --concurrency 64 --weights_gib 14 --gpu_gib 24",
-          "note": "KV 显存估算（无需 GPU）"
+          "note": "KV 显存估算（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python scripts/cost.py --tok_per_h 2400000 --gpu_cost_h 12 --gpus 1 --util 0.7",
-          "note": "每百万 token 成本核算（无需 GPU）"
+          "note": "每百万 token 成本核算（无需 GPU）",
+          "cwd": "."
         }
       ],
       "scripts": [
@@ -116,6 +118,60 @@
           "url": "https://arxiv.org/abs/2306.00978"
         }
       ],
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2203
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 3008
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 156
+        },
+        {
+          "name": "run.sh",
+          "bytes": 141
+        },
+        {
+          "name": "scripts/bench.py",
+          "bytes": 2121
+        },
+        {
+          "name": "scripts/cost.py",
+          "bytes": 1102
+        },
+        {
+          "name": "scripts/kv_memory.py",
+          "bytes": 1899
+        },
+        {
+          "name": "scripts/metrics.py",
+          "bytes": 852
+        },
+        {
+          "name": "scripts/observe_lifecycle.py",
+          "bytes": 1379
+        },
+        {
+          "name": "scripts/quant_check.py",
+          "bytes": 679
+        },
+        {
+          "name": "scripts/snippet_06.sh",
+          "bytes": 521
+        },
+        {
+          "name": "scripts/snippet_12.sh",
+          "bytes": 375
+        },
+        {
+          "name": "scripts/sweep.py",
+          "bytes": 2884
+        }
+      ],
       "totalFiles": 13
     },
     "p2-inference-system": {
@@ -126,7 +182,8 @@
       "cpu": [
         {
           "cmd": "python scripts/cost_model.py --gpus 3 --gpu_cost_h 12 --target_util 0.6",
-          "note": "推理服务月度账单估算（无需 GPU）"
+          "note": "推理服务月度账单估算（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python rag_eval.py",
@@ -151,11 +208,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -250,6 +302,104 @@
           "url": "https://huggingface.co/docs/text-generation-inference"
         }
       ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1946
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 3242
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 157
+        },
+        {
+          "name": "run.sh",
+          "bytes": 142
+        },
+        {
+          "name": "scripts/canary.conf",
+          "bytes": 424
+        },
+        {
+          "name": "scripts/capacity.py",
+          "bytes": 2159
+        },
+        {
+          "name": "scripts/cost_model.py",
+          "bytes": 946
+        },
+        {
+          "name": "scripts/llm-serve.yaml",
+          "bytes": 991
+        },
+        {
+          "name": "scripts/slo_report.py",
+          "bytes": 1315
+        },
+        {
+          "name": "scripts/snippet_04.yml",
+          "bytes": 518
+        },
+        {
+          "name": "scripts/snippet_05.sh",
+          "bytes": 205
+        },
+        {
+          "name": "scripts/token_bucket.py",
+          "bytes": 1294
+        }
+      ],
       "totalFiles": 24
     },
     "p3-platform-system": {
@@ -259,12 +409,14 @@
       "dir": "/code/p3-platform-system/",
       "cpu": [
         {
-          "cmd": "python scripts/billing.py --file pods.json --price 12",
-          "note": "按 namespace 估算卡小时与金额（样例数据）"
+          "cmd": "python scripts/billing.py --file scripts/pods.json --price 12",
+          "note": "按 namespace 估算卡小时与金额（样例数据）",
+          "cwd": "."
         },
         {
           "cmd": "python scripts/tco.py --gpus 32 --gpu_price 120000",
-          "note": "自建 vs 云租 3 年 TCO（无需 GPU）"
+          "note": "自建 vs 云租 3 年 TCO（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python rag_eval.py",
@@ -289,11 +441,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -390,7 +537,113 @@
           "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/"
         }
       ],
-      "totalFiles": 25
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1738
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2828
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 155
+        },
+        {
+          "name": "run.sh",
+          "bytes": 140
+        },
+        {
+          "name": "scripts/billing.py",
+          "bytes": 1529
+        },
+        {
+          "name": "scripts/gpu-alerts.yaml",
+          "bytes": 1028
+        },
+        {
+          "name": "scripts/pods.json",
+          "bytes": 1479
+        },
+        {
+          "name": "scripts/snippet_02.sh",
+          "bytes": 393
+        },
+        {
+          "name": "scripts/snippet_04.yml",
+          "bytes": 656
+        },
+        {
+          "name": "scripts/snippet_05.promql",
+          "bytes": 219
+        },
+        {
+          "name": "scripts/snippet_06.sh",
+          "bytes": 651
+        },
+        {
+          "name": "scripts/tco.py",
+          "bytes": 1483
+        },
+        {
+          "name": "scripts/tenant-a-full.yaml",
+          "bytes": 1103
+        },
+        {
+          "name": "scripts/tenant-quota.yaml",
+          "bytes": 716
+        }
+      ],
+      "totalFiles": 26
     },
     "p4-training-rl-infra": {
       "title": "分布式训练与 RL Infra",
@@ -400,15 +653,18 @@
       "cpu": [
         {
           "cmd": "python scripts/train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32",
-          "note": "7B 训练显存粗算（无需 GPU）"
+          "note": "7B 训练显存粗算（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python scripts/mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312",
-          "note": "MFU 估算（无需 GPU）"
+          "note": "MFU 估算（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python scripts/rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8",
-          "note": "RL rollout 资源占比（无需 GPU）"
+          "note": "RL rollout 资源占比（无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python rag_eval.py",
@@ -433,11 +689,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -548,6 +799,104 @@
           "url": "https://arxiv.org/abs/2205.14135"
         }
       ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 2532
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 3760
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 157
+        },
+        {
+          "name": "run.sh",
+          "bytes": 142
+        },
+        {
+          "name": "scripts/ckpt.py",
+          "bytes": 1055
+        },
+        {
+          "name": "scripts/ddp_min.py",
+          "bytes": 782
+        },
+        {
+          "name": "scripts/fsdp_shard.py",
+          "bytes": 601
+        },
+        {
+          "name": "scripts/mfu.py",
+          "bytes": 868
+        },
+        {
+          "name": "scripts/nccl_bw.py",
+          "bytes": 811
+        },
+        {
+          "name": "scripts/rl_budget.py",
+          "bytes": 991
+        },
+        {
+          "name": "scripts/snippet_08.sh",
+          "bytes": 359
+        },
+        {
+          "name": "scripts/train_mem.py",
+          "bytes": 1456
+        }
+      ],
       "totalFiles": 24
     },
     "rag-production": {
@@ -558,11 +907,13 @@
       "cpu": [
         {
           "cmd": "python 01_minimal_rag.py \"年假有几天\"",
-          "note": "最小 TF-IDF 检索（不调 LLM）"
+          "note": "最小 TF-IDF 检索（不调 LLM）",
+          "cwd": "rag"
         },
         {
           "cmd": "python 05_eval_rag.py",
-          "note": "TF-IDF / BM25 基线评测"
+          "note": "TF-IDF / BM25 基线评测",
+          "cwd": "rag"
         },
         {
           "cmd": "python rag_eval.py",
@@ -587,11 +938,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -621,8 +967,8 @@
       ],
       "links": [
         {
-          "label": "RAG 配套代码说明（materials/rag）",
-          "url": "https://github.com/ai-infra-academy/materials"
+          "label": "RAG 配套代码与说明",
+          "url": "/courses/rag-production/code#files"
         },
         {
           "label": "LangChain 文档",
@@ -637,7 +983,121 @@
           "url": "https://www.sbert.net/"
         }
       ],
-      "totalFiles": 23
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "rag/01_minimal_rag.py",
+          "bytes": 8175
+        },
+        {
+          "name": "rag/02_embedding_rag.py",
+          "bytes": 7287
+        },
+        {
+          "name": "rag/03_hybrid_rerank.py",
+          "bytes": 9110
+        },
+        {
+          "name": "rag/04_langchain_rag.py",
+          "bytes": 7061
+        },
+        {
+          "name": "rag/05_eval_rag.py",
+          "bytes": 9703
+        },
+        {
+          "name": "rag/data/knowledge/expense_policy.txt",
+          "bytes": 1914
+        },
+        {
+          "name": "rag/data/knowledge/leave_policy.txt",
+          "bytes": 1627
+        },
+        {
+          "name": "rag/data/knowledge/product_faq.txt",
+          "bytes": 1678
+        },
+        {
+          "name": "rag/data/knowledge/python_style.txt",
+          "bytes": 1856
+        },
+        {
+          "name": "rag/README.md",
+          "bytes": 1335
+        },
+        {
+          "name": "rag/requirements-basic.txt",
+          "bytes": 94
+        },
+        {
+          "name": "rag/requirements.txt",
+          "bytes": 976
+        },
+        {
+          "name": "README.md",
+          "bytes": 1748
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2747
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 152
+        },
+        {
+          "name": "run.sh",
+          "bytes": 137
+        }
+      ],
+      "totalFiles": 28
     },
     "u2-foundation-camp": {
       "title": "AI 工程底座：从代码到上线",
@@ -668,11 +1128,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -753,6 +1208,100 @@
           "url": "https://12factor.net/zh_cn/"
         }
       ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1463
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 3021
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 166
+        },
+        {
+          "name": "run.sh",
+          "bytes": 151
+        },
+        {
+          "name": "scripts/ci.yml",
+          "bytes": 521
+        },
+        {
+          "name": "scripts/cost.py",
+          "bytes": 528
+        },
+        {
+          "name": "scripts/deployment.yaml",
+          "bytes": 681
+        },
+        {
+          "name": "scripts/Dockerfile",
+          "bytes": 384
+        },
+        {
+          "name": "scripts/memory_budget.py",
+          "bytes": 582
+        },
+        {
+          "name": "scripts/rag_eval.py",
+          "bytes": 1213
+        },
+        {
+          "name": "scripts/snippet_07.sh",
+          "bytes": 255
+        }
+      ],
       "totalFiles": 23
     },
     "u3-employment-camp": {
@@ -763,7 +1312,8 @@
       "cpu": [
         {
           "cmd": "python scripts/summarize.py scripts/results.csv",
-          "note": "压测结果汇总（样例 CSV，无需 GPU）"
+          "note": "压测结果汇总（样例 CSV，无需 GPU）",
+          "cwd": "."
         },
         {
           "cmd": "python rag_eval.py",
@@ -788,11 +1338,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -869,7 +1414,97 @@
           "url": "https://arxiv.org/abs/2306.00978"
         }
       ],
-      "totalFiles": 21
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1718
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2812
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 157
+        },
+        {
+          "name": "run.sh",
+          "bytes": 142
+        },
+        {
+          "name": "scripts/infer.yaml",
+          "bytes": 1218
+        },
+        {
+          "name": "scripts/kv_memory.py",
+          "bytes": 1205
+        },
+        {
+          "name": "scripts/results.csv",
+          "bytes": 174
+        },
+        {
+          "name": "scripts/snippet_03.txt",
+          "bytes": 621
+        },
+        {
+          "name": "scripts/snippet_04.sh",
+          "bytes": 277
+        },
+        {
+          "name": "scripts/summarize.py",
+          "bytes": 859
+        }
+      ],
+      "totalFiles": 22
     },
     "u4-advanced-track": {
       "title": "高阶方向：工程研究项目",
@@ -879,7 +1514,8 @@
       "cpu": [
         {
           "cmd": "python scripts/check_n.py scripts/a1.csv scripts/a2.csv",
-          "note": "样本量检查：两组吞吐差异是否可信（样例 CSV）"
+          "note": "样本量检查：两组吞吐差异是否可信（样例 CSV）",
+          "cwd": "."
         },
         {
           "cmd": "python rag_eval.py",
@@ -904,11 +1540,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -973,7 +1604,93 @@
           "url": "https://pytorch.org/docs/stable/profiler.html"
         }
       ],
-      "totalFiles": 19
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1637
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2674
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 163
+        },
+        {
+          "name": "run.sh",
+          "bytes": 148
+        },
+        {
+          "name": "scripts/a1.csv",
+          "bytes": 29
+        },
+        {
+          "name": "scripts/a2.csv",
+          "bytes": 33
+        },
+        {
+          "name": "scripts/check_n.py",
+          "bytes": 840
+        },
+        {
+          "name": "scripts/snippet_01.txt",
+          "bytes": 459
+        },
+        {
+          "name": "scripts/snippet_02.sh",
+          "bytes": 377
+        }
+      ],
+      "totalFiles": 21
     },
     "g2-prep-camp": {
       "title": "大学先修：第一个 AI 工程作品",
@@ -1004,11 +1721,6 @@
         {
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
-          "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
           "cwd": "labs"
         }
       ],
@@ -1061,6 +1773,84 @@
           "url": "https://12factor.net/zh_cn/"
         }
       ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1502
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2878
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 170
+        },
+        {
+          "name": "run.sh",
+          "bytes": 155
+        },
+        {
+          "name": "scripts/mini_rag.py",
+          "bytes": 1327
+        },
+        {
+          "name": "scripts/schedule_cli.py",
+          "bytes": 1118
+        },
+        {
+          "name": "scripts/snippet_02.sh",
+          "bytes": 164
+        }
+      ],
       "totalFiles": 19
     },
     "g1-major-map": {
@@ -1093,11 +1883,6 @@
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
           "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
-          "cwd": "labs"
         }
       ],
       "scripts": [],
@@ -1128,6 +1913,72 @@
         {
           "label": "Kubernetes 官方文档",
           "url": "https://kubernetes.io/zh-cn/docs/"
+        }
+      ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1212
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2480
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 160
+        },
+        {
+          "name": "run.sh",
+          "bytes": 145
         }
       ],
       "totalFiles": 16
@@ -1162,11 +2013,6 @@
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
           "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
-          "cwd": "labs"
         }
       ],
       "scripts": [],
@@ -1197,6 +2043,72 @@
         {
           "label": "Kubernetes 官方文档",
           "url": "https://kubernetes.io/zh-cn/docs/"
+        }
+      ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1230
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2477
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 157
+        },
+        {
+          "name": "run.sh",
+          "bytes": 142
         }
       ],
       "totalFiles": 16
@@ -1231,11 +2143,6 @@
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
           "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
-          "cwd": "labs"
         }
       ],
       "scripts": [],
@@ -1266,6 +2173,72 @@
         {
           "label": "十二要素应用",
           "url": "https://12factor.net/zh_cn/"
+        }
+      ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1249
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2483
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 163
+        },
+        {
+          "name": "run.sh",
+          "bytes": 148
         }
       ],
       "totalFiles": 16
@@ -1300,11 +2273,6 @@
           "cmd": "python -m unittest test_labs -v",
           "note": "全量单测（验证示例数字）",
           "cwd": "labs"
-        },
-        {
-          "cmd": "python qa_service.py --port 8000",
-          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
-          "cwd": "labs"
         }
       ],
       "scripts": [],
@@ -1335,6 +2303,72 @@
         {
           "label": "NCCL User Guide",
           "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/"
+        }
+      ],
+      "files": [
+        {
+          "name": "labs/cost_report.py",
+          "bytes": 1267
+        },
+        {
+          "name": "labs/deployment.yaml",
+          "bytes": 898
+        },
+        {
+          "name": "labs/Dockerfile",
+          "bytes": 311
+        },
+        {
+          "name": "labs/environment-template.json",
+          "bytes": 532
+        },
+        {
+          "name": "labs/memory_budget.py",
+          "bytes": 968
+        },
+        {
+          "name": "labs/qa_service.py",
+          "bytes": 2951
+        },
+        {
+          "name": "labs/rag_eval.py",
+          "bytes": 3065
+        },
+        {
+          "name": "labs/README.md",
+          "bytes": 1545
+        },
+        {
+          "name": "labs/report-template.md",
+          "bytes": 946
+        },
+        {
+          "name": "labs/rl_pipeline.py",
+          "bytes": 1581
+        },
+        {
+          "name": "labs/runbook-template.md",
+          "bytes": 690
+        },
+        {
+          "name": "labs/test_labs.py",
+          "bytes": 1996
+        },
+        {
+          "name": "README.md",
+          "bytes": 1278
+        },
+        {
+          "name": "run_all.py",
+          "bytes": 2480
+        },
+        {
+          "name": "run.ps1",
+          "bytes": 160
+        },
+        {
+          "name": "run.sh",
+          "bytes": 145
         }
       ],
       "totalFiles": 16

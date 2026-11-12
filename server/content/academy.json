@@ -126,6 +126,13 @@
       "project": "带引用与拒答评测的知识库问答服务，配部署清单、监控设计和验收报告。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-u2-handbook"
+          ]
+        },
+        {
           "title": "01 · 工程契约与开发环境",
           "outcome": "需求验收单 + 可复现项目",
           "units": [
@@ -213,6 +220,13 @@
       "project": "同一负载下的基线、三项单变量实验、质量对照和容量建议。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-p1-handbook"
+          ]
+        },
+        {
           "title": "01 · 请求生命周期与可信基线",
           "outcome": "时序图 + 压测设计",
           "units": [
@@ -272,6 +286,13 @@
       ],
       "project": "多租户 GPU 平台方案与实验清单，含隔离负例、调度数据及故障 Runbook。",
       "modules": [
+        {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-p3-handbook"
+          ]
+        },
         {
           "title": "01 · GPU 资源发现",
           "outcome": "设备到调度的检查链",
@@ -373,6 +394,13 @@
       "project": "推理服务 + RAG 评测 + 压测报告 + 故障演练组成的作品集。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-u3-handbook"
+          ]
+        },
+        {
           "title": "01 · 工程契约与开发环境",
           "outcome": "需求验收单 + 可复现项目",
           "units": [
@@ -469,6 +497,13 @@
       ],
       "project": "可追踪的推理服务发布包，含多卡方案、容量曲线、成本模型和恢复记录。",
       "modules": [
+        {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-p2-handbook"
+          ]
+        },
         {
           "title": "01 · 请求生命周期与可信基线",
           "outcome": "时序图 + 压测设计",
@@ -573,6 +608,13 @@
       "project": "二选一：混合负载推理优化，或多租户资源调度研究；公共基础后按方向选修。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-u4-handbook"
+          ]
+        },
+        {
           "title": "01 · 研究问题",
           "outcome": "研究验收单",
           "units": [
@@ -657,6 +699,13 @@
       ],
       "project": "多卡训练与中断恢复实验，外加 CPU 可跑的 RL 流水线模拟和设计评审。",
       "modules": [
+        {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-p4-handbook"
+          ]
+        },
         {
           "title": "01 · 目标与先修",
           "outcome": "训练验收单",
@@ -771,6 +820,13 @@
       "project": "方向选择与四年学习路线初稿。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-g1-handbook"
+          ]
+        },
+        {
           "title": "方向与任务",
           "outcome": "方向比较表",
           "units": [
@@ -811,6 +867,13 @@
       ],
       "project": "能复现、能解释的知识库检索小作品。",
       "modules": [
+        {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-g2-handbook"
+          ]
+        },
         {
           "title": "01 · 学习路线",
           "outcome": "计划与验收",
@@ -869,6 +932,13 @@
       "project": "能力自查与个人学习计划；短测评不替代完整能力评估。",
       "modules": [
         {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-u1-handbook"
+          ]
+        },
+        {
           "title": "方向与计划",
           "outcome": "能力差距清单",
           "units": [
@@ -903,6 +973,13 @@
       ],
       "project": "需求诊断、定制实验与方案评审；不含未约定的生产运维。",
       "modules": [
+        {
+          "title": "完整讲义与学习安排",
+          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "units": [
+            "source-b1-handbook"
+          ]
+        },
         {
           "title": "需求与验收",
           "outcome": "试点范围",
@@ -1304,6 +1381,83 @@
       "minutes": 8,
       "free": true,
       "objective": "掌握三份手册的阅读顺序，用一张参数地图制定一次有指标的实验。"
+    },
+    "source-u2-handbook": {
+      "id": "source-u2-handbook",
+      "title": "完整讲义与学习安排｜AI 工程底座：从代码到上线",
+      "minutes": 38,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-p1-handbook": {
+      "id": "source-p1-handbook",
+      "title": "完整讲义与学习安排｜vLLM / SGLang 推理优化",
+      "minutes": 63,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-p3-handbook": {
+      "id": "source-p3-handbook",
+      "title": "完整讲义与学习安排｜GPU 算力平台与调度",
+      "minutes": 59,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-u3-handbook": {
+      "id": "source-u3-handbook",
+      "title": "完整讲义与学习安排｜AI Infra 作品集实战营",
+      "minutes": 45,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-p2-handbook": {
+      "id": "source-p2-handbook",
+      "title": "完整讲义与学习安排｜生产级推理系统设计",
+      "minutes": 56,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-u4-handbook": {
+      "id": "source-u4-handbook",
+      "title": "完整讲义与学习安排｜高阶方向：工程研究项目",
+      "minutes": 33,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-p4-handbook": {
+      "id": "source-p4-handbook",
+      "title": "完整讲义与学习安排｜分布式训练与 RL Infra",
+      "minutes": 54,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-g1-handbook": {
+      "id": "source-g1-handbook",
+      "title": "完整讲义与学习安排｜AI Infra 专业与方向地图",
+      "minutes": 17,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-g2-handbook": {
+      "id": "source-g2-handbook",
+      "title": "完整讲义与学习安排｜大学先修：第一个 AI 工程作品",
+      "minutes": 31,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-u1-handbook": {
+      "id": "source-u1-handbook",
+      "title": "完整讲义与学习安排｜岗位地图与学习诊断",
+      "minutes": 15,
+      "free": true,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-b1-handbook": {
+      "id": "source-b1-handbook",
+      "title": "完整讲义与学习安排｜企业内训与工程方案评审",
+      "minutes": 17,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
     }
   }
 }
