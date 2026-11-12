@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "svc-a-0",
+        "namespace": "team-ai",
+        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "main",
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "svc-a-1",
+        "namespace": "team-ai",
+        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "main",
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "train-b-0",
+        "namespace": "research",
+        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "train",
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": 8
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cpu-worker",
+        "namespace": "team-ai",
+        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "cpu",
+            "resources": {}
+          }
+        ]
+      }
+    }
+  ]
+}

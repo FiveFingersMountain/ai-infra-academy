@@ -487,11 +487,11 @@ if __name__ == "__main__":
 
 | 主题 | 业界出处（可核查） | 示例口径 |
 |---|---|---|
-| GPU Operator | NVIDIA 官方（`github.com/NVIDIA/gpu-operator`；docs.nvidia.com 对应手册） | 官方文档覆盖驱动/运行时/Device Plugin 生命周期；版本间配置差异以官方 release note 为准 |
-| 队列调度 / 多租户 | Volcano（CNCF，`github.com/volcano-sh/volcano`）；Kueue（`github.com/kubernetes-sigs/kueue`，文档含采用者） | Kueue 官方文档列出生产采用案例；配额/优先级语义以各自文档为准 |
-| GPU 监控 | DCGM + dcgm-exporter（NVIDIA 官方）；Prometheus / Grafana（CNCF 标准） | DCGM 指标定义见 NVIDIA 官方指标手册；采样口径须按 6.3 对齐 |
+| GPU Operator | NVIDIA 官方（[github.com/NVIDIA/gpu-operator](https://github.com/NVIDIA/gpu-operator)；[docs.nvidia.com 对应手册](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/)） | 官方文档覆盖驱动/运行时/Device Plugin 生命周期；版本间配置差异以官方 release note 为准 |
+| 队列调度 / 多租户 | Volcano（CNCF，[github.com/volcano-sh/volcano](https://github.com/volcano-sh/volcano)）；Kueue（[github.com/kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue)，文档含采用者） | Kueue 官方文档列出生产采用案例；配额/优先级语义以各自文档为准 |
+| GPU 监控 | DCGM + dcgm-exporter（NVIDIA 官方）；Prometheus / Grafana（CNCF 标准） | DCGM 指标定义见 [NVIDIA 官方指标手册](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/)；采样口径须按 6.3 对齐 |
 | 成本治理 | OpenCost（CNCF）/ Kubecost（开源版），官方文档 | 账单归因需结合自身 GPU 计费模型，官方工具只给分配率视角 |
-| MIG / 时间片 | NVIDIA MIG User Guide（docs.nvidia.com，A100/A30/H100 支持矩阵） | MIG 只支持特定卡与 CUDA 版本，实施前先查支持矩阵 |
+| MIG / 时间片 | [NVIDIA MIG User Guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/)（docs.nvidia.com，A100/A30/H100 支持矩阵） | MIG 只支持特定卡与 CUDA 版本，实施前先查支持矩阵 |
 | 故障演练 | Chaos Mesh / Litmus（CNCF，GitHub 与官方文档） | 项目文档给出注入类型与用例；GPU 节点故障用 `kubectl drain/cordon` 更贴近真实运维 |
 
 #### 关键技术落地细节
@@ -543,8 +543,8 @@ if __name__ == "__main__":
 
 ### 5.7 扩展阅读与工具链
 
-- **官方项目**：NVIDIA GPU Operator（`github.com/NVIDIA/gpu-operator`）、dcgm-exporter、DCGM 指标手册（docs.nvidia.com）、MIG User Guide、Kubernetes Device Plugins（k8s.io 官方文档）；
-- **调度与队列**：Volcano（`github.com/volcano-sh/volcano`，CNCF）、Kueue（`github.com/kubernetes-sigs/kueue`，文档含采用者列表）、PriorityClass/Preemption 官方文档；
+- **官方项目**：NVIDIA GPU Operator（[github.com/NVIDIA/gpu-operator](https://github.com/NVIDIA/gpu-operator)）、dcgm-exporter、[DCGM 指标手册](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/)（docs.nvidia.com）、[MIG User Guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/)、[Kubernetes Device Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)（k8s.io 官方文档）；
+- **调度与队列**：Volcano（[github.com/volcano-sh/volcano](https://github.com/volcano-sh/volcano)，CNCF）、Kueue（[github.com/kubernetes-sigs/kueue](https://github.com/kubernetes-sigs/kueue)，文档含采用者列表）、[PriorityClass/Preemption 官方文档](https://kubernetes.io/zh-cn/docs/concepts/scheduling-eviction/pod-priority-preemption/)；
 - **监控与成本**：Prometheus/Grafana 官方文档、OpenCost（CNCF）、Kubecost 开源版；
 - **故障演练**：Chaos Mesh（CNCF）、Litmus（CNCF）；GPU 场景以 `kubectl drain/cordon` + XID 注入为主；
 - **进阶方向**：p4 训练/RL Infra 会用到本课的队列调度、存储通路与故障演练基础；面试时"平台四指标口径 + 一次真实故障复盘"是最有说服力的两样东西。

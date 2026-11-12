@@ -464,7 +464,7 @@ spec:
 | 迭代级调度 / 连续批处理 | NVIDIA Orca（OSDI 2022）；vLLM 官方文档 | 论文与框架文档的公开基准；批大小与流量形状直接影响收益 |
 | TP/PP 大规模并行 | Megatron-LM（NVIDIA，GitHub）；vLLM 官方 TP 文档 | 论文报告 530B 模型跨多节点并行；TP 在 NVLink 机内有效，跨节点用 PP 更常见 |
 | MoE 与 EP | DeepSeek / Mixtral 官方技术报告；SGLang 文档 | 官方报告给出 EP 与 All-to-All 通信分析；需在自己负载复测 |
-| 多模型混部 / 推理服务 | NVIDIA Triton（官方文档）；Ray Serve（`docs.ray.io` 采用者列表：Lyft、TripAdvisor、Instacart、Pinterest、Brex、Spotify） | 采用者列表来自官方文档；混部收益需按模型互扰实测 |
+| 多模型混部 / 推理服务 | NVIDIA Triton（[官方文档](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/)）；Ray Serve（[docs.ray.io](https://docs.ray.io/en/latest/serve/index.html) 采用者列表：Lyft、TripAdvisor、Instacart、Pinterest、Brex、Spotify） | 采用者列表来自官方文档；混部收益需按模型互扰实测 |
 | 弹性伸缩 | Kubernetes HPA / KEDA（CNCF，官方文档）；KServe 自动扩缩容（LF AI，官方文档） | 官方文档给出指标类型与最佳实践；缩容稳定窗口需按冷启动时长调 |
 | 可观测性 | Prometheus / Grafana 官方文档；OpenTelemetry（CNCF） | 通用标准；业务侧 TTFT/TPOT 需自己埋点导出 |
 
@@ -514,8 +514,8 @@ spec:
 
 ### 5.7 扩展阅读与工具链
 
-- **论文**：Orca（OSDI 2022）、Megatron-LM（arXiv:1909.08053）、Megatron-Turing NLG（arXiv:2201.11990，530B 并行）、SWARM / ZeRO 系列（训练向，p4 会再讲）；
-- **官方文档**：vLLM 多卡与性能调优页（docs.vllm.ai）、NCCL User Guide、Kubernetes HPA 文档、KEDA 官方文档、KServe 文档、Ray Serve 文档（采用者列表可查）；
+- **论文**：Orca（[OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu)）、Megatron-LM（[arXiv:1909.08053](https://arxiv.org/abs/1909.08053)）、Megatron-Turing NLG（[arXiv:2201.11990](https://arxiv.org/abs/2201.11990)，530B 并行）、SWARM / ZeRO 系列（训练向，p4 会再讲）；
+- **官方文档**：vLLM 多卡与[性能调优页](https://docs.vllm.ai/en/latest/configuration/optimization/)（docs.vllm.ai）、[NCCL User Guide](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/)、[Kubernetes HPA 文档](https://kubernetes.io/zh-cn/docs/tasks/run-application/horizontal-pod-autoscale/)、[KEDA 官方文档](https://keda.sh/docs/)、[KServe 文档](https://kserve.github.io/website/)、[Ray Serve 文档](https://docs.ray.io/en/latest/serve/index.html)（采用者列表可查）；
 - **工具**：`genai-perf`（NVIDIA）、`llmperf`、`nvidia-smi topo -m`、`NCCL_DEBUG=INFO`、Prometheus/Grafana 告警模板；
 - **可核查案例**：Ray Serve 采用者页、KServe 用户案例页、KEDA 社区采用者页——面试引用时记得带上"出处链接"。
 

@@ -115,6 +115,95 @@
 
 **每周节奏**：1 次直播（3h，机制 + 案例 + 现场评审）+ 1 次 1v1/小组答疑（1h）+ 实验与迭代（5h），合计 9h；8 周共 72h。里程碑周额外预留 2h 评审时间。
 
+### 5.4 代码样例（可运行，中文注释）
+
+> 完整脚本与 `kv_memory.py / cost.py / rl_budget.py / summarize.py` 见课程代码页（`/courses/u4-advanced-track/code`）。本节给出研究式实验最常用的两个工具。
+
+#### 样例 1：重复实验的样本量检查（研究式压测必备）
+
+```python
+# check_n.py —— 判断当前重复次数是否足以区分两组吞吐
+# 用法：python check_n.py a1.csv a2.csv
+# 作用：在“优化后更快”的结论前，先确认差异不是噪声
+import csv, sys, statistics
+
+def load(path):
+    vals = [float(r["throughput"]) for r in csv.DictReader(open(path, encoding="utf-8"))]
+    return vals
+
+a1 = load(sys.argv[1]); a2 = load(sys.argv[2])
+m1, m2 = statistics.mean(a1), statistics.mean(a2)
+s1, s2 = statistics.stdev(a1), statistics.stdev(a2)
+se = (s1**2 / len(a1) + s2**2 / len(a2)) ** 0.5
+d = (m1 - m2) / se
+print(f"A 均值 {m1:.1f} (n={len(a1)})  B 均值 {m2:.1f} (n={len(a2)})")
+print(f"差异幅度 {m2-m1:.1f}  z ≈ {d:.2f}（经验阈值 |z|≥2 才值得下结论）")
+print("若 |z|<2：加重复次数，或先检查噪声来源（warmup / 输入长度 / 并发抖动）")
+```
+
+#### 样例 2：实验矩阵登记表（变量受控的证据）
+
+```markdown
+# 实验矩阵：Track A 优化组合
+- 固定项：Qwen/Qwen2.5-7B-Instruct AWQ，输入 512±8 tokens，输出 256，并发 32
+- 变量：{quantization ∈ {awq, fp8}} × {prefix_cache ∈ {on, off}} × {chunked_prefill ∈ {on, off}}
+- 每格重复 ≥3 次，采 3 分钟稳定窗口
+- 记录：吞吐、TTFT P50/P95、TPOT P50/P95、错误率、显存峰值
+- 分析：先找单一变量主效应，再谈交互；用 check_n.py 确认差异不是噪声
+```
+
+### 5.5 业界实践（真实可查，注明口径）
+
+- **推理优化**：PagedAttention（[arXiv:2309.06180](https://arxiv.org/abs/2309.06180)）、RadixAttention（[arXiv:2312.07104](https://arxiv.org/abs/2312.07104)）、Speculative Decoding（[arXiv:2211.17192](https://arxiv.org/abs/2211.17192)）；vLLM / SGLang 性能文档给出参数与限制。
+- **平台工程**：Kubernetes 资源模型、GPU Operator、DCGM 的官方文档定义了配额、共享与指标的语义（[docs.nvidia.com/datacenter/dcgm](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/)）。
+- **SRE / SLO**：Google SRE 手册的 SLI/SLO、告警与事后复盘方法，是“研究结论”的工程化表达基准（[sre.google/sre-book](https://sre.google/sre-book/table-of-contents/)）。
+- **实验方法**：对比实验的重复次数、效应量与置信判断参照统计方法教材；性能报告的均值/P95 双口径是行业共识。
+
+**口径原则**：论文与官方报告的数字只做方法依据；课程答辩报告必须写自己环境测到的数，并写明模型、卡型、输入输出分布与并发。
+
+### 5.6 测试与验收（命令 + 检查清单）
+
+```bash
+# A 方向：上线前自检
+curl -s http://127.0.0.1:8000/v1/models | python -m json.tool
+curl -s http://127.0.0.1:8000/metrics | grep -E "num_requests_waiting|gpu_cache_usage_perc"
+
+# C 方向：租户与配额自检
+kubectl get resourcequota -n team-a
+kubectl describe limitrange -n team-a
+curl -s http://127.0.0.1:9400/metrics | grep -E "dcgm_gpu_utilization|dcgm_fb_used"
+```
+
+| # | 检查项 | 通过标准 |
+|---|---|---|
+| 1 | 基线可信 | 同参数重跑 3 次，P95 波动 < 10% |
+| 2 | 变量受控 | 实验矩阵登记，一次只动一个变量 |
+| 3 | 差异真实 | `check_n.py` 的 |z| ≥ 2 才下结论 |
+| 4 | 口径一致 | 均值与 P95 双报；成本含闲置与失败 |
+| 5 | 可复现 | 仓库含版本锁、数据、命令与 README |
+| 6 | 边界清晰 | 报告写清结论成立的模型/卡型/负载范围 |
+
+### 5.7 常见坑与排障清单（照着查，不用猜）
+
+| 现象 | 最可能原因 | 排查动作 | 处理 |
+|---|---|---|---|
+| 结论前后矛盾 | 变量没受控 / 输入长度漂移 | 查实验矩阵与输入分布 | 固定输入与并发，重跑 |
+| 差异太小不敢下结论 | 重复次数不足 / 噪声大 | `check_n.py` 看 z 值 | 加重复、先控噪声 |
+| 加卡不提速 | batch 没放大 / 通信占比高 | 看 step time 与拓扑 | 放大 global batch、换并行维度 |
+| 租户越权 | 只建 Namespace 不设 Quota | 查 ResourceQuota/LimitRange | 配额 + 限额 + 定期报表 |
+| 抢占雪崩 | 无 grace period / 无恢复策略 | 看抢占事件时间线 | 设宽限期、低优任务可恢复 |
+| 告警不触发 | SLI 定义错 / 阈值拍脑袋 | 用历史数据分布定阈值 | 先定 SLI 再定阈值 |
+| 复现失败 | 版本没锁 / 数据没留 | 查镜像 tag 与原始数据 | 全量锁版本，保留原始输出 |
+
+**排障顺序**：先确认“口径错 / 变量混 / 证据缺”，再动实验；研究式排障的第一原则是保留原始数据，别在整理时才想起来丢了中间结果。
+
+### 5.8 扩展阅读与工具链
+
+- **论文**：推理（PagedAttention / RadixAttention / Speculative Decoding）、训练（ZeRO、Megatron-LM）、RL（GRPO / DeepSeekMath），见课程代码页「参考资料」。
+- **官方文档**：vLLM（[docs.vllm.ai](https://docs.vllm.ai/en/latest/)）、SGLang（[docs.sglang.ai](https://docs.sglang.ai/)）、Kubernetes（[kubernetes.io/zh-cn/docs](https://kubernetes.io/zh-cn/docs/)）、DCGM（[docs.nvidia.com/datacenter/dcgm](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/)）。
+- **工具**：`vllm bench serve`、`genai-perf`、PyTorch Profiler、`nvidia-smi topo -m`、DCGM Exporter、`promtool check rules`。
+- **写作**：把 W7 的报告改写成对外稿时，至少保留「可复现步骤、真实数据、局限」三节，缺一不发。
+
 ---
 
 ## 6. 实验与项目
@@ -196,6 +285,7 @@
 
 - 两条 track 的方向手册（岗位画像、能力清单、参考架构）
 - 8 周讲义、案例库（含失败案例）、实验手册与起始代码
+- 8 周学习地图 / 每周任务卡（`u4-weekly-map.md`，双 track，每周目标/必做/产出/验收）
 - capstone 模板仓库、报告模板、评审表、答辩提纲
 - 多卡预约与集群使用指南、成本测算表
 - 回放（12 个月）

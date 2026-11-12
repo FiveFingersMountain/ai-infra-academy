@@ -1,0 +1,1343 @@
+{
+  "generatedAt": "2026-11-12",
+  "packs": {
+    "p1-inference-specialty": {
+      "title": "vLLM / SGLang 推理优化",
+      "summary": "KV 显存估算、逐 token 计时、并发矩阵压测、量化冒烟与成本核算脚本。CPU 可直接跑 kv_memory.py / cost.py；其余需要已运行的推理服务或 GPU。",
+      "zip": "/code/p1-inference-specialty.zip",
+      "dir": "/code/p1-inference-specialty/",
+      "cpu": [
+        {
+          "cmd": "python scripts/kv_memory.py --layers 28 --kv_heads 4 --head_dim 128 --context 4096 --concurrency 64 --weights_gib 14 --gpu_gib 24",
+          "note": "KV 显存估算（无需 GPU）"
+        },
+        {
+          "cmd": "python scripts/cost.py --tok_per_h 2400000 --gpu_cost_h 12 --gpus 1 --util 0.7",
+          "note": "每百万 token 成本核算（无需 GPU）"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/kv_memory.py",
+          "lang": "python",
+          "desc": "样例 1：KV 显存估算脚本（无需 GPU，先算后跑）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/snippet_06.sh",
+          "lang": "bash",
+          "desc": "样例 2：vLLM / SGLang 启动参数（对应 5.2 的技术开关）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/quant_check.py",
+          "lang": "python",
+          "desc": "样例 3：量化加载 + 精度冒烟（最小闭环）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/observe_lifecycle.py",
+          "lang": "python",
+          "desc": "样例 4：单请求生命周期观测（直观看到 Prefill 与 Decode 的分界）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/sweep.py",
+          "lang": "python",
+          "desc": "样例 5：并发矩阵自动实验（多档并发 → CSV → 找 SLO 拐点）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/cost.py",
+          "lang": "python",
+          "desc": "样例 6：成本核算（对应 6.4 的公式，脚本化）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/metrics.py",
+          "lang": "python",
+          "desc": "样例 7：拉取 vLLM /metrics 诊断抢占与队列",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_12.sh",
+          "lang": "bash",
+          "desc": "5.5 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/bench.py",
+          "lang": "python",
+          "desc": "6.3 压测脚本骨架（可直接套用）",
+          "cpu": false
+        }
+      ],
+      "labs": null,
+      "rag": null,
+      "links": [
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "vLLM 性能调优",
+          "url": "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        },
+        {
+          "label": "SGLang 官方文档",
+          "url": "https://docs.sglang.ai/"
+        },
+        {
+          "label": "vLLM 仓库",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "label": "SGLang 仓库",
+          "url": "https://github.com/sgl-project/sglang"
+        },
+        {
+          "label": "PagedAttention 论文",
+          "url": "https://arxiv.org/abs/2309.06180"
+        },
+        {
+          "label": "RadixAttention 论文",
+          "url": "https://arxiv.org/abs/2312.07104"
+        },
+        {
+          "label": "Speculative Decoding 论文",
+          "url": "https://arxiv.org/abs/2211.17192"
+        },
+        {
+          "label": "GPTQ 论文",
+          "url": "https://arxiv.org/abs/2210.17323"
+        },
+        {
+          "label": "AWQ 论文",
+          "url": "https://arxiv.org/abs/2306.00978"
+        }
+      ],
+      "totalFiles": 13
+    },
+    "p2-inference-system": {
+      "title": "生产级推理系统设计",
+      "summary": "月度账单估算、Deployment/PDB 清单、网关限流与压测相关脚本。CPU 可直接跑 cost_model.py；K8s 与多卡部分按 README 在对应环境验证。",
+      "zip": "/code/p2-inference-system.zip",
+      "dir": "/code/p2-inference-system/",
+      "cpu": [
+        {
+          "cmd": "python scripts/cost_model.py --gpus 3 --gpu_cost_h 12 --target_util 0.6",
+          "note": "推理服务月度账单估算（无需 GPU）"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/capacity.py",
+          "lang": "python",
+          "desc": "样例 1：容量规划脚本（把 6.3 计算题做成可复用工具）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/canary.conf",
+          "lang": "nginx",
+          "desc": "样例 2：网关权重灰度（Nginx `split_clients`，开源版可用）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_04.yml",
+          "lang": "yaml",
+          "desc": "样例 3：HPA（按队列深度，而非 CPU）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_05.sh",
+          "lang": "bash",
+          "desc": "样例 4：压测前 30 秒冒烟",
+          "cpu": false
+        },
+        {
+          "name": "scripts/token_bucket.py",
+          "lang": "python",
+          "desc": "样例 5：按 token 预算的令牌桶限流（网关可照抄）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/slo_report.py",
+          "lang": "python",
+          "desc": "样例 6：压测结果 → SLO 达标报告",
+          "cpu": false
+        },
+        {
+          "name": "scripts/cost_model.py",
+          "lang": "python",
+          "desc": "样例 7：月度成本模型（含冗余与闲置）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/llm-serve.yaml",
+          "lang": "yaml",
+          "desc": "样例 8：Deployment + PDB（滚动升级不断服）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "vLLM 性能调优",
+          "url": "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        },
+        {
+          "label": "SGLang 官方文档",
+          "url": "https://docs.sglang.ai/"
+        },
+        {
+          "label": "NVIDIA Orca 论文",
+          "url": "https://www.usenix.org/conference/osdi22/presentation/yu"
+        },
+        {
+          "label": "TensorRT-LLM 仓库",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM"
+        },
+        {
+          "label": "TGI 文档",
+          "url": "https://huggingface.co/docs/text-generation-inference"
+        }
+      ],
+      "totalFiles": 24
+    },
+    "p3-platform-system": {
+      "title": "GPU 算力平台与调度",
+      "summary": "billing.py / tco.py 成本工具、dcgm-exporter / 告警 / 多租户 K8s 清单。billing.py 配内置样例 pods.json 可立即运行；其余按 README 在平台环境验证。",
+      "zip": "/code/p3-platform-system.zip",
+      "dir": "/code/p3-platform-system/",
+      "cpu": [
+        {
+          "cmd": "python scripts/billing.py --file pods.json --price 12",
+          "note": "按 namespace 估算卡小时与金额（样例数据）"
+        },
+        {
+          "cmd": "python scripts/tco.py --gpus 32 --gpu_price 120000",
+          "note": "自建 vs 云租 3 年 TCO（无需 GPU）"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/snippet_02.sh",
+          "lang": "bash",
+          "desc": "样例 1：检查 GPU 上报与分配（W2 验收）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/tenant-quota.yaml",
+          "lang": "yaml",
+          "desc": "样例 2：多租户配额 + 优先级 + 抢占（W3/W4）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_04.yml",
+          "lang": "yaml",
+          "desc": "样例 3：DCGM 监控链路（W7）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_05.promql",
+          "lang": "promql",
+          "desc": "dcgm-exporter DaemonSet（生产必须锁定 tag，此处 latest 仅作示例）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_06.sh",
+          "lang": "bash",
+          "desc": "样例 4：三类故障演练命令（W8）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/tenant-a-full.yaml",
+          "lang": "yaml",
+          "desc": "样例 5：一个租户的完整隔离清单（Namespace/Quota/LimitRange/NetworkPolicy）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/gpu-alerts.yaml",
+          "lang": "yaml",
+          "desc": "样例 6：平台三级告警规则（Prometheus）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/billing.py",
+          "lang": "python",
+          "desc": "样例 7：按命名空间统计卡小时（账单归因）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/tco.py",
+          "lang": "python",
+          "desc": "样例 8：3 年 TCO 对比计算器",
+          "cpu": true
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "DCGM 官方文档",
+          "url": "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/index.html"
+        },
+        {
+          "label": "NVIDIA GPU Operator",
+          "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        },
+        {
+          "label": "Kubernetes 资源配额",
+          "url": "https://kubernetes.io/zh-cn/docs/concepts/policy/resource-quotas/"
+        },
+        {
+          "label": "NCCL User Guide",
+          "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/"
+        }
+      ],
+      "totalFiles": 25
+    },
+    "p4-training-rl-infra": {
+      "title": "分布式训练与 RL Infra",
+      "summary": "训练显存账、DDP/FSDP 骨架、NCCL 带宽自测、checkpoint 模板、MFU 与 RL 预算计算。train_mem.py / mfu.py / rl_budget.py 在 CPU 上即可跑；多卡脚本需 torchrun + GPU。",
+      "zip": "/code/p4-training-rl-infra.zip",
+      "dir": "/code/p4-training-rl-infra/",
+      "cpu": [
+        {
+          "cmd": "python scripts/train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32",
+          "note": "7B 训练显存粗算（无需 GPU）"
+        },
+        {
+          "cmd": "python scripts/mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312",
+          "note": "MFU 估算（无需 GPU）"
+        },
+        {
+          "cmd": "python scripts/rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8",
+          "note": "RL rollout 资源占比（无需 GPU）"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/train_mem.py",
+          "lang": "python",
+          "desc": "样例 1：训练显存估算（CPU 可跑）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/ddp_min.py",
+          "lang": "python",
+          "desc": "样例 2：DDP 最小骨架（单机多卡可跑）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/fsdp_shard.py",
+          "lang": "python",
+          "desc": "样例 3：FSDP 分片配置片段",
+          "cpu": false
+        },
+        {
+          "name": "scripts/ckpt.py",
+          "lang": "python",
+          "desc": "样例 4：可恢复 checkpoint（权重 + 优化器 + 调度器 + step）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/nccl_bw.py",
+          "lang": "python",
+          "desc": "样例 5：NCCL 带宽自测（多卡可跑）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/mfu.py",
+          "lang": "python",
+          "desc": "样例 6：MFU 计算（报告必填）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/rl_budget.py",
+          "lang": "python",
+          "desc": "样例 7：RL rollout 资源模拟（CPU 可跑）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/snippet_08.sh",
+          "lang": "bash",
+          "desc": "5.5 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "PyTorch FSDP 文档",
+          "url": "https://pytorch.org/docs/stable/fsdp.html"
+        },
+        {
+          "label": "PyTorch DDP 文档",
+          "url": "https://pytorch.org/docs/stable/notes/ddp.html"
+        },
+        {
+          "label": "DeepSpeed ZeRO 文档",
+          "url": "https://www.deepspeed.ai/docs/config_init/"
+        },
+        {
+          "label": "Megatron-LM 仓库",
+          "url": "https://github.com/NVIDIA/Megatron-LM"
+        },
+        {
+          "label": "NCCL Troubleshooting",
+          "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html"
+        },
+        {
+          "label": "ZeRO 论文",
+          "url": "https://arxiv.org/abs/1910.02054"
+        },
+        {
+          "label": "Megatron-LM 论文",
+          "url": "https://arxiv.org/abs/1909.08053"
+        },
+        {
+          "label": "GRPO / DeepSeekMath 论文",
+          "url": "https://arxiv.org/abs/2402.03300"
+        },
+        {
+          "label": "Verl 仓库",
+          "url": "https://github.com/volcengine/verl"
+        },
+        {
+          "label": "FlashAttention 论文",
+          "url": "https://arxiv.org/abs/2205.14135"
+        }
+      ],
+      "totalFiles": 24
+    },
+    "rag-production": {
+      "title": "RAG 从入门到生产",
+      "summary": "RAG 五件套：最小检索原型、Embedding 检索、混合检索+重排、LangChain 编排与评测。先 pip install -r requirements-basic.txt 再跑 01 / 05 离线基线；02~04 需要 Embedding 模型或第三方 API。",
+      "zip": "/code/rag-production.zip",
+      "dir": "/code/rag-production/",
+      "cpu": [
+        {
+          "cmd": "python 01_minimal_rag.py \"年假有几天\"",
+          "note": "最小 TF-IDF 检索（不调 LLM）"
+        },
+        {
+          "cmd": "python 05_eval_rag.py",
+          "note": "TF-IDF / BM25 基线评测"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": [
+        "01_minimal_rag.py",
+        "02_embedding_rag.py",
+        "03_hybrid_rerank.py",
+        "04_langchain_rag.py",
+        "05_eval_rag.py",
+        "requirements-basic.txt",
+        "requirements.txt"
+      ],
+      "links": [
+        {
+          "label": "RAG 配套代码说明（materials/rag）",
+          "url": "https://github.com/ai-infra-academy/materials"
+        },
+        {
+          "label": "LangChain 文档",
+          "url": "https://python.langchain.com/"
+        },
+        {
+          "label": "Chroma 文档",
+          "url": "https://docs.trychroma.com/"
+        },
+        {
+          "label": "sentence-transformers",
+          "url": "https://www.sbert.net/"
+        }
+      ],
+      "totalFiles": 23
+    },
+    "u2-foundation-camp": {
+      "title": "AI 工程底座：从代码到上线",
+      "summary": "把脚本整理成可复现项目的六个起步实验：RAG 评测、显存预算、成本核算、RL 数据流模拟、检索问答服务与全量单测，全部仅用 Python 标准库，在 CPU 上即可一键跑通。",
+      "zip": "/code/u2-foundation-camp.zip",
+      "dir": "/code/u2-foundation-camp/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/rag_eval.py",
+          "lang": "python",
+          "desc": "样例 1：RAG 检索评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/memory_budget.py",
+          "lang": "python",
+          "desc": "样例 2：显存预算（推理版）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/cost.py",
+          "lang": "python",
+          "desc": "样例 3：成本核算（每千次问答）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/Dockerfile",
+          "lang": "dockerfile",
+          "desc": "样例 4：多阶段 Dockerfile（镜像 < 500MB）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/deployment.yaml",
+          "lang": "yaml",
+          "desc": "样例 5：Deployment + 探针 + 资源限制",
+          "cpu": false
+        },
+        {
+          "name": "scripts/ci.yml",
+          "lang": "yaml",
+          "desc": "样例 6：GitHub Actions 最小 CI",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_07.sh",
+          "lang": "bash",
+          "desc": "5.5 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "Docker 最佳实践",
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        },
+        {
+          "label": "Python 官方文档",
+          "url": "https://docs.python.org/3/"
+        },
+        {
+          "label": "十二要素应用",
+          "url": "https://12factor.net/zh_cn/"
+        }
+      ],
+      "totalFiles": 23
+    },
+    "u3-employment-camp": {
+      "title": "AI Infra 作品集实战营",
+      "summary": "作品集起步套件：可复现项目骨架 + 检索评测 + 成本模型 + 部署模板 + 全量单测，配 summarize.py 用样例数据演示压测结果汇总，qa_service 可本地演示「带引用的问答服务」。",
+      "zip": "/code/u3-employment-camp.zip",
+      "dir": "/code/u3-employment-camp/",
+      "cpu": [
+        {
+          "cmd": "python scripts/summarize.py scripts/results.csv",
+          "note": "压测结果汇总（样例 CSV，无需 GPU）"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/kv_memory.py",
+          "lang": "python",
+          "desc": "样例 1：KV 显存账（CPU 可跑）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/summarize.py",
+          "lang": "python",
+          "desc": "样例 2：压测结果汇总（把原始数据变成结论）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/infer.yaml",
+          "lang": "yaml",
+          "desc": "样例 3：K8s GPU 推理服务（探针 + 弹性）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_03.txt",
+          "lang": "markdown",
+          "desc": "样例 4：故障演练记录模板（可直接抄）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_04.sh",
+          "lang": "bash",
+          "desc": "5.5 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "Docker 最佳实践",
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        },
+        {
+          "label": "Python 官方文档",
+          "url": "https://docs.python.org/3/"
+        },
+        {
+          "label": "PagedAttention 论文",
+          "url": "https://arxiv.org/abs/2309.06180"
+        },
+        {
+          "label": "AWQ 论文",
+          "url": "https://arxiv.org/abs/2306.00978"
+        }
+      ],
+      "totalFiles": 21
+    },
+    "u4-advanced-track": {
+      "title": "高阶方向：工程研究项目",
+      "summary": "研究式工程起步工具：check_n.py 用样例数据演示「重复次数是否足以区分两组吞吐」，可信压测设计、显存/成本模型、RL 数据流模拟与评测基线，帮助你用可复现实验检验假设。",
+      "zip": "/code/u4-advanced-track.zip",
+      "dir": "/code/u4-advanced-track/",
+      "cpu": [
+        {
+          "cmd": "python scripts/check_n.py scripts/a1.csv scripts/a2.csv",
+          "note": "样本量检查：两组吞吐差异是否可信（样例 CSV）"
+        },
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/check_n.py",
+          "lang": "python",
+          "desc": "样例 1：重复实验的样本量检查（研究式压测必备）",
+          "cpu": true
+        },
+        {
+          "name": "scripts/snippet_01.txt",
+          "lang": "markdown",
+          "desc": "样例 2：实验矩阵登记表（变量受控的证据）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_02.sh",
+          "lang": "bash",
+          "desc": "5.6 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "PagedAttention 论文",
+          "url": "https://arxiv.org/abs/2309.06180"
+        },
+        {
+          "label": "RadixAttention 论文",
+          "url": "https://arxiv.org/abs/2312.07104"
+        },
+        {
+          "label": "ZeRO 论文",
+          "url": "https://arxiv.org/abs/1910.02054"
+        },
+        {
+          "label": "Megatron-LM 论文",
+          "url": "https://arxiv.org/abs/1909.08053"
+        },
+        {
+          "label": "GRPO / DeepSeekMath 论文",
+          "url": "https://arxiv.org/abs/2402.03300"
+        },
+        {
+          "label": "PyTorch Profiler",
+          "url": "https://pytorch.org/docs/stable/profiler.html"
+        }
+      ],
+      "totalFiles": 19
+    },
+    "g2-prep-camp": {
+      "title": "大学先修：第一个 AI 工程作品",
+      "summary": "零基础也能跑通的小实验：检索评测（Hit@k / MRR）、显存预算、成本核算、RL 数据流模拟与全量单测，全程标准库 + CPU，先建立「能复现、能解释」的工程习惯。",
+      "zip": "/code/g2-prep-camp.zip",
+      "dir": "/code/g2-prep-camp/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scripts/schedule_cli.py",
+          "lang": "python",
+          "desc": "样例 1：课表 CLI（W1 的 Lab1 骨架）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/mini_rag.py",
+          "lang": "python",
+          "desc": "样例 2：最小 RAG 检索（W3 的 Lab3 骨架，BM25 风格关键词检索）",
+          "cpu": false
+        },
+        {
+          "name": "scripts/snippet_02.sh",
+          "lang": "bash",
+          "desc": "5.5 测试与验收（命令 + 检查清单）",
+          "cpu": false
+        }
+      ],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "Python 官方教程",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "label": "Python 官方文档",
+          "url": "https://docs.python.org/3/"
+        },
+        {
+          "label": "十二要素应用",
+          "url": "https://12factor.net/zh_cn/"
+        }
+      ],
+      "totalFiles": 19
+    },
+    "g1-major-map": {
+      "title": "AI Infra 专业与方向地图",
+      "summary": "方向认知课的配套起步实验：先用检索评测与成本模型体会「AI 工程要交付什么」，再决定往推理、平台还是训练方向深入。",
+      "zip": "/code/g1-major-map.zip",
+      "dir": "/code/g1-major-map/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "Python 官方教程",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        }
+      ],
+      "totalFiles": 16
+    },
+    "u1-job-map": {
+      "title": "岗位地图与学习诊断",
+      "summary": "免费自测配套包：用检索评测与显存预算两个小实验，直观感受「模型服务工程师」与「平台工程师」分别要交付什么，再回测评页对缺口。",
+      "zip": "/code/u1-job-map.zip",
+      "dir": "/code/u1-job-map/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "Python 官方教程",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        }
+      ],
+      "totalFiles": 16
+    },
+    "b1-enterprise": {
+      "title": "企业内训与工程方案评审",
+      "summary": "企业试点常用工具：带引用的问答服务原型、成本核算、RL 数据流模拟与全量单测，便于在真实现场前先对齐「可复现实验」的验收口径。",
+      "zip": "/code/b1-enterprise.zip",
+      "dir": "/code/b1-enterprise/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "Docker 最佳实践",
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        },
+        {
+          "label": "Kubernetes 官方文档",
+          "url": "https://kubernetes.io/zh-cn/docs/"
+        },
+        {
+          "label": "十二要素应用",
+          "url": "https://12factor.net/zh_cn/"
+        }
+      ],
+      "totalFiles": 16
+    },
+    "ai-infra-fieldguide": {
+      "title": "AI Infra 图解手册资料包",
+      "summary": "图解手册以 277 页 PDF 为主（购买后在账户内下载）；本代码包附上课程公共起步实验，让你在读图的同时能用 CPU 实验对照「显存 / 成本 / 检索评测」的真实数字。",
+      "zip": "/code/ai-infra-fieldguide.zip",
+      "dir": "/code/ai-infra-fieldguide/",
+      "cpu": [
+        {
+          "cmd": "python rag_eval.py",
+          "note": "RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python memory_budget.py",
+          "note": "推理显存预算与并发上限",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python cost_report.py",
+          "note": "每百万 token 成本核算",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python rl_pipeline.py",
+          "note": "RL 数据流版本 / 队列 / 背压模拟",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python -m unittest test_labs -v",
+          "note": "全量单测（验证示例数字）",
+          "cwd": "labs"
+        },
+        {
+          "cmd": "python qa_service.py --port 8000",
+          "note": "带引用检索问答服务（长驻进程，按 Ctrl+C 退出）",
+          "cwd": "labs"
+        }
+      ],
+      "scripts": [],
+      "labs": [
+        "cost_report.py",
+        "deployment.yaml",
+        "Dockerfile",
+        "environment-template.json",
+        "memory_budget.py",
+        "qa_service.py",
+        "rag_eval.py",
+        "README.md",
+        "report-template.md",
+        "rl_pipeline.py",
+        "runbook-template.md",
+        "test_labs.py"
+      ],
+      "rag": null,
+      "links": [
+        {
+          "label": "vLLM 官方文档",
+          "url": "https://docs.vllm.ai/en/latest/"
+        },
+        {
+          "label": "PyTorch 官方文档",
+          "url": "https://pytorch.org/docs/stable/"
+        },
+        {
+          "label": "NCCL User Guide",
+          "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/"
+        }
+      ],
+      "totalFiles": 16
+    }
+  }
+}

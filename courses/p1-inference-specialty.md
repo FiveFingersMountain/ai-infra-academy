@@ -466,31 +466,31 @@ if __name__ == "__main__":
 
 | 技术 | 业界出处（可核查） | 示例口径 |
 |---|---|---|
-| PagedAttention | vLLM 论文（SOSP 2023，arXiv:2309.06180）；`github.com/vllm-project/vllm` | 论文报告相对当时基线吞吐提升约 2~4 倍，来源是显存浪费下降、批可更大；如今 TensorRT-LLM、LMDeploy、SGLang、TGI 均实现 KV 分页 |
-| Continuous Batching | NVIDIA Orca 论文（OSDI 2022，USENIX 官网可查） | 论文报告相对“等整批完成”的调度吞吐大幅提升；vLLM/TGI 默认迭代级调度 |
-| Prefix Caching | vLLM 文档 `--enable-prefix-caching`；SGLang RadixAttention（arXiv:2312.07104，NeurIPS 2024） | SGLang 论文报告 ShareGPT 等重复前缀场景下 TTFT 与吞吐显著改善；**收益依赖前缀重复率，须自测命中率** |
-| 量化 | GPTQ（arXiv:2210.17323，ICLR 2023）；AWQ（arXiv:2306.00978，MLSys 2024）；FP8（NVIDIA 白皮书） | HF Hub 上主流开源模型官方发布 AWQ/GPTQ 权重；4bit 通常省约 60% 显存，**掉点因模型与校准集而异** |
-| 投机解码 | arXiv:2211.17192（ICML 2023）；Medusa / EAGLE（GitHub 可查） | 公开实现多报告 Decode 加速 2~3 倍；**高并发收益衰减，vLLM/SGLang 文档均有说明** |
+| PagedAttention | vLLM 论文（SOSP 2023，[arXiv:2309.06180](https://arxiv.org/abs/2309.06180)）；[github.com/vllm-project/vllm](https://github.com/vllm-project/vllm) | 论文报告相对当时基线吞吐提升约 2~4 倍，来源是显存浪费下降、批可更大；如今 TensorRT-LLM、LMDeploy、SGLang、TGI 均实现 KV 分页 |
+| Continuous Batching | NVIDIA Orca 论文（OSDI 2022，[USENIX 官网](https://www.usenix.org/conference/osdi22/presentation/yu)） | 论文报告相对“等整批完成”的调度吞吐大幅提升；vLLM/TGI 默认迭代级调度 |
+| Prefix Caching | vLLM 文档 `--enable-prefix-caching`；SGLang RadixAttention（[arXiv:2312.07104](https://arxiv.org/abs/2312.07104)，NeurIPS 2024） | SGLang 论文报告 ShareGPT 等重复前缀场景下 TTFT 与吞吐显著改善；**收益依赖前缀重复率，须自测命中率** |
+| 量化 | GPTQ（[arXiv:2210.17323](https://arxiv.org/abs/2210.17323)，ICLR 2023）；AWQ（[arXiv:2306.00978](https://arxiv.org/abs/2306.00978)，MLSys 2024）；FP8（[NVIDIA 白皮书](https://resources.nvidia.com/en-us-tensor-core)） | HF Hub 上主流开源模型官方发布 AWQ/GPTQ 权重；4bit 通常省约 60% 显存，**掉点因模型与校准集而异** |
+| 投机解码 | [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)（ICML 2023）；Medusa / EAGLE（[GitHub 可查](https://github.com/FasterDecoding/Medusa)） | 公开实现多报告 Decode 加速 2~3 倍；**高并发收益衰减，vLLM/SGLang 文档均有说明** |
 
 #### 主流框架横向对比（面试与选型都靠它）
 
 | 框架 | 出处 | 特色 | 前缀缓存 | 投机解码 | 典型场景 |
 |---|---|---|---|---|---|
-| vLLM | `github.com/vllm-project/vllm` | PagedAttention 开山，OpenAI 兼容 API，生态最大 | `--enable-prefix-caching` | 支持 | 通用在线服务、多租户 |
-| SGLang | `github.com/sgl-project/sglang` | RadixAttention 前缀树，结构化并发（multi-turn/工具调用） | 默认开启 | 支持 | 多轮对话、Agent、高 QPS |
-| TGI | `github.com/huggingface/text-generation-inference` | HuggingFace 原生，连续批处理，量化一键 | 支持 | 支持 | HF 生态快速部署 |
-| TensorRT-LLM | `github.com/NVIDIA/TensorRT-LLM` | 编译期优化，in-flight batching，FP8 最成熟 | 支持 | 支持 | 极致延迟/吞吐、NVIDIA 卡 |
-| LMDeploy | `github.com/InternLM/lmdeploy` | 国内生态，AWQ 权重友好，TurboMind 引擎 | 支持 | 支持 | InternLM/Qwen 国产链 |
+| vLLM | [github.com/vllm-project/vllm](https://github.com/vllm-project/vllm) | PagedAttention 开山，OpenAI 兼容 API，生态最大 | `--enable-prefix-caching` | 支持 | 通用在线服务、多租户 |
+| SGLang | [github.com/sgl-project/sglang](https://github.com/sgl-project/sglang) | RadixAttention 前缀树，结构化并发（multi-turn/工具调用） | 默认开启 | 支持 | 多轮对话、Agent、高 QPS |
+| TGI | [github.com/huggingface/text-generation-inference](https://github.com/huggingface/text-generation-inference) | HuggingFace 原生，连续批处理，量化一键 | 支持 | 支持 | HF 生态快速部署 |
+| TensorRT-LLM | [github.com/NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) | 编译期优化，in-flight batching，FP8 最成熟 | 支持 | 支持 | 极致延迟/吞吐、NVIDIA 卡 |
+| LMDeploy | [github.com/InternLM/lmdeploy](https://github.com/InternLM/lmdeploy) | 国内生态，AWQ 权重友好，TurboMind 引擎 | 支持 | 支持 | InternLM/Qwen 国产链 |
 
 > 选型结论不是"谁最好"，而是：**场景决定框架**。要求 OpenAI 兼容 + 生态 → vLLM；多轮/工具调用密集 → SGLang；NVIDIA 卡上要榨干性能 → TensorRT-LLM；换框架前后必须用同一套 `bench.py` 数据说话。
 
 #### 业界实践详解（每条都可点击核对）
 
-- **vLLM 的诞生与扩散**：PagedAttention 论文（SOSP 2023，arXiv:2309.06180）解决 KV 显存碎片问题；论文报告相对当时基线（FasterTransformer 等）吞吐提升约 2~4 倍。如今 KV 分页已事实成为推理框架标配（TensorRT-LLM 的 KV Manager、LMDeploy 的显存管理、TGI 的 paged attention 都走同一条路）。
-- **Orca 的迭代级调度**：OSDI 2022 论文提出"连续批处理"，vLLM/TGI/SGLang 的调度器都是它的后代；理解 Orca = 理解所有现代推理引擎的心脏。
-- **RadixAttention 的多轮优化**：SGLang 论文（arXiv:2312.07104，NeurIPS 2024）用前缀树让"多请求共享前缀"成为一等公民；报告在 ShareGPT 等场景下 TTFT 与吞吐显著改善——**口径：收益来自前缀重复，命中率要自测**。
-- **量化落地**：HF Hub 上主流开源模型（Qwen、Llama、Mistral）官方发布 AWQ/GPTQ 权重，社区基准（如 Open LLM Leaderboard）可查掉点分布；FP8 是 NVIDIA Ada/Hopper 卡的硬件原生格式，TensorRT-LLM 与 vLLM 均已支持。
-- **投机解码的产品化**：TGI 与 vLLM 均提供 `draft model` / ngram 实现；Medusa（`github.com/FasterDecoding/Medusa`）与 EAGLE 是社区最活跃的改进方案；公开报告 decode 加速 2~3 倍，**高并发衰减是普遍结论，不是个例**。
+- **vLLM 的诞生与扩散**：PagedAttention 论文（SOSP 2023，[arXiv:2309.06180](https://arxiv.org/abs/2309.06180)）解决 KV 显存碎片问题；论文报告相对当时基线（FasterTransformer 等）吞吐提升约 2~4 倍。如今 KV 分页已事实成为推理框架标配（TensorRT-LLM 的 KV Manager、LMDeploy 的显存管理、TGI 的 paged attention 都走同一条路）。
+- **Orca 的迭代级调度**：[OSDI 2022 论文](https://www.usenix.org/conference/osdi22/presentation/yu)提出"连续批处理"，vLLM/TGI/SGLang 的调度器都是它的后代；理解 Orca = 理解所有现代推理引擎的心脏。
+- **RadixAttention 的多轮优化**：SGLang 论文（[arXiv:2312.07104](https://arxiv.org/abs/2312.07104)，NeurIPS 2024）用前缀树让"多请求共享前缀"成为一等公民；报告在 ShareGPT 等场景下 TTFT 与吞吐显著改善——**口径：收益来自前缀重复，命中率要自测**。
+- **量化落地**：HF Hub 上主流开源模型（Qwen、Llama、Mistral）官方发布 AWQ/GPTQ 权重，社区基准（如 [Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)）可查掉点分布；FP8 是 NVIDIA Ada/Hopper 卡的硬件原生格式，TensorRT-LLM 与 vLLM 均已支持。
+- **投机解码的产品化**：TGI 与 vLLM 均提供 `draft model` / ngram 实现；Medusa（[github.com/FasterDecoding/Medusa](https://github.com/FasterDecoding/Medusa)）与 [EAGLE](https://github.com/SafeAILab/EAGLE) 是社区最活跃的改进方案；公开报告 decode 加速 2~3 倍，**高并发衰减是普遍结论，不是个例**。
 
 **使用方法**：每项技术进 Lab 前，先看论文摘要或官方文档的“限制”小节，再在自己的 7B + 量化环境复测——报告里写的是自己测到的数，不是论文的数。
 
@@ -536,8 +536,8 @@ python bench.py --url http://127.0.0.1:8000 --model Qwen/Qwen2.5-7B-Instruct \
 
 ### 5.7 扩展阅读与工具链
 
-- **论文**：PagedAttention（arXiv:2309.06180）、Orca（OSDI 2022）、SGLang（arXiv:2312.07104）、GPTQ（arXiv:2210.17323）、AWQ（arXiv:2306.00978）、Speculative Decoding（arXiv:2211.17192）；
-- **官方文档**：vLLM `docs.vllm.ai`（含性能调优页）、SGLang `docs.sglang.ai`、TGI `huggingface.co/docs/text-generation-inference`；
+- **论文**：PagedAttention（[arXiv:2309.06180](https://arxiv.org/abs/2309.06180)）、Orca（[OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu)）、SGLang（[arXiv:2312.07104](https://arxiv.org/abs/2312.07104)）、GPTQ（[arXiv:2210.17323](https://arxiv.org/abs/2210.17323)）、AWQ（[arXiv:2306.00978](https://arxiv.org/abs/2306.00978)）、Speculative Decoding（[arXiv:2211.17192](https://arxiv.org/abs/2211.17192)）；
+- **官方文档**：vLLM [docs.vllm.ai](https://docs.vllm.ai/en/latest/)（含[性能调优页](https://docs.vllm.ai/en/latest/configuration/optimization/)）、SGLang [docs.sglang.ai](https://docs.sglang.ai/)、TGI [huggingface.co/docs/text-generation-inference](https://huggingface.co/docs/text-generation-inference)；
 - **基准与工具**：vLLM `benchmarks/` 目录、`genai-perf`（NVIDIA）、`llmperf`、`locust`（HTTP 压测）；
 - **监控**：vLLM `/metrics`（Prometheus 格式）、`nvidia-smi dmon`、`nvidia-smi topo -m`；
 - **建议的下一步**：做完 Lab4 后，把 `sweep.py` 结果画成"并发—吞吐—P95"三线图，这张图就是面试时最有说服力的一页。

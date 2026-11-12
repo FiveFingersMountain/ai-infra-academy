@@ -104,6 +104,185 @@
 | W3 | 提 3 个问题，答案均带正确页码引用 | 3/3 命中即通过 |
 | W4 | 5 分钟展示 + 回答 3 个追问 | 能讲清取舍即通过 |
 
+### 5.1 系统架构：一个“入门作品”的工程分层
+
+用你的 RAG 小作品讲清“工程到底有几层”。每层都有一类“为什么别人跑不起来”的答案：
+
+| 层 | 解决什么 | 入门阶段最常见的坑 | 验收信号 |
+|---|---|---|---|
+| 代码与依赖 | 换台机器还能跑 | 只装环境不记版本、路径写死 | README 三步能复现 |
+| 数据与内容 | 答案有依据 | 文档不切块、检索结果太长 | 每条答案带页码 |
+| 检索链路 | 找到对的段落 | 只看相似度不看答案边界 | 无关问题会拒答 |
+| 评测与表达 | 能讲清好坏 | 用“感觉不错”验收 | 20 条问题有命中率 |
+
+**一句话**：入门作品的目标不是“功能多”，而是“能复现 + 能讲清”。面试官问“怎么测的”，答得上来的才是作品。
+
+### 5.2 关键技术微观拆解
+
+#### (1) 终端心智模型：命令 = 动词 + 参数 + 上下文
+
+终端不是“黑框框”，是“文件系统 + 进程 + 权限”的交互界面。四个概念先对齐：
+
+- **路径**：`.`（当前目录）、`..`（上级）、`~`（家目录）；`/` 是根，相对路径从当前位置算；
+- **进程**：一条命令起一个进程；`ps aux` 看它在不在、占多少内存、谁在跑；
+- **权限**：`-rw-r--r--` 三段（所有者/组/其他）× 三档（读/写/执行）；`chmod` 改，`chown` 换所有者；
+- **管道**：`命令1 | 命令2` 把前者的输出当后者的输入，是组合命令的基本单位。
+
+**判断标准**：能用一条 `grep` 加一条管道，在一份日志里找到你要的那行，而不是打开文件翻。
+
+#### (2) Git 三区模型：改了、暂存了、提交了是三个动作
+
+Git 的难点不是命令多，是“三区”没建立：
+
+- **工作区**：你正在改的文件；
+- **暂存区**：你“准备提交”的快照（`git add`）；
+- **提交历史**：一个不可变的版本记录（`git commit`）。
+
+**回滚的方向感**：`git status` 告诉你文件在哪一区 → `git restore`（工作区）与 `git reset`（暂存区）各管一段 → `git revert` 用于已提交的历史。练法：故意改坏文件，走一遍“恢复”，而不是删了重来。
+
+#### (3) RAG 最小链路：分块 → 检索 → 引用 → 拒答
+
+RAG 不是“接个模型”，而是四段流水，每段都能单独验收：
+
+- **分块**：文档切成可检索的小段（按段落/标题，不是按固定字数硬切），记录页码；
+- **检索**：把问题与每块文本算相似度，取 Top-k（入门先用 BM25/关键词，不上向量库也能跑通全链路）；
+- **引用**：答案里的每个事实，必须能回指到检索块中的原文段落；
+- **拒答**：检索分数低于阈值或检索不到相关内容时，明确回答“这个问题资料里没有”，而不是硬编。
+
+**验收口径**：hit@k（前 k 条有没有命中）、MRR（第一条对的排多前）、拒答混淆矩阵（该拒的拒了没有）。入门版至少把“20 条问题命中率”做出来。
+
+#### (4) 为什么“能跑”不等于“能讲清”
+
+“能跑”是代码层面成立；“能讲清”是三层同时成立：**做了什么**（功能）、**怎么做的**（技术路径）、**怎么知道做得好**（证据）。面试追问的顺序就是这三层——先功能、再路径、后证据。所以 W3 的评测集不是额外作业，是“能讲清”的最后一层。
+
+### 5.3 代码样例（可运行，中文注释）
+
+> 以下脚本与 `labs/` 起步包一一对应，全部仅用 Python 标准库，CPU 零成本可跑。
+
+#### 样例 1：课表 CLI（W1 的 Lab1 骨架）
+
+```python
+# schedule_cli.py —— 课表 CLI：读 CSV 输出周视图，支持按天筛选
+# 用法：python schedule_cli.py schedule.csv [--day 周一]
+import argparse, csv, sys
+from collections import defaultdict
+
+def load(path):
+    with open(path, encoding="utf-8-sig") as f:  # utf-8-sig：兼容 Windows 带 BOM 的 CSV
+        return list(csv.DictReader(f))
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("file", help="课表 CSV（列：day,time,course,room）")
+    ap.add_argument("--day", default=None, help="只显示某天，如：周一")
+    a = ap.parse_args()
+    rows = load(a.file)
+    if not rows:
+        print("CSV 为空：请检查列名是否为 day,time,course,room"); sys.exit(1)
+    by_day = defaultdict(list)
+    for r in rows:
+        by_day[r["day"]].append(f"{r['time']}  {r['course']} @ {r['room']}")
+    days = [a.day] if a.day else sorted(by_day)
+    for d in days:
+        print(f"== {d} ==")
+        for line in by_day.get(d, []):
+            print("  " + line)
+        if d not in by_day:
+            print("  （无课程）")
+
+if __name__ == "__main__":
+    main()
+```
+
+#### 样例 2：最小 RAG 检索（W3 的 Lab3 骨架，BM25 风格关键词检索）
+
+```python
+# mini_rag.py —— 最小 RAG：分块 + 关键词检索 + 引用 + 拒答
+# 用法：python mini_rag.py；改 DOCS 为你的资料即可
+import re
+
+DOCS = [
+    {"page": "p3", "text": "年假：入职满一年起每年 5 天，满三年 10 天；具体几天以人力答复为准。"},
+    {"page": "p5", "text": "报销：差旅报销上限 8000 元/月，需附发票。"},
+    {"page": "p7", "text": "考勤：每月迟到累计 3 次需书面说明。"},
+]
+
+def tokenize(t):
+    # 中文按单字切、英文数字按词切；入门版够用，生产用 BM25 / Embedding
+    return re.findall(r"[\u4e00-\u9fff]|[a-zA-Z0-9]+", t.lower())
+
+def score(query, doc):
+    q = set(tokenize(query)); d = set(tokenize(doc))
+    hits = len(q & d)
+    return hits / (len(q) or 1)  # 命中率：0~1
+
+def ask(query, topk=1, threshold=0.3):
+    scored = sorted(((score(query, c["text"]), c) for c in DOCS),
+                    key=lambda x: x[0], reverse=True)  # 只按分数排序，同分保持原顺序
+    best, doc = scored[0]
+    if best < threshold:
+        return "这个问题资料里没有相关内容。", []
+    return doc["text"], [doc["page"]]
+
+if __name__ == "__main__":
+    for q in ["年假有几天", "报销上限", "食堂在哪"]:
+        ans, refs = ask(q)
+        print(f"Q: {q}\nA: {ans}\n引用: {refs}\n")
+```
+
+### 5.4 业界实践（真实可查，注明口径）
+
+- **Python 官方教程**：入门语法的权威顺序，适合配合本课逐章对照（[docs.python.org/3/tutorial](https://docs.python.org/3/tutorial/)）。
+- **Git 官方文档**：三区模型、分支与回滚的权威定义（[git-scm.com/docs](https://git-scm.com/docs)）。
+- **GitHub 快速上手**：仓库、分支、Pull Request 的官方教学（[docs.github.com/zh/get-started](https://docs.github.com/zh/get-started)）。
+- **信息检索基准**：BM25 与 hit@k / MRR 是搜索引擎与 RAG 评测的共同语言，定义见检索教材与 Elasticsearch 文档（[BM25 说明](https://www.elastic.co/guide/en/elasticsearch/reference/current/advanced-elasticsearch.html)）。
+- **十二要素**：云原生应用的经典清单，本课“README 三步复现”的验收标准源自它（[12factor.net/zh_cn](https://12factor.net/zh_cn/)）。
+
+**使用原则**：官方文档是“能跑通”的最短路径；本课给你的是有顺序的动手路径与验收标准。报告里写自己测到的数字。
+
+### 5.5 测试与验收（命令 + 检查清单）
+
+**环境自检（每周课前 5 分钟）**
+
+```bash
+python --version                 # Python 3.11+
+git --version                    # Git 可用
+ssh -o ConnectTimeout=5 用户@云主机  echo ok   # 云主机可达
+```
+
+**验收检查清单（Lab 与结业作品通用）**
+
+| # | 检查项 | 通过标准 | 证据形式 |
+|---|---|---|---|
+| 1 | 可复现 | 按 README 三步跑通；无硬编码路径 | 干净环境重跑记录 |
+| 2 | 版本锁定 | 依赖与 Python 版本有记录 | `requirements.txt` / `pyproject.toml` |
+| 3 | 引用正确 | 每条答案可回指原文页码 | 回答截图 + 原文段落 |
+| 4 | 拒答成立 | 无关问题明确拒答，不硬编 | 3 条拒答样例 |
+| 5 | 有评测 | ≥20 条问题，命中率可复现 | 评测脚本 + 原始输出 |
+| 6 | 能讲清 | 5 分钟讲清做了什么/怎么做的/怎么知道做得好 | 展示录像 |
+
+**验收不过的处理**：先定位是“跑不起来”还是“讲不清”——前者补依赖与 README，后者补评测与引用证据。
+
+### 5.6 常见坑与排障清单（照着查，不用猜）
+
+| 现象 | 最可能原因 | 排查动作 | 处理 |
+|---|---|---|---|
+| 换台电脑跑不起来 | 版本没锁 / 路径写死 | 看 README 与启动脚本 | 锁版本 + 相对路径 |
+| 终端命令找不到 | PATH 没配 / 环境激活错 | `which python`、`echo $PATH` | 配 PATH / 激活 venv |
+| git push 被拒 | 分支名不对 / 未 pull | `git status`、`git log --oneline` | 先 pull 再 push |
+| 检索答案不相关 | 分块太大 / 只取一段 | 打印命中块原文 | 按标题切块 + 调 topk |
+| 该拒的不拒 | 阈值太低 / 无拒答逻辑 | 看检索分数分布 | 定阈值 + 加拒答规则 |
+| 引用没有页码 | 分块时没记录来源 | 查分块函数 | 块结构带 page 字段 |
+| 展示被问住 | 没有评测数据 | 补 20 条问题 + 命中率 | 用数据说话 |
+
+**排障三步**：先读报错第一行 → 按“现象表”找最可能原因 → 用最小证据验证（改一个变量重跑）。**卡住 20 分钟就问，别自己耗两小时。**
+
+### 5.7 扩展阅读与工具链
+
+- **文档**：Python 官方教程（[docs.python.org/3/tutorial](https://docs.python.org/3/tutorial/)）、Git 官方文档（[git-scm.com](https://git-scm.com/)）、GitHub 快速上手（[docs.github.com/zh/get-started](https://docs.github.com/zh/get-started)）。
+- **工具**：`uv`（依赖管理）、`git`、GitHub Desktop / VS Code Git、`curl`、`jq`。
+- **建议的下一步**：W4 展示日后，把作品仓库链接发到班级群互相走查——“按别人 README 复现一遍”是入门阶段性价比最高的练习。
+
 ---
 
 ## 6. 实验与项目
@@ -156,6 +335,7 @@
 **给学员**
 
 - 4 周讲义（Markdown + PDF）+ 每周实验手册与起始代码
+- 4 周学习地图 / 每周任务卡（`g2-weekly-map.md`，每周目标/必做/产出/验收）
 - 云主机账号（4 周使用权，含预装镜像与版本锁定文件）
 - 环境自检脚本 + 常见报错 FAQ（覆盖 Windows / macOS 两类终端差异）
 - RAG 小作品模板仓库（含分块、检索、引用、评测脚本的骨架）

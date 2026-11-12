@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { findProgram, previewHref, programUnits, units } from "@/lib/academy";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
@@ -47,6 +48,148 @@ const COURSE_CARDS: Record<string, { title: string; blurb: string; price: string
   },
 };
 
+// ---------------------------------------------------------------------------
+// gap -> course / week / preview mapping (matches courses/ modules & syllabus)
+// keyed by quiz question "point"; DIM_FIX is the fallback by dimension label
+// ---------------------------------------------------------------------------
+interface GapFix {
+  slug: string; // course slug in academy.json
+  week: string; // 第 X 周 / 方向与计划 / 第 X 章
+  module: string; // week (module) title on the course syllabus
+  unit: string; // key unit id of that week
+  note: string;
+}
+
+const GAP_FIX: Record<string, GapFix> = {
+  "Linux 进程与资源查看": {
+    slug: "p3-platform-system",
+    week: "第 1 周",
+    module: "GPU 资源发现",
+    unit: "gpu-resource",
+    note: "平台工程的第一课：用 lspci / nvidia-smi / cgroup 看清节点上的资源与进程，把 Linux 直觉接到 GPU 上。",
+  },
+  "Python 切片语义": {
+    slug: "p1-inference-specialty",
+    week: "第 1 周",
+    module: "请求生命周期与可信基线",
+    unit: "benchmark-design",
+    note: "压测与数据分析脚本全靠 Python 切片和数据清洗，p1 第 1 周就要用它整理时序数据。",
+  },
+  "Git 基本工作流": {
+    slug: "p2-inference-system",
+    week: "第 8 周",
+    module: "灰度发布",
+    unit: "slo-rollout",
+    note: "发布、灰度与回滚就是 Git 工作流在生产里的放大版：第 8 周你会把版本与止损做成可回滚的流程。",
+  },
+  "网络基础常识": {
+    slug: "p3-platform-system",
+    week: "第 6 周",
+    module: "数据、网络与异构适配",
+    unit: "storage-network",
+    note: "网络是平台的血脉：从 TCP 常识升级到存储通路与 IB/RoCE 带宽、误码证据链。",
+  },
+  "推理加速核心机制": {
+    slug: "p1-inference-specialty",
+    week: "第 1 周",
+    module: "请求生命周期与可信基线",
+    unit: "inference-lifecycle",
+    note: "推理加速的起点不是调参，而是看懂排队、Prefill 与 Decode——这一节正是免费样课。",
+  },
+  "训练显存构成": {
+    slug: "p4-training-rl-infra",
+    week: "第 2 周",
+    module: "显存状态",
+    unit: "training-memory",
+    note: "为什么能推理却不能训练？p4 第 2 周用状态分片把显存账算清楚，样课可直接读（正式课程需先修评估）。",
+  },
+  "RAG 文档分块动机": {
+    slug: "rag-production",
+    week: "第 2 章",
+    module: "检索质量三件套",
+    unit: "rag-06",
+    note: "分块决定召回上限：RAG 第 2 章用三种分块策略做对照，从第 1 章起就有免费样课可先读。",
+  },
+  "容器故障排查路径": {
+    slug: "p3-platform-system",
+    week: "第 2 周",
+    module: "Kubernetes 资源语义",
+    unit: "k8s-service",
+    note: "容器排障先看 Pod 事件、探针与资源语义，把“重启即修复”换成证据链。",
+  },
+  "方向判断：推理 vs 平台": {
+    slug: "u1-job-map",
+    week: "方向与计划",
+    module: "方向地图",
+    unit: "direction-map",
+    note: "方向不靠猜：u1 的方向地图把应用、推理、平台、训练的任务与先修放在一张图上，免费可读。",
+  },
+  "方向判断：平台调度": {
+    slug: "p3-platform-system",
+    week: "第 5 周",
+    module: "调度与抢占",
+    unit: "scheduling",
+    note: "平台调度看队列、配额与抢占边界：第 5 周用队列等待与回收记录做判断依据。",
+  },
+  "项目指标意识": {
+    slug: "p1-inference-specialty",
+    week: "第 1 周",
+    module: "请求生命周期与可信基线",
+    unit: "benchmark-design",
+    note: "没有基线的项目没有说服力：先定义 TTFT / TPOT / P95 的可信口径，再谈优化。",
+  },
+  "Bad case 定位方法论": {
+    slug: "p2-inference-system",
+    week: "第 9 周",
+    module: "故障与成本",
+    unit: "incident-drill",
+    note: "Bad case 是证据链问题：第 9 周把故障复盘做成 Runbook，从现象追到根因。",
+  },
+};
+
+const DIM_FIX: Record<string, GapFix> = {
+  "工程底座": {
+    slug: "p3-platform-system",
+    week: "第 1 周",
+    module: "GPU 资源发现",
+    unit: "gpu-resource",
+    note: "先补资源与排障底子，再看平台里如何把资源变成可调度的能力。",
+  },
+  "AI 通识": {
+    slug: "p1-inference-specialty",
+    week: "第 1 周",
+    module: "请求生命周期与可信基线",
+    unit: "inference-lifecycle",
+    note: "从一次推理请求看懂 Prefill、Decode 与 KV，再深入显存、缓存与量化。",
+  },
+  "方向认知": {
+    slug: "u1-job-map",
+    week: "方向与计划",
+    module: "方向地图",
+    unit: "direction-map",
+    note: "先把四个方向的任务与先修放上同一张图，再决定深入哪条路径。",
+  },
+  "项目与表达": {
+    slug: "p2-inference-system",
+    week: "第 10 周",
+    module: "系统答辩",
+    unit: "architecture-defense",
+    note: "把测量、优化与故障串成一份能被追问的工程决策包。",
+  },
+};
+
+// link directly to the week's own unit when it is publicly previewable,
+// otherwise fall back to the course's free preview lesson / course page
+function gapHref(slug: string, unitId: string): string {
+  const p = findProgram(slug);
+  if (!p) return "/courses";
+  const u = units[unitId];
+  if (u?.free && programUnits(p).some((x) => x.id === unitId)) {
+    return `/preview/${p.slug}/${unitId}`;
+  }
+  return previewHref(p);
+}
+
 export default function AssessmentPage() {
   const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
   const [loadError, setLoadError] = useState("");
@@ -87,6 +230,8 @@ export default function AssessmentPage() {
   if (report) {
     const rec = COURSE_CARDS[report.recommend];
     const alt = COURSE_CARDS[report.alternative];
+    const recProgram = findProgram(report.recommend);
+    const recPreview = recProgram ? previewHref(recProgram) : null;
     return (
       <section className="container" style={{ maxWidth: 760, padding: "56px 24px" }}>
         <h1>你的测评报告</h1>
@@ -125,15 +270,73 @@ export default function AssessmentPage() {
         </div>
 
         <div className="panel" style={{ marginTop: 20 }}>
+          <h3>缺口怎么补：对应课程、周次与免费试听</h3>
+          <p style={{ color: "var(--text-dim)", fontSize: 13, margin: "2px 0 0" }}>
+            每个缺口都指向一门具体课程的第几周；标“免费试听”的可以先读样课再决定投入。
+          </p>
+          <ol style={{ margin: "16px 0 0", paddingLeft: 0, listStyle: "none", display: "grid", gap: 14 }}>
+            {report.gaps.map((g) => {
+              const fix = GAP_FIX[g.point] ?? DIM_FIX[g.dim];
+              const p = fix ? findProgram(fix.slug) : undefined;
+              if (!fix || !p) {
+                return (
+                  <li key={g.id} className="course-card" style={{ padding: "14px 16px", margin: 0 }}>
+                    <strong>{g.point}</strong>
+                    <span style={{ color: "var(--text-dim)", marginLeft: 6, fontSize: 12.5 }}>· {g.dim}</span>
+                    <p style={{ color: "var(--text-dim)", fontSize: 13, margin: "8px 0 0" }}>
+                      联系课程顾问获取这条缺口的完整补法。
+                    </p>
+                  </li>
+                );
+              }
+              const href = gapHref(fix.slug, fix.unit);
+              const previewable = href.startsWith("/preview");
+              return (
+                <li key={g.id} className="course-card" style={{ padding: "14px 16px", margin: 0 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
+                    <strong>{g.point}</strong>
+                    <span style={{ color: "var(--text-dim)", fontSize: 12, whiteSpace: "nowrap" }}>{g.dim}</span>
+                  </div>
+                  <p style={{ margin: "8px 0 0", fontSize: 13.5, lineHeight: 1.7 }}>
+                    补法：<b>{p.title}</b> · {fix.week}「{fix.module}」
+                    <span style={{ color: "var(--text-dim)" }}>（{p.weeks}）</span>
+                  </p>
+                  <p style={{ color: "var(--text-dim)", fontSize: 12.5, margin: "6px 0 0", lineHeight: 1.7 }}>{fix.note}</p>
+                  <p style={{ display: "flex", gap: 16, margin: "10px 0 0", alignItems: "center" }}>
+                    {previewable ? (
+                      <Link href={href} className="btn btn-ghost" style={{ padding: "6px 14px", fontSize: 12.5 }}>
+                        免费试听 → 
+                      </Link>
+                    ) : (
+                      <Link href={`/courses/${p.slug}`} className="btn btn-ghost" style={{ padding: "6px 14px", fontSize: 12.5 }}>
+                        去这门课 →
+                      </Link>
+                    )}
+                    <Link href={`/courses/${p.slug}#syllabus`} style={{ fontSize: 12.5 }}>
+                      看完整大纲 →
+                    </Link>
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <div className="panel" style={{ marginTop: 20 }}>
           <h3>下一步怎么补</h3>
           {rec ? (
             <div className="course-card" style={{ marginTop: 14 }}>
               <div className="course-body">
                 <h3>{rec.title} · 主推</h3>
                 <p style={{ color: "var(--text-dim)", fontSize: 14 }}>{rec.blurb}</p>
-                <p style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <p style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                   <span className="buy-price">{rec.price}</span>
-                  <Link href="/courses" className="btn btn-primary">查看课程</Link>
+                  <span style={{ display: "flex", gap: 8 }}>
+                    {recPreview?.startsWith("/preview") && (
+                      <Link href={recPreview} className="btn btn-ghost">免费试听 →</Link>
+                    )}
+                    <Link href={`/courses/${report.recommend}`} className="btn btn-primary">查看课程</Link>
+                  </span>
                 </p>
               </div>
             </div>

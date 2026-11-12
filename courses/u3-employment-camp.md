@@ -110,6 +110,234 @@
 
 **每周节奏**：1 次直播（2h，机制 + 演示）+ 1 次答疑（1h）+ 实验 7~9h，合计 10~12h；作业当周提交，逾期 3 天内按 80% 计分。
 
+### 5.1 系统架构：从单机推理到可上线服务
+
+一个“能被追问三层还不崩”的推理服务，要同时管好六个面：
+
+| 面 | 核心问题 | 关键指标/产物 | 对应周次 |
+|---|---|---|---|
+| 请求链路 | 一次请求排队、Prefill、Decode 各花多久 | TTFT、TPOT、P95/P99、排队时长 | W3 |
+| 显存 | 权重 + KV + 激活 + 碎片还能撑多少并发 | KV 账本、并发上限、安全余量 | W4 |
+| 计算效率 | 批处理、chunked prefill、量化、投机值不值 | 吞吐、接受率、精度掉点 | W5、W6 |
+| 多卡 | TP/PP 的扩展效率与通信代价 | 扩展效率、通信占比、路由 | W7 |
+| 平台 | 调度、探针、弹性、灰度、回滚 | 部署清单、HPA 指标、回滚脚本 | W8 |
+| 运营 | 监控、容量、成本、故障 | 五类指标、成本模型、Runbook | W9、W10 |
+
+**一句话**：性能不是“调一个参数”，而是六个面同时成立。任何一个面断了，另外五个的优化都白做。
+
+### 5.2 关键技术微观拆解
+
+#### (1) 可信基线：为什么先有基线再谈优化
+
+- 基线 = 固定模型、输入长度分布、并发、warmup、采样窗口后测到的一组数；换掉任一条件就不叫基线。
+- 口径：`TTFT`（首 token 延迟）与 `TPOT`（每输出 token 间隔）必须分开统计；`吞吐` 与 `达标吞吐（Goodput）` 也要分开——后者只算满足 SLO 的请求。
+- 客户端陷阱：压测机 CPU/连接池先饱和，会把“客户端瓶颈”误判成“服务端上限”。先看压测机。
+
+#### (2) KV Cache 显存账：并发上限的物理约束
+
+`每 token KV 字节 = 2 × 层数 × KV head 数 × head_dim × 精度字节`。乘 2 是 K 和 V 各一份。
+
+- 总 KV = 每 token 字节 × 并发 × 上下文长度；
+- 可用显存 = 卡容量 − 权重 − 激活 − 框架开销 − 安全余量；
+- 理论并发 = 可用显存 ÷（每 token 字节 × 上下文）。
+
+**结论**：上下文翻倍，KV 翻倍；量化省的是权重与带宽，KV 大头要靠并发与上下文管理。账本与实测误差应 < 15%，否则先查口径。
+
+#### (3) 连续批处理与调度：吞吐与尾延迟的拔河
+
+- 静态批要等最慢的请求；连续批处理（continuous batching）一有请求完成就补位，吞吐显著提升，但尾延迟可能变差；
+- `max_num_seqs` 限制同时在跑的请求数，是尾延迟的刹车；
+- chunked prefill 把长 Prefill 切片，避免它长时间独占算力、拖慢 Decode。
+
+#### (4) 量化：省显存必须和质量一起验收
+
+- AWQ/GPTQ 4bit 通常省约 50%~65% 权重显存，但掉点因模型、校准集、任务而异；
+- FP8 需要 Ada/Hopper 支持，通常精度损失小于 4bit；
+- **验收底线**：同一 prompt 集、同一并发，同时报吞吐、显存、精度掉点与失败样本；只报“显存降了”视为未完成。
+
+#### (5) 投机解码：收益来自接受率与低并发
+
+- 用小 draft model 或 ngram 先猜若干 token，再由主模型并行校验；接受率高才加速；
+- 高并发下主模型本就有足够 batch，draft 的额外成本会吃掉收益；
+- 报告必须给出接受率、加速比、draft 成本与“不适用场景”。
+
+#### (6) 多卡 TP/PP：模型装得下 ≠ 服务更划算
+
+- TP 把单层切到多卡，单请求延迟可能下降，但每层都要 AllReduce，通信开销随卡数上升；
+- PP 把层分段，产生流水气泡，微批太小气泡会吞掉收益；
+- 无 NVLink 的跨卡/跨节点链路会成为瓶颈——先 `nvidia-smi topo -m` 看拓扑，再决定并行维度。
+
+#### (7) K8s GPU 调度：声明、探针与弹性
+
+- GPU 资源用 `nvidia.com/gpu` 声明；Device Plugin 负责把设备暴露给调度器；
+- `requests` 影响可调度性，`limits` 是运行时上限，GPU 一般二者相等；
+- HPA 别用 CPU 指标扩推理服务，要看队列深度或 TPOT P95；冷启动要算进 SLO。
+
+#### (8) 监控、容量与成本
+
+- 五类指标：GPU 利用率、显存、队列长度、TTFT、错误率；
+- SLO 拐点：并发继续加、P95 开始陡升的那个点，就是单实例的实际承载上限；
+- 成本：`每百万 token 成本 =（卡小时单价 × 卡数）÷（有效吞吐 × 利用率）× 1e6`，必须含闲置与失败重试。
+
+### 5.3 代码样例（可运行，中文注释）
+
+> 完整脚本与 `bench.py / kv_memory.py / cost.py` 见课程代码页（`/courses/u3-employment-camp/code`），以下为核心片段。
+
+#### 样例 1：KV 显存账（CPU 可跑）
+
+```python
+# kv_memory.py —— 给定上下文与并发，估算 KV 总显存与理论并发上限
+# 用法：python kv_memory.py --context 8192 --concurrency 32
+import argparse
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--layers", type=int, default=28)
+    ap.add_argument("--kv_heads", type=int, default=4)
+    ap.add_argument("--head_dim", type=int, default=128)
+    ap.add_argument("--context", type=int, default=8192)
+    ap.add_argument("--concurrency", type=int, default=32)
+    ap.add_argument("--weights_gib", type=float, default=4.5)   # AWQ 4bit 的 7B
+    ap.add_argument("--gpu_gib", type=float, default=24.0)
+    a = ap.parse_args()
+    per_token = 2 * a.layers * a.kv_heads * a.head_dim * 2       # FP16 的 K/V
+    kv = per_token * a.concurrency * a.context / 1024**3
+    free = a.gpu_gib - a.weights_gib - 1.5                       # 留激活与框架开销
+    print(f"每 token KV = {per_token/1024:.1f} KiB")
+    print(f"并发 {a.concurrency} × 上下文 {a.context} → KV ≈ {kv:.2f} GiB")
+    print(f"扣除权重后的可用 ≈ {free:.1f} GiB → 理论上限 ≈ {max(0,int(free*1024**3/per_token/a.context))} 请求")
+
+if __name__ == "__main__":
+    main()
+```
+
+#### 样例 2：压测结果汇总（把原始数据变成结论）
+
+```python
+# summarize.py —— 读 CSV（并发,ttft_ms,tpot_ms,ok）输出 P50/P95 与错误率
+# 用法：python summarize.py results.csv
+import csv, sys
+
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+def pct(xs, p):
+    xs = sorted(xs); return xs[min(len(xs)-1, int(len(xs)*p))]
+
+for conc in sorted({int(r["concurrency"]) for r in rows}):
+    sub = [r for r in rows if int(r["concurrency"]) == conc]
+    ok = [r for r in sub if r["ok"] == "1"]
+    ttft = [float(r["ttft_ms"]) for r in ok]
+    tpot = [float(r["tpot_ms"]) for r in ok]
+    err = 1 - len(ok) / len(sub)
+    print(f"并发 {conc:>3}  错误率 {err:>5.1%}  TTFT P50/P95 {pct(ttft,.5):.0f}/{pct(ttft,.95):.0f}ms  "
+          f"TPOT P50/P95 {pct(tpot,.5):.1f}/{pct(tpot,.95):.1f}ms")
+print("结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议")
+```
+
+#### 样例 3：K8s GPU 推理服务（探针 + 弹性）
+
+```yaml
+# infer.yaml —— GPU 资源、就绪探针、HPA 看队列而不是 CPU
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: infer}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: infer}}
+  template:
+    metadata: {labels: {app: infer}}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.11.0
+          args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--quantization", "awq",
+                 "--max-model-len", "8192", "--max-num-seqs", "64"]
+          resources:
+            limits: {nvidia.com/gpu: "1", memory: "24Gi"}
+            requests: {nvidia.com/gpu: "1", memory: "24Gi"}
+          readinessProbe: {httpGet: {path: /v1/models, port: 8000}, initialDelaySeconds: 60, periodSeconds: 10}
+          livenessProbe:  {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 120, periodSeconds: 20}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: infer}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: infer}
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: vllm_num_requests_waiting}   # 队列深度，不是 CPU
+        target: {type: AverageValue, averageValue: "4"}
+```
+
+#### 样例 4：故障演练记录模板（可直接抄）
+
+```markdown
+# 故障演练：#03 超时级联
+- 触发：把上游超时从 30s 改成 2s，并发 32 持续 5 分钟
+- 现象：P99 从 1.8s 升到 6s，错误率 12%，网关出现 504
+- 观测：`vllm:num_requests_waiting` 持续 > 20；客户端连接数打满
+- 定位路径：看网关超时 → 看服务端队列 → 看客户端连接池
+- 根因：超时预算没预留排队时间；客户端未限制并发
+- 修复：超时分层设置（网关 > 客户端 > 下游），加连接池上限
+- 防复发：超时预算写进 SLO 文档；压测加入“下游变慢”场景
+- 耗时：定位 18 分钟，修复 12 分钟
+```
+
+### 5.4 业界实践（真实可查，注明口径）
+
+- **vLLM / SGLang / TensorRT-LLM**：PagedAttention、RadixAttention、in-flight batching 的公开实现；各自文档的性能页给出了参数与限制，引用时必须注明卡型与模型。
+- **NVIDIA Triton / DCGM**：GPU 指标采集与推理服务监控的官方工具链。
+- **Kubernetes HPA**：自定义指标扩缩容的官方机制；推理服务应基于队列/延迟而不是 CPU。
+- **SRE / SLO**：Google SRE 手册的 SLI/SLO 与告警方法，是“达标吞吐”与“拐点”讨论的行业基础。
+- **量化与投机**：GPTQ / AWQ / Speculative Decoding 论文给出方法与典型收益，但收益随模型与并发变化——报告写自己测到的数。
+
+**使用原则**：框架文档是“能跑通”的最短路径；课程给你的是对照实验、口径与验收标准。
+
+### 5.5 测试与验收（命令 + 检查清单）
+
+**上线前必跑**
+
+```bash
+curl -s http://127.0.0.1:8000/v1/models | python -m json.tool   # 服务活着
+curl -s http://127.0.0.1:8000/metrics | grep -E "num_requests|preempt|gpu_cache"  # 队列/抢占/KV
+nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv -l 1              # 显存与 SM
+```
+
+**验收检查清单（与 6.4 生产级上线清单配合使用）**
+
+| # | 检查项 | 通过标准 |
+|---|---|---|
+| 1 | 基线可复现 | 同参数重跑 3 次，P95 波动 < 10% |
+| 2 | 指标口径 | TTFT/TPOT 分开；warmup 不计入；有分母 |
+| 3 | 单变量 | 一次只改一个参数，结论可归因 |
+| 4 | 量化验收 | 吞吐 + 显存 + 精度掉点 + 失败样本四列齐全 |
+| 5 | 多卡对照 | 扩展效率与通信占比有数据，能解释非线性 |
+| 6 | 故障证据 | 四类故障有复现脚本、日志、时间线与防复发 |
+
+### 5.6 常见坑与排障清单（照着查，不用猜）
+
+| 现象 | 最可能原因 | 排查动作 | 处理 |
+|---|---|---|---|
+| TTFT 高但 TPOT 正常 | 排队 / Prefill 长 / 前缀未命中 | `/metrics` 看 waiting；对比 prefix cache 开关 | 限 `max-num-seqs`、开前缀缓存、缩短输入 |
+| TPOT 抖动大 | 抢占、批太大、客户端瓶颈 | 看 `num_preemptions`；看客户端 CPU | 降并发、加 KV 余量、先排除客户端 |
+| 吞吐上不去 | 客户端连接池/CPU 饱和 | 压测机 `top`、连接数 | 扩容压测机、连接复用、warmup |
+| 加卡不提速 | batch 没放大、通信占比高 | 看 step time 与 NCCL 带宽 | 同步放大 global batch；换并行维度 |
+| 量化后答非所问 | 校准集不匹配、4bit 太激进 | 同 prompt 集对比 FP16 | 换校准集、改 AWQ、回退 8bit |
+| 灰度期间 5xx | readiness 没配 / 冷启动慢 | `kubectl describe pod` 看 events | 加 readiness + startupProbe |
+| 扩容不触发 | HPA 用 CPU 指标 | 查 HPA metrics | 改队列深度 / TPOT 指标 |
+| 成本算不清 | 只用分配量不用使用量 | 看 DCGM 利用率积分 | 区分“分配”与“使用”，含闲置 |
+
+**排障顺序**：客户端先证伪 → 服务端队列与抢占 → 显存与 KV → 多卡通信 → 平台调度。**先排除前三层，再动模型与服务代码。**
+
+### 5.7 扩展阅读与工具链
+
+- **文档**：vLLM（[docs.vllm.ai](https://docs.vllm.ai/en/latest/)）、SGLang（[docs.sglang.ai](https://docs.sglang.ai/)）、TensorRT-LLM（[github.com/NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)）、Kubernetes（[kubernetes.io/zh-cn/docs](https://kubernetes.io/zh-cn/docs/)）。
+- **论文**：PagedAttention（[arXiv:2309.06180](https://arxiv.org/abs/2309.06180)）、RadixAttention（[arXiv:2312.07104](https://arxiv.org/abs/2312.07104)）、GPTQ（[arXiv:2210.17323](https://arxiv.org/abs/2210.17323)）、AWQ（[arXiv:2306.00978](https://arxiv.org/abs/2306.00978)）、Speculative Decoding（[arXiv:2211.17192](https://arxiv.org/abs/2211.17192)）。
+- **工具**：`vllm bench serve`、`genai-perf`、`nvidia-smi dmon`、DCGM Exporter、`promtool check rules`、`k6` / `locust`。
+- **建议的下一步**：把 W10 的成本模型和 W11 的面试题连起来——用一组真实数据讲清“为什么选这个方案、代价是什么、边界在哪”，这就是作品集最有说服力的一页。
+
 ---
 
 ## 6. 实验与结业项目
@@ -187,6 +415,7 @@
 **给学员**
 
 - 12 周讲义（Markdown + PDF）与每周演示录屏
+- 12 周学习地图 / 每周任务卡（`u3-weekly-map.md`，每周目标/必做/产出/验收）
 - 8 个实验手册、起始代码、验收 rubric、常见坑清单
 - 结业项目模板仓库（含 Dockerfile、K8s manifests、压测脚本、报告模板）
 - 20 道面试题及分组解析、10 分钟讲解提纲模板
