@@ -35,6 +35,10 @@ services:
       WECHAT_PAY_API_V3_KEY: ${WECHAT_PAY_API_V3_KEY:-}
       ALIPAY_APP_ID: ${ALIPAY_APP_ID:-}
       PAY_NOTIFY_BASE_URL: ${PAY_NOTIFY_BASE_URL:-https://example.com}
+      # WeChat MP 公众号 (content distribution; empty = dev mock)
+      WECHAT_MP_APP_ID: ${WECHAT_MP_APP_ID:-}
+      WECHAT_MP_SECRET: ${WECHAT_MP_SECRET:-}
+      WECHAT_MP_THUMB_MEDIA_ID: ${WECHAT_MP_THUMB_MEDIA_ID:-}
     depends_on:
       db:
         condition: service_healthy

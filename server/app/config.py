@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     sms_secret_key: str = ""
     sms_app_id: str = ""
 
+    # WeChat MP (公众号 draft box for content distribution)
+    wechat_mp_app_id: str = ""
+    wechat_mp_secret: str = ""
+    wechat_mp_thumb_media_id: str = ""  # permanent cover material id for draft/add
+
 
 @lru_cache
 def get_settings() -> Settings:

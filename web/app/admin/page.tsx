@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -36,6 +36,7 @@ const TABS = [
   { key: "courses", label: "课程管理" },
   { key: "orders", label: "订单" },
   { key: "learners", label: "学员" },
+  { key: "content", label: "内容分发" },
   { key: "coursegen", label: "课程生成" },
 ] as const;
 
@@ -78,6 +79,7 @@ export default function AdminPage() {
         {tab === "courses" && <Courses />}
         {tab === "orders" && <Orders />}
         {tab === "learners" && <Learners />}
+        {tab === "content" && <ContentDist />}
         {tab === "coursegen" && <CourseGen />}
       </main>
     </div>
@@ -289,6 +291,217 @@ function Learners() {
         </tbody>
       </table>
     </section>
+  );
+}
+
+/* ---------------- ContentDist ---------------- */
+
+const PLATFORM_LABELS: Record<string, string> = {
+  wechat: "公众号",
+  douyin: "抖音",
+  xhs: "小红书",
+  bili: "B站",
+};
+
+const STATUS_BADGE: Record<string, string> = {
+  draft: "badge-lock",
+  scheduled: "badge-free",
+  published: "badge-free",
+};
+
+interface ContentItem {
+  id: number;
+  title: string;
+  platform: string;
+  status: string;
+  body: string;
+  scheduled_at: string | null;
+  published_url: string;
+  course_id: number | null;
+}
+
+function ContentDist() {
+  const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [list, setList] = useState<ContentItem[] | null>(null);
+  const [form, setForm] = useState({ title: "", platform: "wechat", body: "" });
+
+  const load = useCallback(() => {
+    adminApi<{ items: ContentItem[] }>("/admin/content/items")
+      .then((d) => setList(d.items))
+      .catch((e) => setError(e.message));
+  }, []);
+  useEffect(load, [load]);
+
+  async function act(fn: () => Promise<unknown>) {
+    setBusy(true); setActionError("");
+    try { await fn(); load(); } catch (e) {
+      setActionError(e instanceof Error ? e.message : "操作失败");
+    } finally { setBusy(false); }
+  }
+
+  const create = () =>
+    act(async () => {
+      if (!form.title.trim()) throw new Error("请填写标题");
+      await adminApi("/admin/content/items", {
+        method: "POST",
+        body: JSON.stringify({ ...form, body: form.body.trim() }),
+      });
+      setForm({ title: "", platform: form.platform, body: "" });
+    });
+
+  const publish = (item: ContentItem) =>
+    act(() =>
+      adminApi(`/admin/content/items/${item.id}/publish`, { method: "POST" }).then(() =>
+        alertIfMock(item)
+      )
+    );
+
+  const publishDue = () =>
+    act(async () => {
+      const r = await adminApi<{ attempted: number; published: number }>(
+        "/admin/content/publish-due?confirm=true",
+        { method: "POST" }
+      );
+      window.alert(`到期稿件：${r.attempted} 篇尝试，${r.published} 篇发布成功`);
+    });
+
+  const schedule = (item: ContentItem, whenLocal: string) =>
+    act(() => {
+      if (!whenLocal) throw new Error("请先选择排期时间");
+      return adminApi(`/admin/content/items/${item.id}/schedule`, {
+        method: "POST",
+        body: JSON.stringify({ scheduled_at: new Date(whenLocal).toISOString() }),
+      });
+    });
+
+  function alertIfMock(item: ContentItem) {
+    window.alert(
+      item.platform === "wechat"
+        ? "已推送到公众号草稿箱（未配置凭证时为本地 mock 记录），请到 MP 控制台查看并群发。"
+        : `已记录到 ${PLATFORM_LABELS[item.platform] ?? item.platform} 分发日志（该平台暂未接 API）。`
+    );
+  }
+
+  if (!list) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
+  return (
+    <section>
+      <h1 style={{ fontSize: 24, marginBottom: 8 }}>内容分发</h1>
+      <p style={{ color: "var(--text-dim)", fontSize: 13.5, marginBottom: 16 }}>
+        素材库 → 排期 → 发布。公众号走草稿箱 API（需在 server 配置
+        WECHAT_MP_APP_ID/SECRET/THUMB_MEDIA_ID），其余平台暂为记录式 mock。
+      </p>
+      {error && <p className="form-error" role="alert">{error}</p>}
+      {actionError && <p className="form-error" role="alert">{actionError}</p>}
+
+      <div className="panel" style={{ marginBottom: 20 }}>
+        <h3>新建素材</h3>
+        <div style={{ display: "grid", gap: 12, marginTop: 12 }}>
+          <div style={{ display: "flex", gap: 12 }}>
+            <input
+              className="field-input" style={{ flex: 2 }}
+              placeholder="标题"
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+            />
+            <select
+              value={form.platform}
+              onChange={(e) => setForm({ ...form, platform: e.target.value })}
+            >
+              {Object.entries(PLATFORM_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>{v}</option>
+              ))}
+            </select>
+          </div>
+          <textarea
+            rows={5}
+            placeholder="正文（公众号会转成草稿 HTML，其余平台原样记录）"
+            value={form.body}
+            onChange={(e) => setForm({ ...form, body: e.target.value })}
+            style={{
+              width: "100%", background: "var(--bg)", border: "1px solid var(--border)",
+              borderRadius: 8, color: "var(--text)", padding: "10px 14px", fontSize: 14,
+            }}
+          />
+          <button className="btn btn-primary" onClick={create} disabled={busy} style={{ justifySelf: "start" }}>
+            保存草稿
+          </button>
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 12, display: "flex", gap: 12, alignItems: "center" }}>
+        <button className="btn btn-ghost" onClick={publishDue} disabled={busy}>
+          发布全部到期稿件
+        </button>
+      </div>
+
+      <table className="admin-table">
+        <thead>
+          <tr><th>ID</th><th>标题</th><th>平台</th><th>状态</th><th>排期时间</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          {list.map((item) => (
+            <tr key={item.id}>
+              <td>{item.id}</td>
+              <td style={{ maxWidth: 260, overflowWrap: "anywhere" }}>{item.title}</td>
+              <td>{PLATFORM_LABELS[item.platform] ?? item.platform}</td>
+              <td>
+                <span className={STATUS_BADGE[item.status] ?? "badge-lock"}>
+                  {item.status === "draft" ? "草稿" : item.status === "scheduled" ? "已排期" : "已发布"}
+                </span>
+              </td>
+              <td style={{ color: "var(--text-dim)" }}>
+                {item.scheduled_at ? item.scheduled_at.slice(0, 16).replace("T", " ") : "—"}
+              </td>
+              <td>
+                {item.status !== "published" ? (
+                  <ScheduleCell item={item} busy={busy} onSchedule={schedule} onPublish={publish} />
+                ) : item.published_url ? (
+                  <span style={{ color: "var(--text-dim)", fontSize: 12.5 }}>{item.published_url}</span>
+                ) : (
+                  <span style={{ color: "var(--text-dim)", fontSize: 12.5 }}>草稿箱待群发</span>
+                )}
+              </td>
+            </tr>
+          ))}
+          {!list.length && (
+            <tr><td colSpan={6} className="empty-hint">还没有素材，先在上方新建一篇。</td></tr>
+          )}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+function ScheduleCell({
+  item,
+  busy,
+  onSchedule,
+  onPublish,
+}: {
+  item: ContentItem;
+  busy: boolean;
+  onSchedule: (item: ContentItem, whenLocal: string) => Promise<void>;
+  onPublish: (item: ContentItem) => Promise<void>;
+}) {
+  const [when, setWhen] = useState("");
+  return (
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <input
+        type="datetime-local"
+        aria-label={`排期时间 ${item.title}`}
+        value={when}
+        onChange={(e) => setWhen(e.target.value)}
+        style={{ fontSize: 12.5, padding: "4px 8px" }}
+      />
+      <button className="btn btn-ghost" onClick={() => onSchedule(item, when)} disabled={busy}>
+        排期
+      </button>
+      <button className="btn btn-primary" onClick={() => onPublish(item)} disabled={busy}>
+        立即发布
+      </button>
+    </div>
   );
 }
 

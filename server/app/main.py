@@ -1,12 +1,26 @@
 """FastAPI application entrypoint."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import admin, auth, coursegen, courses, learning, payments
+from app.routers import admin, auth, content, coursegen, courses, learning, payments
 
-app = FastAPI(title=settings.app_name, version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Dev convenience: create tables on first boot. Prod relies on
+    # alembic migrations (see server Dockerfile CMD).
+    if settings.environment == "dev":
+        from app.database import Base, engine
+
+        Base.metadata.create_all(engine)
+    yield
+
+
+app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
 
 # web dev server and prod domain both hit the API
 app.add_middleware(
@@ -22,6 +36,7 @@ app.include_router(learning.router)
 app.include_router(payments.router)
 app.include_router(admin.router)
 app.include_router(coursegen.router)
+app.include_router(content.router)
 
 
 @app.get("/healthz")

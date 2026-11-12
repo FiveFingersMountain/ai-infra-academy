@@ -108,6 +108,8 @@ docker exec $(docker ps -qf name=academy-db-1) pg_dump -U academy academy \
 | 支付 | 微信支付 Native | `server/app/services/payments.py`（按 PaymentGateway 协议实现 WechatPayGateway） |
 | 支付 | 支付宝当面付 | 同上 AlipayGateway |
 | 短信 | 腾讯云 SMS | `server/app/routers/auth.py::_send_sms_via_provider` |
+| 内容分发 | 公众号草稿箱 | `server/app/services/publisher.py`（填 WECHAT_MP_APP_ID/WECHAT_MP_SECRET/WECHAT_MP_THUMB_MEDIA_ID 即走真实 API，否则 dev mock 记录） |
+| 内容分发 | 抖音/小红书/B站 | 同上 MockPublisher（记录式，各平台开放 API 需企业资质后逐个接） |
 | 对象存储 | 腾讯云 COS | 课程资料/源码包（未建模块，蓝图预留） |
 
 ## 四、升级与回滚
