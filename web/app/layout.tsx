@@ -4,8 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AI Infra Academy — Agent / RAG / AI Infra 实战课程",
-    template: "%s | AI Infra Academy",
+    default: "JINBEI AI Infra Academy — Agent / RAG / AI Infra 实战课程",
+    template: "%s | JINBEI AI Infra Academy",
   },
   description:
     "体系化学习 AI Agent、RAG、大模型基础设施。真实项目实战、源码级讲解、社群答疑。试听免费。",
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <footer className="site-footer">
           <div className="container">
-            <p>© 2026 AI Infra Academy · 让每个人都能体系化掌握 AI 工程</p>
+            <p>© 2026 JINBEI AI Infra Academy · 让每个人都能体系化掌握 AI 工程</p>
             <p className="footer-fine">
               <Link href="/about">关于我们</Link> · <a href="https://beian.miit.gov.cn" target="_blank" rel="noreferrer">ICP 备案号（上线前填写）</a>
             </p>

@@ -102,6 +102,10 @@ def get_play_url(
         "lesson_id": lesson.id,
         "title": lesson.title,
         "video_file_id": lesson.video_file_id,
+        # text lessons carry a markdown body; player renders it instead of video
+        "content_md": lesson.content_md or "",
+        "doc_url": lesson.doc_url,
+        "code_repo_url": lesson.code_repo_url,
         "play_url": service.play_url(lesson.video_file_id),
         "resume_position_s": _last_position(db, user.id, lesson.id) if user else 0,
     }

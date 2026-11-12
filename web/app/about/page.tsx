@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "关于我们" };
 export default function AboutPage() {
   return <section className="container" style={{ maxWidth: 800, padding: "64px 24px" }}>
     <p className="tag">从原理到工程实践</p>
-    <h1 style={{ margin: "20px 0" }}>AI Infra Academy</h1>
+    <h1 style={{ margin: "20px 0" }}>JINBEI AI Infra Academy</h1>
     <p style={{ color: "var(--text-dim)", lineHeight: 1.9 }}>面向希望系统学习 AI 工程的开发者，围绕 Agent、RAG 和大模型基础设施，提供项目驱动的课程与实践材料。</p>
     <div className="panel" style={{ marginTop: 28 }}>
       <h2>你将在这里学习什么</h2>

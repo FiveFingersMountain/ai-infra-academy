@@ -24,9 +24,12 @@ def seed_demo() -> None:
         db.add(chapter)
         db.flush()
         db.add_all([
-            Lesson(chapter_id=chapter.id, title="课程导览（免费试听）", is_free_preview=True, duration_s=300, sort=1),
-            Lesson(chapter_id=chapter.id, title="模型调用与 Agent 工具链", duration_s=1200, sort=2),
-            Lesson(chapter_id=chapter.id, title="检索与回答质量评估", duration_s=1500, sort=3),
+            Lesson(chapter_id=chapter.id, title="课程导览（免费试听）", is_free_preview=True,
+                   duration_s=300, video_file_id="vod-001", sort=1),
+            Lesson(chapter_id=chapter.id, title="模型调用与 Agent 工具链",
+                   duration_s=1200, video_file_id="vod-002", sort=2),
+            Lesson(chapter_id=chapter.id, title="检索与回答质量评估",
+                   duration_s=1500, video_file_id="vod-003", sort=3),
         ])
     print("Demo course ready: /courses/agent-rag-101")
 

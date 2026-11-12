@@ -57,6 +57,7 @@ def get_course(slug: str, db: Session = Depends(get_db)) -> dict:
                         "is_free_preview": l.is_free_preview,
                         # never leak the VOD FileId in public payloads
                         "has_video": bool(l.video_file_id),
+                        "has_content": bool(l.content_md),
                     }
                     for l in lessons
                 ],

@@ -5,6 +5,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, tokenStore, type PlayInfo } from "@/lib/client-api";
 import type { CourseDetail } from "@/lib/api";
+import { Markdown } from "@/lib/markdown";
 
 /**
  * Learning player page (client): fetches the course detail (public) then
@@ -92,6 +93,15 @@ function Player() {
     }).catch(() => undefined);
   }, [play, currentLessonId]);
 
+  const isTextLesson = Boolean(play && play.content_md);
+  const markTextDone = useCallback(() => {
+    if (!play || !tokenStore.get()) return;
+    api("/learning/progress", {
+      method: "POST",
+      body: JSON.stringify({ lesson_id: play.lesson_id, position_s: 1, duration_s: 1 }),
+    }).catch(() => undefined);
+  }, [play]);
+
   if (courseError) return <p className="empty-hint" role="alert">课程加载失败：{courseError} <Link href="/courses">返回课程列表</Link></p>;
   if (!course) return <p className="empty-hint">加载中…</p>;
 
@@ -114,8 +124,33 @@ function Player() {
             </p>
             <Link href={`/checkout/${slug}`} className="btn btn-primary">购买课程</Link>
           </div>
+        ) : !play ? (
+          <p className="empty-hint" role="status">正在加载本节课程…</p>
+        ) : isTextLesson ? (
+          <article className="lesson-article">
+            <Markdown source={play.content_md} />
+            {(play.doc_url || play.code_repo_url) && (
+              <div className="lesson-attachments">
+                {play.doc_url && (
+                  <a className="btn btn-ghost" href={`${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"}/learning/materials/${slug}/${play.doc_url}`}>
+                    ⬇️ 下载配套代码 {play.doc_url.split("/").pop()}
+                  </a>
+                )}
+                {play.code_repo_url && (
+                  <a className="btn btn-ghost" href={play.code_repo_url} target="_blank" rel="noreferrer">
+                    🔗 源码仓库
+                  </a>
+                )}
+              </div>
+            )}
+            <div style={{ marginTop: 24 }}>
+              <button className="btn btn-primary" onClick={markTextDone}>✅ 标记本节已完成</button>
+            </div>
+          </article>
+        ) : !play.play_url ? (
+          <p className="empty-hint">本节视频尚未上传，请先查看课程资料。</p>
         ) : (
-          !play ? <p className="empty-hint" role="status">正在加载本节课程…</p> : !play.play_url ? <p className="empty-hint">本节视频尚未上传，请先查看课程资料。</p> : <video
+          <video
             ref={videoRef}
             src={play?.play_url}
             controls
@@ -131,7 +166,7 @@ function Player() {
           />
         )}
 
-        {play && (
+        {play && !isTextLesson && (
           <p style={{ marginTop: 10, fontSize: 13, color: "var(--text-dim)" }}>
             上次看到 {fmt(play.resume_position_s)}，已自动续播
           </p>
@@ -168,6 +203,7 @@ function Player() {
               >
                 <span>
                   {lesson.is_free_preview && <span className="badge-free">试</span>}{" "}
+                  {lesson.has_content && <span className="badge-free">文</span>}{" "}
                   {lesson.title}
                 </span>
                 <span className="duration">{fmt(lesson.duration_s)}</span>

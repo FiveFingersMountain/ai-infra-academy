@@ -55,6 +55,9 @@ export interface PlayInfo {
   lesson_id: number;
   title: string;
   video_file_id: string;
+  content_md: string;
+  doc_url: string;
+  code_repo_url: string;
   play_url: string;
   resume_position_s: number;
 }

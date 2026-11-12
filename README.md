@@ -1,4 +1,4 @@
-# AI Infra Academy
+# JINBEI AI Infra Academy
 
 AI Infra / Agent / RAG 方向的实战培训教育站：获客 → 交付 → 收款 → 运营分析 → 多平台内容分发。
 

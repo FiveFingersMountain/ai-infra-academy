@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Service
-    app_name: str = "AI Infra Academy"
+    app_name: str = "JINBEI AI Infra Academy"
     environment: str = "dev"  # dev | staging | prod
     secret_key: str = "change-me-in-prod"
 
@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     wechat_mp_app_id: str = ""
     wechat_mp_secret: str = ""
     wechat_mp_thumb_media_id: str = ""  # permanent cover material id for draft/add
+
+    # Course material attachments root (code samples, zips). In prod this is
+    # served by COS/CDN instead; the API route is a dev fallback.
+    materials_root: str = ""
 
 
 @lru_cache

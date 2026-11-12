@@ -27,6 +27,7 @@ export interface CourseDetail extends CourseCard {
       code_repo_url: string;
       is_free_preview: boolean;
       has_video: boolean;
+      has_content: boolean;
     }[];
   }[];
 }

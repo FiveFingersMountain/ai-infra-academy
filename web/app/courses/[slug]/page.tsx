@@ -75,6 +75,15 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
         </div>
       </section>
 
+      {course.description && (
+        <section className="container" style={{ maxWidth: 850, padding: "32px 24px 0" }}>
+          <h2>课程介绍</h2>
+          <p style={{ color: "var(--text-dim)", lineHeight: 1.9, margin: "16px 0" }}>
+            {course.description}
+          </p>
+        </section>
+      )}
+
       <section className="curriculum container">
         <h2>课程大纲</h2>
         {course.chapters.map((chapter) => (

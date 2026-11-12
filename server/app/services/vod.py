@@ -50,8 +50,20 @@ class VodService:
 
     # -- dev path ----------------------------------------------------------
 
+    # Public sample MP4s so the local player flow is watchable end-to-end
+    # without cloud credentials (a testing stub, like Stripe test cards).
+    _DEV_SOURCES = (
+        "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+        "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    )
+
     def _mock_url(self, file_id: str) -> str:
-        return f"https://mock-vod.local/streams/{file_id}/hls/index.m3u8"
+        try:
+            idx = int(file_id.rsplit("-", 1)[-1]) % len(self._DEV_SOURCES)
+        except ValueError:
+            idx = 0
+        return self._DEV_SOURCES[idx]
 
 
 @dataclass

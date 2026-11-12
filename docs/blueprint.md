@@ -1,4 +1,4 @@
-# AI Infra Academy — 产品蓝图与架构设计
+# JINBEI AI Infra Academy — 产品蓝图与架构设计
 
 > v1.0 ｜ 2026-11-12 ｜ 项目路径 d:/code/ai-infra-academy
 > 定位：AI Infra / Agent / RAG 方向的实战培训教育站

@@ -102,6 +102,7 @@ class Lesson(Base):
     chapter_id: Mapped[int] = mapped_column(ForeignKey("chapters.id"), index=True)
     title: Mapped[str] = mapped_column(String(200))
     video_file_id: Mapped[str] = mapped_column(String(100), default="")  # VOD FileId
+    content_md: Mapped[str] = mapped_column(Text, default="")  # markdown body for text lessons
     duration_s: Mapped[int] = mapped_column(Integer, default=0)
     sort: Mapped[int] = mapped_column(Integer, default=0)
     doc_url: Mapped[str] = mapped_column(String(500), default="")

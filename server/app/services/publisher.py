@@ -70,7 +70,7 @@ class WechatMpPublisher:
                 raise RuntimeError("wechat_mp_thumb_media_id is not configured")
             article = {
                 "title": task.title[:64],
-                "author": "AI Infra Academy",
+                "author": "JINBEI AI Infra Academy",
                 "digest": _digest(task.body),
                 "content": _html_body(task.body),
                 "need_open_comment": 0,

@@ -25,7 +25,7 @@ class PoliteWebAdapter(SourceAdapter):
         self._client = client or httpx.AsyncClient(
             follow_redirects=True,
             timeout=15.0,
-            headers={"User-Agent": "AIAcademyCourseBot/0.1 (+contact: admin)"},
+            headers={"User-Agent": "JINBEIAcademyCourseBot/0.1 (+contact: admin)"},
         )
 
     async def afetch(self, spec: dict) -> list[SourceItem]:

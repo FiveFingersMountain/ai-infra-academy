@@ -1,0 +1,185 @@
+import type { ReactNode } from "react";
+
+/**
+ * Minimal markdown renderer for lesson bodies (headings, lists, tables,
+ * fenced code, blockquotes, inline bold/code/links). Not a general-purpose
+ * parser — course markdown is well-formed and authored in-house.
+ * All output is React elements, never dangerouslySetInnerHTML, so course
+ * content cannot inject scripts.
+ */
+
+function inline(text: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  // order matters: code first so bold markers inside code stay literal
+  const re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\([^)]+\))|(https?:\/\/[^\s)<>]+)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const tok = m[0];
+    const key = `${keyPrefix}-i${i++}`;
+    if (tok.startsWith("`")) {
+      nodes.push(<code key={key}>{tok.slice(1, -1)}</code>);
+    } else if (tok.startsWith("**")) {
+      nodes.push(<strong key={key}>{tok.slice(2, -2)}</strong>);
+    } else if (tok.startsWith("[")) {
+      const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
+      nodes.push(
+        <a key={key} href={mm[2]} target="_blank" rel="noreferrer">{mm[1]}</a>
+      );
+    } else {
+      nodes.push(
+        <a key={key} href={tok} target="_blank" rel="noreferrer">{tok}</a>
+      );
+    }
+    last = m.index + tok.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
+export function Markdown({ source }: { source: string }) {
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const blocks: ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // fenced code
+    if (line.trimStart().startsWith("```")) {
+      const buf: string[] = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trimStart().startsWith("```")) {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      i += 1; // closing fence
+      blocks.push(
+        <pre className="md-code" key={`k${key++}`}>
+          <code>{buf.join("\n")}</code>
+        </pre>
+      );
+      continue;
+    }
+
+    // heading
+    const h = /^(#{1,4})\s+(.*)$/.exec(line);
+    if (h) {
+      const level = h[1].length;
+      const content = inline(h[2], `h${key}`);
+      const Tag = (["h1", "h2", "h3", "h4"] as const)[level - 1];
+      blocks.push(<Tag key={`k${key++}`} className={`md-h md-h${level}`}>{content}</Tag>);
+      i += 1;
+      continue;
+    }
+
+    // table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
+      const parseRow = (row: string) =>
+        row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const header = parseRow(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i += 1;
+      }
+      blocks.push(
+        <table className="md-table" key={`k${key++}`}>
+          <thead>
+            <tr>{header.map((c, ci) => <th key={ci}>{inline(c, `th${key}-${ci}`)}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r, ri) => (
+              <tr key={ri}>
+                {r.map((c, ci) => <td key={ci}>{inline(c, `td${key}-${ri}-${ci}`)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+      continue;
+    }
+
+    // blockquote (may span consecutive > lines)
+    if (line.trimStart().startsWith(">")) {
+      const buf: string[] = [];
+      while (i < lines.length && lines[i].trimStart().startsWith(">")) {
+        buf.push(lines[i].replace(/^\s*>\s?/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <blockquote key={`k${key++}`}>
+          {buf.map((b, bi) => <p key={bi}>{inline(b, `bq${key}-${bi}`)}</p>)}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // ordered list
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <ol key={`k${key++}`}>
+          {items.map((it, ii) => <li key={ii}>{inline(it, `ol${key}-${ii}`)}</li>)}
+        </ol>
+      );
+      continue;
+    }
+
+    // unordered list
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\s*[-*]\s+/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <ul key={`k${key++}`}>
+          {items.map((it, ii) => <li key={ii}>{inline(it, `ul${key}-${ii}`)}</li>)}
+        </ul>
+      );
+      continue;
+    }
+
+    // horizontal rule
+    if (/^\s*---+\s*$/.test(line)) {
+      blocks.push(<hr key={`k${key++}`} />);
+      i += 1;
+      continue;
+    }
+
+    // blank
+    if (line.trim() === "") {
+      i += 1;
+      continue;
+    }
+
+    // paragraph (consume until blank line or a block start)
+    const buf: string[] = [line];
+    i += 1;
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      !lines[i].trimStart().startsWith("```") &&
+      !/^(#{1,4})\s+/.test(lines[i]) &&
+      !lines[i].trimStart().startsWith(">") &&
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !/^\s*[-*]\s+/.test(lines[i]) &&
+      !(lines[i].includes("|") && lines[i].trim() !== "")
+    ) {
+      buf.push(lines[i]);
+      i += 1;
+    }
+    blocks.push(<p key={`k${key++}`}>{inline(buf.join(" "), `p${key}`)}</p>);
+  }
+
+  return <div className="md-body">{blocks}</div>;
+}

@@ -203,3 +203,28 @@ nav { display: flex; gap: 28px; }
   .player-aside { position: static; max-height: none; }
   .admin-main { padding: 20px 16px; }
 }
+
+/* ---------- Markdown lesson body ---------- */
+.lesson-article { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 36px; }
+.md-body { line-height: 1.85; font-size: 15px; color: var(--text); }
+.md-body .md-h { color: var(--text); font-weight: 700; line-height: 1.4; }
+.md-body .md-h1 { font-size: 26px; margin: 8px 0 16px; }
+.md-body .md-h2 { font-size: 21px; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.md-body .md-h3 { font-size: 17.5px; margin: 26px 0 10px; }
+.md-body .md-h4 { font-size: 15.5px; margin: 20px 0 8px; color: var(--accent-bright); }
+.md-body p { margin: 12px 0; overflow-wrap: break-word; }
+.md-body ul, .md-body ol { margin: 12px 0; padding-left: 26px; }
+.md-body li { margin: 6px 0; }
+.md-body a { color: var(--accent-bright); text-decoration: none; border-bottom: 1px solid transparent; }
+.md-body a:hover { border-bottom-color: var(--accent-bright); }
+.md-body code { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 1.5px 6px; font-size: 13px; font-family: Consolas, "Microsoft YaHei Mono", monospace; color: var(--accent-bright); }
+.md-body .md-code { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 16px 0; }
+.md-body .md-code code { background: none; border: none; padding: 0; color: var(--text); font-size: 13px; line-height: 1.6; white-space: pre; }
+.md-body blockquote { border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; padding: 10px 18px; margin: 16px 0; }
+.md-body blockquote p { margin: 6px 0; color: var(--text-dim); font-size: 14px; }
+.md-body .md-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.md-body .md-table th { text-align: left; color: var(--text-dim); font-weight: 600; font-size: 12.5px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.md-body .md-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.md-body .md-table tr:hover td { background: var(--bg); }
+.md-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.lesson-attachments { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
