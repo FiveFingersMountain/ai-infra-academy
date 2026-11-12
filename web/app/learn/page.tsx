@@ -5,25 +5,27 @@ import Image from "next/image";
 import {findProgram} from "@/lib/academy";
 import {courseImage,courseVisuals} from "@/lib/course-visuals";
 import { useEffect, useState } from "react";
-import { api, type MyCourse, tokenStore } from "@/lib/client-api";
+import { api, type MyCourse, tokenStore, localCoursePreviewEnabled } from "@/lib/client-api";
 
 export default function LearnHome() {
   const [courses, setCourses] = useState<MyCourse[] | null>(null);
   const [error, setError] = useState("");
+  const [localPreview,setLocalPreview]=useState(false);
 
   useEffect(() => {
-    if (!tokenStore.get()) {
-      window.location.href = "/login";
-      return;
-    }
-    api<MyCourse[]>("/learning/my")
-      .then(setCourses)
-      .catch((e) => setError(e.message));
+    let active=true;
+    localCoursePreviewEnabled().then(async enabled=>{
+      if(!active)return;setLocalPreview(enabled);
+      if(!enabled&&!tokenStore.get()){window.location.href="/login";return;}
+      try{const result=await api<MyCourse[]>("/learning/my");if(active)setCourses(result);}
+      catch(e){if(active)setError(e instanceof Error?e.message:"课程加载失败");}
+    });
+    return()=>{active=false;};
   }, []);
 
   return (
     <div className="container" style={{ padding: "48px 24px" }}>
-      <h1 style={{ fontSize: 30, marginBottom: 28 }}>我的学习</h1>
+      <h1 style={{ fontSize: 30, marginBottom: 28 }}>{localPreview?"本地课程调试 · 全部课程":"我的学习"}</h1>
       {error && <p className="form-error">{error}</p>}
       {courses === null && !error && <p className="empty-hint">加载中…</p>}
       {courses?.length === 0 && (
@@ -48,7 +50,7 @@ export default function LearnHome() {
                     <div className="progress-fill" style={{ width: `${pct}%` }} />
                   </div>
                   <span style={{ fontSize: 12.5, color: "var(--text-dim)" }}>
-                    {course.completed_lessons}/{course.total_lessons} 节 · {pct}%
+                    {localPreview?`共 ${course.total_lessons} 节 · 全部可读`:`${course.completed_lessons}/${course.total_lessons} 节 · ${pct}%`}
                   </span>
                 </div>
               </div>

@@ -4,6 +4,13 @@
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
+export async function localCoursePreviewEnabled(): Promise<boolean> {
+  try {
+    const response=await fetch(`${API_BASE}/learning/local-preview/status`,{cache:"no-store"});
+    return response.ok && (await response.json()).enabled===true;
+  } catch {return false;}
+}
+
 export const tokenStore = {
   get(): string | null {
     if (typeof window === "undefined") return null;

@@ -1,6 +1,6 @@
 """Shared FastAPI dependencies: current learner, admin RBAC gate."""
 
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Depends, Header, HTTPException, status, Request
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -30,11 +30,13 @@ def get_current_user(
 
 
 def get_optional_user(
+    request: Request,
     authorization: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> User | None:
     """Allow anonymous previews; supplied credentials must still be valid."""
-    if authorization is None:
+    from app.services.local_preview import enabled
+    if enabled(request) or authorization is None:
         return None
     return get_current_user(authorization, db)
 

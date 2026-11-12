@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { api, tokenStore, type PlayInfo } from "@/lib/client-api";
+import { api, tokenStore, type PlayInfo, localCoursePreviewEnabled } from "@/lib/client-api";
 import type { CourseDetail } from "@/lib/api";
 import { Markdown } from "@/lib/markdown";
 
@@ -34,18 +34,21 @@ function Player() {
   const [savingProgress, setSavingProgress] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadMessage, setDownloadMessage] = useState("");
+  const [localPreview,setLocalPreview]=useState<boolean|null>(null);
+  useEffect(()=>{let active=true;localCoursePreviewEnabled().then(value=>{if(active)setLocalPreview(value);});return()=>{active=false;};},[]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastReport = useRef(0);
 
   // load course outline
   useEffect(() => {
+    if(localPreview===null)return;
     let active = true;
     setCourse(null); setCourseError(""); setPlay(null); setCurrentLessonId(null);
     api<CourseDetail>(`/courses/${encodeURIComponent(slug)}`)
       .then((data) => { if (active) setCourse(data); })
       .catch((e) => { if (active) setCourseError(e.message); });
     return () => { active = false; };
-  }, [slug]);
+  }, [slug,localPreview]);
 
   const allLessons =
     course?.chapters.flatMap((ch) =>
@@ -56,9 +59,9 @@ function Player() {
   useEffect(() => {
     if (allLessons.length === 0) return;
     const wanted = params.get("lesson");
-    const found = wanted ? allLessons.find((l) => l.id === Number(wanted)) : null;
-    setCurrentLessonId((found ?? allLessons.find((l) => l.is_free_preview) ?? allLessons[0]).id);
-  }, [course, params]);
+    const found = wanted ? allLessons.find((l) => l.id === Number(wanted) || (localPreview && l.db_lesson_id === Number(wanted))) : null;
+    setCurrentLessonId((found ?? (localPreview?allLessons[0]:allLessons.find((l) => l.is_free_preview)) ?? allLessons[0]).id);
+  }, [course, params,localPreview]);
 
   // resolve play info whenever the lesson changes
   useEffect(() => {
@@ -82,6 +85,7 @@ function Player() {
   }, [currentLessonId]);
 
   const reportProgress = useCallback((force = false) => {
+    if(localPreview)return;
     const video = videoRef.current;
     if (!video || !play || play.lesson_id !== currentLessonId || !tokenStore.get()) return;
     if (!Number.isFinite(video.currentTime) || !Number.isFinite(video.duration)) return;
@@ -96,11 +100,12 @@ function Player() {
         duration_s: Math.floor(video.duration || 0),
       }),
     }).catch(() => undefined);
-  }, [play, currentLessonId]);
+  }, [play, currentLessonId,localPreview]);
 
   const isTextLesson = Boolean(play && play.content_md);
   const markTextDone = useCallback(async () => {
     if (!play) return;
+    if(localPreview){setProgressMessage("本地调试阅读完成；未写入正式学习进度。");return;}
     if (!tokenStore.get()) { setProgressMessage("登录后可保存正式课程进度。"); return; }
     setSavingProgress(true); setProgressMessage("");
     try { await api("/learning/progress", {
@@ -109,9 +114,12 @@ function Player() {
     }); setProgressMessage("本节阅读进度已保存。继续完成实验，用交付物检查理解。");
     } catch (e) { setProgressMessage(e instanceof Error ? e.message : "进度保存失败，请重试"); }
     finally { setSavingProgress(false); }
-  }, [play]);
+  }, [play,localPreview]);
 
   async function downloadPack() {
+    if(localPreview){
+      const anchor=document.createElement("a");anchor.href=`${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"}/learning/local-preview/${encodeURIComponent(slug)}/download`;document.body.appendChild(anchor);anchor.click();anchor.remove();setDownloadMessage("已交给浏览器下载本地调试资料。");return;
+    }
     const token = tokenStore.get();
     if (!token) { setDownloadMessage("请登录后下载已购课程资料；公开起始包可在项目与交付页获取。"); return; }
     setDownloading(true); setDownloadMessage("");

@@ -22,6 +22,7 @@ export interface CourseDetail extends CourseCard {
     sort: number;
     lessons: {
       id: number;
+      db_lesson_id?: number | null;
       title: string;
       duration_s: number;
       doc_url: string;

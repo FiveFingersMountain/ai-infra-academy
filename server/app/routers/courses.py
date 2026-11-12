@@ -1,6 +1,6 @@
 """Public course catalog endpoints (SSR feed + learner browsing)."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
@@ -47,7 +47,12 @@ def list_courses(db: Session = Depends(get_db)) -> list[dict]:
 
 
 @router.get("/{slug}")
-def get_course(slug: str, db: Session = Depends(get_db)) -> dict:
+def get_course(slug: str, request: Request, db: Session = Depends(get_db)) -> dict:
+    from app.services.local_preview import enabled, course_outline
+    if enabled(request):
+        outline=course_outline(slug,db)
+        if outline is not None:
+            return outline
     course = db.scalars(
         select(Course).options(joinedload(Course.chapters)).where(Course.slug == slug)
     ).unique().one_or_none()

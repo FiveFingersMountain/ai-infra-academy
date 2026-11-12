@@ -1,4 +1,5 @@
 # Local sandbox preview. Uses the real local catalog; never enables real billing.
+param([switch]$RequireCourseLogin)
 $ErrorActionPreference='Stop'
 $academyRoot=Split-Path -Parent $PSScriptRoot
 $pythonPath=Join-Path $academyRoot 'server\.venv\Scripts\python.exe'
@@ -10,6 +11,7 @@ if(Get-NetTCPConnection -LocalPort 3100,8100 -State Listen -ErrorAction Silently
 }
 New-Item -ItemType Directory -Path $logPath -Force | Out-Null
 $env:ENVIRONMENT='dev'
+$env:LOCAL_COURSE_PREVIEW=if($RequireCourseLogin){'false'}else{'true'}
 $env:DATABASE_URL='sqlite:///'+((Join-Path $academyRoot 'server\academy.db').Replace('\','/'))
 $env:CORS_ORIGINS='["http://localhost:3100","http://127.0.0.1:3100","http://localhost:3000","http://127.0.0.1:3000"]'
 $env:API_BASE_URL='http://localhost:8100'

@@ -1,6 +1,6 @@
 """Learner-facing endpoints: my courses, play permission, progress."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -18,11 +18,17 @@ COMPLETION_RATIO = 0.9  # >90% watched counts as complete
 
 @router.get("/my")
 def my_courses(
-    user: User = Depends(get_current_user),
+    request: Request,
+    user: User | None = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ) -> list[dict]:
     """Courses the learner can access, with completion stats."""
 
+    from app.services.local_preview import enabled, catalog
+    if enabled(request):
+        return [{"id":-(i+1),"slug":c["slug"],"title":c["title"],"subtitle":c["subtitle"],"cover_url":"","total_lessons":sum(len(m["units"]) for m in c["modules"]),"completed_lessons":0} for i,c in enumerate(catalog()["courses"])]
+    if user is None:
+        raise HTTPException(401, "login required")
     rows = db.execute(
         select(Course, Entitlement)
         .join(Entitlement, Entitlement.course_id == Course.id)
@@ -72,6 +78,7 @@ class ProgressReport(BaseModel):
 @router.get("/lessons/{lesson_id}/play-url")
 def get_play_url(
     lesson_id: int,
+    request: Request,
     user: User | None = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ) -> dict:
@@ -81,6 +88,10 @@ def get_play_url(
     prod; dev returns a placeholder so the flow is testable.
     """
 
+    from app.services.local_preview import enabled, lesson_body
+    local_preview = enabled(request)
+    if local_preview and lesson_id < 0:
+        return lesson_body(lesson_id)
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(404, "lesson not found")
@@ -89,9 +100,9 @@ def get_play_url(
         select(Course).where(Course.id == chapter.course_id)
     ).one()
 
-    if not course.published:
+    if not course.published and not local_preview:
         raise HTTPException(404, "lesson not found")
-    if not lesson.is_free_preview:
+    if not lesson.is_free_preview and not local_preview:
         if user is None:
             raise HTTPException(401, "login required")
         if not has_access(db, user.id, course.id):
