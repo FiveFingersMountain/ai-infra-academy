@@ -5,3 +5,6 @@ server/.venv/
 __pycache__/
 *.pyc
 .env
+
+# deploy secrets
+.env

@@ -1,0 +1,57 @@
+# AI Infra Academy - production-style local deployment.
+# Usage:  cp .env.example .env  ->  edit secrets  ->  docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: academy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: academy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U academy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://academy:${POSTGRES_PASSWORD}@db:5432/academy
+      ENVIRONMENT: prod
+      SECRET_KEY: ${SECRET_KEY:?set in .env}
+      JWT_SECRET: ${JWT_SECRET:?set in .env}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?set in .env}
+      # VOD (fill when Tencent Cloud VOD is provisioned)
+      VOD_SECRET_ID: ${VOD_SECRET_ID:-}
+      VOD_SECRET_KEY: ${VOD_SECRET_KEY:-}
+      VOD_SUB_APP_ID: ${VOD_SUB_APP_ID:-0}
+      # Payments (fill when merchant accounts are ready)
+      WECHAT_PAY_MCH_ID: ${WECHAT_PAY_MCH_ID:-}
+      WECHAT_PAY_APP_ID: ${WECHAT_PAY_APP_ID:-}
+      WECHAT_PAY_API_V3_KEY: ${WECHAT_PAY_API_V3_KEY:-}
+      ALIPAY_APP_ID: ${ALIPAY_APP_ID:-}
+      PAY_NOTIFY_BASE_URL: ${PAY_NOTIFY_BASE_URL:-https://example.com}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./web
+      args:
+        # public address of the API as reached from browsers
+        API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
