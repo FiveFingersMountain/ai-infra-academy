@@ -1,0 +1,685 @@
+{
+  "fieldguide": [
+    {
+      "title": "三份图解手册与阅读导航",
+      "outcome": "原始 PDF 全量下载 + 导读练习",
+      "units": [
+        "fieldguide-reading-map"
+      ]
+    }
+  ],
+  "rag": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-rag-handbook"
+      ]
+    },
+    {
+      "title": "开始之前",
+      "outcome": "可复现代码与章节练习",
+      "units": [
+        "rag-01",
+        "rag-02"
+      ]
+    },
+    {
+      "title": "第一章 · 概念与骨架",
+      "outcome": "可复现代码与章节练习",
+      "units": [
+        "rag-03",
+        "rag-04",
+        "rag-05"
+      ]
+    },
+    {
+      "title": "第二章 · 检索质量三件套",
+      "outcome": "可复现代码与章节练习",
+      "units": [
+        "rag-06",
+        "rag-07",
+        "rag-08"
+      ]
+    },
+    {
+      "title": "第三章 · 生成收口与评估体系",
+      "outcome": "可复现代码与章节练习",
+      "units": [
+        "rag-09",
+        "rag-10"
+      ]
+    },
+    {
+      "title": "第四章 · 进阶与结业",
+      "outcome": "可复现代码与章节练习",
+      "units": [
+        "rag-11",
+        "rag-12",
+        "rag-13"
+      ]
+    }
+  ],
+  "u2": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-u2-handbook"
+      ]
+    },
+    {
+      "title": "01 · 工程契约与开发环境",
+      "outcome": "需求验收单 + 可复现项目",
+      "units": [
+        "engineering-contract",
+        "python-project"
+      ]
+    },
+    {
+      "title": "02 · Linux 与网络排障",
+      "outcome": "三类故障的证据链",
+      "units": [
+        "linux-debug"
+      ]
+    },
+    {
+      "title": "03 · 容器交付",
+      "outcome": "带健康检查的容器服务",
+      "units": [
+        "container-delivery"
+      ]
+    },
+    {
+      "title": "04 · Kubernetes 基础",
+      "outcome": "部署、探针与服务清单",
+      "units": [
+        "k8s-service"
+      ]
+    },
+    {
+      "title": "05 · 发布与回退",
+      "outcome": "可追踪的发布记录",
+      "units": [
+        "cicd-rollback"
+      ]
+    },
+    {
+      "title": "06 · 可观测与服务可靠性",
+      "outcome": "指标看板 + 超时预算",
+      "units": [
+        "observability",
+        "service-reliability"
+      ]
+    },
+    {
+      "title": "07 · RAG 评测与工具边界",
+      "outcome": "检索评测表 + 工具契约",
+      "units": [
+        "rag-evaluation",
+        "agent-boundary"
+      ]
+    },
+    {
+      "title": "08 · 毕业交付与答辩",
+      "outcome": "知识库服务工程决策包",
+      "units": [
+        "capstone",
+        "architecture-defense"
+      ]
+    }
+  ],
+  "p1": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-p1-handbook"
+      ]
+    },
+    {
+      "title": "01 · 请求生命周期与可信基线",
+      "outcome": "时序图 + 压测设计",
+      "units": [
+        "inference-lifecycle",
+        "benchmark-design"
+      ]
+    },
+    {
+      "title": "02 · 显存与调度",
+      "outcome": "显存预算 + 长短请求对照",
+      "units": [
+        "memory-budget",
+        "batch-scheduling"
+      ]
+    },
+    {
+      "title": "03 · 缓存、量化与投机",
+      "outcome": "三组优化实验与质量对照",
+      "units": [
+        "prefix-cache",
+        "quantization",
+        "speculation"
+      ]
+    },
+    {
+      "title": "04 · 成本决策与交付",
+      "outcome": "优化报告 + 容量建议",
+      "units": [
+        "cost-capacity",
+        "capstone"
+      ]
+    }
+  ],
+  "p3": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-p3-handbook"
+      ]
+    },
+    {
+      "title": "01 · GPU 资源发现",
+      "outcome": "设备到调度的检查链",
+      "units": [
+        "gpu-resource"
+      ]
+    },
+    {
+      "title": "02 · Kubernetes 资源语义",
+      "outcome": "Pod 资源与探针方案",
+      "units": [
+        "k8s-service"
+      ]
+    },
+    {
+      "title": "03 · 多租户权限与配额",
+      "outcome": "权限矩阵与负例",
+      "units": [
+        "tenancy-quota"
+      ]
+    },
+    {
+      "title": "04 · GPU 共享机制",
+      "outcome": "隔离与利用率决策表",
+      "units": [
+        "gpu-sharing"
+      ]
+    },
+    {
+      "title": "05 · 调度与抢占",
+      "outcome": "队列等待与回收记录",
+      "units": [
+        "scheduling"
+      ]
+    },
+    {
+      "title": "06 · 数据、网络与异构适配",
+      "outcome": "数据瓶颈报告 + 昇腾迁移清单",
+      "units": [
+        "storage-network",
+        "heterogeneous-deployment"
+      ]
+    },
+    {
+      "title": "07 · GPU 与业务可观测",
+      "outcome": "设备—任务—租户看板设计",
+      "units": [
+        "gpu-observe",
+        "observability"
+      ]
+    },
+    {
+      "title": "08 · 发布与恢复",
+      "outcome": "变更清单与回滚演练",
+      "units": [
+        "cicd-rollback",
+        "incident-drill"
+      ]
+    },
+    {
+      "title": "09 · 成本与容量",
+      "outcome": "资源账本与预算",
+      "units": [
+        "cost-capacity"
+      ]
+    },
+    {
+      "title": "10 · 平台交付评审",
+      "outcome": "多租户平台工程决策包",
+      "units": [
+        "capstone"
+      ]
+    }
+  ],
+  "u3": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-u3-handbook"
+      ]
+    },
+    {
+      "title": "01 · 工程契约与开发环境",
+      "outcome": "需求验收单 + 可复现项目",
+      "units": [
+        "engineering-contract",
+        "python-project"
+      ]
+    },
+    {
+      "title": "02 · Linux 与网络排障",
+      "outcome": "三类故障的证据链",
+      "units": [
+        "linux-debug"
+      ]
+    },
+    {
+      "title": "03 · 容器交付",
+      "outcome": "带健康检查的容器服务",
+      "units": [
+        "container-delivery"
+      ]
+    },
+    {
+      "title": "01 · 请求生命周期与可信基线",
+      "outcome": "时序图 + 压测设计",
+      "units": [
+        "inference-lifecycle",
+        "benchmark-design"
+      ]
+    },
+    {
+      "title": "02 · 显存与调度",
+      "outcome": "显存预算 + 长短请求对照",
+      "units": [
+        "memory-budget",
+        "batch-scheduling"
+      ]
+    },
+    {
+      "title": "03 · 缓存、量化与投机",
+      "outcome": "三组优化实验与质量对照",
+      "units": [
+        "prefix-cache",
+        "quantization",
+        "speculation"
+      ]
+    },
+    {
+      "title": "07 · 服务边界",
+      "outcome": "网关与权限设计",
+      "units": [
+        "gateway-routing",
+        "service-reliability"
+      ]
+    },
+    {
+      "title": "08 · 故障恢复",
+      "outcome": "Runbook",
+      "units": [
+        "incident-drill"
+      ]
+    },
+    {
+      "title": "08 · 毕业交付与答辩",
+      "outcome": "知识库服务工程决策包",
+      "units": [
+        "capstone",
+        "architecture-defense"
+      ]
+    }
+  ],
+  "p2": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-p2-handbook"
+      ]
+    },
+    {
+      "title": "01 · 请求生命周期与可信基线",
+      "outcome": "时序图 + 压测设计",
+      "units": [
+        "inference-lifecycle",
+        "benchmark-design"
+      ]
+    },
+    {
+      "title": "02 · 显存与调度",
+      "outcome": "显存预算 + 长短请求对照",
+      "units": [
+        "memory-budget",
+        "batch-scheduling"
+      ]
+    },
+    {
+      "title": "03 · 缓存、量化与投机",
+      "outcome": "三组优化实验与质量对照",
+      "units": [
+        "prefix-cache",
+        "quantization",
+        "speculation"
+      ]
+    },
+    {
+      "title": "04 · 多卡与多副本",
+      "outcome": "扩展效率对照",
+      "units": [
+        "parallelism"
+      ]
+    },
+    {
+      "title": "05 · 路由与公平",
+      "outcome": "多租户网关方案",
+      "units": [
+        "gateway-routing"
+      ]
+    },
+    {
+      "title": "06 · 服务保护",
+      "outcome": "时间预算",
+      "units": [
+        "service-reliability"
+      ]
+    },
+    {
+      "title": "07 · 可观测",
+      "outcome": "端到端指标",
+      "units": [
+        "observability"
+      ]
+    },
+    {
+      "title": "08 · 灰度发布",
+      "outcome": "版本与止损",
+      "units": [
+        "slo-rollout"
+      ]
+    },
+    {
+      "title": "09 · 故障与成本",
+      "outcome": "Runbook + 预算",
+      "units": [
+        "incident-drill",
+        "cost-capacity"
+      ]
+    },
+    {
+      "title": "10 · 系统答辩",
+      "outcome": "工程决策包",
+      "units": [
+        "capstone",
+        "architecture-defense"
+      ]
+    }
+  ],
+  "u4": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-u4-handbook"
+      ]
+    },
+    {
+      "title": "01 · 研究问题",
+      "outcome": "研究验收单",
+      "units": [
+        "engineering-contract"
+      ]
+    },
+    {
+      "title": "02 · 实验设计",
+      "outcome": "对照矩阵",
+      "units": [
+        "benchmark-design"
+      ]
+    },
+    {
+      "title": "03 · 性能剖析",
+      "outcome": "关键路径",
+      "units": [
+        "profiling"
+      ]
+    },
+    {
+      "title": "04 · 推理方向选修",
+      "outcome": "调度与扩展",
+      "units": [
+        "batch-scheduling",
+        "parallelism"
+      ]
+    },
+    {
+      "title": "05 · 平台方向选修",
+      "outcome": "隔离与排队",
+      "units": [
+        "tenancy-quota",
+        "scheduling"
+      ]
+    },
+    {
+      "title": "06 · 成本边界",
+      "outcome": "敏感性分析",
+      "units": [
+        "cost-capacity"
+      ]
+    },
+    {
+      "title": "07 · 可复现交付",
+      "outcome": "复现记录",
+      "units": [
+        "capstone"
+      ]
+    },
+    {
+      "title": "08 · 答辩",
+      "outcome": "研究表达",
+      "units": [
+        "architecture-defense"
+      ]
+    }
+  ],
+  "p4": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-p4-handbook"
+      ]
+    },
+    {
+      "title": "01 · 目标与先修",
+      "outcome": "训练验收单",
+      "units": [
+        "engineering-contract"
+      ]
+    },
+    {
+      "title": "02 · 显存状态",
+      "outcome": "状态预算",
+      "units": [
+        "training-memory"
+      ]
+    },
+    {
+      "title": "03 · 数据供给",
+      "outcome": "输入瓶颈",
+      "units": [
+        "storage-network"
+      ]
+    },
+    {
+      "title": "04 · 分布式分片",
+      "outcome": "DDP/FSDP 对照",
+      "units": [
+        "distributed-training"
+      ]
+    },
+    {
+      "title": "05 · 多维并行",
+      "outcome": "拓扑方案",
+      "units": [
+        "parallelism"
+      ]
+    },
+    {
+      "title": "06 · Collective",
+      "outcome": "rank 级证据",
+      "units": [
+        "collectives"
+      ]
+    },
+    {
+      "title": "07 · 性能剖析",
+      "outcome": "关键路径报告",
+      "units": [
+        "profiling"
+      ]
+    },
+    {
+      "title": "08 · Checkpoint",
+      "outcome": "恢复验证",
+      "units": [
+        "checkpoint"
+      ]
+    },
+    {
+      "title": "09 · 作业调度",
+      "outcome": "可恢复抢占",
+      "units": [
+        "scheduling"
+      ]
+    },
+    {
+      "title": "10 · RL 流水线",
+      "outcome": "版本与背压模拟",
+      "units": [
+        "rl-pipeline"
+      ]
+    },
+    {
+      "title": "11 · 监控与故障",
+      "outcome": "Runbook",
+      "units": [
+        "gpu-observe",
+        "incident-drill"
+      ]
+    },
+    {
+      "title": "12 · 结业答辩",
+      "outcome": "训练工程决策包",
+      "units": [
+        "capstone",
+        "architecture-defense"
+      ]
+    }
+  ],
+  "g1": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-g1-handbook"
+      ]
+    },
+    {
+      "title": "方向与任务",
+      "outcome": "方向比较表",
+      "units": [
+        "direction-map"
+      ]
+    },
+    {
+      "title": "学习计划",
+      "outcome": "路线图",
+      "units": [
+        "learning-plan"
+      ]
+    }
+  ],
+  "g2": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-g2-handbook"
+      ]
+    },
+    {
+      "title": "01 · 学习路线",
+      "outcome": "计划与验收",
+      "units": [
+        "learning-plan",
+        "engineering-contract"
+      ]
+    },
+    {
+      "title": "02 · Python 项目",
+      "outcome": "文件与配置",
+      "units": [
+        "python-project"
+      ]
+    },
+    {
+      "title": "03 · 环境排障",
+      "outcome": "证据链",
+      "units": [
+        "linux-debug"
+      ]
+    },
+    {
+      "title": "04 · 检索作品",
+      "outcome": "评测与展示",
+      "units": [
+        "rag-evaluation",
+        "architecture-defense"
+      ]
+    }
+  ],
+  "u1": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-u1-handbook"
+      ]
+    },
+    {
+      "title": "方向与计划",
+      "outcome": "能力差距清单",
+      "units": [
+        "direction-map",
+        "learning-plan"
+      ]
+    }
+  ],
+  "b1": [
+    {
+      "title": "完整讲义与学习安排",
+      "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+      "units": [
+        "source-b1-handbook"
+      ]
+    },
+    {
+      "title": "需求与验收",
+      "outcome": "试点范围",
+      "units": [
+        "enterprise-discovery",
+        "engineering-contract"
+      ]
+    },
+    {
+      "title": "评审与交付",
+      "outcome": "工程决策包",
+      "units": [
+        "capstone"
+      ]
+    }
+  ]
+}

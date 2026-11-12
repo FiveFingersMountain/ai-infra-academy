@@ -11,12 +11,12 @@ const out=path.resolve(__dirname,'../_internal/qa/screenshots');fs.mkdirSync(out
  async function open(route){const res=await page.goto(base+route,{waitUntil:'networkidle'});assert.equal(res.status(),200,route);await page.evaluate(()=>document.fonts.ready);}
  await open('/');await page.screenshot({path:path.join(out,'home-desktop.png'),fullPage:true});
  assert.match(await page.locator('h1').innerText(),/AI 系统/);
- await page.getByRole('tab',{name:'我在做模型服务，想提性能'}).click();assert.equal(await page.getByRole('tab',{name:'我在做模型服务，想提性能'}).getAttribute('aria-selected'),'true');
- assert.match(await page.locator('.ac-path-panel').innerText(),/用数据/);
- const slider=page.getByRole('slider',{name:'机器小时费用',exact:true});await slider.focus();await slider.press('ArrowRight');assert.match(await page.locator('.ac-cost-result').innerText(),/5.42/);checks.push('learning path tabs and cost calculation');
+ await page.getByRole('tab',{name:'推理服务工程'}).click();assert.equal(await page.getByRole('tab',{name:'推理服务工程'}).getAttribute('aria-selected'),'true');
+ assert.match(await page.locator('.ac-path-panel').innerText(),/可信测量/);
+ await open('/methodology');const slider=page.getByRole('slider',{name:'机器小时费用',exact:true});await slider.focus();await slider.press('ArrowRight');assert.match(await page.locator('.ac-cost-result').innerText(),/5.42/);checks.push('learning path tabs and cost calculation');
  await open('/fieldguide');assert.equal(await page.locator('.ac-guide-samples article').count(),3);await page.screenshot({path:path.join(out,'fieldguide-desktop.png'),fullPage:true});
  for(const img of await page.locator('.ac-guide-samples img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.complete&&el.naturalWidth>0));}await page.screenshot({path:path.join(out,'fieldguide-desktop.png'),fullPage:true});checks.push('actual PDF samples load');
- await open('/courses');assert.equal(await page.locator('.ac-program-card').count(),5);await page.getByRole('button',{name:'全部课程',exact:true}).click();assert.equal(await page.locator('.ac-program-card').count(),13);
+ await open('/courses');assert.equal(await page.locator('.ac-program-card').count(),13);await page.getByRole('button',{name:'全部课程',exact:true}).click();assert.equal(await page.locator('.ac-program-card').count(),13);
  await page.getByRole('textbox',{name:'搜索课程、技术或适合人群'}).fill('vLLM');assert.ok(await page.locator('.ac-program-card').count()>0);checks.push('catalog filters and search');
  await open('/preview/p1-inference-specialty/cost-capacity');
  await page.getByRole('button',{name:'标记本节已读',exact:true}).click();const notes=page.locator('.ac-note-label textarea');await notes.fill('QA note: window cost / qualified tokens.');await page.reload({waitUntil:'networkidle'});assert.equal(await notes.inputValue(),'QA note: window cost / qualified tokens.');assert.ok(await page.getByRole('button',{name:/已读完本节/}).isVisible());checks.push('reading progress and notes persist');

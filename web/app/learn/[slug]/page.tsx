@@ -5,6 +5,8 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, tokenStore, type PlayInfo, localCoursePreviewEnabled } from "@/lib/client-api";
 import type { CourseDetail } from "@/lib/api";
+import {findProgram} from "@/lib/academy";
+import {stageFor,domainsFor,domainNames} from "@/lib/curriculum";
 import { Markdown } from "@/lib/markdown";
 
 /**
@@ -138,6 +140,7 @@ function Player() {
 
   const currentIndex = allLessons.findIndex((l) => l.id === currentLessonId);
   const current = allLessons[currentIndex];
+  const program=findProgram(slug);
 
   return (
     <div className="container player-layout" style={{ padding: "32px 24px" }}>
@@ -147,6 +150,7 @@ function Player() {
           {current?.chapterTitle} · {current?.title}
         </p>
 
+        <div className="cm-lesson-context"><Link href="/curriculum">全局课程体系 ↗</Link>{program&&<Link href={`/curriculum#course-index`}>{stageFor(program.sku).title}</Link>}{program&&domainsFor(program.sku).map(id=><Link href={`/curriculum#domain-${id}`} key={id}>{domainNames[id]} ↗</Link>)}<span>本课：地图 → 工作流 → 实验 → 验收</span></div>
         {error ? (
           <div className="player-blocked">
             <p>🔒 {error}</p>
@@ -228,8 +232,8 @@ function Player() {
         {downloadMessage && <p className="ac-reading-status" role="status">{downloadMessage}</p>}
         <h3 style={{ fontSize: 16, marginBottom: 14 }}>课程目录</h3>
         {course.chapters.map((chapter) => (
-          <div key={chapter.id} style={{ marginBottom: 18 }}>
-            <div className="chapter-title">{chapter.title}</div>
+          <details key={chapter.id} className="cm-chapter-group" open={chapter.lessons.some(l=>l.id===currentLessonId)}>
+            <summary>{chapter.title} · {chapter.lessons.length} 节</summary>
             {chapter.lessons.map((lesson) => (
               <button
                 key={lesson.id}
@@ -241,10 +245,10 @@ function Player() {
                   {lesson.has_content && <span className="badge-free">文</span>}{" "}
                   {lesson.title}
                 </span>
-                <span className="duration">{fmt(lesson.duration_s)}</span>
+                <span className="duration">{lesson.duration_s?fmt(lesson.duration_s):"图文"}</span>
               </button>
             ))}
-          </div>
+          </details>
         ))}
       </aside>
     </div>

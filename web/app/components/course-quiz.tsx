@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+
+export type CourseQuestion={prompt:string;options:{id:string;text:string}[];answers:string[];correct:string;wrong:Record<string,string>};
+export function CourseQuiz({questions}:{questions:CourseQuestion[]}){
+ const [selected,setSelected]=useState<Record<number,string[]>>({}),[submitted,setSubmitted]=useState<Record<number,boolean>>({});
+ const isCorrect=(i:number)=>[...(selected[i]??[])].sort().join(',')===[...questions[i].answers].sort().join(',');
+ const attempted=Object.keys(submitted).length,score=questions.filter((_,i)=>submitted[i]&&isCorrect(i)).length;
+ return <section className="cm-quiz" aria-label="本课五题自测"><header><div><span className="ac-eyebrow">RECALL → CHECK → REVISIT</span><h3>用五个问题，检查理解。</h3></div><button onClick={()=>{setSelected({});setSubmitted({});}}>重新作答 ↻</button></header><p>已作答 {attempted}/{questions.length} · 当前正确 {score} 题。自测用于发现理解缺口，项目与实验另行验收。</p>{questions.map((q,i)=>{const multi=q.answers.length>1,done=Boolean(submitted[i]),correct=done&&isCorrect(i);return <fieldset key={i} className={done?(correct?"is-correct":"is-incorrect"):""}><legend>{q.prompt}</legend><span className="cm-question-kind">{multi?"多选 · 选全后确认":"单选 · 选择后查看解析"}</span><div className="cm-quiz-options">{q.options.map(o=><label key={o.id}><input type={multi?"checkbox":"radio"} name={`question-${i}`} checked={(selected[i]??[]).includes(o.id)} disabled={done} onChange={()=>{setSelected(old=>({...old,[i]:multi?(old[i]??[]).includes(o.id)?(old[i]??[]).filter(v=>v!==o.id):[...(old[i]??[]),o.id]:[o.id]}));if(!multi)setSubmitted(old=>({...old,[i]:true}));}}/><span><b>{o.id}.</b> {o.text}</span></label>)}</div>{multi&&!done&&<button disabled={!selected[i]?.length} onClick={()=>setSubmitted(old=>({...old,[i]:true}))}>确认本题选择</button>}{done&&<div className="cm-quiz-feedback" role="status"><strong>{correct?"回答正确":"需要回顾"} · 参考答案 {q.answers.join('、')}</strong>{!correct&&<p>{q.wrong[(selected[i]??[]).find(id=>!q.answers.includes(id))??'_']??q.wrong._??"请对照正确选项检查漏选与误选，再回看本课对应步骤。"}</p>}<p>{q.correct}</p></div>}</fieldset>;})}</section>;
+}

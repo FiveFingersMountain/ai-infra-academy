@@ -63,6 +63,8 @@ def get_course(slug: str, request: Request, db: Session = Depends(get_db)) -> di
         lessons = db.scalars(
             select(Lesson).where(Lesson.chapter_id == chapter.id).order_by(Lesson.sort)
         ).all()
+        if not lessons:
+            continue
         chapters_payload.append(
             {
                 "id": chapter.id,

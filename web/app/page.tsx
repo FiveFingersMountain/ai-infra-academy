@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import {CurriculumHero,KnowledgeAtlas} from "./components/curriculum-experience";
+import {CurriculumHero} from "./components/curriculum-experience";
 import {LearningEngine} from "./components/learning-engine";
 import { featuredPrograms, programs, units, previewHref } from "@/lib/academy";
 import { ProgramCard, FAQ } from "./components/academy";
 import { PathFinder } from "./components/path-finder";
-import { CostLab } from "./components/cost-lab";
+import {CurriculumOrientation} from "./components/curriculum-map";
 
 const technologyCourses = [
   {name:"Python",detail:"工程底座",slug:"u2-foundation-camp"},
@@ -20,17 +20,16 @@ export default function HomePage() {
   const rag = programs.find((p) => p.sku === "rag")!;
   return <div className="ac-home">
     <CurriculumHero />
+    <CurriculumOrientation compact/>
+    <PathFinder />
     <nav className="ac-tech-strip" aria-label="按技术找课程"><div className="container"><div className="ac-tech-strip-intro"><strong>按技术找课程</strong><small>点击进入学习路径</small></div>{technologyCourses.map((tech) => <Link key={tech.name} href={`/courses/${tech.slug}`} aria-label={`${tech.name}：${tech.detail}，查看课程`}><b>{tech.name}</b><small>{tech.detail} <i aria-hidden="true">↗</i></small></Link>)}</div></nav>
     <section className="container ac-guide-entry"><div className="cx-guide-entry-art"><Image src="/images/courses/fieldguide.png" alt="模型、推理参数与工程手册相连接的系统概览" fill sizes="(max-width: 600px) 90vw, 180px"/><span>277 PAGES / 3 PDFs</span></div><div><p className="ac-eyebrow">¥99 / 先把知识框架搭起来</p><h2>从一套图解，走进 AI 工程。</h2><p>模型架构、38 个推理参数与昇腾调优。三份学习手册，先看真实内页，再决定是否带走。</p><Link href="/fieldguide" className="ac-text-link">翻开内页，了解 ¥99 完整资料包 ↗</Link></div></section>
     <section className="ac-section container" id="programs">
-      <div className="ac-section-top"><div><p className="ac-eyebrow">CHOOSE YOUR NEXT CAPABILITY</p><h2>学一门课，解决一类真实问题。</h2><p className="ac-muted">基础、专题、系统三个层次。按你的经验选起点。</p></div><Link href="/courses" className="ac-text-link">比较全部课程 ↗</Link></div>
-      <div className="ac-program-grid">{featuredPrograms.map((p) => <ProgramCard key={p.slug} program={p} />)}</div>
+      <div className="ac-section-top"><div><p className="ac-eyebrow">CHOOSE YOUR NEXT CAPABILITY</p><h2>学一门课，解决一类真实问题。</h2><p className="ac-muted">先补共同基础，再按应用、推理、平台、训练选择一个方向。完整目录按阶段展示。</p></div><Link href="/courses" className="ac-text-link">比较全部课程 ↗</Link></div>
+      <div className="ac-program-grid">{programs.filter(p=>["u2","p1","p3"].includes(p.sku)).map((p) => <ProgramCard key={p.slug} program={p} />)}</div>
       <Link href={`/courses/${rag.slug}`} className="ac-rag-entry"><div className="cx-rag-entry-art"><Image src="/images/courses/rag.png" alt="文档、检索与引用生成连接的 RAG 系统" fill sizes="100px"/></div><span className="ac-free-label">应用工程入口</span><div><strong>想先做出第一个 AI 应用？从 RAG 开始。</strong><p>已有 13 节图文与 5 份配套代码，从最小原型到检索、引用与评测。</p></div><span className="ac-text-link">查看课程 →</span></Link>
     </section>
-    <KnowledgeAtlas />
-    <PathFinder />
     <LearningEngine />
-    <CostLab />
     <section className="ac-section container ac-evidence">
       <div><p className="ac-eyebrow">THE WORK SPEAKS FOR ITSELF</p><h2>你带走的，<br />是一份能被追问的作品。</h2><p className="ac-muted">用可检查的交付物，说明你理解了什么、验证了什么、还有哪些局限。</p><Link href="/projects" className="ac-text-link">查看项目要求与评分方式 ↗</Link></div>
       <div className="ac-delivery-sheet"><div className="ac-sheet-header"><span>FINAL DELIVERY / 工程交付包</span><span className="ac-free-label">公开验收标准</span></div>{[["01","可复现的代码与环境","README · 依赖版本 · 模型与数据版本"],["02","有对照的实验与原始数据","基线 · 单变量实验 · 失败与局限"],["03","容量、成本与运行手册","统计窗口 · 成本口径 · 恢复与回滚"],["04","十分钟架构答辩","问题 · 证据 · 备选方案 · 工程取舍"]].map(([n,t,d]) => <div className="ac-delivery-row" key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">↗</span></div>)}</div>

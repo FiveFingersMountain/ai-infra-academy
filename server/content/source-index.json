@@ -1,6 +1,20 @@
 {
   "courses": [
     {
+      "slug": "rag-production",
+      "unit": "source-rag-handbook",
+      "sources": [
+        {
+          "path": "courses/rag-production.md",
+          "sha256": "d24d87b7017ddaf4e0af3201c6024a3fd382ea4411bcb0ac5c8ee55c7dbbb525"
+        },
+        {
+          "path": "courses/rag-production-5.2-full.md",
+          "sha256": "95047f56c91a303391ad29da91ad4e79cafed5d9d275953964115b8162c2ef5e"
+        }
+      ]
+    },
+    {
       "slug": "u2-foundation-camp",
       "unit": "source-u2-handbook",
       "sources": [
@@ -11,6 +25,10 @@
         {
           "path": "courses/u2-weekly-map.md",
           "sha256": "e5855992193d4340357703e29a86d589a992a9c6d76be26a17c09956a836d0f6"
+        },
+        {
+          "path": "courses/u2-5.2-full.md",
+          "sha256": "1f65d9c9a621dcb493482b5c8350f12b592ac19db5effbae350c19eaa52544c4"
         }
       ]
     },
@@ -25,6 +43,10 @@
         {
           "path": "courses/p1-weekly-map.md",
           "sha256": "0edd17a592e6036d9088c04c138d5cb9b38e9aa6b0473a95963570144770fa44"
+        },
+        {
+          "path": "courses/p1-5.2-full.md",
+          "sha256": "0d4629d36cb7e842bf69d96c0f50f9c7c0b0bc0d03bd4f503674c02bea74951e"
         }
       ]
     },
@@ -39,6 +61,10 @@
         {
           "path": "courses/p3-weekly-map.md",
           "sha256": "f80a43c2cb129c859a5610d819ff151568706d865e2b5d6ede25bbda1b622ff5"
+        },
+        {
+          "path": "courses/p3-5.2-full.md",
+          "sha256": "7e24f404025b40045d496d5f0b57a609568d6185e2ca4143e940cd1d163558cc"
         }
       ]
     },
@@ -53,6 +79,10 @@
         {
           "path": "courses/u3-weekly-map.md",
           "sha256": "bfdc10f19a1d54a40270ec93802fd030ffe1f17f247d97010aff76febab4c8c3"
+        },
+        {
+          "path": "courses/u3-5.2-full.md",
+          "sha256": "ff127017f5f8f15bb77bd2c2b2f6a479c52f4523bb4a02e1c7d2c355dcf47ddc"
         }
       ]
     },
@@ -67,6 +97,10 @@
         {
           "path": "courses/p2-weekly-map.md",
           "sha256": "6a6839fd136ca9d0cfda31fad0c201b951e915bda674219dda63d16c1736a50f"
+        },
+        {
+          "path": "courses/p2-5.2-full.md",
+          "sha256": "180ecbafa44d438fd15cc9de08db1e23bd5a4b6e2ca87961fbb6357d6cf7142b"
         }
       ]
     },
@@ -81,6 +115,10 @@
         {
           "path": "courses/u4-weekly-map.md",
           "sha256": "672202618745a2bd3d4119f847e2f76b82af5451d3e343622a4235f7365c4fdd"
+        },
+        {
+          "path": "courses/u4-5.2-full.md",
+          "sha256": "83bb55cffa0d153dddd5b32991daa99a74c69d2fc255f24c00bcf2e65c7dc7d1"
         }
       ]
     },
@@ -95,6 +133,10 @@
         {
           "path": "courses/p4-weekly-map.md",
           "sha256": "8dd33f49a2aa19171d464da6978d717e28d61ffcd2f54046cf6f4036b4c0ba4f"
+        },
+        {
+          "path": "courses/p4-5.2-full.md",
+          "sha256": "6e7507bb606bc71a0442eb462f93a83233ce28ae865cdda2bfc0473e150bdda5"
         }
       ]
     },
@@ -109,6 +151,10 @@
         {
           "path": "courses/g1-learning-pace.md",
           "sha256": "83ebcea4da16d29fc9b324320e1c2099af08edf2e93062c7a6b12932278dabba"
+        },
+        {
+          "path": "courses/g1-5.2-full.md",
+          "sha256": "594a37225e5dcd8ad61cff4ee61428bdd9a3912f7556039db763ee47b1810fc1"
         }
       ]
     },
@@ -123,6 +169,10 @@
         {
           "path": "courses/g2-weekly-map.md",
           "sha256": "b3e0d42741e8448f7411f8d038bb7fb3b71776e8f44b3ffba14f74c580f94552"
+        },
+        {
+          "path": "courses/g2-5.2-full.md",
+          "sha256": "5488d32174aa91e6efcddf25073aa83279a17516b0c59e25be13b6c017ee24c4"
         }
       ]
     },
@@ -137,6 +187,10 @@
         {
           "path": "courses/u1-learning-pace.md",
           "sha256": "cb2e2fb72a1b9cc60d56c15263b3a5b305e68536fa7581c8099bf5fffb43db3f"
+        },
+        {
+          "path": "courses/u1-5.2-full.md",
+          "sha256": "067e467e93b879f8ae2783fd6838dc3e8b31cf723926ffbb59fabf755f512630"
         }
       ]
     },
@@ -151,6 +205,20 @@
         {
           "path": "courses/b1-delivery-pace.md",
           "sha256": "543c46852f0443bfa9ca9b6df5da481bc17ed2cc2aff94cf081b293223959abd"
+        },
+        {
+          "path": "courses/b1-5.2-full.md",
+          "sha256": "87b02dc9bbcda7373e1258ab4f2590d0b7263ca912e42b6ef51672e08e9f9c74"
+        }
+      ]
+    },
+    {
+      "slug": "ai-infra-fieldguide",
+      "unit": "revised-fieldguide-overview",
+      "sources": [
+        {
+          "path": "courses/fieldguide-5.2-full.md",
+          "sha256": "06ecf82dca33048c4e1add0061f86c3a8f2e7a75e4ff28c10fb54138b5c88a4e"
         }
       ]
     }

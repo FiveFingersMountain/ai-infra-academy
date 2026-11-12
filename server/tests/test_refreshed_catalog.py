@@ -66,11 +66,15 @@ def test_refreshed_handbook_is_in_protected_course_download(refreshed_client):
     expected=(CONTENT/'lessons/source-p1-handbook.md').read_text(encoding='utf-8')
     with ZipFile(BytesIO(response.content)) as archive:
         assert any(archive.read(name).decode('utf-8')==expected for name in archive.namelist() if name.startswith('lessons/') and name.endswith('.md'))
+        review=(CONTENT/'lessons/revised-p1-review.md').read_text(encoding='utf-8')
+        assert any(archive.read(name).decode('utf-8')==review for name in archive.namelist() if name.startswith('lessons/') and name.endswith('.md'))
 
 def test_paid_handbooks_are_not_exported_as_free_previews():
     pack=json.loads((CONTENT/'academy.json').read_text(encoding='utf-8'))
     previews=json.loads((CONTENT.parents[1]/'web/content/previews.json').read_text(encoding='utf-8'))
     index=json.loads((CONTENT/'source-index.json').read_text(encoding='utf-8'))
-    assert len(index['courses'])==11
+    assert {entry['slug'] for entry in index['courses']}=={course['slug'] for course in pack['courses']}
     for entry in index['courses']:
         assert (entry['unit'] in previews)==pack['units'][entry['unit']]['free']
+    assert set(previews)=={uid for uid,meta in pack['units'].items() if meta['free']}
+    assert all(uid not in previews for uid,meta in pack['units'].items() if not meta['free'])

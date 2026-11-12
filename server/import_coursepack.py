@@ -31,6 +31,11 @@ def import_pack(db, pack):
         course.description = "\n".join([spec["project"], "先修："+spec["prerequisite"], "内容："+spec["delivery"], "访问："+spec["access"]])
         course.tags = ",".join([spec["level"], spec["weeks"], "项目驱动"])
         course.difficulty = {"入门": "beginner", "进阶": "intermediate", "高级": "advanced"}[spec["level"]]
+        existing_lessons = db.query(Lesson).join(Chapter,Lesson.chapter_id==Chapter.id).filter(Chapter.course_id==course.id).all()
+        by_title = {}
+        for item in existing_lessons:
+            by_title.setdefault(item.title, []).append(item)
+        managed_chapters = set()
         for mi, mod in enumerate(spec["modules"], start=1):
             chapter = db.query(Chapter).filter_by(course_id=course.id, title=mod["title"]).one_or_none()
             if chapter is None:
@@ -38,17 +43,28 @@ def import_pack(db, pack):
                 db.add(chapter)
                 db.flush()
             chapter.sort = mi
+            managed_chapters.add(chapter.id)
             for li, uid in enumerate(mod["units"], start=1):
                 meta = pack["units"][uid]
                 lesson = db.query(Lesson).filter_by(chapter_id=chapter.id, title=meta["title"]).one_or_none()
                 if lesson is None:
-                    lesson = Lesson(chapter_id=chapter.id, title=meta["title"])
-                    db.add(lesson)
+                    # Reorganization moves existing lessons rather than creating duplicates.
+                    # IDs, videos, attachments, entitlements and progress stay intact.
+                    matches=by_title.get(meta["title"],[])
+                    if len(matches)==1:
+                        lesson=matches[0]
+                        lesson.chapter_id=chapter.id
+                    else:
+                        lesson = Lesson(chapter_id=chapter.id, title=meta["title"])
+                        db.add(lesson)
                 lesson.content_md = (CONTENT / "lessons" / f"{uid}.md").read_text(encoding="utf-8")
                 lesson.is_free_preview = meta["free"]
                 lesson.sort = li
                 # Text reading estimates are separate from actual video durations.
                 count += 1
+        for old in db.query(Chapter).filter_by(course_id=course.id):
+            if old.id not in managed_chapters:
+                old.sort=1000+old.id
     return count
 
 

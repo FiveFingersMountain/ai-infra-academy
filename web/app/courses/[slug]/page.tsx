@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { formatPrice, getCourse } from "@/lib/api";
 import { findProgram } from "@/lib/academy";
 import { ProgramDetail } from "@/app/components/program-detail";
+import {findPlanned} from "@/lib/curriculum";
+import {PlannedCoursePanel} from "@/app/components/curriculum-map";
 import { FieldguidePage } from "@/app/components/fieldguide-page";
 
 export async function generateMetadata({
@@ -13,7 +15,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const planned=findPlanned(slug);
   const program = findProgram(slug);
+  if(planned)return {title:planned.title+" · 待上线",description:planned.why};
   if (program) return { title: program.title, description: program.subtitle };
   const course = await getCourse(slug);
   if (!course) return { title: "课程未找到" };
@@ -50,6 +54,7 @@ export default function CourseDetailPage({
 async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const program = findProgram(slug);
+  if(findPlanned(slug))return <PlannedCoursePanel slug={slug}/>;
   if (program?.sku === "fieldguide") return <FieldguidePage />;
   if (program) return <ProgramDetail program={program} />;
   const course = await getCourse(slug);

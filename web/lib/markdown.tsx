@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MermaidDiagram } from "@/app/components/mermaid-diagram";
+import {CourseQuiz,type CourseQuestion} from "@/app/components/course-quiz";
 
 function safeHref(value: string): string | undefined {
   return /^(https?:\/\/|\/(?!\/)|#)/i.test(value.trim()) ? value.trim() : undefined;
@@ -49,6 +50,7 @@ export function Markdown({ source }: { source: string }) {
   const blocks: ReactNode[] = [];
   let i = 0;
   let key = 0;
+  let headingIndex=0;
 
   while (i < lines.length) {
     const line = lines[i];
@@ -67,6 +69,11 @@ export function Markdown({ source }: { source: string }) {
         blocks.push(<MermaidDiagram key={`k${key++}`} source={buf.join("\n")} />);
         continue;
       }
+      if(language==="course-quiz"){
+        try{const questions=JSON.parse(buf.join("\n")) as CourseQuestion[];
+          if(Array.isArray(questions)&&questions.length>0&&questions.every(q=>typeof q.prompt==="string"&&Array.isArray(q.options)&&Array.isArray(q.answers))){blocks.push(<CourseQuiz key={buf.join("\n")} questions={questions}/>);continue;}
+        }catch{/* A malformed authored exercise is shown as text, never executed. */}
+      }
       blocks.push(
         <pre className="md-code" key={`k${key++}`}>
           <code>{buf.join("\n")}</code>
@@ -81,7 +88,7 @@ export function Markdown({ source }: { source: string }) {
       const level = h[1].length;
       const content = inline(h[2], `h${key}`);
       const Tag = (["h1", "h2", "h3", "h4"] as const)[level - 1];
-      blocks.push(<Tag key={`k${key++}`} className={`md-h md-h${level}`}>{content}</Tag>);
+      blocks.push(<Tag key={`k${key++}`} id={`section-${headingIndex++}`} className={`md-h md-h${level}`}>{content}</Tag>);
       i += 1;
       continue;
     }
@@ -191,5 +198,8 @@ export function Markdown({ source }: { source: string }) {
     blocks.push(<p key={`k${key++}`}>{inline(buf.join(" "), `p${key}`)}</p>);
   }
 
-  return <div className="md-body">{blocks}</div>;
+  let fenced=false,index=0;
+  const outline:{id:string;title:string}[]=[];
+  for(const line of lines){if(line.trimStart().startsWith("```")){fenced=!fenced;continue;}if(fenced)continue;const match=/^(#{1,4})\s+(.*)$/.exec(line);if(match){if(match[1].length===2||match[1].length===3)outline.push({id:`section-${index}`,title:match[2].replace(/\*\*|`/g,"")});index++;}}
+  return <div className="md-body">{outline.length>3&&<details className="cm-lesson-outline"><summary>本节路线 · {outline.length} 个小节 · 点击定位</summary><ol>{outline.map(h=><li key={h.id}><a href={`#${h.id}`}>{h.title}</a></li>)}</ol></details>}{blocks}</div>;
 }

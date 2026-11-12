@@ -7,6 +7,7 @@ __pycache__/
 .env
 _internal/backups/
 _internal/qa/
+_internal/authoring-previews/
 server/storage/products/
 
 # deploy secrets

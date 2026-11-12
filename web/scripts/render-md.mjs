@@ -1,8 +1,17 @@
 // render-md.mjs —— 把单个 markdown 渲染成独立 HTML（无依赖，够用即可）
 // 用法：node render-md.mjs <input.md> <output.html>
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {resolve,dirname,basename,relative} from "node:path";
+import {fileURLToPath} from "node:url";
 
-const [, , input, output] = process.argv;
+const [, , input, requestedOutput] = process.argv;
+if(!input)throw new Error("Usage: node render-md.mjs <input.md> [private-preview.html]");
+const academyRoot=resolve(dirname(fileURLToPath(import.meta.url)),"../..");
+const output=requestedOutput??resolve(academyRoot,"_internal/authoring-previews",basename(input,".md")+".html");
+const publicRoot=resolve(academyRoot,"web/public");
+const publicRelative=relative(publicRoot,resolve(output));
+if(!publicRelative.startsWith("..")&&!resolve(output).startsWith(resolve(academyRoot,"_internal")))throw new Error("Authoring previews belong in _internal/authoring-previews. Publish reviewed free lessons through sync_coursepack.py.");
+mkdirSync(dirname(resolve(output)),{recursive:true});
 const src = readFileSync(input, "utf8");
 
 const esc = (s) =>

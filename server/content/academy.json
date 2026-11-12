@@ -22,10 +22,44 @@
       "project": "用参数全流程图，完成一次性能问题的定位假设与实验计划。",
       "modules": [
         {
-          "title": "三份图解手册与阅读导航",
-          "outcome": "原始 PDF 全量下载 + 导读练习",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
+          "units": [
+            "revised-fieldguide-overview"
+          ]
+        },
+        {
+          "title": "02 · 决策与行动步骤",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-fieldguide-step-01",
+            "revised-fieldguide-step-02",
+            "revised-fieldguide-step-03",
+            "revised-fieldguide-step-04",
+            "revised-fieldguide-step-05",
+            "revised-fieldguide-step-06",
+            "revised-fieldguide-step-07",
+            "revised-fieldguide-step-08",
+            "revised-fieldguide-step-09",
+            "revised-fieldguide-step-10"
+          ]
+        },
+        {
+          "title": "03 · 配套阅读与实践",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "fieldguide-reading-map"
+          ]
+        },
+        {
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
+          "units": [
+            "revised-fieldguide-review"
           ]
         }
       ],
@@ -56,46 +90,62 @@
       "project": "企业知识库问答原型，配检索质量评测与失败案例分析。",
       "modules": [
         {
-          "title": "开始之前",
-          "outcome": "可复现代码与章节练习",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
+          "units": [
+            "revised-rag-overview"
+          ]
+        },
+        {
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-rag-step-01",
+            "revised-rag-step-02",
+            "revised-rag-step-03",
+            "revised-rag-step-04",
+            "revised-rag-step-05",
+            "revised-rag-step-06",
+            "revised-rag-step-07",
+            "revised-rag-step-08"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "rag-01",
-            "rag-02"
-          ]
-        },
-        {
-          "title": "第一章 · 概念与骨架",
-          "outcome": "可复现代码与章节练习",
-          "units": [
+            "rag-02",
             "rag-03",
             "rag-04",
-            "rag-05"
-          ]
-        },
-        {
-          "title": "第二章 · 检索质量三件套",
-          "outcome": "可复现代码与章节练习",
-          "units": [
+            "rag-05",
             "rag-06",
             "rag-07",
-            "rag-08"
-          ]
-        },
-        {
-          "title": "第三章 · 生成收口与评估体系",
-          "outcome": "可复现代码与章节练习",
-          "units": [
+            "rag-08",
             "rag-09",
-            "rag-10"
-          ]
-        },
-        {
-          "title": "第四章 · 进阶与结业",
-          "outcome": "可复现代码与章节练习",
-          "units": [
+            "rag-10",
             "rag-11",
             "rag-12",
             "rag-13"
+          ]
+        },
+        {
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
+          "units": [
+            "revised-rag-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-rag-handbook"
           ]
         }
       ],
@@ -126,70 +176,60 @@
       "project": "带引用与拒答评测的知识库问答服务，配部署清单、监控设计和验收报告。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-u2-handbook"
+            "revised-u2-overview"
           ]
         },
         {
-          "title": "01 · 工程契约与开发环境",
-          "outcome": "需求验收单 + 可复现项目",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-u2-step-01",
+            "revised-u2-step-02",
+            "revised-u2-step-03",
+            "revised-u2-step-04",
+            "revised-u2-step-05",
+            "revised-u2-step-06",
+            "revised-u2-step-07"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "engineering-contract",
-            "python-project"
-          ]
-        },
-        {
-          "title": "02 · Linux 与网络排障",
-          "outcome": "三类故障的证据链",
-          "units": [
-            "linux-debug"
-          ]
-        },
-        {
-          "title": "03 · 容器交付",
-          "outcome": "带健康检查的容器服务",
-          "units": [
-            "container-delivery"
-          ]
-        },
-        {
-          "title": "04 · Kubernetes 基础",
-          "outcome": "部署、探针与服务清单",
-          "units": [
-            "k8s-service"
-          ]
-        },
-        {
-          "title": "05 · 发布与回退",
-          "outcome": "可追踪的发布记录",
-          "units": [
-            "cicd-rollback"
-          ]
-        },
-        {
-          "title": "06 · 可观测与服务可靠性",
-          "outcome": "指标看板 + 超时预算",
-          "units": [
+            "python-project",
+            "linux-debug",
+            "container-delivery",
+            "k8s-service",
+            "cicd-rollback",
             "observability",
-            "service-reliability"
-          ]
-        },
-        {
-          "title": "07 · RAG 评测与工具边界",
-          "outcome": "检索评测表 + 工具契约",
-          "units": [
+            "service-reliability",
             "rag-evaluation",
             "agent-boundary"
           ]
         },
         {
-          "title": "08 · 毕业交付与答辩",
-          "outcome": "知识库服务工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
             "capstone",
-            "architecture-defense"
+            "architecture-defense",
+            "revised-u2-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-u2-handbook"
           ]
         }
       ],
@@ -220,43 +260,58 @@
       "project": "同一负载下的基线、三项单变量实验、质量对照和容量建议。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-p1-handbook"
+            "revised-p1-overview"
           ]
         },
         {
-          "title": "01 · 请求生命周期与可信基线",
-          "outcome": "时序图 + 压测设计",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-p1-step-01",
+            "revised-p1-step-02",
+            "revised-p1-step-03",
+            "revised-p1-step-04",
+            "revised-p1-step-05",
+            "revised-p1-step-06",
+            "revised-p1-step-07",
+            "revised-p1-step-08"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "inference-lifecycle",
-            "benchmark-design"
-          ]
-        },
-        {
-          "title": "02 · 显存与调度",
-          "outcome": "显存预算 + 长短请求对照",
-          "units": [
+            "benchmark-design",
             "memory-budget",
-            "batch-scheduling"
-          ]
-        },
-        {
-          "title": "03 · 缓存、量化与投机",
-          "outcome": "三组优化实验与质量对照",
-          "units": [
+            "batch-scheduling",
             "prefix-cache",
             "quantization",
-            "speculation"
+            "speculation",
+            "cost-capacity"
           ]
         },
         {
-          "title": "04 · 成本决策与交付",
-          "outcome": "优化报告 + 容量建议",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
-            "cost-capacity",
-            "capstone"
+            "capstone",
+            "revised-p1-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-p1-handbook"
           ]
         }
       ],
@@ -287,83 +342,61 @@
       "project": "多租户 GPU 平台方案与实验清单，含隔离负例、调度数据及故障 Runbook。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-p3-handbook"
+            "revised-p3-overview"
           ]
         },
         {
-          "title": "01 · GPU 资源发现",
-          "outcome": "设备到调度的检查链",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
           "units": [
-            "gpu-resource"
+            "revised-p3-step-01",
+            "revised-p3-step-02",
+            "revised-p3-step-03",
+            "revised-p3-step-04",
+            "revised-p3-step-05",
+            "revised-p3-step-06",
+            "revised-p3-step-07"
           ]
         },
         {
-          "title": "02 · Kubernetes 资源语义",
-          "outcome": "Pod 资源与探针方案",
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
-            "k8s-service"
-          ]
-        },
-        {
-          "title": "03 · 多租户权限与配额",
-          "outcome": "权限矩阵与负例",
-          "units": [
-            "tenancy-quota"
-          ]
-        },
-        {
-          "title": "04 · GPU 共享机制",
-          "outcome": "隔离与利用率决策表",
-          "units": [
-            "gpu-sharing"
-          ]
-        },
-        {
-          "title": "05 · 调度与抢占",
-          "outcome": "队列等待与回收记录",
-          "units": [
-            "scheduling"
-          ]
-        },
-        {
-          "title": "06 · 数据、网络与异构适配",
-          "outcome": "数据瓶颈报告 + 昇腾迁移清单",
-          "units": [
+            "gpu-resource",
+            "k8s-service",
+            "tenancy-quota",
+            "gpu-sharing",
+            "scheduling",
             "storage-network",
-            "heterogeneous-deployment"
-          ]
-        },
-        {
-          "title": "07 · GPU 与业务可观测",
-          "outcome": "设备—任务—租户看板设计",
-          "units": [
+            "heterogeneous-deployment",
             "gpu-observe",
-            "observability"
-          ]
-        },
-        {
-          "title": "08 · 发布与恢复",
-          "outcome": "变更清单与回滚演练",
-          "units": [
+            "observability",
             "cicd-rollback",
-            "incident-drill"
-          ]
-        },
-        {
-          "title": "09 · 成本与容量",
-          "outcome": "资源账本与预算",
-          "units": [
+            "incident-drill",
             "cost-capacity"
           ]
         },
         {
-          "title": "10 · 平台交付评审",
-          "outcome": "多租户平台工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
-            "capstone"
+            "capstone",
+            "revised-p3-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-p3-handbook"
           ]
         }
       ],
@@ -394,80 +427,64 @@
       "project": "推理服务 + RAG 评测 + 压测报告 + 故障演练组成的作品集。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-u3-handbook"
+            "revised-u3-overview"
           ]
         },
         {
-          "title": "01 · 工程契约与开发环境",
-          "outcome": "需求验收单 + 可复现项目",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-u3-step-01",
+            "revised-u3-step-02",
+            "revised-u3-step-03",
+            "revised-u3-step-04",
+            "revised-u3-step-05",
+            "revised-u3-step-06",
+            "revised-u3-step-07"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "engineering-contract",
-            "python-project"
-          ]
-        },
-        {
-          "title": "02 · Linux 与网络排障",
-          "outcome": "三类故障的证据链",
-          "units": [
-            "linux-debug"
-          ]
-        },
-        {
-          "title": "03 · 容器交付",
-          "outcome": "带健康检查的容器服务",
-          "units": [
-            "container-delivery"
-          ]
-        },
-        {
-          "title": "01 · 请求生命周期与可信基线",
-          "outcome": "时序图 + 压测设计",
-          "units": [
+            "python-project",
+            "linux-debug",
+            "container-delivery",
             "inference-lifecycle",
-            "benchmark-design"
-          ]
-        },
-        {
-          "title": "02 · 显存与调度",
-          "outcome": "显存预算 + 长短请求对照",
-          "units": [
+            "benchmark-design",
             "memory-budget",
-            "batch-scheduling"
-          ]
-        },
-        {
-          "title": "03 · 缓存、量化与投机",
-          "outcome": "三组优化实验与质量对照",
-          "units": [
+            "batch-scheduling",
             "prefix-cache",
             "quantization",
-            "speculation"
-          ]
-        },
-        {
-          "title": "07 · 服务边界",
-          "outcome": "网关与权限设计",
-          "units": [
+            "speculation",
             "gateway-routing",
-            "service-reliability"
-          ]
-        },
-        {
-          "title": "08 · 故障恢复",
-          "outcome": "Runbook",
-          "units": [
+            "service-reliability",
             "incident-drill"
           ]
         },
         {
-          "title": "08 · 毕业交付与答辩",
-          "outcome": "知识库服务工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
             "capstone",
-            "architecture-defense"
+            "architecture-defense",
+            "revised-u3-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-u3-handbook"
           ]
         }
       ],
@@ -498,86 +515,64 @@
       "project": "可追踪的推理服务发布包，含多卡方案、容量曲线、成本模型和恢复记录。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-p2-handbook"
+            "revised-p2-overview"
           ]
         },
         {
-          "title": "01 · 请求生命周期与可信基线",
-          "outcome": "时序图 + 压测设计",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-p2-step-01",
+            "revised-p2-step-02",
+            "revised-p2-step-03",
+            "revised-p2-step-04",
+            "revised-p2-step-05",
+            "revised-p2-step-06",
+            "revised-p2-step-07"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "inference-lifecycle",
-            "benchmark-design"
-          ]
-        },
-        {
-          "title": "02 · 显存与调度",
-          "outcome": "显存预算 + 长短请求对照",
-          "units": [
+            "benchmark-design",
             "memory-budget",
-            "batch-scheduling"
-          ]
-        },
-        {
-          "title": "03 · 缓存、量化与投机",
-          "outcome": "三组优化实验与质量对照",
-          "units": [
+            "batch-scheduling",
             "prefix-cache",
             "quantization",
-            "speculation"
-          ]
-        },
-        {
-          "title": "04 · 多卡与多副本",
-          "outcome": "扩展效率对照",
-          "units": [
-            "parallelism"
-          ]
-        },
-        {
-          "title": "05 · 路由与公平",
-          "outcome": "多租户网关方案",
-          "units": [
-            "gateway-routing"
-          ]
-        },
-        {
-          "title": "06 · 服务保护",
-          "outcome": "时间预算",
-          "units": [
-            "service-reliability"
-          ]
-        },
-        {
-          "title": "07 · 可观测",
-          "outcome": "端到端指标",
-          "units": [
-            "observability"
-          ]
-        },
-        {
-          "title": "08 · 灰度发布",
-          "outcome": "版本与止损",
-          "units": [
-            "slo-rollout"
-          ]
-        },
-        {
-          "title": "09 · 故障与成本",
-          "outcome": "Runbook + 预算",
-          "units": [
+            "speculation",
+            "parallelism",
+            "gateway-routing",
+            "service-reliability",
+            "observability",
+            "slo-rollout",
             "incident-drill",
             "cost-capacity"
           ]
         },
         {
-          "title": "10 · 系统答辩",
-          "outcome": "工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
             "capstone",
-            "architecture-defense"
+            "architecture-defense",
+            "revised-p2-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-p2-handbook"
           ]
         }
       ],
@@ -608,68 +603,55 @@
       "project": "二选一：混合负载推理优化，或多租户资源调度研究；公共基础后按方向选修。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-u4-handbook"
+            "revised-u4-overview"
           ]
         },
         {
-          "title": "01 · 研究问题",
-          "outcome": "研究验收单",
+          "title": "02 · 决策与行动步骤",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
           "units": [
-            "engineering-contract"
+            "revised-u4-step-01",
+            "revised-u4-step-02",
+            "revised-u4-step-03",
+            "revised-u4-step-04"
           ]
         },
         {
-          "title": "02 · 实验设计",
-          "outcome": "对照矩阵",
+          "title": "03 · 配套阅读与实践",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
-            "benchmark-design"
-          ]
-        },
-        {
-          "title": "03 · 性能剖析",
-          "outcome": "关键路径",
-          "units": [
-            "profiling"
-          ]
-        },
-        {
-          "title": "04 · 推理方向选修",
-          "outcome": "调度与扩展",
-          "units": [
+            "engineering-contract",
+            "benchmark-design",
+            "profiling",
             "batch-scheduling",
-            "parallelism"
-          ]
-        },
-        {
-          "title": "05 · 平台方向选修",
-          "outcome": "隔离与排队",
-          "units": [
+            "parallelism",
             "tenancy-quota",
-            "scheduling"
-          ]
-        },
-        {
-          "title": "06 · 成本边界",
-          "outcome": "敏感性分析",
-          "units": [
+            "scheduling",
             "cost-capacity"
           ]
         },
         {
-          "title": "07 · 可复现交付",
-          "outcome": "复现记录",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
-            "capstone"
+            "capstone",
+            "architecture-defense",
+            "revised-u4-review"
           ]
         },
         {
-          "title": "08 · 答辩",
-          "outcome": "研究表达",
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
           "units": [
-            "architecture-defense"
+            "source-u4-handbook"
           ]
         }
       ],
@@ -700,96 +682,62 @@
       "project": "多卡训练与中断恢复实验，外加 CPU 可跑的 RL 流水线模拟和设计评审。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-p4-handbook"
+            "revised-p4-overview"
           ]
         },
         {
-          "title": "01 · 目标与先修",
-          "outcome": "训练验收单",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
           "units": [
-            "engineering-contract"
+            "revised-p4-step-01",
+            "revised-p4-step-02",
+            "revised-p4-step-03",
+            "revised-p4-step-04",
+            "revised-p4-step-05",
+            "revised-p4-step-06",
+            "revised-p4-step-07"
           ]
         },
         {
-          "title": "02 · 显存状态",
-          "outcome": "状态预算",
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
-            "training-memory"
-          ]
-        },
-        {
-          "title": "03 · 数据供给",
-          "outcome": "输入瓶颈",
-          "units": [
-            "storage-network"
-          ]
-        },
-        {
-          "title": "04 · 分布式分片",
-          "outcome": "DDP/FSDP 对照",
-          "units": [
-            "distributed-training"
-          ]
-        },
-        {
-          "title": "05 · 多维并行",
-          "outcome": "拓扑方案",
-          "units": [
-            "parallelism"
-          ]
-        },
-        {
-          "title": "06 · Collective",
-          "outcome": "rank 级证据",
-          "units": [
-            "collectives"
-          ]
-        },
-        {
-          "title": "07 · 性能剖析",
-          "outcome": "关键路径报告",
-          "units": [
-            "profiling"
-          ]
-        },
-        {
-          "title": "08 · Checkpoint",
-          "outcome": "恢复验证",
-          "units": [
-            "checkpoint"
-          ]
-        },
-        {
-          "title": "09 · 作业调度",
-          "outcome": "可恢复抢占",
-          "units": [
-            "scheduling"
-          ]
-        },
-        {
-          "title": "10 · RL 流水线",
-          "outcome": "版本与背压模拟",
-          "units": [
-            "rl-pipeline"
-          ]
-        },
-        {
-          "title": "11 · 监控与故障",
-          "outcome": "Runbook",
-          "units": [
+            "engineering-contract",
+            "training-memory",
+            "storage-network",
+            "distributed-training",
+            "parallelism",
+            "collectives",
+            "profiling",
+            "checkpoint",
+            "scheduling",
+            "rl-pipeline",
             "gpu-observe",
             "incident-drill"
           ]
         },
         {
-          "title": "12 · 结业答辩",
-          "outcome": "训练工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
             "capstone",
-            "architecture-defense"
+            "architecture-defense",
+            "revised-p4-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-p4-handbook"
           ]
         }
       ],
@@ -820,24 +768,47 @@
       "project": "方向选择与四年学习路线初稿。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
+          "units": [
+            "revised-g1-overview"
+          ]
+        },
+        {
+          "title": "02 · 决策与行动步骤",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-g1-step-01",
+            "revised-g1-step-02",
+            "revised-g1-step-03",
+            "revised-g1-step-04"
+          ]
+        },
+        {
+          "title": "03 · 配套阅读与实践",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
+          "units": [
+            "direction-map",
+            "learning-plan"
+          ]
+        },
+        {
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
+          "units": [
+            "revised-g1-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
           "units": [
             "source-g1-handbook"
-          ]
-        },
-        {
-          "title": "方向与任务",
-          "outcome": "方向比较表",
-          "units": [
-            "direction-map"
-          ]
-        },
-        {
-          "title": "学习计划",
-          "outcome": "路线图",
-          "units": [
-            "learning-plan"
           ]
         }
       ],
@@ -868,40 +839,51 @@
       "project": "能复现、能解释的知识库检索小作品。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-g2-handbook"
+            "revised-g2-overview"
           ]
         },
         {
-          "title": "01 · 学习路线",
-          "outcome": "计划与验收",
+          "title": "02 · 核心工作流",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-g2-step-01",
+            "revised-g2-step-02",
+            "revised-g2-step-03",
+            "revised-g2-step-04"
+          ]
+        },
+        {
+          "title": "03 · 实验与专题",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "learning-plan",
-            "engineering-contract"
+            "engineering-contract",
+            "python-project",
+            "linux-debug",
+            "rag-evaluation"
           ]
         },
         {
-          "title": "02 · Python 项目",
-          "outcome": "文件与配置",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
-            "python-project"
+            "architecture-defense",
+            "revised-g2-review"
           ]
         },
         {
-          "title": "03 · 环境排障",
-          "outcome": "证据链",
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
           "units": [
-            "linux-debug"
-          ]
-        },
-        {
-          "title": "04 · 检索作品",
-          "outcome": "评测与展示",
-          "units": [
-            "rag-evaluation",
-            "architecture-defense"
+            "source-g2-handbook"
           ]
         }
       ],
@@ -932,18 +914,47 @@
       "project": "能力自查与个人学习计划；短测评不替代完整能力评估。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-u1-handbook"
+            "revised-u1-overview"
           ]
         },
         {
-          "title": "方向与计划",
-          "outcome": "能力差距清单",
+          "title": "02 · 决策与行动步骤",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-u1-step-01",
+            "revised-u1-step-02",
+            "revised-u1-step-03",
+            "revised-u1-step-04"
+          ]
+        },
+        {
+          "title": "03 · 配套阅读与实践",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "direction-map",
             "learning-plan"
+          ]
+        },
+        {
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
+          "units": [
+            "revised-u1-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-u1-handbook"
           ]
         }
       ],
@@ -974,25 +985,47 @@
       "project": "需求诊断、定制实验与方案评审；不含未约定的生产运维。",
       "modules": [
         {
-          "title": "完整讲义与学习安排",
-          "outcome": "刷新后的完整教学讲义、配套代码入口与学习任务卡",
+          "title": "01 · 目标与全局地图",
+          "kind": "overview",
+          "outcome": "知道课程解决什么问题、路线怎样展开、最后提交什么",
           "units": [
-            "source-b1-handbook"
+            "revised-b1-overview"
           ]
         },
         {
-          "title": "需求与验收",
-          "outcome": "试点范围",
+          "title": "02 · 决策与行动步骤",
+          "kind": "workflow",
+          "outcome": "沿同一场景逐步拆解，每步连接机制、例子与验证",
+          "units": [
+            "revised-b1-step-01",
+            "revised-b1-step-02",
+            "revised-b1-step-03"
+          ]
+        },
+        {
+          "title": "03 · 配套阅读与实践",
+          "kind": "practice",
+          "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
             "enterprise-discovery",
             "engineering-contract"
           ]
         },
         {
-          "title": "评审与交付",
-          "outcome": "工程决策包",
+          "title": "04 · 验收与复盘",
+          "kind": "review",
+          "outcome": "完成自测，提交实际产出，再回到全局检查目标",
           "units": [
-            "capstone"
+            "capstone",
+            "revised-b1-review"
+          ]
+        },
+        {
+          "title": "补充参考 · 原讲义与学习安排",
+          "kind": "reference",
+          "outcome": "保留完整原稿、原小节编号与周历，按需查阅",
+          "units": [
+            "source-b1-handbook"
           ]
         }
       ],
@@ -1458,6 +1491,755 @@
       "minutes": 17,
       "free": false,
       "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "source-rag-handbook": {
+      "id": "source-rag-handbook",
+      "title": "完整讲义与学习安排｜RAG 从入门到生产",
+      "minutes": 40,
+      "free": false,
+      "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
+    },
+    "revised-fieldguide-overview": {
+      "id": "revised-fieldguide-overview",
+      "title": "使用场景与决策地图",
+      "minutes": 6,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-fieldguide-step-01": {
+      "id": "revised-fieldguide-step-01",
+      "title": "卡 1 · 请求生命周期：一个请求从进来到结束的七个位置",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 1 · 请求生命周期：一个请求从进来到结束的七个位置”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-02": {
+      "id": "revised-fieldguide-step-02",
+      "title": "卡 2 · max-num-seqs：管\"并发序列数量\"的上限",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 2 · max-num-seqs：管\"并发序列数量\"的上限”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-03": {
+      "id": "revised-fieldguide-step-03",
+      "title": "卡 3 · max-num-batched-tokens：管\"每轮调度搬多少 token 活\"的上限",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 3 · max-num-batched-tokens：管\"每轮调度搬多少 token 活\"的上限”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-04": {
+      "id": "revised-fieldguide-step-04",
+      "title": "卡 4 · TTFT：首 token 时间",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 4 · TTFT：首 token 时间”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-05": {
+      "id": "revised-fieldguide-step-05",
+      "title": "卡 5 · ITL / TPOT：后续 token 速度",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 5 · ITL / TPOT：后续 token 速度”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-06": {
+      "id": "revised-fieldguide-step-06",
+      "title": "卡 6 · 显存账：显存花在哪四本账",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 6 · 显存账：显存花在哪四本账”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-07": {
+      "id": "revised-fieldguide-step-07",
+      "title": "卡 7 · 现象拆解：并发变大后首 token 变慢",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 7 · 现象拆解：并发变大后首 token 变慢”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-08": {
+      "id": "revised-fieldguide-step-08",
+      "title": "卡 8 · 调度轮次与排队：每轮把哪些请求放进批里",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 8 · 调度轮次与排队：每轮把哪些请求放进批里”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-09": {
+      "id": "revised-fieldguide-step-09",
+      "title": "卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-step-10": {
+      "id": "revised-fieldguide-step-10",
+      "title": "卡 10 · 参数放回链路：改参数 → 改哪个环节 → 瓶颈转移到哪",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“卡 10 · 参数放回链路：改参数 → 改哪个环节 → 瓶颈转移到哪”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-fieldguide-review": {
+      "id": "revised-fieldguide-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 10,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-rag-overview": {
+      "id": "revised-rag-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-rag-step-01": {
+      "id": "revised-rag-step-01",
+      "title": "步骤① 选方案：两阶段架构（墙 1：答得顺但不准）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤① 选方案：两阶段架构（墙 1：答得顺但不准）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-02": {
+      "id": "revised-rag-step-02",
+      "title": "步骤② 建索引：文档分块（墙 2：找不到料）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤② 建索引：文档分块（墙 2：找不到料）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-03": {
+      "id": "revised-rag-step-03",
+      "title": "步骤③ 做向量：Embedding 与相似度（墙 2 的下一层：关键词匹配吃不懂口语）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤③ 做向量：Embedding 与相似度（墙 2 的下一层：关键词匹配吃不懂口语）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-04": {
+      "id": "revised-rag-step-04",
+      "title": "步骤④ 选检索：向量检索与 ANN + 元数据过滤与权限（墙：库大了慢 / 越权泄漏）",
+      "minutes": 8,
+      "free": false,
+      "objective": "围绕“步骤④ 选检索：向量检索与 ANN + 元数据过滤与权限（墙：库大了慢 / 越权泄漏）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-05": {
+      "id": "revised-rag-step-05",
+      "title": "步骤⑤ 做增量：增量索引（墙：答案永远过期）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑤ 做增量：增量索引（墙：答案永远过期）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-06": {
+      "id": "revised-rag-step-06",
+      "title": "步骤⑥ 混合+重排：BM25 + RRF + Cross-Encoder 重排（墙：型号/口语两路死穴）",
+      "minutes": 10,
+      "free": false,
+      "objective": "围绕“步骤⑥ 混合+重排：BM25 + RRF + Cross-Encoder 重排（墙：型号/口语两路死穴）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-07": {
+      "id": "revised-rag-step-07",
+      "title": "步骤⑦ 收口生成：Prompt 四件套与引用 + 拒答三层 + 多轮改写与防注入（墙 3：硬编答案 / 怕泄漏）",
+      "minutes": 12,
+      "free": false,
+      "objective": "围绕“步骤⑦ 收口生成：Prompt 四件套与引用 + 拒答三层 + 多轮改写与防注入（墙 3：硬编答案 / 怕泄漏）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-step-08": {
+      "id": "revised-rag-step-08",
+      "title": "步骤⑧ 评估验收：评测体系与 Bad Case 分类树（墙 4：讲不清为什么好/坏 + 怕泄漏）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑧ 评估验收：评测体系与 Bad Case 分类树（墙 4：讲不清为什么好/坏 + 怕泄漏）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-rag-review": {
+      "id": "revised-rag-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 23,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-u2-overview": {
+      "id": "revised-u2-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-u2-step-01": {
+      "id": "revised-u2-step-01",
+      "title": "步骤① 建可复现：为什么「能跑」不等于「可复现」（墙 1）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤① 建可复现：为什么「能跑」不等于「可复现」（墙 1）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-02": {
+      "id": "revised-u2-step-02",
+      "title": "步骤② 会排障：Linux 排障最小链（墙 2：排障靠猜）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤② 会排障：Linux 排障最小链（墙 2：排障靠猜）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-03": {
+      "id": "revised-u2-step-03",
+      "title": "步骤③ 打镜像：镜像分层与多阶段构建（墙 1：换机器就崩）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤③ 打镜像：镜像分层与多阶段构建（墙 1：换机器就崩）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-04": {
+      "id": "revised-u2-step-04",
+      "title": "步骤④ 上 K8s：调度与探针，为什么 readiness 比 liveness 更常用（墙 3）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤④ 上 K8s：调度与探针，为什么 readiness 比 liveness 更常用（墙 3）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-05": {
+      "id": "revised-u2-step-05",
+      "title": "步骤⑤ 走流水线：CI/CD 与回滚，镜像 tag 就是发布凭证（墙 3）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤⑤ 走流水线：CI/CD 与回滚，镜像 tag 就是发布凭证（墙 3）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-06": {
+      "id": "revised-u2-step-06",
+      "title": "步骤⑥ 看得见：可观测三件套（墙 4：坏了不知道）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑥ 看得见：可观测三件套（墙 4：坏了不知道）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-step-07": {
+      "id": "revised-u2-step-07",
+      "title": "步骤⑦ 验质量 + 稳服务：RAG 评测口径与服务可靠性（墙 4）",
+      "minutes": 12,
+      "free": false,
+      "objective": "围绕“步骤⑦ 验质量 + 稳服务：RAG 评测口径与服务可靠性（墙 4）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u2-review": {
+      "id": "revised-u2-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 18,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-p1-overview": {
+      "id": "revised-p1-overview",
+      "title": "目标与工作流地图",
+      "minutes": 6,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-p1-step-01": {
+      "id": "revised-p1-step-01",
+      "title": "步骤① 先算账：KV Cache 显存账（墙 1：一涌就 OOM）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤① 先算账：KV Cache 显存账（墙 1：一涌就 OOM）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-02": {
+      "id": "revised-p1-step-02",
+      "title": "步骤② 量基线：PagedAttention 与\"显存不足的三种死法\"（墙 2：人少反而挤）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤② 量基线：PagedAttention 与\"显存不足的三种死法\"（墙 2：人少反而挤）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-03": {
+      "id": "revised-p1-step-03",
+      "title": "步骤③ 扫拐点：Continuous Batching + Chunked Prefill（墙 3：短问题被堵）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤③ 扫拐点：Continuous Batching + Chunked Prefill（墙 3：短问题被堵）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-04": {
+      "id": "revised-p1-step-04",
+      "title": "步骤④ 提命中：Prefix Caching / RadixAttention（重复前缀直接命中）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤④ 提命中：Prefix Caching / RadixAttention（重复前缀直接命中）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-05": {
+      "id": "revised-p1-step-05",
+      "title": "步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-06": {
+      "id": "revised-p1-step-06",
+      "title": "步骤⑥ 验决策：投机解码（墙 4：想快反而慢）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤⑥ 验决策：投机解码（墙 4：想快反而慢）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-07": {
+      "id": "revised-p1-step-07",
+      "title": "步骤⑦ 查细节：采样参数与多轮对话（输出长度 = 最大杠杆）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤⑦ 查细节：采样参数与多轮对话（输出长度 = 最大杠杆）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-step-08": {
+      "id": "revised-p1-step-08",
+      "title": "步骤⑧ 写报告：为什么框架快 + 一页公式链（把 12 个点连成一条线）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤⑧ 写报告：为什么框架快 + 一页公式链（把 12 个点连成一条线）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p1-review": {
+      "id": "revised-p1-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 15,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-p3-overview": {
+      "id": "revised-p3-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-p3-step-01": {
+      "id": "revised-p3-step-01",
+      "title": "步骤① 装底盘（墙 1：装不上）",
+      "minutes": 17,
+      "free": false,
+      "objective": "围绕“步骤① 装底盘（墙 1：装不上）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-02": {
+      "id": "revised-p3-step-02",
+      "title": "步骤② 分资源（墙 2：抢卡）",
+      "minutes": 17,
+      "free": false,
+      "objective": "围绕“步骤② 分资源（墙 2：抢卡）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-03": {
+      "id": "revised-p3-step-03",
+      "title": "步骤③ 看健康（墙 3：看不见）",
+      "minutes": 9,
+      "free": false,
+      "objective": "围绕“步骤③ 看健康（墙 3：看不见）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-04": {
+      "id": "revised-p3-step-04",
+      "title": "步骤④ 拉高速（墙 3 的延伸：看不见的网络）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤④ 拉高速（墙 3 的延伸：看不见的网络）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-05": {
+      "id": "revised-p3-step-05",
+      "title": "步骤⑤ 管数据（墙 3 的延伸：看不见的存储）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑤ 管数据（墙 3 的延伸：看不见的存储）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-06": {
+      "id": "revised-p3-step-06",
+      "title": "步骤⑥ 切共享（墙 2 的延伸：卡不够分）",
+      "minutes": 4,
+      "free": false,
+      "objective": "围绕“步骤⑥ 切共享（墙 2 的延伸：卡不够分）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-step-07": {
+      "id": "revised-p3-step-07",
+      "title": "步骤⑦ 定口径（墙 4：算不清）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑦ 定口径（墙 4：算不清）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p3-review": {
+      "id": "revised-p3-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 24,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-u3-overview": {
+      "id": "revised-u3-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-u3-step-01": {
+      "id": "revised-u3-step-01",
+      "title": "步骤① 建基线：可信基线（墙 1：讲不出数字）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤① 建基线：可信基线（墙 1：讲不出数字）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-02": {
+      "id": "revised-u3-step-02",
+      "title": "步骤② 算上限：KV Cache 显存账（墙 2：算不出上限）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤② 算上限：KV Cache 显存账（墙 2：算不出上限）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-03": {
+      "id": "revised-u3-step-03",
+      "title": "步骤③ 提吞吐：连续批处理与调度（墙 3：说不清瓶颈）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤③ 提吞吐：连续批处理与调度（墙 3：说不清瓶颈）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-04": {
+      "id": "revised-u3-step-04",
+      "title": "步骤④ 省显存：量化（墙 4：只报显存不报质量）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤④ 省显存：量化（墙 4：只报显存不报质量）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-05": {
+      "id": "revised-u3-step-05",
+      "title": "步骤⑤ 压延迟：投机解码（墙 5：报不出投机依据）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑤ 压延迟：投机解码（墙 5：报不出投机依据）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-06": {
+      "id": "revised-u3-step-06",
+      "title": "步骤⑥ 上多卡：TP/PP（墙 6：被问\"加卡不提速\"只会背名词）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑥ 上多卡：TP/PP（墙 6：被问\"加卡不提速\"只会背名词）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-step-07": {
+      "id": "revised-u3-step-07",
+      "title": "步骤⑦ 上平台 + 看成本：K8s GPU 调度 + 监控、容量与成本（墙 7：平台追问全崩、成本口径乱）",
+      "minutes": 11,
+      "free": false,
+      "objective": "围绕“步骤⑦ 上平台 + 看成本：K8s GPU 调度 + 监控、容量与成本（墙 7：平台追问全崩、成本口径乱）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u3-review": {
+      "id": "revised-u3-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 18,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-p2-overview": {
+      "id": "revised-p2-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-p2-step-01": {
+      "id": "revised-p2-step-01",
+      "title": "步骤① 定 SLO：为什么用 P95/P99，不用均值（墙 1 的第一块砖）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤① 定 SLO：为什么用 P95/P99，不用均值（墙 1 的第一块砖）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-02": {
+      "id": "revised-p2-step-02",
+      "title": "步骤② 看队列：排队就是延迟，Little 定律算并发（墙 1：单副本排队）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤② 看队列：排队就是延迟，Little 定律算并发（墙 1：单副本排队）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-03": {
+      "id": "revised-p2-step-03",
+      "title": "步骤③ 管显存：四本账分列 + KV Cache 治理与抢占（墙 1/2 的地基）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤③ 管显存：四本账分列 + KV Cache 治理与抢占（墙 1/2 的地基）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-04": {
+      "id": "revised-p2-step-04",
+      "title": "步骤④ 选并行：TP / PP / EP 总览与三个深入（墙 2：多卡反而慢）",
+      "minutes": 20,
+      "free": false,
+      "objective": "围绕“步骤④ 选并行：TP / PP / EP 总览与三个深入（墙 2：多卡反而慢）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-05": {
+      "id": "revised-p2-step-05",
+      "title": "步骤⑤ 选量化：量化选型的系统视角（墙 2/3：卡不够）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤⑤ 选量化：量化选型的系统视角（墙 2/3：卡不够）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-06": {
+      "id": "revised-p2-step-06",
+      "title": "步骤⑥ 上网关：多模型混部 + 限流熔断（墙 3：一个模型拖垮全部）",
+      "minutes": 10,
+      "free": false,
+      "objective": "围绕“步骤⑥ 上网关：多模型混部 + 限流熔断（墙 3：一个模型拖垮全部）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-step-07": {
+      "id": "revised-p2-step-07",
+      "title": "步骤⑦ 做扩缩容：指标选对 + 缩容慢半拍（墙 4：扩了反而更慢）",
+      "minutes": 9,
+      "free": false,
+      "objective": "围绕“步骤⑦ 做扩缩容：指标选对 + 缩容慢半拍（墙 4：扩了反而更慢）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p2-review": {
+      "id": "revised-p2-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 18,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-u4-overview": {
+      "id": "revised-u4-overview",
+      "title": "使用场景与决策地图",
+      "minutes": 6,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-u4-step-01": {
+      "id": "revised-u4-step-01",
+      "title": "第一段 · 项目目标：做成什么样算完成 / 第二段 · 里程碑图：顺序为什么不能乱",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“第一段 · 项目目标：做成什么样算完成 / 第二段 · 里程碑图：顺序为什么不能乱”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u4-step-02": {
+      "id": "revised-u4-step-02",
+      "title": "第三段 · 每个里程碑的产出物与验收标准（对照表）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“第三段 · 每个里程碑的产出物与验收标准（对照表）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u4-step-03": {
+      "id": "revised-u4-step-03",
+      "title": "第四段 · 风险与兜底（3 个最可能卡住的点 + Plan B） / 第五段 · 常见翻车（⚠️ 3 条）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“第四段 · 风险与兜底（3 个最可能卡住的点 + Plan B） / 第五段 · 常见翻车（⚠️ 3 条）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u4-step-04": {
+      "id": "revised-u4-step-04",
+      "title": "第六段 · 评审话术（3 分钟怎么讲 + 5 个必答追问）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“第六段 · 评审话术（3 分钟怎么讲 + 5 个必答追问）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u4-review": {
+      "id": "revised-u4-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 10,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-p4-overview": {
+      "id": "revised-p4-overview",
+      "title": "目标与工作流地图",
+      "minutes": 7,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-p4-step-01": {
+      "id": "revised-p4-step-01",
+      "title": "步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）",
+      "minutes": 8,
+      "free": false,
+      "objective": "围绕“步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-02": {
+      "id": "revised-p4-step-02",
+      "title": "步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-03": {
+      "id": "revised-p4-step-03",
+      "title": "步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-04": {
+      "id": "revised-p4-step-04",
+      "title": "步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-05": {
+      "id": "revised-p4-step-05",
+      "title": "步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-06": {
+      "id": "revised-p4-step-06",
+      "title": "步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-step-07": {
+      "id": "revised-p4-step-07",
+      "title": "步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-p4-review": {
+      "id": "revised-p4-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 18,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-g1-overview": {
+      "id": "revised-g1-overview",
+      "title": "使用场景与决策地图",
+      "minutes": 5,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-g1-step-01": {
+      "id": "revised-g1-step-01",
+      "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g1-step-02": {
+      "id": "revised-g1-step-02",
+      "title": "三条判断依据（每条可核对，不是感觉）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“三条判断依据（每条可核对，不是感觉）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g1-step-03": {
+      "id": "revised-g1-step-03",
+      "title": "两条路的结果（摆事实，不喊口号）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“两条路的结果（摆事实，不喊口号）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g1-step-04": {
+      "id": "revised-g1-step-04",
+      "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g1-review": {
+      "id": "revised-g1-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 9,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-g2-overview": {
+      "id": "revised-g2-overview",
+      "title": "目标与工作流地图",
+      "minutes": 6,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-g2-step-01": {
+      "id": "revised-g2-step-01",
+      "title": "步骤① 玩终端：命令 = 动词 + 参数 + 上下文（墙 1：不会终端）",
+      "minutes": 7,
+      "free": false,
+      "objective": "围绕“步骤① 玩终端：命令 = 动词 + 参数 + 上下文（墙 1：不会终端）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g2-step-02": {
+      "id": "revised-g2-step-02",
+      "title": "步骤② 管版本：改了、暂存了、提交了是三个动作（墙 2：代码一改就乱）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤② 管版本：改了、暂存了、提交了是三个动作（墙 2：代码一改就乱）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g2-step-03": {
+      "id": "revised-g2-step-03",
+      "title": "步骤③ 做 RAG：分块 → 检索 → 引用 → 拒答（墙 3：RAG 答不对）",
+      "minutes": 6,
+      "free": false,
+      "objective": "围绕“步骤③ 做 RAG：分块 → 检索 → 引用 → 拒答（墙 3：RAG 答不对）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g2-step-04": {
+      "id": "revised-g2-step-04",
+      "title": "步骤④ 讲得清：为什么「能跑」不等于「能讲清」（墙 4：讲不清自己做了什么）",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“步骤④ 讲得清：为什么「能跑」不等于「能讲清」（墙 4：讲不清自己做了什么）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-g2-review": {
+      "id": "revised-g2-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 13,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-u1-overview": {
+      "id": "revised-u1-overview",
+      "title": "使用场景与决策地图",
+      "minutes": 6,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-u1-step-01": {
+      "id": "revised-u1-step-01",
+      "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）",
+      "minutes": 3,
+      "free": true,
+      "objective": "围绕“你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u1-step-02": {
+      "id": "revised-u1-step-02",
+      "title": "三条判断依据（每条可核对，不是感觉）",
+      "minutes": 3,
+      "free": true,
+      "objective": "围绕“三条判断依据（每条可核对，不是感觉）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u1-step-03": {
+      "id": "revised-u1-step-03",
+      "title": "两条路的结果（摆事实，不喊口号）",
+      "minutes": 3,
+      "free": true,
+      "objective": "围绕“两条路的结果（摆事实，不喊口号）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u1-step-04": {
+      "id": "revised-u1-step-04",
+      "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）",
+      "minutes": 3,
+      "free": true,
+      "objective": "围绕“行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-u1-review": {
+      "id": "revised-u1-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 10,
+      "free": true,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "revised-b1-overview": {
+      "id": "revised-b1-overview",
+      "title": "使用场景与决策地图",
+      "minutes": 5,
+      "free": true,
+      "objective": "先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。"
+    },
+    "revised-b1-step-01": {
+      "id": "revised-b1-step-01",
+      "title": "客户痛点：可观察的证据 vs 空话 / 方案结构：三条 track + 定制规则（哪条解决哪个痛点）",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“客户痛点：可观察的证据 vs 空话 / 方案结构：三条 track + 定制规则（哪条解决哪个痛点）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-b1-step-02": {
+      "id": "revised-b1-step-02",
+      "title": "交付节奏：2 / 4 / 6 周，每周交付什么",
+      "minutes": 3,
+      "free": false,
+      "objective": "围绕“交付节奏：2 / 4 / 6 周，每周交付什么”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-b1-step-03": {
+      "id": "revised-b1-step-03",
+      "title": "验收口径：先测后写，怎么算达标 / 风险边界：不承诺什么 / 决策自检：给客户的三个问题",
+      "minutes": 5,
+      "free": false,
+      "objective": "围绕“验收口径：先测后写，怎么算达标 / 风险边界：不承诺什么 / 决策自检：给客户的三个问题”理解机制、检查代码与失败边界，保留可复查的学习证据。"
+    },
+    "revised-b1-review": {
+      "id": "revised-b1-review",
+      "title": "总结、速查与五题自测",
+      "minutes": 10,
+      "free": false,
+      "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
     }
   }
 }

@@ -37,13 +37,13 @@ const COURSE_CARDS: Record<string, { title: string; blurb: string; price: string
     price: "¥1,980 起",
   },
   "u2-foundation-camp": {
-    title: "就业底座营（u2）",
+    title: "AI 工程底座",
     blurb: "8 周补齐 AI 工程通识 + 工程训练，产出 2 个可写进简历的小项目。",
     price: "¥1,980 起",
   },
   "u3-employment-camp": {
-    title: "就业实战营（u3）",
-    blurb: "12 周做出带评估报告的作品集项目，含面试讲解与内推机会（不承诺结果）。",
+    title: "AI Infra 作品集实战营",
+    blurb: "12 周建议路径，整合实验、评估与架构表达，形成可复查的作品集。",
     price: "¥4,980 起",
   },
 };
@@ -298,7 +298,7 @@ export default function AssessmentPage() {
                     <span style={{ color: "var(--text-dim)", fontSize: 12, whiteSpace: "nowrap" }}>{g.dim}</span>
                   </div>
                   <p style={{ margin: "8px 0 0", fontSize: 13.5, lineHeight: 1.7 }}>
-                    补法：<b>{p.title}</b> · {fix.week}「{fix.module}」
+                    补法：<b>{p.title}</b> · {p.modules.find(m=>m.units.includes(fix.unit))?.title ?? "配套专题"} · {units[fix.unit]?.title ?? fix.module}
                     <span style={{ color: "var(--text-dim)" }}>（{p.weeks}）</span>
                   </p>
                   <p style={{ color: "var(--text-dim)", fontSize: 12.5, margin: "6px 0 0", lineHeight: 1.7 }}>{fix.note}</p>

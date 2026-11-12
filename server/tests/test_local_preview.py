@@ -33,7 +33,7 @@ def test_local_review_reads_without_creating_a_user_or_grant(local_review):
     assert len(http.get('/learning/my').json())==13
     enterprise=http.get('/courses/b1-enterprise');assert enterprise.status_code==200
     virtual=enterprise.json()['chapters'][0]['lessons'][0]['id'];assert virtual<0
-    assert '完整讲义' in http.get(f'/learning/lessons/{virtual}/play-url').json()['content_md']
+    assert '使用场景与决策地图' in http.get(f'/learning/lessons/{virtual}/play-url').json()['content_md']
     archive=http.get('/learning/local-preview/p1-inference-specialty/download');assert archive.status_code==200
     with ZipFile(BytesIO(archive.content)) as zipfile:assert any('完整讲义' in zipfile.read(name).decode() for name in zipfile.namelist() if name.startswith('lessons/'))
     assert http.post('/learning/progress',json={'lesson_id':lesson.id,'position_s':1,'duration_s':1}).status_code==401
