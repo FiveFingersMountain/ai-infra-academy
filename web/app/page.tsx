@@ -7,11 +7,20 @@ import { ProgramCard, FAQ } from "./components/academy";
 import { PathFinder } from "./components/path-finder";
 import { CostLab } from "./components/cost-lab";
 
+const technologyCourses = [
+  {name:"Python",detail:"工程底座",slug:"u2-foundation-camp"},
+  {name:"PyTorch",detail:"训练与后训练",slug:"p4-training-rl-infra"},
+  {name:"vLLM / SGLang",detail:"推理性能优化",slug:"p1-inference-specialty"},
+  {name:"Kubernetes",detail:"GPU 算力平台",slug:"p3-platform-system"},
+  {name:"RAG / Agent",detail:"知识库应用与评测",slug:"rag-production"},
+  {name:"Observability",detail:"监控与故障定位",slug:"p2-inference-system"},
+];
+
 export default function HomePage() {
   const rag = programs.find((p) => p.sku === "rag")!;
   return <div className="ac-home">
     <CurriculumHero />
-    <div className="ac-tech-strip"><div className="container"><span>从工具走向系统</span>{["Python","PyTorch","vLLM / SGLang","Kubernetes","RAG / Agent","Observability"].map((s) => <b key={s}>{s}</b>)}</div></div>
+    <nav className="ac-tech-strip" aria-label="按技术找课程"><div className="container"><div className="ac-tech-strip-intro"><strong>按技术找课程</strong><small>点击进入学习路径</small></div>{technologyCourses.map((tech) => <Link key={tech.name} href={`/courses/${tech.slug}`} aria-label={`${tech.name}：${tech.detail}，查看课程`}><b>{tech.name}</b><small>{tech.detail} <i aria-hidden="true">↗</i></small></Link>)}</div></nav>
     <section className="container ac-guide-entry"><div className="cx-guide-entry-art"><Image src="/images/courses/fieldguide.png" alt="模型、推理参数与工程手册相连接的系统概览" fill sizes="(max-width: 600px) 90vw, 180px"/><span>277 PAGES / 3 PDFs</span></div><div><p className="ac-eyebrow">¥99 / 先把知识框架搭起来</p><h2>从一套图解，走进 AI 工程。</h2><p>模型架构、38 个推理参数与昇腾调优。三份学习手册，先看真实内页，再决定是否带走。</p><Link href="/fieldguide" className="ac-text-link">翻开内页，了解 ¥99 完整资料包 ↗</Link></div></section>
     <section className="ac-section container" id="programs">
       <div className="ac-section-top"><div><p className="ac-eyebrow">CHOOSE YOUR NEXT CAPABILITY</p><h2>学一门课，解决一类真实问题。</h2><p className="ac-muted">基础、专题、系统三个层次。按你的经验选起点。</p></div><Link href="/courses" className="ac-text-link">比较全部课程 ↗</Link></div>
