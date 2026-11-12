@@ -106,6 +106,419 @@ p1 解决的是单点问题：怎么把吞吐提上去、把延迟压下来。p2
 - 第 5 周才引入多卡，此时学员已有基线，能看出通信与并行的真实代价；
 - 最后 5 周全部围绕“上线之后”：灰度、容灾、监控、成本，这才是 p2 与 p1 的分水岭。
 
+### 5.1 系统架构：推理业务端到端视图
+
+**宏观视图**：p1 管“一个引擎怎么快”，p2 管“一群引擎怎么可靠、可控、可算账”。
+
+```text
+外部流量（App / Web / Agent）
+   │ HTTPS / WSS
+   ▼
+① 入口网关（Layer7）：TLS、鉴权、按 token 限流、超时/重试、熔断
+   │  按模型 + 租户 + 场景路由
+   ▼
+② 模型路由层：模型 → 副本组；权重灰度 / A-B
+   ▼
+③ 推理副本组（Deployment + HPA/KEDA）
+   ├─ 副本 1：vLLM 引擎（TP/PP/EP 多卡）
+   ├─ 副本 2：vLLM 引擎
+   └─ 副本 N：弹性伸缩（冷启动要预算）
+   ▼
+④ GPU 节点池（A10 24G / L20 48G；显存 + 算力 + 网络三约束）
+   ▼
+⑤ 可观测：Prometheus 指标 / 日志 / 追踪 → 分级告警
+   ▼
+⑥ 治理：配额、计费、审计（第 9 周展开）
+```
+
+**三个容易混淆的“系统层”**：
+
+- **网关 ≠ 引擎**：网关只做流量治理（TLS/限流/路由/灰度），不装模型；改网关不重启模型，改引擎才重启；
+- **副本组 ≠ 一个 Pod**：副本组是 Deployment 下的多个 Pod，HPA 扩缩的是 Pod 数；
+- **扩容 ≠ 加卡**：加副本（水平）与加 TP 卡（单实例垂直）是两种手段，成本与效果完全不同。
+
+**必须记住的一句话**：**扩容冷启动（模型加载）是 SLO 的一部分**——副本从 1 到 2 不是瞬间完成，这段时长必须写进容量报告。
+
+### 5.2 关键技术微观拆解
+
+#### (1) 多卡并行：TP / PP / EP 与通信账
+
+| 并行 | 切什么 | 通信模式 | 典型场景 |
+|---|---|---|---|
+| TP 张量并行 | 每个权重矩阵按行/列切分 | 每层 2 次 AllReduce（NVLink 快） | 单卡放不下模型 / TPOT 不达标 |
+| PP 流水并行 | 按层切分，micro-batch 流水 | P2P send/recv；bubble = (p-1)/(m+p-1) | 跨节点大模型 |
+| EP 专家并行 | MoE 的专家分发到不同卡 | All-to-All | Mixtral / DeepSeek / Qwen-MoE |
+
+- **TP 的收益**：显存 ÷ 卡数；但 TPOT 有通信/计算比，TP=8 时通信常成瓶颈，边际收益骤降；
+- **NCCL 日志怎么读**：`P2P` / `ring` / `tree`、NVLink vs PCIe；多卡变慢先看带宽是否掉到 PCIe 档；
+- **为什么“加卡不加批”会误判**：batch 不变时 TP=2 只是单请求更快，吞吐未必翻倍；**对比必须在同 batch 下进行**。
+
+#### (2) 调度器与 SLO：排队就是延迟
+
+引擎内部：请求进队列 → 调度器决定本轮批哪些 → 批内共享一次 forward。
+
+```text
+并发 L = 到达率 λ × 平均服务时间 W      （Little 定律）
+例：QPS=6、单请求 14s → 并发 ≈ 84
+```
+
+- **队列长度是 SLO 的第一道防线**：P99 抖动先看队列，再看 GPU；
+- **Goodput（有效吞吐）**：满足 SLO 的 token ÷ 总 token；只报吞吐不报 Goodput = 报喜不报忧；
+- **对应参数**：`--max-num-seqs`（队列上限）、`--max-queue-delay`、`--enable-prefix-caching`（省 Prefill 时间）。
+
+#### (3) KV Cache 治理与抢占
+
+显存账在系统层的应用（公式见 p1 5.2）：
+
+- 权重（可量化）、KV（随并发与上下文线性涨）、激活、碎片——**四本账分列**；
+- 显存不足时引擎行为：拒绝新请求（保稳定）或换出/重算老请求 KV（抢占）；
+- **长上下文是显存杀手**：`max-model-len` 直接决定 KV 池上限，调小 = 换更高并发，代价是截断。
+
+#### (4) 量化选型的系统视角
+
+- 校准集 = 你的业务流量分布，不是随便 100 条；
+- 精度回归要有**失败样本分析**：掉点集中在长文、代码、数学哪一类；
+- 量化 × 并发 × 卡数是**三维联合空间**，容量报告必须联动。
+
+#### (5) 网关与多模型混部
+
+- 网关按模型路由：不同模型进不同副本组，**避免一个坏模型拖垮全部**；
+- 混部取舍：共享 GPU 池（省卡，互相抢）vs 按模型独享（稳，贵）；
+- 限流粒度：并发限流会误伤长请求，**按 token 预算限流**更公平。
+
+#### (6) 扩缩容指标选择
+
+- **别用 CPU 做推理扩缩容**：推理瓶颈是 GPU 与队列；
+- 可用指标：队列深度、TPOT P95、GPU 利用率、请求速率（KEDA `prometheus` trigger）；
+- 缩容要**慢半拍**：模型加载重，频繁缩了再扩比不缩更贵。
+
+#### (7) SLO 设计的原理：为什么用 P95/P99 而不是均值
+
+- 延迟分布是长尾（近似幂律），均值会被极端值拉高、掩盖尾部；**P95 才是"大多数用户感受到的速度"**，P99 管"最差情况"；
+- **错误预算** =（1 − 可用性 SLO）× 时间：99.9% ≈ 每月 43 分钟，这 43 分钟用于灰度事故、扩容演练等"计划内烧预算"；
+- SLO 取值要有依据：业务的 SLI 历史分布（从压测与线上看板取）、业务可接受延迟；
+- **Goodput（有效吞吐）**：满足 SLO 的 token 数 ÷ 总 token 数；只报吞吐不报 Goodput = 报喜不报忧。
+
+#### (8) TP 深入：切分方式与通信公式
+
+- TP=2 时每个权重矩阵按列切半，每层计算后需要一次 **AllReduce** 合并部分和；
+- 每层通信量 ∝ `hidden_size × batch`；TPOT 里通信占比 = 通信量 ÷（计算量 + 通信量）；
+- 直觉推导：hidden=4096 时，TP 从 2→4，每层计算减半但 AllReduce 数据翻倍 → **通信占比上升、边际收益下降**，这就是"为什么 TP=8 常常不比 TP=4 快"；
+- 带宽：NVLink（机内，约 900GB/s+）vs PCIe（约 32~64GB/s），TP 跨节点会掉一个量级；
+- 诊断：`nvidia-smi topo -m` 看拓扑，`NCCL_DEBUG=INFO` 看实际走的路径（`P2P`/`SHM`）。
+
+#### (9) PP 深入：bubble 与 1F1B 调度
+
+- PP 把层切成 p 段，micro-batch 在段间流水执行；流水启动/排空时有空转，**bubble 比 = (p−1)/(m+p−1)**，m（micro-batch 数）越大气泡越小；
+- 训练用 1F1B（前向/后向交替）调度（Megatron 提出）摊平气泡；**推理只有前向，bubble 小得多**；
+- 推理侧 PP 的代价：跨段 P2P 通信延迟**叠加进每个 token 的 TPOT**；所以在线推理优先 TP，PP 主要留给"单卡放不下的超大模型"。
+
+#### (10) EP 深入：MoE 的 All-to-All
+
+- MoE 每 token 只激活少数专家，但路由阶段要把 token 按专家重新分发 → **All-to-All** 通信；
+- 通信量 ∝ token 数 × 专家副本数；EP 越大，单卡显存越省、all-to-all 越贵；
+- 在线推理 MoE 通常限制并发，以控制 all-to-all 规模；DeepSeek / Mixtral 官方技术报告给出 EP 与 batch 规模的关系，可作口径参考。
+
+#### (11) 限流与熔断的原理（网关层）
+
+- **令牌桶**：容量 + 速率两个参数，允许突发；**漏桶**：固定速率输出，绝对平滑；
+- 推理专用做法：**按 token 预算限流**——请求的预估输出 token 数扣减额度，比按"请求数"公平（长请求不被短请求饿死）；
+- **熔断三态**（closed / open / half-open）：错误率或延迟超阈值 → 熔断（直接失败快）；退避探测（half-open）放少量流量试探，防雪崩。
+
+#### (12) 扩缩容的"反直觉"总结
+
+- HPA 从"指标采样 → 稳定窗口 → 扩容 → 冷启动"全链路是**分钟级**，峰值已经来了才扩容永远滞后；
+- 扩太快 → 峰值后又缩 → 模型反复加载（更贵）；扩太慢 → SLO 违约；
+- 解法组合：**最小副本兜底** + **预先扩容脚本**（按流量预测提前拉起）+ KEDA 按 Prometheus 队列深度同步扩；
+- 扩容决策永远看**队列深度与 TPOT P95**，不看 CPU。
+
+### 5.3 代码样例（可运行，中文注释）
+
+#### 样例 1：容量规划脚本（把 6.3 计算题做成可复用工具）
+
+```python
+# capacity.py —— 显存约束 + 吞吐约束 → 卡数与副本数（无需 GPU）
+# 用法：python capacity.py --qps 6 --in_tokens 1024 --out_tokens 256
+import argparse, math
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--qps", type=float, required=True, help="峰值 QPS")
+    ap.add_argument("--in_tokens", type=int, required=True)
+    ap.add_argument("--out_tokens", type=int, required=True)
+    ap.add_argument("--ttft_s", type=float, default=1.2, help="TTFT 实测/预算（秒）")
+    ap.add_argument("--tpot_ms", type=float, default=50.0, help="TPOT（毫秒）")
+    ap.add_argument("--out_tok_s", type=float, default=2000.0, help="单卡 batch=32 输出吞吐")
+    ap.add_argument("--kv_gib_per_tok", type=float, default=56 / 1024 / 1024,
+                    help="每 token KV 显存 GiB；Qwen2.5-7B FP16 ≈ 56KiB")
+    ap.add_argument("--weights_gib", type=float, default=14.0)
+    ap.add_argument("--overhead_gib", type=float, default=1.5)
+    ap.add_argument("--gpu_gib", type=float, default=21.0, help="单卡可用显存")
+    ap.add_argument("--util_limit", type=float, default=0.7, help="吞吐水位线")
+    a = ap.parse_args()
+
+    w = a.ttft_s + a.out_tokens * a.tpot_ms / 1000.0      # 单请求服务时长
+    c = a.qps * w                                          # Little 定律 → 并发
+    kv = c * (a.in_tokens + a.out_tokens) * a.kv_gib_per_tok
+    mem = a.weights_gib + kv + a.overhead_gib
+    cards_mem = math.ceil(mem / a.gpu_gib)                # 显存约束
+    out_need = a.qps * a.out_tokens                        # 输出 token 需求
+    replicas = max(1, math.ceil(out_need / a.out_tok_s / a.util_limit))
+    cards = cards_mem * replicas
+    print(f"单请求时长 {w:.1f}s → 并发 ≈ {c:.0f}")
+    print(f"KV {kv:.1f} GiB + 权重 {a.weights_gib} + 开销 {a.overhead_gib} = {mem:.1f} GiB")
+    print(f"显存约束 → {cards_mem} 卡/副本；输出需求 {out_need:.0f} tok/s → {replicas} 副本")
+    print(f"基础方案 {cards_mem}×{replicas} = {cards} 卡；N+1 冗余建议 {cards + cards_mem}~{cards + 2 * cards_mem} 卡")
+
+if __name__ == "__main__":
+    main()
+```
+
+#### 样例 2：网关权重灰度（Nginx `split_clients`，开源版可用）
+
+```nginx
+# canary.conf —— 按用户维度哈希：90% 稳定版 / 10% 金丝雀
+split_clients "${remote_addr}${arg_user_id}" $backend {
+    90%   10.0.0.11:8000;   # 稳定副本组
+    *     10.0.0.12:8000;   # 金丝雀副本组
+}
+
+server {
+    listen 8443 ssl;
+    location /v1/chat/completions {
+        proxy_pass http://$backend;
+        proxy_set_header X-Canary-Group $backend;   # 透传给后端做日志归因
+    }
+}
+```
+
+> 灰度原则：先按用户维度（保证同一会话不混流），再看业务指标（错误率/TPOT）决定是否加权重；`kubectl rollout` 是另一条按副本的灰度路径，两者可叠加。
+
+#### 样例 3：HPA（按队列深度，而非 CPU）
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: llm-serve-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: llm-serve
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: llm_queue_depth        # 引擎暴露的队列长度
+        target:
+          type: AverageValue
+          averageValue: 32
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 600   # 缩容慢半拍，防模型反复加载
+```
+
+#### 样例 4：压测前 30 秒冒烟
+
+```bash
+python bench.py --url http://127.0.0.1:8000 --model <model> --concurrency 4 --requests 16
+curl -s http://127.0.0.1:8000/v1/models | head
+kubectl get hpa llm-serve-hpa            # 看当前副本与指标
+```
+
+> 压测脚本骨架见 p1 讲义 6.3；p2 必须加入**流量形状参数化**（输入/输出长度分布），否则容量结论失真。
+
+#### 样例 5：按 token 预算的令牌桶限流（网关可照抄）
+
+```python
+# token_bucket.py —— 按"预估输出 token 数"扣减额度，而不是按请求数一刀切
+import time
+
+class TokenBudget:
+    def __init__(self, rate_per_s: float, burst: float):
+        self.rate = rate_per_s      # 每秒补充的 token 预算
+        self.cap = burst            # 桶容量（允许的突发）
+        self.tokens = burst
+        self.last = time.monotonic()
+
+    def _refill(self):
+        now = time.monotonic()
+        self.tokens = min(self.cap, self.tokens + self.rate * (now - self.last))
+        self.last = now
+
+    def acquire(self, cost: float, timeout_s: float = 10.0) -> bool:
+        """尝试获取 cost 个 token 预算；不足则轮询等待直到超时"""
+        deadline = time.monotonic() + timeout_s
+        while True:
+            self._refill()
+            if self.tokens >= cost:
+                self.tokens -= cost
+                return True
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.01)
+
+if __name__ == "__main__":
+    tb = TokenBudget(rate_per_s=1000, burst=2000)   # 每秒 1000 token 预算，突发 2000
+    for i in range(5):
+        ok = tb.acquire(cost=800, timeout_s=1.0)
+        print(f"请求{i}: {'放行' if ok else '拒绝/排队'}，剩余预算≈{tb.tokens:.0f}")
+```
+
+#### 样例 6：压测结果 → SLO 达标报告
+
+```python
+# slo_report.py —— 读取 sweep_results.csv，按 SLO 判断哪一档达标
+# 用法：python slo_report.py --csv sweep_results.csv --ttft_ms 1500 --tpot_ms 60
+import argparse, csv
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default="sweep_results.csv")
+    ap.add_argument("--ttft_ms", type=float, default=1500)
+    ap.add_argument("--tpot_ms", type=float, default=60)
+    a = ap.parse_args()
+    rows = list(csv.DictReader(open(a.csv, encoding="utf-8")))
+    print(f"SLO：TTFT P95 ≤ {a.ttft_ms:.0f}ms，TPOT P95 ≤ {a.tpot_ms:.0f}ms")
+    best = None
+    for r in rows:
+        ok = float(r["ttft_p95_ms"]) <= a.ttft_ms and float(r["tpot_p95_ms"]) <= a.tpot_ms
+        print(f"并发{int(r['concurrency']):>3}: 吞吐{float(r['throughput_tok_s']):>8.1f}  "
+              f"TTFT95={float(r['ttft_p95_ms']):.0f}ms  TPOT95={float(r['tpot_p95_ms']):.1f}ms  "
+              f"{'达标' if ok else '超 SLO'}")
+        if ok and (best is None or float(r["throughput_tok_s"]) > best[1]):
+            best = (int(r["concurrency"]), float(r["throughput_tok_s"]))
+    if best:
+        print(f"\n最佳达标档：并发 {best[0]}，吞吐 {best[1]:.1f} tok/s")
+    else:
+        print("\n无达标档：需优化或与业务重新协商 SLO")
+
+if __name__ == "__main__":
+    main()
+```
+
+#### 样例 7：月度成本模型（含冗余与闲置）
+
+```python
+# cost_model.py —— 推理服务月度账单估算
+import argparse
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gpus", type=int, required=True, help="生产卡数（含冗余）")
+    ap.add_argument("--gpu_cost_h", type=float, required=True, help="卡小时成本（元）")
+    ap.add_argument("--target_util", type=float, default=0.6, help="日常平均利用率")
+    ap.add_argument("--hours", type=int, default=730, help="每月小时数（约 730）")
+    a = ap.parse_args()
+    monthly = a.gpus * a.gpu_cost_h * a.hours
+    print(f"卡数 {a.gpus} × {a.gpu_cost_h} 元/h × {a.hours}h = 月度账单 ≈ {monthly:,.0f} 元")
+    print(f"按日均利用率 {a.target_util:.0%} 折算，有效算力成本 ≈ {monthly / a.target_util:,.0f} 元")
+    print(f"若利用率从 {a.target_util:.0%} 提到 80%，等价月省 ≈ {monthly * (0.8 - a.target_util):,.0f} 元")
+
+if __name__ == "__main__":
+    main()
+```
+
+#### 样例 8：Deployment + PDB（滚动升级不断服）
+
+```yaml
+# llm-serve.yaml —— 推理 Deployment + PodDisruptionBudget
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-serve
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: llm-serve}}
+  template:
+    metadata: {labels: {app: llm-serve}}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.11.0
+          args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--tensor-parallel-size", "2",
+                 "--max-model-len", "8192", "--gpu-memory-utilization", "0.85"]
+          resources:
+            limits: {nvidia.com/gpu: "2"}
+          readinessProbe:            # 模型加载完才接流量，避免打到冷启动副本
+            httpGet: {path: /v1/models, port: 8000}
+            initialDelaySeconds: 60
+            periodSeconds: 10
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: llm-serve-pdb
+spec:
+  minAvailable: 2                   # 任意时刻至少 2 个副本可用
+  selector: {matchLabels: {app: llm-serve}}
+```
+
+### 5.4 业界实践（真实可查，注明口径）
+
+| 主题 | 业界出处（可核查） | 示例口径 |
+|---|---|---|
+| 迭代级调度 / 连续批处理 | NVIDIA Orca（OSDI 2022）；vLLM 官方文档 | 论文与框架文档的公开基准；批大小与流量形状直接影响收益 |
+| TP/PP 大规模并行 | Megatron-LM（NVIDIA，GitHub）；vLLM 官方 TP 文档 | 论文报告 530B 模型跨多节点并行；TP 在 NVLink 机内有效，跨节点用 PP 更常见 |
+| MoE 与 EP | DeepSeek / Mixtral 官方技术报告；SGLang 文档 | 官方报告给出 EP 与 All-to-All 通信分析；需在自己负载复测 |
+| 多模型混部 / 推理服务 | NVIDIA Triton（官方文档）；Ray Serve（`docs.ray.io` 采用者列表：Lyft、TripAdvisor、Instacart、Pinterest、Brex、Spotify） | 采用者列表来自官方文档；混部收益需按模型互扰实测 |
+| 弹性伸缩 | Kubernetes HPA / KEDA（CNCF，官方文档）；KServe 自动扩缩容（LF AI，官方文档） | 官方文档给出指标类型与最佳实践；缩容稳定窗口需按冷启动时长调 |
+| 可观测性 | Prometheus / Grafana 官方文档；OpenTelemetry（CNCF） | 通用标准；业务侧 TTFT/TPOT 需自己埋点导出 |
+
+#### 关键技术落地细节
+
+- **多卡并行的选择次序**（业界通行）：先用 TP 解决"单卡放不下 / TPOT 不达标"（NVLink 机内有效）；模型大到跨机再上 PP；MoE 才考虑 EP；**不要一上来就 TP=8**——通信占比会吃掉收益（5.2 公式可证）。
+- **NCCL 排障路径**（可复现步骤）：`nvidia-smi topo -m` 看 NVLink/PCIe 拓扑 → `NCCL_DEBUG=INFO` 看实际算法与路径 → 检查交换机端口/降速（见 p3 W6）→ 对比 TP=1 基线判断"是不是并行引入的慢"。
+- **灰度与回滚的"证据链"**：灰度不是"改权重"，而是"权重 + 指标 + 回滚脚本"三件套一起上；线上灰度期间必须盯着错误率与 TPOT P95 两条指标，异常即回滚。
+- **容量规划的常见公开方法**：Little 定律（并发 = QPS × 服务时长）+ 显存账（KV 公式）双约束；业界容量帖子和论文基本都走这个框架，数字的差别只来自参数假设——报告里把假设写全，方法就有说服力。
+
+#### 与 p1 的口径衔接
+
+- p1 的 `bench.py` / `sweep.py` 直接复用；p2 只加两样：**流量形状参数化**（输入/输出长度分布按业务填）与 **Goodput 统计**（把不达标的请求单独数出来）；
+- p1 的 KV 显存公式（56 KiB/token 等）在 p2 变成容量脚本 `capacity.py` 的内置参数；
+- 答辩追问的"为什么是这个数字"在 p1 要能推导，在 p2 要能扛住 10 分钟盘问。
+
+**使用原则**：所有“提升/采用”都来自可核对的官方材料；容量报告里的数字必须来自课程压测数据，出处只做“方法依据”。
+
+### 5.5 测试与验收（命令 + 检查清单）
+
+| # | 动作 | 命令/方法 | 通过标准 |
+|---|---|---|---|
+| 1 | SLO 基线 | `bench.py --concurrency 1/8/32/64` | P50/P95/P99 全档齐全，口径写清 |
+| 2 | 单变量矩阵 | 每次改 1 个参数重压 | 结论可归因，矩阵可查 |
+| 3 | 显存预算 | `kv_memory.py` 预算 vs 实测 | 误差 < 15%，OOM 场景可复现 |
+| 4 | 灰度回滚 | `split_clients` 10→50→100%，中途故障 | 有回滚记录，错误率不升 |
+| 5 | 多卡通信 | TP=1/2/4 压测 + NCCL 日志 | 能指出通信瓶颈与边际收益下降点 |
+| 6 | 扩容冷启动 | 触发 HPA 扩容并计时 | 冷启动时长计入 SLO 报告 |
+| 7 | 容量报告 | `capacity.py` + 手算交叉验证 | 被追问 10 分钟不崩 |
+
+**答辩必问**：这套方案每月多少钱？坏一张卡会怎样？扩容到翻倍流量要多久？
+
+### 5.6 常见坑与排障清单（照着查，不用猜）
+
+| 现象 | 最可能原因 | 排查动作 | 处理 |
+|---|---|---|---|
+| 扩容后反而更慢 | 新副本冷启动被压满；扩容指标选错（CPU） | 看 Pod 启动时长、`/v1/models` 就绪时间 | readinessProbe 接流量；改用队列深度指标 |
+| P99 抖动找不到根因 | 排队、抢占、或客户端超时重试叠加 | `/metrics` 看 queue 与 preemption；看压测端超时 | 分 P95/P99 下钻到排队/推理/网络三段 |
+| TP=2 后单请求更慢 | 跨节点 PCIe、NCCL 走了慢路径 | `nvidia-smi topo -m`；`NCCL_DEBUG=INFO` | 保证 TP 在 NVLink 机内；或改单卡+量化 |
+| 灰度流量没生效 | split_clients 键不对（用户维度变了） | 看 `X-Canary-Group` 响应头 | 统一分流键（user_id 必须稳定） |
+| 回滚没有脚本 | 只有"上次的命令"记录 | 把回滚命令脚本化并纳入 CI | 灰度三件套：权重+指标+回滚脚本 |
+| 容量报告被追问崩 | 假设没写全、数字来源说不清 | 重跑 `capacity.py` + 手算交叉验证 | 每条数字后附一行"依据与假设" |
+| 缩容太猛 | 稳定窗口太小，模型反复加载 | 看 HPA events 的 scale down 频率 | `stabilizationWindowSeconds: 600` |
+| 多模型混部互相拖垮 | 共享池无隔离、无配额 | 看各模型 TPOT 关联性 | 关键模型独立副本组；其余按配额共享 |
+
+**排障顺序（三看）**：先看 `/metrics`（队列/抢占）→ 再看 GPU（显存/SM/拓扑）→ 最后看客户端（超时/重试）。**别在没排除客户端前怀疑引擎。**
+
+### 5.7 扩展阅读与工具链
+
+- **论文**：Orca（OSDI 2022）、Megatron-LM（arXiv:1909.08053）、Megatron-Turing NLG（arXiv:2201.11990，530B 并行）、SWARM / ZeRO 系列（训练向，p4 会再讲）；
+- **官方文档**：vLLM 多卡与性能调优页（docs.vllm.ai）、NCCL User Guide、Kubernetes HPA 文档、KEDA 官方文档、KServe 文档、Ray Serve 文档（采用者列表可查）；
+- **工具**：`genai-perf`（NVIDIA）、`llmperf`、`nvidia-smi topo -m`、`NCCL_DEBUG=INFO`、Prometheus/Grafana 告警模板；
+- **可核查案例**：Ray Serve 采用者页、KServe 用户案例页、KEDA 社区采用者页——面试引用时记得带上"出处链接"。
+
 ---
 
 ## 6. 实验与项目
