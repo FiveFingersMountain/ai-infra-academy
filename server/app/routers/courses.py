@@ -1,0 +1,76 @@
+"""Public course catalog endpoints (SSR feed + learner browsing)."""
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
+from sqlalchemy.orm import Session, joinedload
+
+from app.database import get_db
+from app.models import Chapter, Course, Lesson
+
+router = APIRouter(prefix="/courses", tags=["courses"])
+
+
+@router.get("")
+def list_courses(db: Session = Depends(get_db)) -> list[dict]:
+    courses = db.scalars(
+        select(Course).where(Course.published.is_(True)).order_by(Course.created_at.desc())
+    ).all()
+    return [
+        {
+            "id": c.id,
+            "slug": c.slug,
+            "title": c.title,
+            "subtitle": c.subtitle,
+            "cover_url": c.cover_url,
+            "price_cents": c.price_cents,
+            "difficulty": c.difficulty,
+            "tags": [t for t in c.tags.split(",") if t],
+        }
+        for c in courses
+    ]
+
+
+@router.get("/{slug}")
+def get_course(slug: str, db: Session = Depends(get_db)) -> dict:
+    course = db.scalars(
+        select(Course).options(joinedload(Course.chapters)).where(Course.slug == slug)
+    ).unique().one_or_none()
+    if course is None or not course.published:
+        raise HTTPException(404, "course not found")
+    chapters_payload = []
+    for chapter in course.chapters:
+        lessons = db.scalars(
+            select(Lesson).where(Lesson.chapter_id == chapter.id).order_by(Lesson.sort)
+        ).all()
+        chapters_payload.append(
+            {
+                "id": chapter.id,
+                "title": chapter.title,
+                "sort": chapter.sort,
+                "lessons": [
+                    {
+                        "id": l.id,
+                        "title": l.title,
+                        "duration_s": l.duration_s,
+                        "doc_url": l.doc_url,
+                        "code_repo_url": l.code_repo_url,
+                        "is_free_preview": l.is_free_preview,
+                        # never leak the VOD FileId in public payloads
+                        "has_video": bool(l.video_file_id),
+                    }
+                    for l in lessons
+                ],
+            }
+        )
+    return {
+        "id": course.id,
+        "slug": course.slug,
+        "title": course.title,
+        "subtitle": course.subtitle,
+        "cover_url": course.cover_url,
+        "description": course.description,
+        "price_cents": course.price_cents,
+        "difficulty": course.difficulty,
+        "tags": [t for t in course.tags.split(",") if t],
+        "chapters": chapters_payload,
+    }

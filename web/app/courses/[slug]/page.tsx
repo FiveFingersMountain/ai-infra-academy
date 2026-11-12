@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { formatPrice, getCourse } from "@/lib/api";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const course = await getCourse(slug);
+  if (!course) return { title: "课程未找到" };
+  return {
+    title: course.title,
+    description: course.subtitle,
+  };
+}
+
+function formatDuration(seconds: number): string {
+  if (!seconds) return "--";
+  const m = Math.floor(seconds / 60);
+  return m >= 60 ? `${Math.floor(m / 60)}h${m % 60}m` : `${m}min`;
+}
+
+export default function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="container" style={{ padding: 64, color: "var(--text-dim)" }}>
+          加载中…
+        </div>
+      }
+    >
+      <CourseBody params={params} />
+    </Suspense>
+  );
+}
+
+async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const course = await getCourse(slug);
+  if (!course) notFound();
+
+  const totalLessons = course.chapters.reduce((sum, c) => sum + c.lessons.length, 0);
+
+  return (
+    <>
+      <section className="course-hero">
+        <div className="container">
+          <h1>{course.title}</h1>
+          <p className="subtitle">{course.subtitle}</p>
+          <div className="tags">
+            {course.tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="buy-card">
+            <span className="buy-price">{formatPrice(course.price_cents)}</span>
+            <span style={{ color: "var(--text-dim)", fontSize: 14 }}>
+              {totalLessons} 节课 · 一次买断 · 永久回看
+            </span>
+            <Link href={`/learn/${course.slug}`} className="btn btn-primary">
+              立即学习
+            </Link>
+            <button className="btn btn-ghost">购买课程</button>
+          </div>
+        </div>
+      </section>
+
+      <section className="curriculum container">
+        <h2>课程大纲</h2>
+        {course.chapters.map((chapter) => (
+          <div key={chapter.id} className="chapter">
+            <div className="chapter-title">{chapter.title}</div>
+            {chapter.lessons.map((lesson) => (
+              <div key={lesson.id} className="lesson-row">
+                <span>{lesson.title}</span>
+                {lesson.is_free_preview && (
+                  <>
+                    <span className="badge-free">免费试听</span>
+                    <Link href={`/learn/${course.slug}?lesson=${lesson.id}`} className="see-all">
+                      观看 →
+                    </Link>
+                  </>
+                )}
+                {!lesson.is_free_preview && <span className="badge-lock">🔒 购买后观看</span>}
+                <span className="duration">{formatDuration(lesson.duration_s)}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+    </>
+  );
+}
