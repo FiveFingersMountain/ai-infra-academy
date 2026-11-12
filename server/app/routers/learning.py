@@ -1,4 +1,4 @@
-"""Learner-facing endpoints: play permission, progress reporting."""
+"""Learner-facing endpoints: my courses, play permission, progress."""
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -7,12 +7,60 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.deps import get_current_user
-from app.models import Course, Lesson, LessonProgress, User
+from app.models import Chapter, Course, Entitlement, Lesson, LessonProgress, User
 from app.services.entitlements import has_access
+from app.services.vod import vod_service
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 
 COMPLETION_RATIO = 0.9  # >90% watched counts as complete
+
+
+@router.get("/my")
+def my_courses(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    """Courses the learner can access, with completion stats."""
+
+    rows = db.execute(
+        select(Course, Entitlement)
+        .join(Entitlement, Entitlement.course_id == Course.id)
+        .where(Entitlement.user_id == user.id, Entitlement.revoked_at.is_(None))
+    ).all()
+    result = []
+    for course, _ent in rows:
+        lesson_ids = [
+            lid
+            for (lid,) in db.execute(
+                select(Lesson.id).join(Chapter, Lesson.chapter_id == Chapter.id).where(
+                    Chapter.course_id == course.id
+                )
+            )
+        ]
+        done = (
+            db.query(LessonProgress)
+            .filter(
+                LessonProgress.user_id == user.id,
+                LessonProgress.lesson_id.in_(lesson_ids),
+                LessonProgress.completed.is_(True),
+            )
+            .count()
+            if lesson_ids
+            else 0
+        )
+        result.append(
+            {
+                "id": course.id,
+                "slug": course.slug,
+                "title": course.title,
+                "subtitle": course.subtitle,
+                "cover_url": course.cover_url,
+                "total_lessons": len(lesson_ids),
+                "completed_lessons": done,
+            }
+        )
+    return result
 
 
 class ProgressReport(BaseModel):
@@ -44,11 +92,12 @@ def get_play_url(
     if not lesson.is_free_preview and not has_access(db, user.id, course.id):
         raise HTTPException(403, "course not purchased")
 
+    service = vod_service()
     return {
         "lesson_id": lesson.id,
         "title": lesson.title,
         "video_file_id": lesson.video_file_id,
-        "play_url": f"vod://signed/{lesson.video_file_id}",  # replaced by real signature
+        "play_url": service.play_url(lesson.video_file_id),
         "resume_position_s": _last_position(db, user.id, lesson.id),
     }
 

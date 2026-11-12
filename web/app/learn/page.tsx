@@ -1,0 +1,58 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { api, type MyCourse, tokenStore } from "@/lib/client-api";
+
+export default function LearnHome() {
+  const [courses, setCourses] = useState<MyCourse[] | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!tokenStore.get()) {
+      window.location.href = "/login";
+      return;
+    }
+    api<MyCourse[]>("/learning/my")
+      .then(setCourses)
+      .catch((e) => setError(e.message));
+  }, []);
+
+  return (
+    <div className="container" style={{ padding: "48px 24px" }}>
+      <h1 style={{ fontSize: 30, marginBottom: 28 }}>我的学习</h1>
+      {error && <p className="form-error">{error}</p>}
+      {courses === null && !error && <p className="empty-hint">加载中…</p>}
+      {courses?.length === 0 && (
+        <div className="empty-hint" style={{ paddingBottom: 40 }}>
+          还没有课程，<Link href="/courses" className="see-all">去逛逛 →</Link>
+        </div>
+      )}
+      <div className="course-grid">
+        {courses?.map((course) => {
+          const pct =
+            course.total_lessons > 0
+              ? Math.round((course.completed_lessons / course.total_lessons) * 100)
+              : 0;
+          return (
+            <Link key={course.id} href={`/learn/${course.slug}`} className="course-card">
+              <div className="course-cover" />
+              <div className="course-body">
+                <h3>{course.title}</h3>
+                <p>{course.subtitle}</p>
+                <div style={{ marginTop: 8 }}>
+                  <div className="progress-track">
+                    <div className="progress-fill" style={{ width: `${pct}%` }} />
+                  </div>
+                  <span style={{ fontSize: 12.5, color: "var(--text-dim)" }}>
+                    {course.completed_lessons}/{course.total_lessons} 节 · {pct}%
+                  </span>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

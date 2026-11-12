@@ -8,7 +8,9 @@ from passlib.context import CryptContext
 
 from app.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# pbkdf2_sha256 avoids the passlib/bcrypt 4.x incompatibility (bcrypt
+# hard-errors on >72-byte inputs, breaking passlib's upgrade probe path).
+pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
 
 _ALGORITHM = "HS256"
 
