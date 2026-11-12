@@ -1,0 +1,7 @@
+
+# local dev artifacts
+server/academy.db
+server/.venv/
+__pycache__/
+*.pyc
+.env
