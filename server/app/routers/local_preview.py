@@ -28,8 +28,9 @@ def download(slug:str,request:Request):
         archive.writestr('README.md',f"# {course['title']}\n\n本地调试阅读包。\n")
         for i,uid in enumerate(uid for mod in course['modules'] for uid in mod['units']):
             archive.writestr(f'lessons/{i+1:03}.md',(CONTENT/'lessons'/f'{uid}.md').read_text(encoding='utf-8'))
-        for directory in [CONTENT/'materials/common']+([CONTENT/'materials/rag'] if course['sku']=='rag' else []):
+        for directory in [CONTENT/'materials/common']+([CONTENT/'materials/rag'] if course['sku']=='rag' else [])+([CONTENT/'materials/p1-trustworthy'] if course['sku']=='p1' else []):
             for file in sorted(directory.rglob('*')):
                 if file.is_file() and '__pycache__' not in file.parts and file.suffix!='.pyc':archive.write(file,f'{directory.name}/{file.relative_to(directory).as_posix()}')
+        if course['sku']=='p1' and (PRODUCTS/'p1-trustworthy-lesson.pdf').is_file():archive.write(PRODUCTS/'p1-trustworthy-lesson.pdf','p1-trustworthy/可信压测实训讲义.pdf')
     stream.seek(0)
-    return StreamingResponse(stream,media_type='application/zip',headers={'Cache-Control':'private, no-store','Content-Disposition':f"attachment; filename*=UTF-8''{quote(slug+'-coursepack.zip')}"})
+    return StreamingResponse(iter(lambda:stream.read(64*1024),b''),media_type='application/zip',headers={'Cache-Control':'private, no-store','Content-Disposition':f"attachment; filename*=UTF-8''{quote(slug+'-coursepack.zip')}"})

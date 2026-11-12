@@ -5,7 +5,8 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, tokenStore, type PlayInfo, localCoursePreviewEnabled } from "@/lib/client-api";
 import type { CourseDetail } from "@/lib/api";
-import {findProgram} from "@/lib/academy";
+import {lesson as referenceLesson} from "@/lib/trustworthy-lesson";
+import {findProgram,units} from "@/lib/academy";
 import {stageFor,domainsFor,domainNames} from "@/lib/curriculum";
 import { Markdown } from "@/lib/markdown";
 
@@ -62,8 +63,11 @@ function Player() {
     if (allLessons.length === 0) return;
     const wanted = params.get("lesson");
     const found = wanted ? allLessons.find((l) => l.id === Number(wanted) || (localPreview && l.db_lesson_id === Number(wanted))) : null;
-    setCurrentLessonId((found ?? (localPreview?allLessons[0]:allLessons.find((l) => l.is_free_preview)) ?? allLessons[0]).id);
-  }, [course, params,localPreview]);
+    const wantedUnit=params.get("unit");
+    const allowed=wantedUnit&&findProgram(slug)?.modules.some(m=>m.units.includes(wantedUnit));
+    const fromUnit=allowed?allLessons.find(l=>l.title===units[wantedUnit!]?.title):null;
+    setCurrentLessonId((found ?? fromUnit ?? (localPreview?allLessons[0]:allLessons.find((l) => l.is_free_preview)) ?? allLessons[0]).id);
+  }, [course, params,localPreview,slug]);
 
   // resolve play info whenever the lesson changes
   useEffect(() => {
@@ -141,6 +145,7 @@ function Player() {
   const currentIndex = allLessons.findIndex((l) => l.id === currentLessonId);
   const current = allLessons[currentIndex];
   const program=findProgram(slug);
+  const labChapter=slug===referenceLesson.courseSlug?referenceLesson.chapters.find(ch=>units[`p1-lab-${ch.id}`]?.title===current?.title):undefined;
 
   return (
     <div className="container player-layout" style={{ padding: "32px 24px" }}>
@@ -151,6 +156,7 @@ function Player() {
         </p>
 
         <div className="cm-lesson-context"><Link href="/curriculum">全局课程体系 ↗</Link>{program&&<Link href={`/curriculum#course-index`}>{stageFor(program.sku).title}</Link>}{program&&domainsFor(program.sku).map(id=><Link href={`/curriculum#domain-${id}`} key={id}>{domainNames[id]} ↗</Link>)}<span>本课：地图 → 工作流 → 实验 → 验收</span></div>
+        {labChapter&&<nav className="tl-lesson-nav" aria-label="可信压测实训章节"><Link href={`/courses/${slug}/lab`}>← 完整实训课</Link><span>第 {labChapter.id} / 08 章</span><div>{referenceLesson.chapters.map(ch=><Link href={`/learn/${slug}?unit=p1-lab-${ch.id}`} key={ch.id} aria-current={ch.id===labChapter.id?"step":undefined} title={ch.title}>{ch.id}</Link>)}</div></nav>}
         {error ? (
           <div className="player-blocked">
             <p>🔒 {error}</p>

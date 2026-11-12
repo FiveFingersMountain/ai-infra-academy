@@ -1,3 +1,4 @@
+import {TrustworthyLessonCard} from "@/app/components/trustworthy-lesson-card";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -70,6 +71,7 @@ async function CodePackBody({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <>
+    {slug==="p1-inference-specialty"&&<div className="container" style={{paddingTop:24}}><TrustworthyLessonCard/></div>}
       <section className="ac-page-hero">
         <div className="container">
           <div className="ac-breadcrumb" style={{ fontSize: 12, color: "var(--text-dim)", marginBottom: 14 }}>

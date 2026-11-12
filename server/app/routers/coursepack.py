@@ -77,14 +77,17 @@ def download_coursepack(slug:str,user:User=Depends(get_current_user),db:Session=
                 # No authored title or URL is used as a filesystem path.
                 archive.writestr(f"lessons/{i:03}.md",lesson.content_md)
         directories=[CONTENT/"materials/common"]
+        if slug=="p1-inference-specialty":directories.append(CONTENT/"materials/p1-trustworthy")
         if slug=="rag-production":directories.append(CONTENT/"materials/rag")
         for directory in directories:
             if not directory.is_dir():continue
             for path in sorted(directory.rglob("*")):
                 if path.is_file() and "__pycache__" not in path.parts and path.suffix!=".pyc":
                     archive.write(path,f"{directory.name}/{path.relative_to(directory).as_posix()}")
+        if slug=="p1-inference-specialty" and (PRODUCTS/"p1-trustworthy-lesson.pdf").is_file():
+            archive.write(PRODUCTS/"p1-trustworthy-lesson.pdf","p1-trustworthy/可信压测实训讲义.pdf")
     buffer.seek(0)
-    return StreamingResponse(buffer,media_type="application/zip",headers={
+    return StreamingResponse(iter(lambda:buffer.read(64*1024),b""),media_type="application/zip",headers={
         "Content-Disposition":f"attachment; filename*=UTF-8''{quote(slug+'-coursepack.zip')}",
         "Cache-Control":"private, no-store",
     })

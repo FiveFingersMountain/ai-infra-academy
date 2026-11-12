@@ -1,0 +1,69 @@
+{
+  "mode": "built-in image_gen; new images without attachment payload",
+  "base": "Create ONE information-rich Chinese technical architecture infographic for a paid AI engineering lesson, wide landscape 16:9. White and ice-blue background, navy readable Simplified Chinese labels, blue solid business-flow arrows, teal/amber dashed observation flows. Small realistic 3D component icons support a clear labeled architecture; do not substitute decorative objects for information. Main flow numbered left to right; supporting technical components in a second row. Make all provided Chinese technical terms legible and accurate. Include concise legend: 实线：主流程；虚线：观测与证据. No hospital content, marketing slogans, certificates or invented GPU performance. Aim for the density of a professional annotated enterprise system architecture poster, with clear visual hierarchy and generous spacing.",
+  "chapters": [
+    {
+      "id": "01",
+      "file": "01-system.png",
+      "prompt": "标题：可信推理压测：从业务请求到优化决策。副标题：固定负载 · 正确计量 · 单变量实验 · 证据验收。主链五框：1 负载发生器（请求ID、固定并发、到达率）；2 兼容服务入口（HTTP / SSE、校验、超时）；3 推理引擎（vLLM / SGLang，内部三个部件：请求队列、Prefill / Decode、KV Cache）；4 流式计量器（首文本、末文本、usage token数、错误保留）；5 指标与决策（TTFT、平均TPOT、Goodput、质量、成本）。下排四支撑组件：版本与负载配置（镜像digest、模型revision、JSONL）、观测采集（Prometheus /metrics、标签、窗口增量）、质量验收集（正确性、引用、拒答）、证据归档（JSONL、SHA-256、一页决策）。页脚：教学架构；协议实训与GPU实测分别记录。"
+    },
+    {
+      "id": "02",
+      "file": "02-stream.png",
+      "prompt": "标题：流式计量：数据块不等于模型 token。上排三层：生成层（12个小token格），传输层（这些格被打包成3个SSE信封），计量层（completion_tokens=12）。明确注记：12 token / 3 数据块，仅为协议教学样例。主链：1 请求stream=true → 2 SSE事件解析 → 3 文本事件计时 → 4 usage尾帧（choices=[]）→ 5 完整JSONL记录。下排四个异常分支：缺usage不可猜token；空输出TTFT不定义；单token平均TPOT不定义；异常流保留失败。技术组件：urllib.request、JSON解析、finish_reason、request_id。请清楚画出生成计数与传输计数是两种口径，而不是3包等于3token。"
+    },
+    {
+      "id": "03",
+      "file": "03-timing.png",
+      "prompt": "标题：请求时序：客户端能看到什么？双泳道图，上泳道客户端四个时刻：t0发送、t1首文本、t2末文本、t3流完成。下泳道服务端：接入与排队 → Prefill → Decode循环，网络连接上下泳道。三个独立时间括号：客户端TTFT=t1-t0；平均TPOT估计=(t2-t1)/(N-1)；E2E=t3-t0。N来自completion_tokens且N>1。侧边三个注意框：usage尾帧不是生成时间；块间隔不是逐token ITL；客户端TTFT不是纯GPU时间。底部支撑链：请求ID → perf_counter单调时钟 → 原始事件 → 时间校验。"
+    },
+    {
+      "id": "04",
+      "file": "04-contract.png",
+      "prompt": "标题：实验契约：固定什么，只改变什么？上排三个带锁支撑域：固定环境（GPU、驱动、Python、镜像digest）；固定模型（权重revision、tokenizer、精度）；固定负载（输入长度、实际输出、并发或到达率）。主链：1 实验计划 → 2 暖机与缓存状态 → 3 基线运行 → 4 单一参数改动 → 5 重复与对照。步骤4唯一调节控件标注max_num_batched_tokens。下排证据：environment.json、requests.jsonl、失败与超时日志、SHA-256清单。红色边界框：同时换模型、硬件和数据，无法单独归因。"
+    },
+    {
+      "id": "05",
+      "file": "05-baseline.png",
+      "prompt": "标题：建立基线：固定并发与到达率。两条独立泳道，上排闭环：ThreadPoolExecutor → 有限在途请求 → 服务队列 → 模型服务 → 完成响应，返回箭头连接到发生器，标注完成一个再补一个。下排开环：到达计划RPS → 独立发起 → 队列可能累积 → 模型服务 → 完成或超时；没有反馈控制到达。右侧观测组件用虚线分别采集两条：TTFT、平均TPOT、队列、错误率、窗口。底部流程：分离暖机 → 保留全部尝试 → 逐请求JSONL → 汇总。页脚：本课标准库采集器实现固定并发闭环；开环实验另用验证工具。"
+    },
+    {
+      "id": "06",
+      "file": "06-decision.png",
+      "prompt": "标题：优化验收：吞吐更高，不代表达标请求更多。左侧同一个固定模型、环境与负载支撑两路：基线配置、单变量改动配置。两路经过相同门禁：响应成功 → TTFT与平均TPOT门槛 → 质量标签与验收规则 → 合格请求。失败、超时延、质量不达标用红色支路保留到记录库，不消失。右侧两个明确指标框：成功输出吞吐=token/测量秒；Goodput=合格请求/测量秒。底部三路决定：采用、拒绝、证据不足补测。边界：质量未知不能自动通过；教学数据不代表GPU实测。"
+    },
+    {
+      "id": "07",
+      "file": "07-cost.png",
+      "prompt": "标题：成本核算：费用与有效产出同一窗口。中央大透明时间框两边界为窗口开始与结束。框内左边费用组件：GPU费用、CPU与存储若计入、闲置和失败费用；右边分三类：合格输出token、失败或未达标输出、质量未知。只有合格输出连接分母；已声明费用连接分子；框外费用与token不计入。右侧公式：每百万合格输出token成本=窗口费用/合格输出token×1,000,000。底部核对：费用来源 → 窗口一致 → 分母定义 → 失败保留 → 成本决定。提示：已有窗口有效产出，不重复乘利用率；合格输出为零则单位成本不定义；课堂费用是假设不是市场报价。"
+    },
+    {
+      "id": "08",
+      "file": "08-evidence.png",
+      "prompt": "标题：工程交付：从原始证据到一页决策。上排四证据源：环境清单（版本、模型、硬件）；原始记录（逐请求JSONL、失败）；汇总结果（口径、窗口）；质量记录（正确性、边界、未知项）。虚线汇入SHA-256清单与可复现命令。主链：1 说明问题 → 2 对照基线 → 3 检查证据 → 4 权衡收益代价 → 5 提交一页决定。末端三分支：采用条件满足；拒绝代价不接受；补测证据不足。底部评审五栏：计量正确、对照有效、失败保留、结论有边界、迁移可验证。页脚：未做GPU实测明确标记；自测不替代项目验收。"
+    }
+  ],
+  "technical_review_edits": [
+    {
+      "file": "01-system.png",
+      "change": "HTTP 承载 SSE；Goodput 明确质量与时延达标；SHA-256 只校对文件一致性，不证明数据真实。"
+    },
+    {
+      "file": "02-stream.png",
+      "change": "首末文本事件时间不等于逐 token ITL；finish_reason 结束候选与 choices=[] 的 usage 尾帧分别表示。"
+    },
+    {
+      "file": "03-timing.png",
+      "change": "E2E 箭头覆盖 t0 到 t3；平均 TPOT 只用 t1 到 t2；t2 是末文本事件，不声称直接观测第 N 个 token。"
+    },
+    {
+      "file": "04-contract.png",
+      "prompt": "编辑这张技术架构教学图，仅做两处精确修正，保留原有全部排布、中文技术组件、图标、箭头、颜色和其他文字。第一处：左上固定环境框 Python 行的“版本（如 3.10.14）”替换为“本课 CPU 实训 3.11+”；不要保留3.10.14。第二处：在底部图例附近添加清晰的小字“环境字段为示例；GPU 服务另行实测”。不得改动 max_num_batched_tokens、实验五步和部件关系。高分辨率，中文清楚。"
+    },
+    {
+      "file": "06-decision.png",
+      "change": "成功输出吞吐从响应成功处分支；Goodput 仅统计质量与时延共同达标请求；失败保留不混入合格请求主流。"
+    }
+  ],
+  "final_assets": "web/public/images/lessons/p1-trustworthy/"
+}

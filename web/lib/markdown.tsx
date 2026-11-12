@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { MermaidDiagram } from "@/app/components/mermaid-diagram";
 import {CourseQuiz,type CourseQuestion} from "@/app/components/course-quiz";
+import {LessonFigure} from "@/app/components/lesson-figure";
+import {LabPlayground} from "@/app/components/lab-playground";
 
 function safeHref(value: string): string | undefined {
   return /^(https?:\/\/|\/(?!\/)|#)/i.test(value.trim()) ? value.trim() : undefined;
@@ -45,7 +47,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-export function Markdown({ source }: { source: string }) {
+export function Markdown({ source,idPrefix="" }: { source: string;idPrefix?:string }) {
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -65,6 +67,15 @@ export function Markdown({ source }: { source: string }) {
         i += 1;
       }
       i += 1; // closing fence
+      if(language==="lesson-figure"){
+        try{const data=JSON.parse(buf.join("\n"));if(typeof data.chapter==="string"){blocks.push(<LessonFigure key={`k${key++}`} chapter={data.chapter}/>);continue;}}catch{}
+      }
+      if(language==="lab-playground"){
+        try{const data=JSON.parse(buf.join("\n"));if(data.mode==="stream"||data.mode==="decision"){blocks.push(<LabPlayground key={`k${key++}`} mode={data.mode}/>);continue;}}catch{}
+      }
+      if(language==="answer"){
+        const answerKey=`answer-${key++}`;blocks.push(<details className="tl-answer" key={answerKey}><summary>先完成练习，再展开参考解析</summary><Markdown source={buf.join("\n")} idPrefix={`${idPrefix}${answerKey}-`}/></details>);continue;
+      }
       if (language === "mermaid") {
         blocks.push(<MermaidDiagram key={`k${key++}`} source={buf.join("\n")} />);
         continue;
@@ -88,7 +99,7 @@ export function Markdown({ source }: { source: string }) {
       const level = h[1].length;
       const content = inline(h[2], `h${key}`);
       const Tag = (["h1", "h2", "h3", "h4"] as const)[level - 1];
-      blocks.push(<Tag key={`k${key++}`} id={`section-${headingIndex++}`} className={`md-h md-h${level}`}>{content}</Tag>);
+      blocks.push(<Tag key={`k${key++}`} id={`${idPrefix}section-${headingIndex++}`} className={`md-h md-h${level}`}>{content}</Tag>);
       i += 1;
       continue;
     }
@@ -200,6 +211,6 @@ export function Markdown({ source }: { source: string }) {
 
   let fenced=false,index=0;
   const outline:{id:string;title:string}[]=[];
-  for(const line of lines){if(line.trimStart().startsWith("```")){fenced=!fenced;continue;}if(fenced)continue;const match=/^(#{1,4})\s+(.*)$/.exec(line);if(match){if(match[1].length===2||match[1].length===3)outline.push({id:`section-${index}`,title:match[2].replace(/\*\*|`/g,"")});index++;}}
+  for(const line of lines){if(line.trimStart().startsWith("```")){fenced=!fenced;continue;}if(fenced)continue;const match=/^(#{1,4})\s+(.*)$/.exec(line);if(match){if(match[1].length===2||match[1].length===3)outline.push({id:`${idPrefix}section-${index}`,title:match[2].replace(/\*\*|`/g,"")});index++;}}
   return <div className="md-body">{outline.length>3&&<details className="cm-lesson-outline"><summary>本节路线 · {outline.length} 个小节 · 点击定位</summary><ol>{outline.map(h=><li key={h.id}><a href={`#${h.id}`}>{h.title}</a></li>)}</ol></details>}{blocks}</div>;
 }

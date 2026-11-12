@@ -287,6 +287,14 @@
           "kind": "practice",
           "outcome": "用分节实验和专题阅读补齐步骤中的能力缺口",
           "units": [
+            "p1-lab-01",
+            "p1-lab-02",
+            "p1-lab-03",
+            "p1-lab-04",
+            "p1-lab-05",
+            "p1-lab-06",
+            "p1-lab-07",
+            "p1-lab-08",
             "inference-lifecycle",
             "benchmark-design",
             "memory-budget",
@@ -2240,6 +2248,62 @@
       "minutes": 10,
       "free": false,
       "objective": "核对速查表，完成五题自测，并用实际产出验证本课目标。"
+    },
+    "p1-lab-01": {
+      "id": "p1-lab-01",
+      "title": "可信实训 01 · 先看全局：我们到底在优化什么？",
+      "minutes": 8,
+      "free": true,
+      "objective": "把业务问题、请求流与证据链连接起来，完成一张实验问题卡。"
+    },
+    "p1-lab-02": {
+      "id": "p1-lab-02",
+      "title": "可信实训 02 · 先验尺子：SSE 数据块为什么不能当 token？",
+      "minutes": 10,
+      "free": true,
+      "objective": "验证不同分块方式下 usage 计数不变，正确处理缺失与终止消息。"
+    },
+    "p1-lab-03": {
+      "id": "p1-lab-03",
+      "title": "可信实训 03 · 把时间画对：TTFT、平均 TPOT 与 E2E",
+      "minutes": 12,
+      "free": false,
+      "objective": "区分四个客户端时刻、每请求平均量与逐 token 观测，并处理空输出和单 token。"
+    },
+    "p1-lab-04": {
+      "id": "p1-lab-04",
+      "title": "可信实训 04 · 实验契约：固定环境、模型、负载和判定规则",
+      "minutes": 10,
+      "free": false,
+      "objective": "写出可复查的环境、模型、负载和唯一变量，识别不可归因的比较。"
+    },
+    "p1-lab-05": {
+      "id": "p1-lab-05",
+      "title": "可信实训 05 · 建立基线：并发、到达率与原始请求记录",
+      "minutes": 10,
+      "free": false,
+      "objective": "运行完整本机实训，区分闭环与开环，正确记录失败、指标标签和窗口。"
+    },
+    "p1-lab-06": {
+      "id": "p1-lab-06",
+      "title": "可信实训 06 · 做一次真正的取舍：吞吐、Goodput 与质量门槛",
+      "minutes": 12,
+      "free": false,
+      "objective": "从同一组数据比较总产出、时延与质量，提交采用、拒绝或补测的决定。"
+    },
+    "p1-lab-07": {
+      "id": "p1-lab-07",
+      "title": "可信实训 07 · 算清一笔账：费用与有效产出同一窗口",
+      "minutes": 8,
+      "free": false,
+      "objective": "对齐费用窗口与有效产出，处理零分母并避免重复乘利用率折损。"
+    },
+    "p1-lab-08": {
+      "id": "p1-lab-08",
+      "title": "可信实训 08 · 交付与答辩：把结论连回原始证据",
+      "minutes": 10,
+      "free": false,
+      "objective": "提交环境、原始记录、汇总和一页决定，完成五题自测与独立迁移。"
     }
   }
 }

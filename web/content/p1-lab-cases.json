@@ -1,0 +1,2501 @@
+{
+  "source": "synthetic-teaching",
+  "scenarios": [
+    {
+      "name": "baseline",
+      "summary": {
+        "schema": "jinbei.trustworthy-measurement.v1",
+        "source": "synthetic-teaching",
+        "requests": 100,
+        "successful": 99,
+        "failures": 1,
+        "error_rate": 0.01,
+        "metric_complete": 99,
+        "quality_evaluated": 99,
+        "measurement_window_s": 28.484000000000005,
+        "success_output_tokens": 3168,
+        "success_output_tok_s": 111.2203342227215,
+        "latency_goodput_req_s": 3.475635444460047,
+        "quality_and_latency_goodput_req_s": 3.475635444460047,
+        "qualified_requests": 99,
+        "qualified_output_tokens": 3168,
+        "ttft_p50_s": 0.3,
+        "ttft_p95_s": 0.375,
+        "avg_tpot_p95_s": 0.044,
+        "p95_method": "linear interpolation over per-request observations",
+        "ttft_limit_s": 1.0,
+        "avg_tpot_limit_s": 0.05,
+        "assumed_hourly_resource_cost": 12.0,
+        "window_cost": 0.09494666666666668,
+        "cost_per_million_qualified_output_tokens": 29.970538720538727,
+        "warnings": []
+      },
+      "records": [
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.325,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.35,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.375,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.25,
+          "avg_tpot_s": 0.04,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.275,
+          "avg_tpot_s": 0.042,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.3,
+          "avg_tpot_s": 0.044,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "timeout",
+          "metric_complete": false,
+          "ttft_s": null,
+          "avg_tpot_s": null,
+          "quality_pass": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "name": "candidate",
+      "summary": {
+        "schema": "jinbei.trustworthy-measurement.v1",
+        "source": "synthetic-teaching",
+        "requests": 100,
+        "successful": 99,
+        "failures": 1,
+        "error_rate": 0.01,
+        "metric_complete": 99,
+        "quality_evaluated": 99,
+        "measurement_window_s": 26.015999999999995,
+        "success_output_tokens": 3168,
+        "success_output_tok_s": 121.77121771217715,
+        "latency_goodput_req_s": 0.7687576875768759,
+        "quality_and_latency_goodput_req_s": 0.7687576875768759,
+        "qualified_requests": 20,
+        "qualified_output_tokens": 640,
+        "ttft_p50_s": 1.1099999999999999,
+        "ttft_p95_s": 1.27,
+        "avg_tpot_p95_s": 0.014,
+        "p95_method": "linear interpolation over per-request observations",
+        "ttft_limit_s": 1.0,
+        "avg_tpot_limit_s": 0.05,
+        "assumed_hourly_resource_cost": 12.0,
+        "window_cost": 0.08671999999999998,
+        "cost_per_million_qualified_output_tokens": 135.49999999999997,
+        "warnings": []
+      },
+      "records": [
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.27,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.95,
+          "avg_tpot_s": 0.014,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.03,
+          "avg_tpot_s": 0.008,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.1099999999999999,
+          "avg_tpot_s": 0.01,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 1.19,
+          "avg_tpot_s": 0.012,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "timeout",
+          "metric_complete": false,
+          "ttft_s": null,
+          "avg_tpot_s": null,
+          "quality_pass": null,
+          "output_tokens": null
+        }
+      ]
+    },
+    {
+      "name": "balanced",
+      "summary": {
+        "schema": "jinbei.trustworthy-measurement.v1",
+        "source": "synthetic-teaching",
+        "requests": 100,
+        "successful": 99,
+        "failures": 1,
+        "error_rate": 0.01,
+        "metric_complete": 99,
+        "quality_evaluated": 99,
+        "measurement_window_s": 22.262000000000004,
+        "success_output_tokens": 3168,
+        "success_output_tok_s": 142.30527356032698,
+        "latency_goodput_req_s": 4.447039798760218,
+        "quality_and_latency_goodput_req_s": 4.447039798760218,
+        "qualified_requests": 99,
+        "qualified_output_tokens": 3168,
+        "ttft_p50_s": 0.42,
+        "ttft_p95_s": 0.48,
+        "avg_tpot_p95_s": 0.028,
+        "p95_method": "linear interpolation over per-request observations",
+        "ttft_limit_s": 1.0,
+        "avg_tpot_limit_s": 0.05,
+        "assumed_hourly_resource_cost": 12.0,
+        "window_cost": 0.07420666666666667,
+        "cost_per_million_qualified_output_tokens": 23.42382154882155,
+        "warnings": []
+      },
+      "records": [
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.48,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.36,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.39,
+          "avg_tpot_s": 0.024,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.42,
+          "avg_tpot_s": 0.026000000000000002,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "ok",
+          "metric_complete": true,
+          "ttft_s": 0.44999999999999996,
+          "avg_tpot_s": 0.028,
+          "quality_pass": true,
+          "output_tokens": 32
+        },
+        {
+          "status": "timeout",
+          "metric_complete": false,
+          "ttft_s": null,
+          "avg_tpot_s": null,
+          "quality_pass": null,
+          "output_tokens": null
+        }
+      ]
+    }
+  ]
+}

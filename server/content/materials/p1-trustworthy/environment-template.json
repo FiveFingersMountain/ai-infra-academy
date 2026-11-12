@@ -1,0 +1,16 @@
+{
+  "course": "p1-trustworthy-2026.11",
+  "data_origin": "fill: protocol-simulation / synthetic-teaching / live-service",
+  "python": "fill",
+  "os": "fill",
+  "tool_sha256": "fill",
+  "model_revision": "not applicable for required CPU lab",
+  "tokenizer_revision": "not applicable for required CPU lab",
+  "engine_version": "not applicable for required CPU lab",
+  "image_digest": "not applicable for required CPU lab",
+  "gpu_and_driver": "not applicable for required CPU lab",
+  "load_mode": "closed-loop fixed concurrency",
+  "warmup_policy": "fill",
+  "timeout_seconds": "fill",
+  "quality_evaluation": "fill; unknown is not passed"
+}

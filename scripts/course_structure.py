@@ -149,6 +149,9 @@ def organize(catalog, check=False):
         if handbook in catalog['units'] and handbook not in references: references.append(handbook)
         final = [uid for uid in original_ids if uid in {'capstone', 'architecture-defense'}]
         practice = [uid for uid in original_ids if uid not in references + final]
+        if sku=='p1' and (ROOT/'courses/p1-trustworthy/manifest.json').is_file():
+            extra=json.loads((ROOT/'courses/p1-trustworthy/manifest.json').read_text(encoding='utf-8'))
+            practice=['p1-lab-'+c['id'] for c in extra['chapters']]+practice
         modules = [
             {'title': '01 · 目标与全局地图', 'kind': 'overview', 'outcome': '知道课程解决什么问题、路线怎样展开、最后提交什么', 'units': [new_ids[0]]},
             {'title': '02 · 核心工作流' if tech else '02 · 决策与行动步骤', 'kind': 'workflow', 'outcome': '沿同一场景逐步拆解，每步连接机制、例子与验证', 'units': new_ids[1:-1]},
