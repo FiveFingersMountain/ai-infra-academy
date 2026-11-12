@@ -228,3 +228,14 @@ nav { display: flex; gap: 28px; }
 .md-body .md-table tr:hover td { background: var(--bg); }
 .md-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
 .lesson-attachments { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+/* ---------- Assessment quiz ---------- */
+.quiz-progress { font-size: 13.5px; color: var(--text-dim); margin-bottom: 8px; }
+.quiz-meter { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+.quiz-meter-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-bright)); transition: width 0.3s ease; }
+.quiz-option {
+  text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); padding: 14px 16px; font-size: 14.5px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.quiz-option:hover { border-color: var(--accent); }
+.quiz-option-active { border-color: var(--accent); background: var(--bg-card); box-shadow: 0 0 0 1px var(--accent); }

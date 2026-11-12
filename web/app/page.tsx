@@ -35,11 +35,11 @@ export default function HomePage() {
             每一章都可运行、可复用、可写进简历。
           </p>
           <div className="hero-actions">
-            <Link href="/courses" className="btn btn-primary">
-              浏览课程
+            <Link href="/assessment" className="btn btn-primary">
+              10 分钟免费测评 →
             </Link>
-            <Link href="/courses/agent-rag-101" className="btn btn-ghost">
-              免费试听 →
+            <Link href="/courses" className="btn btn-ghost">
+              浏览课程
             </Link>
           </div>
         </div>

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 const NAV_ITEMS = [
   { href: "/courses", label: "课程" },
+  { href: "/assessment", label: "免费测评" },
   { href: "/blog", label: "文章" },
   { href: "/about", label: "关于" },
   { href: "/learn", label: "学习中心" },
