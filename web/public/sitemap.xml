@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://academy.example.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://academy.example.com/curriculum</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/methodology</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://academy.example.com/fieldguide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://academy.example.com/assessment</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://academy.example.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://academy.example.com/about</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://academy.example.com/projects</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://academy.example.com/purchase-guide</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://academy.example.com/rag-quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <url><loc>https://academy.example.com/courses/rag-production</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/u1-job-map</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/g1-major-map</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/g2-prep-camp</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/u2-foundation-camp</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/u3-employment-camp</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/u4-advanced-track</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/p1-inference-specialty</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/p2-inference-system</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/p3-platform-system</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/p4-training-rl-infra</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/b1-enterprise</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://academy.example.com/courses/ai-infra-fieldguide</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <url><loc>https://academy.example.com/courses/rag-production/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/courses/u2-foundation-camp/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/courses/p1-inference-specialty/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/courses/p2-inference-system/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/courses/p3-platform-system/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/courses/p4-training-rl-infra/code</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+</urlset>
