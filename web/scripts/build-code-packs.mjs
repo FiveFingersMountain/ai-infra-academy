@@ -427,7 +427,11 @@ function buildRunAll(pack, scriptMeta) {
   if (pack.labs) for (const l of LABS_RUN) push(`python ${l.cmd.replace(/^python /, "")}`, l.note, "labs", l.run);
   if (pack.rag) for (const c of pack.cpu) if (c.cwd === "rag") push(c.cmd, c.note, "rag", true);
 
-  const rows = entries.map((e) => JSON.stringify({ cmd: e.cmd, note: e.note, cwd: e.cwd, run: e.run }));
+  const rows = entries.map((e) =>
+    JSON.stringify({ cmd: e.cmd, note: e.note, cwd: e.cwd, run: e.run })
+      .replace(/"run":true\b/, '"run":True')   // JS 布尔 → Python 布尔，否则 run_all.py 无法运行
+      .replace(/"run":false\b/, '"run":False')
+  );
   const plan = `[\n${rows.map((r) => "    " + r).join(",\n")}\n  ]`;
   return `#!/usr/bin/env python3
 """${pack.title} · 一键运行

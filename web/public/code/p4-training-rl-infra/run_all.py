@@ -7,15 +7,15 @@ import os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PLAN = [
-    {"cmd":"python scripts/train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32","note":"7B 训练显存粗算（无需 GPU）","cwd":".","run":true},
-    {"cmd":"python scripts/mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312","note":"MFU 估算（无需 GPU）","cwd":".","run":true},
-    {"cmd":"python scripts/rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8","note":"RL rollout 资源占比（无需 GPU）","cwd":".","run":true},
-    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":true},
-    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":true},
-    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":true},
-    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":true},
-    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":true},
-    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":false}
+    {"cmd":"python scripts/train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32","note":"7B 训练显存粗算（无需 GPU）","cwd":".","run":True},
+    {"cmd":"python scripts/mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312","note":"MFU 估算（无需 GPU）","cwd":".","run":True},
+    {"cmd":"python scripts/rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8","note":"RL rollout 资源占比（无需 GPU）","cwd":".","run":True},
+    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":True},
+    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":True},
+    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":True},
+    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":True},
+    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":True},
+    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":False}
   ]
 
 def main():

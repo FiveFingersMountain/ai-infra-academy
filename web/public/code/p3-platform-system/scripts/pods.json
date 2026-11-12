@@ -4,7 +4,7 @@
       "metadata": {
         "name": "svc-a-0",
         "namespace": "team-ai",
-        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+        "creationTimestamp": "2026-11-12T07:50:26.949Z"
       },
       "spec": {
         "containers": [
@@ -23,7 +23,7 @@
       "metadata": {
         "name": "svc-a-1",
         "namespace": "team-ai",
-        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+        "creationTimestamp": "2026-11-12T07:50:26.949Z"
       },
       "spec": {
         "containers": [
@@ -42,7 +42,7 @@
       "metadata": {
         "name": "train-b-0",
         "namespace": "research",
-        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+        "creationTimestamp": "2026-11-12T07:50:26.949Z"
       },
       "spec": {
         "containers": [
@@ -61,7 +61,7 @@
       "metadata": {
         "name": "cpu-worker",
         "namespace": "team-ai",
-        "creationTimestamp": "2026-11-12T07:14:41.289Z"
+        "creationTimestamp": "2026-11-12T07:50:26.949Z"
       },
       "spec": {
         "containers": [

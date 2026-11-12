@@ -7,14 +7,14 @@ import os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PLAN = [
-    {"cmd":"python scripts/billing.py --file pods.json --price 12","note":"按 namespace 估算卡小时与金额（样例数据）","cwd":".","run":true},
-    {"cmd":"python scripts/tco.py --gpus 32 --gpu_price 120000","note":"自建 vs 云租 3 年 TCO（无需 GPU）","cwd":".","run":true},
-    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":true},
-    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":true},
-    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":true},
-    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":true},
-    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":true},
-    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":false}
+    {"cmd":"python scripts/billing.py --file pods.json --price 12","note":"按 namespace 估算卡小时与金额（样例数据）","cwd":".","run":True},
+    {"cmd":"python scripts/tco.py --gpus 32 --gpu_price 120000","note":"自建 vs 云租 3 年 TCO（无需 GPU）","cwd":".","run":True},
+    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":True},
+    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":True},
+    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":True},
+    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":True},
+    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":True},
+    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":False}
   ]
 
 def main():

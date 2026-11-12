@@ -7,8 +7,8 @@ import os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PLAN = [
-    {"cmd":"python scripts/kv_memory.py --layers 28 --kv_heads 4 --head_dim 128 --context 4096 --concurrency 64 --weights_gib 14 --gpu_gib 24","note":"KV 显存估算（无需 GPU）","cwd":".","run":true},
-    {"cmd":"python scripts/cost.py --tok_per_h 2400000 --gpu_cost_h 12 --gpus 1 --util 0.7","note":"每百万 token 成本核算（无需 GPU）","cwd":".","run":true}
+    {"cmd":"python scripts/kv_memory.py --layers 28 --kv_heads 4 --head_dim 128 --context 4096 --concurrency 64 --weights_gib 14 --gpu_gib 24","note":"KV 显存估算（无需 GPU）","cwd":".","run":True},
+    {"cmd":"python scripts/cost.py --tok_per_h 2400000 --gpu_cost_h 12 --gpus 1 --util 0.7","note":"每百万 token 成本核算（无需 GPU）","cwd":".","run":True}
   ]
 
 def main():

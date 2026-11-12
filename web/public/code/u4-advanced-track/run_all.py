@@ -7,13 +7,13 @@ import os, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PLAN = [
-    {"cmd":"python scripts/check_n.py scripts/a1.csv scripts/a2.csv","note":"样本量检查：两组吞吐差异是否可信（样例 CSV）","cwd":".","run":true},
-    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":true},
-    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":true},
-    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":true},
-    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":true},
-    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":true},
-    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":false}
+    {"cmd":"python scripts/check_n.py scripts/a1.csv scripts/a2.csv","note":"样本量检查：两组吞吐差异是否可信（样例 CSV）","cwd":".","run":True},
+    {"cmd":"python rag_eval.py","note":"RAG 检索质量评测（Hit@k / MRR / 拒答混淆矩阵）","cwd":"labs","run":True},
+    {"cmd":"python memory_budget.py","note":"推理显存预算与并发上限","cwd":"labs","run":True},
+    {"cmd":"python cost_report.py","note":"每百万 token 成本核算","cwd":"labs","run":True},
+    {"cmd":"python rl_pipeline.py","note":"RL 数据流版本 / 队列 / 背压模拟","cwd":"labs","run":True},
+    {"cmd":"python -m unittest test_labs -v","note":"全量单测（验证示例数字）","cwd":"labs","run":True},
+    {"cmd":"python qa_service.py --port 8000","note":"带引用检索问答服务（长驻进程，按 Ctrl+C 退出）","cwd":"labs","run":False}
   ]
 
 def main():
