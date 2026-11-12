@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u3 · 5.2 关键技术微观拆解 —— 完整版（总分总 · 场景贯穿 · 8 个技术点全量重写）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#1a1a1a;max-width:820px;margin:0 auto;padding:40px 24px 80px;background:#fff}
+h1{font-size:1.9em;border-bottom:2px solid #2563eb;padding-bottom:8px;margin-top:8px}
+h2{font-size:1.35em;margin-top:36px;color:#111}
+h3{font-size:1.1em;margin-top:28px;color:#2563eb}
+blockquote{background:#f3f6ff;border-left:4px solid #2563eb;margin:16px 0;padding:10px 16px;border-radius:4px;color:#333}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.92em}
+code{font-family:Consolas,Menlo,monospace}
+p code{background:#eef2f7;padding:1px 5px;border-radius:4px;color:#c2410c}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95em}
+th{background:#2563eb;color:#fff;text-align:left;padding:8px 10px}
+td{border:1px solid #dbe1ea;padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+strong{color:#b91c1c}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+details{margin:12px 0 20px;border:1px solid #dbe1ea;border-radius:8px;background:#f8fafc;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;color:#2563eb;outline:none}
+details[open] summary{border-bottom:1px solid #e2e8f0;margin-bottom:10px}
+details p{margin:8px 0;font-size:.96em}
+details strong{color:#b91c1c}
+.quiz{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px 18px 14px;margin:16px 0}
+.opts{list-style:none;margin:10px 0;padding:0}
+.opts li{display:inline-block;margin:0 6px 6px 0}
+.opts button{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.95em;font-family:inherit;text-align:left}
+.opts button:hover{background:#eff6ff;border-color:#2563eb}
+.opts button.right{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+.opts button.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opts button:disabled{cursor:default;opacity:.85}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;background:#f8fafc;font-size:.95em;min-height:1.2em}
+.fb.ok{background:#f0fdf4;border-left:3px solid #16a34a}
+.fb.no{background:#fef2f2;border-left:3px solid #dc2626}
+</style></head><body>
+<h1>u3 · 5.2 关键技术微观拆解 —— 完整版（总分总 · 场景贯穿 · 8 个技术点全量重写）</h1>
+<blockquote><p>用途：把样例章节模式铺开到 u3 5.2 全部 8 个技术点（(1)~(8)），供验收后替换正式讲义。</p><p>场景：小王（就业营学员）用课程云实验室 <strong>A10 24G + Qwen2.5-7B-Instruct（AWQ 4bit，权重 4.5 GiB）</strong>，在 3 周内把 p1/p2/p3 的项目经历整理成"能讲清楚、能被追问、有数字"的面试案例，目标岗位 AI Infra / 推理优化 / 平台工程师。</p><p>结构：一、目标（总）→ 二、工作流路线图（总）→ 三、按 7 步工作流逐步展开 8 个技术点（分）→ 四、总结（总）。</p><p>数字口径与 u3 正式讲义一致（7B + AWQ，权重 4.5 GiB，可用 KV ≈ 18 GiB）；代码解读全部基于真实脚本：<code>kv_memory.py</code> / <code>summarize.py</code> / <code>results.csv</code>（课程样例数据）/ <code>infer.yaml</code> / <code>snippet_03.txt</code> / <code>snippet_04.sh</code>。</p><p>适用版本：vLLM 0.11.x / SGLang 0.5.x / PyTorch 2.8 / CUDA 12.4 / Kubernetes 1.32 / Prometheus 3.x。</p><p>合规：本课交付作品集、面试讲解与内推机会，不承诺就业结果、不承诺薪资、不承诺通过任何面试；价格带（¥4,980~6,980）、考核权重（作业 30% / 结业项目 45% / 答辩 25%）、GPU 配额（每人每周 10h，多卡 2h 需预约）与 <code>CURRICULUM.md</code> / <code>academy.json</code> / u3 正式讲义一致。</p></blockquote>
+<p>---</p>
+<h2>一、目标（总）：这一章，你要做到什么</h2>
+<h3>1.1 场景：小王和他的 3 周倒计时</h3>
+<p>小王在就业营，已经做完 p1（推理优化）、p2（系统设计）、p3（GPU 平台）三个项目，简历上能写"部署过 vLLM、做过量化、上过 K8s"——但一开口就露馅。目标岗位是 <strong>AI Infra / 推理优化 / 平台工程师</strong>，面试流程基本是"项目深挖 + 三轮追问"，每一轮都要数字。</p>
+<ul><li><strong>组织</strong>：就业营小班（≤50 人），课程云实验室提供 A10 24G / L20 48G，每人每周 GPU 配额 <strong>10 小时</strong>（多卡实验 2 小时需预约）；统一约束：7B 级模型 + AWQ 4bit 或 FP8，不跑 70B；</li><li><strong>资源约束</strong>：离第一场面试只剩 <strong>3 周</strong>（约 30 小时 GPU 配额）；多卡只有 2 小时，没机会试错；</li><li><strong>老板/面试官的验收标准</strong>：项目经历能<strong>当场讲清数字</strong>（并发上限、拐点、成本），能扛 5 轮追问，简历上每个词都有出处；</li><li><strong>撞墙主线</strong>：讲不出数字 → 说不清瓶颈 → 答不上追问 → 项目经历变成流水账。</li></ul>
+<p><strong>3 周时间线（也是本章的叙事主线）</strong>：</p>
+<div class="tbl"><table><thead><tr><th>时间</th><th>发生了什么</th><th>撞上哪堵墙</th><th>对应小节</th></tr></thead><tbody><tr><td>第 1 周</td><td>复盘 p1，只能讲"我用了 vLLM"，说不出基线怎么定的</td><td>墙 1：没基线没数字</td><td>3.1</td></tr><tr><td>第 1 周末</td><td>模拟面试被问"7B 单卡能扛多少并发"，当场算不出</td><td>墙 2：KV 账算不出</td><td>3.2</td></tr><tr><td>第 2 周</td><td>被追问"短请求为什么慢、批大小怎么定"，答完更心虚</td><td>墙 3：调度与尾延迟</td><td>3.3</td></tr><tr><td>第 2 周</td><td>简历写"做了量化"，被追问"掉点多少、校准集是什么"</td><td>墙 4：量化只报显存</td><td>3.4</td></tr><tr><td>第 2 周末</td><td>被问"投机快 2 倍？接受率多少？"，报不出依据</td><td>墙 5：投机没数字</td><td>3.5</td></tr><tr><td>第 3 周</td><td>被问"7B 装得下为什么 2 卡、加卡不提速"，只会背名词</td><td>墙 6：多卡不是装得下就划算</td><td>3.6</td></tr><tr><td>第 3 周</td><td>平台岗追问"HPA 用什么指标、成本怎么算"，口径全乱</td><td>墙 7：声明、弹性与成本</td><td>3.7</td></tr></tbody></table></div>
+<h3>1.2 业务目标（这章的验收标准）</h3>
+<div class="tbl"><table><thead><tr><th>目标</th><th>验收标准</th></tr></thead><tbody><tr><td>8 个技术细节都能当场算</td><td>每个点给出"背公式 → 代入 → 报数字"的 30 秒版本</td></tr><tr><td>能扛追问</td><td>模拟面试连续 5 轮追问不崩，每轮都有出处</td></tr><tr><td>数字口径统一</td><td>7B+AWQ（4.5 GiB）、可用 KV 18 GiB、56 KiB/token，全章一致</td></tr><tr><td>不浪费 GPU 配额</td><td>用 3 周约 30h 配额跑完 8 个点的验证，多卡 2h 只用在刀刃上</td></tr></tbody></table></div>
+<h3>1.3 本章可验证目标（学完你要能做到）</h3>
+<ol><li><strong>30 秒口算</strong>：7B / 单卡 / 任意上下文的理论并发上限（背公式、当场代入）；</li><li><strong>把基线说成口径</strong>：模型、输入长度分布、并发、warmup、采样窗口五件事，缺一不可，被追问"数字哪来的"能当场自证；</li><li><strong>指认瓶颈</strong>：用一组并发梯度（1/8/32/64）找出 SLO 拐点，说出瓶颈在排队、Prefill 还是 Decode；</li><li><strong>四个开关各有依据</strong>：量化、投机、TP/PP、K8s 弹性——每个都能给"开/关/几卡"的理由和代价；</li><li><strong>串起全章</strong>：用"显存 → 并发 → 拐点 → 成本"公式链把 8 个点连成一条线，写出标注基线与口径的面试案例稿。</li></ol>
+<blockquote><p>这 5 条就是总纲。第二节的工作流，是把"达成目标"拆成 7 个可执行步骤；第三节按步骤逐个展开 8 个技术点。</p></blockquote>
+<p>---</p>
+<h2>二、工作流路线图（总）：3 周倒计时的一条主线</h2>
+<h3>2.1 7 步工作流（全章骨架，8 个技术点全部挂进来）</h3>
+<div class="tbl"><table><thead><tr><th>步骤</th><th>干什么</th><th>用什么</th><th>解决哪堵墙</th><th>挂载技术点</th><th>展开见</th></tr></thead><tbody><tr><td>① 建基线</td><td>先把 p1 的压测数据整理成"可信基线"（口径五件事）</td><td><code>summarize.py</code> + <code>results.csv</code></td><td>讲不出数字、数字没出处</td><td>(1) 可信基线</td><td>3.1</td></tr><tr><td>② 算上限</td><td>当场口算并发上限，先把显存账算对</td><td><code>kv_memory.py</code></td><td>KV 账算不出、面试当场卡壳</td><td>(2) KV Cache 显存账</td><td>3.2</td></tr><tr><td>③ 提吞吐</td><td>用并发梯度找调度拐点，把"短请求慢"讲成调度账</td><td><code>results.csv</code> + <code>summarize.py</code></td><td>说不清瓶颈在哪</td><td>(3) 连续批处理与调度</td><td>3.3</td></tr><tr><td>④ 省显存</td><td>量化要报"显存 + 质量"四列，别只报显存</td><td><code>kv_memory.py</code> + <code>infer.yaml</code></td><td>量化只报显存、被追问掉点</td><td>(4) 量化</td><td>3.4</td></tr><tr><td>⑤ 压延迟</td><td>投机开/关各跑一组，用同一把尺子裁决</td><td><code>summarize.py</code>（开/关对照）</td><td>面试说"投机快 2 倍"没依据</td><td>(5) 投机解码</td><td>3.5</td></tr><tr><td>⑥ 上多卡</td><td>先答"为什么 2 卡"，再谈 TP/PP 与通信</td><td><code>infer.yaml</code> + <code>snippet_04.sh</code></td><td>被问"加卡不提速"只会背名词</td><td>(6) 多卡 TP/PP</td><td>3.6</td></tr><tr><td>⑦ 上平台+看成本</td><td>K8s 声明/探针/弹性 + 监控/容量/成本串成一条链</td><td><code>infer.yaml</code> + <code>snippet_04.sh</code> + <code>snippet_03.txt</code></td><td>平台岗追问全崩、成本口径乱</td><td>(7) K8s GPU 调度、(8) 监控/容量/成本</td><td>3.7</td></tr></tbody></table></div>
+<p><strong>一句话主线</strong>：先让数字有出处 → 再算上限 → 找拐点 → 省显存 → 压延迟 → 上多卡 → 上平台看成本。顺序不能乱：前五步算出来的每个数字，都是后两步的输入。</p>
+<h3>2.2 一张图看懂：七步如何拆掉七堵墙、喂饱八个点</h3>
+<pre><code class="lang-text">3 周倒计时 → 七堵墙依次拦住：
+
+墙 1  讲不出数字   ← ① 建基线（summarize.py + results.csv）  → (1) 可信基线
+墙 2  算不出上限   ← ② 算上限（kv_memory.py）                → (2) KV Cache 显存账
+墙 3  说不清瓶颈   ← ③ 提吞吐（并发梯度 1/8/32/64）          → (3) 连续批处理与调度
+墙 4  量化不报质量 ← ④ 省显存（weights_gib + --quantization awq）→ (4) 量化
+墙 5  投机没数字   ← ⑤ 压延迟（开/关对照）                  → (5) 投机解码
+墙 6  加卡不提速   ← ⑥ 上多卡（infer.yaml 资源声明）         → (6) 多卡 TP/PP
+墙 7  平台追问崩、成本口径乱 ← ⑦ 上平台+看成本              → (7) K8s GPU 调度
+                                                                  (8) 监控、容量与成本</code></pre>
+<p>---</p>
+<h2>三、按工作流逐步展开（分）</h2>
+<h3>3.1 步骤① 建基线：可信基线（墙 1：讲不出数字）｜技术点 (1)</h3>
+<p><strong>小王的麻烦</strong>：复盘 p1 报告时，小王发现整份报告只有一句结论——"优化后吞吐翻倍"。面试官问"翻倍？跟谁比？基线怎么定的？"，小王答不上来。不是没测过，是当时没把"基线"当一件事来定义。</p>
+<p><strong>图解：基线是"一整套固定条件"，不是一组数</strong></p>
+<pre><code class="lang-text">基线 = 五个条件同时固定，换掉任何一个都不叫基线：
+
+① 模型         Qwen2.5-7B-Instruct（AWQ 4bit，镜像 v0.11.0 锁定）
+② 输入长度分布  混合长短 prompt（RAG 检索片段 800~3000 token）
+③ 并发         1 / 8 / 32 / 64 四档，每档 warmup 30s、采样 ≥3 分钟
+④ warmup       前 30s 数据丢弃，不进统计
+⑤ 采样窗口     统计窗口固定，且只统计满足 SLO 的请求（达标吞吐）
+
+面试官问"数字哪来的" → 把上面五条报一遍 = 自证</code></pre>
+<p><strong>图解：TTFT / TPOT / 吞吐 / 达标吞吐，四本账分开记</strong></p>
+<pre><code class="lang-text">一次请求的生命周期：
+[排队] → [Prefill 出第一个字] → [Decode 逐字输出] → [结束]
+   ↑ TTFT（首字延迟 = 排队 + Prefill）
+                 ↑ TPOT（每输出一个字间隔，Decode 单步）
+                                  ↑ E2E（总时长）
+吞吐 = 统计窗口内完成的 token 数 ÷ 秒
+达标吞吐（Goodput）= 只算"TTFT、TPOT 都满足 SLO"的请求
+→ 面试官问"报的是均值还是分位数"：P50 是常态，P95/P99 是承诺</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 ×固定条件</strong>：性能是"参数 + 负载 + 环境的函数"，五个条件里任何一个变了，数字不可比；</li><li><strong>为什么 ×warmup</strong>：服务刚起来要加载权重、建 KV 池、预热 CUDA，前几十秒是"从 0 到 1"的爬坡，不是稳态；</li><li><strong>为什么 ×分位数</strong>：均值被长尾稀释——99% 的请求 300ms、1% 的请求 5s，均值才 347ms，看着还行，P99 却爆表。SLO 是分位数语言。</li></ol>
+<p><strong>代码解读：<code>summarize.py</code> 逐段拆</strong>（样例 CSV，CPU 可跑，把原始数据变成结论）</p>
+<pre><code class="lang-python"># ① 参数设计：CSV 路径做成命令行入参——换一份压测数据，只改文件名不改代码
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+
+# ② 核心逻辑：pct() 就是"分位数"——先排序，再按下标取值（P50/P95 的来源）
+def pct(xs, p):
+    xs = sorted(xs); return xs[min(len(xs)-1, int(len(xs)*p))]
+
+for conc in sorted({int(r["concurrency"]) for r in rows}):
+    sub = [r for r in rows if int(r["concurrency"]) == conc]
+    ok = [r for r in sub if r["ok"] == "1"]        # 只统计 ok=1 的请求 → 达标吞吐
+    ...
+    err = 1 - len(ok) / len(sub)                    # 错误率 = 有分母的
+    print(f"并发 {conc:&gt;3}  错误率 {err:&gt;5.1%}  TTFT P50/P95 ... TPOT P50/P95 ...")
+
+# ③ 输出判断：脚本不替你做决定，最后一行是"结论写法"的提醒
+print("结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议")</code></pre>
+<p><strong>真实样例输出</strong>（真实脚本运行；注意输入 <code>results.csv</code> 是课程样例数据，不是 GPU 实测）：</p>
+<pre><code class="lang-bash">$ uv run python summarize.py results.csv
+并发   1  错误率  0.0%  TTFT P50/P95 220/235ms  TPOT P50/P95 45.0/48.0ms
+并发   8  错误率  0.0%  TTFT P50/P95 260/275ms  TPOT P50/P95 52.0/55.0ms
+并发  32  错误率  0.0%  TTFT P50/P95 420/460ms  TPOT P50/P95 78.0/85.0ms
+并发  64  错误率  0.0%  TTFT P50/P95 1100/1300ms  TPOT P50/P95 220.0/260.0ms
+结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议</code></pre>
+<blockquote><p>口径标注：以上为脚本真实运行输出，输入为课程样例 CSV（<code>results.csv</code>，每档并发三行），展示的是"怎么把原始数据变成结论"，不是某次 GPU 实测。你自己压测时要换成自己的数据，且基线五条件齐全。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>基线五条件缺一即废</strong>：只写"并发 32"不写输入长度分布，别人无法复现；被追问"warmup 多久、采样窗口多大"答不出 = 基线不成立；</li><li>⚠️ <strong>把总时长当 TTFT</strong>：TTFT 是第一个字的时间，E2E 是全部输出完成的时间——报错一个口径，整个报告作废；</li><li>⚠️ <strong>错误率没有分母</strong>：报"错误率 1%"却不说是"1/100 还是 1/10"——<code>summarize.py</code> 里 <code>err = 1 - len(ok)/len(sub)</code> 的分子分母必须可查；</li><li>✅ <strong>先证伪客户端再怀疑服务端</strong>：压测机 CPU/连接池先饱和，会把客户端瓶颈伪装成服务端上限——先看压测机 <code>top</code> 与连接数；</li><li>✅ <strong>同参数重跑 3 次，P95 波动 < 10%</strong>：这才能叫"可复现的基线"（u3 5.5 验收清单第 1 条）。</li></ul>
+<p>---</p>
+<h3>3.2 步骤② 算上限：KV Cache 显存账（墙 2：算不出上限）｜技术点 (2)</h3>
+<p><strong>小王的麻烦</strong>：模拟面试第一问就把小王干倒了——"Qwen2.5-7B 在 24G 单卡上，能扛多少并发？"小王只会说"看情况"。面试官追问"那你给我一个公式"，小王当场愣住。</p>
+<p><strong>图解：24G 显存是四本账，模型只占一小本</strong></p>
+<pre><code class="lang-text">24 GiB 显存
+┌────────────────────────────────────────┐
+│ ① 权重 4.5 GiB   ← AWQ 4bit 的 7B，"死账"，加载后不变 │
+├────────────────────────────────────────┤
+│ ② 激活 + 框架 1.5 GiB ← 相对固定（脚本里留的开销）     │
+├────────────────────────────────────────┤
+│ ③ KV 池 ≈ 18.0 GiB ← "活账"，随"并发 × 上下文"线性涨  │
+├────────────────────────────────────────┤
+│ ④ 碎片 + 余量 ← 必须留，抗波动                        │
+└────────────────────────────────────────┘
+     面试官要的就是 ③：可用 KV 18.0 GiB 能装下多少请求</code></pre>
+<p><strong>图解：每个 token 在 28 层各存一份 K 和 V</strong></p>
+<pre><code class="lang-text">输入里每个 token，都要在 28 层各存一份 K 和 V
+┌───────────────────────────────────────────┐
+token│ Layer 1 : [K][V]  ← 4 个 KV head × 128 维 × 2 字节
+  │  │ Layer 2 : [K][V]
+  │  │   ...
+  │  │ Layer 28: [K][V]
+  ▼  └───────────────────────────────────────────┘
+     单 token = 2 × 28 × 4 × 128 × 2 = 57,344 字节 = 56 KiB</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 ×2</strong>：K 答"我是谁"、V 给"内容"，两个都得留；</li><li><strong>为什么 ×层数</strong>：每层注意力各存各的，不共享；</li><li><strong>为什么只乘 KV head（4 个）</strong>：GQA 下 Q 头多、KV 头少，真正落显存的是 KV 头——这就是 GQA 存在的理由。</li></ol>
+<p><strong>代入小王场景</strong>：</p>
+<pre><code class="lang-text">每请求 KV = 56 KiB × 上下文
+  4096 → 224 MiB/请求    8192 → 448 MiB/请求
+可用 KV = 24 − 4.5 − 1.5 = 18.0 GiB
+  4096 上下文 → 上限 ≈ 18 GiB ÷ 224 MiB ≈ 82 并发
+  8192 上下文 → 上限 ≈ 18 GiB ÷ 448 MiB ≈ 41 并发
+→ 面试标准答案：上下文翻倍，并发上限减半——答案是"函数"，不是"一个数"
+账本与实测误差应 &lt; 15%，否则先查口径（u3 5.2 的结论）</code></pre>
+<p><strong>代码解读：<code>kv_memory.py</code> 逐段拆</strong>（先算后跑，别拿线上 OOM 当实验）</p>
+<pre><code class="lang-python"># ① 参数设计：把模型结构、卡、上下文、权重全做成入参
+#    —— 换模型只改参数不改代码；weights_gib 默认 4.5 就是 AWQ 4bit 的 7B
+ap.add_argument("--layers", type=int, default=28)
+ap.add_argument("--kv_heads", type=int, default=4)
+ap.add_argument("--head_dim", type=int, default=128)
+ap.add_argument("--context", type=int, default=8192)
+ap.add_argument("--concurrency", type=int, default=32)
+ap.add_argument("--weights_gib", type=float, default=4.5)   # AWQ 4bit 的 7B
+ap.add_argument("--gpu_gib", type=float, default=24.0)
+
+# ② 核心公式三行：per_token → 整批 KV → 可用显存（脚本的全部价值在这三行）
+per_token = 2 * a.layers * a.kv_heads * a.head_dim * 2       # FP16 的 K/V
+kv = per_token * a.concurrency * a.context / 1024**3
+free = a.gpu_gib - a.weights_gib - 1.5                       # 留激活与框架开销
+
+# ③ 输出判断：给"理论上限"，不替你决定——上限还要受算力、队列与 SLO 约束（见 3.3）
+print(f"扣除权重后的可用 ≈ {free:.1f} GiB → 理论上限 ≈ {max(0,int(free*1024**3/per_token/a.context))} 请求")</code></pre>
+<p><strong>真实样例输出</strong>（真实脚本运行，两笔账当场可复现）：</p>
+<pre><code class="lang-bash">$ uv run python kv_memory.py --context 4096 --concurrency 50 --weights_gib 4.5 --gpu_gib 24
+每 token KV = 56.0 KiB
+并发 50 × 上下文 4096 → KV ≈ 10.94 GiB
+扣除权重后的可用 ≈ 18.0 GiB → 理论上限 ≈ 82 请求
+
+$ uv run python kv_memory.py --context 8192 --concurrency 32
+每 token KV = 56.0 KiB
+并发 32 × 上下文 8192 → KV ≈ 14.00 GiB
+扣除权重后的可用 ≈ 18.0 GiB → 理论上限 ≈ 41 请求</code></pre>
+<blockquote><p>口径标注：以上为真实脚本运行输出（CPU 可跑）。4096 上下文上限 82、8192 上限 41，是"显存账"的物理上限，不是实测能跑到的并发——实测还受算力、队列与 SLO 约束。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong><code>--context</code> 必须填真实业务值</strong>：业务是 RAG，上下文 = 检索片段数 × 片段长 + system prompt；用 128 的假短上下文算账，得到的是假并发；</li><li>⚠️ <strong>漏乘 2（K 和 V 各一份）</strong>：算成 28 KiB/token，答案翻倍错——这是 L1 联考和面试里最常见的一类错；</li><li>⚠️ <strong>量化前后必须各算一遍</strong>：FP16 权重 14 GiB → 可用 KV 只有 8.5 GiB（上限 38）；AWQ 4bit 权重 4.5 GiB → 可用 KV 18.0 GiB（上限 82）。简历写"做了量化"，就要报得出来这一组前后对比；</li><li>✅ <strong>余量也是预算</strong>：<code>gpu_memory_utilization</code> 从 0.90 顶到 0.95，挤掉的是抗波动余量 → 更容易触发抢占；</li><li>✅ <strong>每次改完重算 + 实测确认</strong>：脚本说 82 上限 ≠ 线上真能到 82，还要受 TPOT 与队列约束（见 3.3）。</li></ul>
+<p>---</p>
+<h3>3.3 步骤③ 提吞吐：连续批处理与调度（墙 3：说不清瓶颈）｜技术点 (3)</h3>
+<p><strong>小王的麻烦</strong>：小王在 p1 项目里观察过一个怪现象：员工问"报销上限多少"要等 8 秒，旁边让 AI 写 800 字总结的反而先走。面试官问"为什么短问题慢、批大小怎么定"，小王只会复读"连续批处理更快"，再问一层就崩。</p>
+<p><strong>图解：静态批 vs 连续批</strong></p>
+<pre><code class="lang-text">【静态批】一批必须全部做完，才能进下一批
+[长请求：写 800 字 ====================================]
+[短请求：问一句话 ======]  ← 做完也不能走，占位干等
+[中请求：解释概念 ============]  ← 同样干等
+下一批 50 人：────────────────────────→ [才能进]
+短问题的 TTFT = 自己的 0.2s + 苦等长请求的 7.8s
+
+【连续批】每轮 Decode 重新组批，完成立即退出、新请求立即插入
+[长请求：写 800 字 ====================================]
+[短请求：问一句 ======][新请求 A ====][新请求 B ======]
+[中请求：解释 ============][新请求 C ==========]
+短问题做完就走 → TTFT = 自己的真实耗时</code></pre>
+<p><strong>一句话</strong>：静态批是"一车人必须一起到终点"，连续批是"每站重新上车"。吞吐上去了，代价是批大小动态变化——尾延迟可能抖。</p>
+<p><strong>图解：<code>max-num-seqs</code> 是尾延迟的刹车；chunked prefill 防止长 prompt 独占 GPU</strong></p>
+<pre><code class="lang-text">max-num-seqs = 一次最多同时跑几个请求（刹车）
+  调大 → 吞吐涨、P95 抖；调小 → 尾延迟稳、吞吐降
+  → 以你的 SLO 拐点为上限，不是越大越好
+
+chunked prefill（长输入切块，与 Decode 交错）：
+不开：RAG 的 3000 token 输入一次性算完 → GPU 被独占 → 同批 Decode 全等
+开：  ┌──────────┬──────────┬──────────┬──────────┐
+      │ Prefill块1│ Decode步 │ Prefill块2│ Decode步 │ ...
+      └──────────┴──────────┴──────────┴──────────┘
+  → 长 prompt 不再独占，短请求 TPOT 回稳</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么短问题被拖</strong>：静态批的完成时刻 = 批内最慢请求的完成时刻，短请求做完也在"等"；</li><li><strong>为什么连续批有代价</strong>：完成即退、新请求即插 → 批大小每步都变 → 每步算力分配不稳 → P95 抖动，必须盯分位数；</li><li><strong>为什么批大小不能无限大</strong>：显存（KV 账）与算力（单步时间）同时封顶——<code>max-num-seqs=64</code> 但 8192 上下文 KV 账只有 41 时，超出的请求只能排队（正是 3.7.1 的 <code>infer.yaml</code> 那个组合）。</li></ol>
+<p><strong>代码解读：<code>results.csv</code> + <code>summarize.py</code> 怎么看拐点</strong>（样例数据，展示方法）</p>
+<pre><code class="lang-text">results.csv（课程样例，每档并发三行，含 ttft_ms / tpot_ms / ok）：
+concurrency,ttft_ms,tpot_ms,ok
+1,220,45,1        → 并发 1：TTFT P95 235ms
+8,260,52,1        → 并发 8：TTFT P95 275ms
+32,420,78,1       → 并发 32：TTFT P95 460ms
+64,1100,220,1     → 并发 64：TTFT P95 1300ms ← 拐点：一下翻了近 3 倍</code></pre>
+<pre><code class="lang-python"># summarize.py 的做法就是面试要讲的做法：
+# ① 每档并发把 ok=1 的请求挑出来（达标吞吐的口径）
+# ② 用 pct() 算 P50/P95（排序后取下标）
+# ③ 自己看图：1→8→32 平稳，32→64 陡升 → 拐点在 32~64 之间，容量压在拐点左侧</code></pre>
+<p><strong>真实样例输出</strong>（真实脚本运行，输入为样例数据；拐点肉眼可见）：</p>
+<pre><code class="lang-bash">$ uv run python summarize.py results.csv
+并发   1  错误率  0.0%  TTFT P50/P95 220/235ms  TPOT P50/P95 45.0/48.0ms
+并发   8  错误率  0.0%  TTFT P50/P95 260/275ms  TPOT P50/P95 52.0/55.0ms
+并发  32  错误率  0.0%  TTFT P50/P95 420/460ms  TPOT P50/P95 78.0/85.0ms
+并发  64  错误率  0.0%  TTFT P50/P95 1100/1300ms  TPOT P50/P95 220.0/260.0ms
+结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议</code></pre>
+<blockquote><p>口径标注：样例数据，非 GPU 实测；但它演示的方法就是面试要的方法——"并发梯度扫 4 档，拐点一眼可见"。你的报告要换成自己的真实数据。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>短问题慢 ≠ 服务慢</strong>：先分清是"排队"还是"单步慢"——排队看 <code>vllm:num_requests_waiting</code>，单步慢看 TPOT；先证伪客户端与网络，再动引擎；</li><li>⚠️ <strong><code>max-num-seqs</code> 是双刃剑</strong>：调大提升吞吐但放大 P95 抖动；以 SLO 拐点为上限，不是越大越好；</li><li>⚠️ <strong>chunked prefill 不是默认全开</strong>：开启后峰值吞吐略降；纯短文本业务无收益。你的业务是 RAG（长 prompt 混跑）→ 开；客服聊天（全是短问句）→ 可以关；</li><li>✅ <strong>只测固定短 prompt = 测到最乐观吞吐</strong>：长短混跑是常态，压测必须混合 prompt 长度；</li><li>✅ <strong>验收拿 P95 与达标吞吐，不拿均值</strong>——均值掩盖长尾，面试官要的就是这句。</li></ul>
+<p>---</p>
+<h3>3.4 步骤④ 省显存：量化（墙 4：只报显存不报质量）｜技术点 (4)</h3>
+<p><strong>小王的麻烦</strong>：简历写"做了 AWQ 量化，显存省了一大截"。面试官追问："掉点多少？校准集是什么？失败样本长什么样？"小王只记得"显存降了"，质量那几列一个数都报不出。u3 讲义写得很清楚：<strong>只报"显存降了"按未完成处理</strong>。</p>
+<p><strong>图解：量化省的是"死账"，KV 活账一分不动</strong></p>
+<pre><code class="lang-text">FP16：权重 14.0 GiB + 开销 1.5 GiB → 可用 KV 8.5 GiB → 上限 ≈ 38（4096 上下文）
+AWQ4：权重  4.5 GiB + 开销 1.5 GiB → 可用 KV 18.0 GiB → 上限 ≈ 82（4096 上下文）
+                        ↑ 省下的 9.5 GiB 全进 KV 池
+注意：量化不能缩小"每 token 的 KV"（56 KiB/token 不变，见 3.2），
+      它只把权重这本死账做瘦，给活账腾地方。</code></pre>
+<p><strong>图解：量化的"验收四列"，缺一列都不算完成</strong></p>
+<pre><code class="lang-text">同一 prompt 集、同一并发下，同时报四列：
+① 吞吐    （tok/s，量化前后）
+② 显存    （权重 GiB，量化前后）
+③ 精度掉点（同一评测集，量化前后的分数差）
+④ 失败样本（答非所问的具体例子，附 prompt）
+
+面试官问"掉点多少" → 报③；问"什么样本挂了" → 报④
+只报①② = 没做完</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么省一大截</strong>：FP16 每数 2 字节，INT4 每数 0.5 字节 → 权重体积 ≈ 1/4；讲义口径"通常省约 50%~65%"，本课统一账本取 14 → 4.5 GiB（省约 68%，随模型与实现浮动）；</li><li><strong>为什么 4bit 不太掉点</strong>：AWQ 按"激活敏感度"优先保护重要通道，多数通道压缩得很狠、少数重要通道保精度；</li><li><strong>省下来的显存去哪</strong>：<code>free = gpu_gib - weights_gib - 1.5</code> 里 <code>weights_gib</code> 从 14 → 4.5，KV 池 8.5 → 18.0 GiB，上限 38 → 82。</li></ol>
+<p><strong>关键数字（方案对比，与 u3 讲义一致）</strong>：</p>
+<div class="tbl"><table><thead><tr><th>方案</th><th>位宽</th><th>权重显存（7B）</th><th>特点</th><th>启动参数</th></tr></thead><tbody><tr><td>GPTQ</td><td>INT4</td><td>≈ 4.5 GiB</td><td>逐层最小二乘量化，离线校准</td><td><code>--quantization gptq</code></td></tr><tr><td>AWQ</td><td>INT4</td><td>≈ 4.5 GiB</td><td>按激活敏感度保护重要通道</td><td><code>--quantization awq</code></td></tr><tr><td>FP8</td><td>W8A8</td><td>≈ 7 GiB</td><td>需 Ada/Hopper 支持，通常掉点小于 4bit</td><td><code>--quantization fp8</code></td></tr></tbody></table></div>
+<p><strong>代码解读：把"量化账"拆进两个真实文件</strong></p>
+<pre><code class="lang-python"># ① 参数设计：kv_memory.py 把 weights_gib 做成入参，就是逼你"量化前后各算一遍账"
+ap.add_argument("--weights_gib", type=float, default=4.5)   # AWQ 4bit 的 7B
+# 换 FP16 就传 --weights_gib 14，换 AWQ 就传 4.5 → 上限 38 vs 82 当场算给面试官</code></pre>
+<pre><code class="lang-yaml"># ② 核心逻辑：infer.yaml 里量化不是嘴上说说，是启动参数里的一个词
+args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--quantization", "awq",
+       "--max-model-len", "8192", "--max-num-seqs", "64"]</code></pre>
+<pre><code class="lang-text"># ③ 输出判断：两笔账并排，才能回答"量化到底值不值"
+FP16 上限 38 → AWQ 上限 82；同时必须补③精度掉点、④失败样本两列</code></pre>
+<p><strong>真实样例输出</strong>（真实脚本运行——量化前后两笔账）：</p>
+<pre><code class="lang-bash">$ uv run python kv_memory.py --context 4096 --concurrency 50 --weights_gib 14 --gpu_gib 24
+每 token KV = 56.0 KiB
+并发 50 × 上下文 4096 → KV ≈ 10.94 GiB
+扣除权重后的可用 ≈ 8.5 GiB → 理论上限 ≈ 38 请求
+
+$ uv run python kv_memory.py --context 4096 --concurrency 50 --weights_gib 4.5 --gpu_gib 24
+每 token KV = 56.0 KiB
+并发 50 × 上下文 4096 → KV ≈ 10.94 GiB
+扣除权重后的可用 ≈ 18.0 GiB → 理论上限 ≈ 82 请求</code></pre>
+<blockquote><p>口径标注：真实脚本运行。量化验收的"精度掉点"与"失败样本"两列，要你在 Lab4 用自己的评测集补测——脚本只给显存账，质量账必须自己跑。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>校准集影响极大</strong>：同模型换校准集，掉点可差一个数量级——用业务真实的 prompt 分布做校准，别用通用语料；</li><li>⚠️ <strong>量化必须配精度回归</strong>：同一组 prompt 集，量化前跑一遍、量化后跑一遍；只报"显存降了、吞吐涨了"按未完成处理；</li><li>⚠️ <strong>量化只省死账，不省活账</strong>：每 token KV 还是 56 KiB——长上下文业务别指望量化救 KV，要救活账得量化 KV Cache 或降并发/上下文；</li><li>✅ <strong>量化后回 3.2 重算账</strong>：<code>--weights_gib 4.5</code>，上限 38→82 用数字确认，不是感觉；</li><li>✅ <strong>掉点先归因再换方案</strong>：看失败样本是校准集不匹配还是 4bit 太激进，决定换校准集、换 AWQ 还是回退 8bit（u3 5.6 排障表）。</li></ul>
+<p>---</p>
+<h3>3.5 步骤⑤ 压延迟：投机解码（墙 5：报不出投机依据）｜技术点 (5)</h3>
+<p><strong>小王的麻烦</strong>：简历写"尝试了投机解码"。面试官问："接受率多少？加速比几倍？什么场景该开、什么场景该关？"小王记得"投机一般能快 2 倍"，但说不清<strong>这个 2 倍是哪来的、什么时候会变成 0.8 倍</strong>。</p>
+<p><strong>图解：draft 猜，target 一次验</strong></p>
+<pre><code class="lang-text">【不开】target 一步步走： [t1] → [t2] → [t3] → [t4]   （4 步串行）
+
+【开】draft 连猜 4 个，target 一次并行验证
+ draft : 猜[t1][t2][t3][t4]
+ target: ──────── 一次并行验证 ────────→
+         比对：t1✓ t2✓ t3✓ t4✗ → 接受前 3 个，省 2 步串行
+
+低并发：target 算力闲着，验证几乎白送 → 净赚
+高并发：target 算力已打满，验证要多付算力 → 反而亏</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么收益来自接受率 α</strong>：draft 猜得越准，一次验证接受的 token 越多，省掉的串行步数越多；</li><li><strong>为什么低并发才赚</strong>：target 闲时验证 k 个候选是"白送"；并发高了 target 本来就满，验证变成额外成本；</li><li><strong>代入算例</strong>：期望接受 token 数 ≈ <code>(1 - α^(k+1)) / (1 - α)</code>；α=0.7、k=4 → (1−0.7⁵)/0.3 ≈ <strong>2.77 个 token/次</strong>（理论，示意）——实际加速还要扣掉 draft 自己跑的算力，所以常见实测区间是 1.5~2.5×（示意，视模型与并发而定）。</li></ol>
+<p><strong>图解：开/关交叉点——用同一把尺子裁决，不许"感觉"</strong></p>
+<pre><code class="lang-text">           加速比
+ 2.5× ┤                ● 低并发：开（赚）
+      │            ●
+ 1.0× ┤───────●────●──────────  ← 交叉点：再往上开就亏
+      │      ●           ●
+ 0.7× ┤                ● 高并发：关（亏）
+      └──┬────────────┬──────────
+         并发低        并发高
+裁决方式：开/关各跑一组并发梯度，用 summarize.py 汇总对比</code></pre>
+<p><strong>代码解读：<code>summarize.py</code> 就是那把尺子</strong>（开/关各一份 CSV，汇总对比）</p>
+<pre><code class="lang-python"># ① 参数设计：CSV 路径做成入参——投机开一份 CSV、关一份 CSV，换文件即可对比
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+
+# ② 核心逻辑：同一 pct() 算 P50/P95，开/关用同一套口径 → 数字可比
+def pct(xs, p):
+    xs = sorted(xs); return xs[min(len(xs)-1, int(len(xs)*p))]
+
+# ③ 输出判断：加速比 = 关的 TPOT ÷ 开的 TPOT；&lt; 1 就关，&gt; 1 才开
+print("结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议")</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径——开/关各跑一组压测，用 summarize.py 汇总后的对比形状）：</p>
+<pre><code class="lang-text"># 关闭投机（示意：一组典型形状，具体数字以你自己实测为准）
+并发  1  TTFT P50/P95 220/235ms   TPOT P50/P95 45.0/48.0ms
+并发 32  TTFT P50/P95 420/460ms   TPOT P50/P95 78.0/85.0ms
+# 开启投机（示意）
+并发  1  TTFT P50/P95 198/210ms   TPOT P50/P95 19.5/22.1ms   ← 低并发赚
+并发 32  TTFT P50/P95 455/510ms   TPOT P50/P95 81.0/88.5ms   ← 高并发已亏</code></pre>
+<blockquote><p>口径标注：上表为示意，展示"开/关对比 + 找交叉点"的形状与判读方法；你 Lab5 必须用自己的 draft model/ngram 数据重跑，并把<strong>接受率、加速比、draft 成本、不适用场景</strong>四件事写进报告（u3 5.2 的要求）。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>先量接受率再调 k</strong>：prompt 模板固定（客服问答）α 高 → 值得开；prompt 多样 → α 掉 → 收益缩水；</li><li>⚠️ <strong>draft 模型不能太慢</strong>：draft 慢会自己吃掉收益；0.5B 级做 7B 的 draft 是常见配比；</li><li>⚠️ <strong>只测低并发 = 测到最好成绩</strong>：高并发下主模型 batch 本来就够大，draft 是纯额外成本——必须扫并发梯度，别只测并发 1；</li><li>✅ <strong>投机的默认态度是"关"</strong>：只在"延迟敏感 + 并发不高"的场景开，并写清决策依据（接受率、加速比、不适用场景）；</li><li>✅ <strong>加速比 < 1 也是好结果</strong>：证明你做了对照实验，面试官要的就是"能解释为什么不开"。</li></ul>
+<p>---</p>
+<h3>3.6 步骤⑥ 上多卡：TP/PP（墙 6：被问"加卡不提速"只会背名词）｜技术点 (6)</h3>
+<p><strong>小王的麻烦</strong>：小王在 p3 项目里起了个 TP=2 的服务，简历写"支持多卡部署"。面试官问："7B 单卡就装得下，你为什么要 2 卡？加了卡吞吐翻倍了吗？"小王只会背"TP 是张量并行"，数字一个没有——<strong>模型装得下 ≠ 服务更划算</strong>。</p>
+<p><strong>图解：TP 与 PP 各切什么</strong></p>
+<pre><code class="lang-text">【TP 张量并行】把"一层"切开，放在多张卡上，一层跑完要 AllReduce 合并
+  7B 一层 ≈ 4.5 GiB / 28 ≈ 0.16 GiB → 2 卡各放半层
+  每层：卡0 算一半 → 卡1 算一半 → AllReduce 合并 → 下一层
+  单请求延迟可能降，但通信开销随卡数上升
+
+【PP 流水线并行】把"层"分段：卡0 跑第 1~14 层、卡1 跑第 15~28 层
+  像流水线，但存在"气泡"——微批太少时，前半段干等后半段
+  微批越小气泡越大 → 收益被吞</code></pre>
+<p><strong>图解：为什么"装得下"和"划算"是两件事</strong></p>
+<pre><code class="lang-text">单卡就装得下的模型（你的 AWQ 7B）：
+  ① 显存账（3.2）：权重 4.5 GiB，24G 卡还剩 18 GiB 可用
+  ② 2 卡的意义只剩"把算力翻倍"，但：
+     - 通信：每层 AllReduce，无 NVLink 的跨卡链路先成瓶颈
+     - batch 没放大：2 卡各吃一半 batch → 单卡利用率反而降
+  ③ 先 nvidia-smi topo -m 看拓扑，再决定并行维度
+
+真正需要 TP 的场合：模型 &gt; 单卡显存（如 70B FP16 要 ~140 GiB）
+→ 先分清"装不下"还是"嫌太慢"，再谈方案</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么加卡不一定提速</strong>：吞吐 = 单卡吞吐 × 扩展效率；扩展效率 < 1，因为通信与气泡在扣分；</li><li><strong>为什么通信拖后腿</strong>：TP 每层一次 AllReduce，卡越多通信占比越高；无 NVLink 的跨卡/跨节点链路会成为瓶颈；</li><li><strong>为什么 PP 有气泡</strong>：流水线要等第一个微批走到最后一段才开始出 token，微批太少时等待占比大。</li></ol>
+<p><strong>代码解读：<code>infer.yaml</code> 的资源声明 + <code>snippet_04.sh</code> 的观测手段</strong></p>
+<pre><code class="lang-yaml"># ① 参数设计：单卡服务声明——"卡数"就是资源块里的一个数
+resources:
+  limits: {nvidia.com/gpu: "1", memory: "24Gi"}
+  requests: {nvidia.com/gpu: "1", memory: "24Gi"}
+# 多卡服务 = 把 GPU 数改成 2 + 启动参数加 --tensor-parallel-size 2
+# 注意：声明 2 卡 ≠ 双倍吞吐——扩展效率要自己测，别假设</code></pre>
+<pre><code class="lang-bash"># ② 核心逻辑：观测手段——判断"每卡是不是真在算"
+nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv -l 1
+# 两卡利用率都只有 ~50% 但通信占比高 → "加卡不加吞吐"的典型信号</code></pre>
+<pre><code class="lang-text"># ③ 输出判断：扩展效率 = 多卡吞吐 ÷（单卡吞吐 × 卡数）
+#    低于预期要能解释：是通信（AllReduce/带宽）还是气泡（PP 微批太小）</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径——TP=1 vs TP=2 的典型扩展形状，不是本课实测）：</p>
+<pre><code class="lang-text"># 示意：TP=1 vs TP=2，同一负载
+TP=1：吞吐 520 tok/s（单卡打满）
+TP=2：吞吐 780 tok/s（扩展效率 ≈ 780 ÷ 1040 ≈ 75%，不是 100%）
+# 无 NVLink 的 PCIe 环境常见 60%~85%，先看拓扑再下结论</code></pre>
+<blockquote><p>口径标注：上表为示意，展示"扩展效率"怎么算、怎么判断"加卡值不值"。Lab6 必须用自己的 TP=2 实验数据（每层 step time、通信占比、NCCL 带宽）来填。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>期待无 NVLink 时线性扩展 = 必炸</strong>：先 <code>nvidia-smi topo -m</code> 看拓扑，PCIe 环境 TP 收益有限；</li><li>⚠️ <strong>TP 后不改 batch 参数</strong>：2 卡各吃一半 global batch，<code>max-num-seqs</code> 等参数必须同步放大，否则单卡利用率反而降；</li><li>⚠️ <strong>微批太小 PP 白做</strong>：PP 要配够 micro-batch，否则气泡吞掉收益；</li><li>✅ <strong>先答"为什么多卡"再谈方案</strong>：装不下（显存）才必须多卡；只是嫌慢，先看单卡 batch 打满没有；</li><li>✅ <strong>多卡必须报扩展效率</strong>：吞吐 ÷（单卡吞吐 × 卡数），低于预期要能解释是通信还是气泡（u3 5.5 验收清单第 5 条）。</li></ul>
+<p>---</p>
+<h3>3.7 步骤⑦ 上平台 + 看成本：K8s GPU 调度 + 监控、容量与成本（墙 7：平台追问全崩、成本口径乱）｜技术点 (7)(8)</h3>
+<p><strong>小王的麻烦</strong>：最后一轮模拟面试，面试官连环问："GPU 资源怎么声明？探针为什么配两个？HPA 为什么不用 CPU？冷启动算不算 SLO？每百万 token 多少钱？拐点在哪？"小王全崩。前六步讲的是"让单服务更快更省"，这两步讲的是"让服务在平台上活得稳、成本算得清"。</p>
+<h4>3.7.1 技术点 (7)：K8s GPU 调度——声明、探针与弹性</h4>
+<p><strong>图解：从"代码能跑"到"平台可调度"，中间隔四件事</strong></p>
+<pre><code class="lang-text">Device Plugin：把 GPU 设备变成 K8s 可调度的资源（nvidia.com/gpu）
+      ↓
+资源声明：requests 决定能不能被调度；limits 是运行时上限
+          GPU 一般二者相等（整卡占用，不超卖）
+      ↓
+探针：readiness（就绪才接流量）≠ liveness（活着才不重启）
+      ↓
+弹性：HPA 用队列深度/TPOT，不用 CPU——推理瓶颈在显存与算力，不在 CPU</code></pre>
+<p><strong>图解：探针配错的时间线（灰度 5xx 的标准事故）</strong></p>
+<pre><code class="lang-text">新版本上线 → 镜像在拉、权重在加载（冷启动 1~2 分钟）
+没配 readiness：Service 立即把流量打进新 Pod → 请求全 502
+配了 readiness：就绪检查通过才接流量 → 零 5xx
+配了 liveness：卡死时自动重启 → 不把故障留在线上
+冷启动要算进 SLO：就绪前的时间，是扩容的"不可服务时间"</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 requests = limits</strong>：推理服务按整卡规划，GPU 不超卖；只写 limits 不写 requests，调度器不知道这台节点够不够显存，可能把 Pod 塞进装不下的机器；</li><li><strong>为什么 HPA 不看 CPU</strong>：GPU 推理的瓶颈在显存/KV/算力，CPU 指标和真实负载错位——队列深度（<code>vllm_num_requests_waiting</code>）直接反映排队；</li><li><strong>为什么冷启动算 SLO</strong>：扩容触发到新 Pod 就绪，中间有模型加载时间；HPA 反应快但"就绪"慢，扩了也白扩（除非提前预热/预留）。</li></ol>
+<p><strong>代码解读：<code>infer.yaml</code> 逐段拆</strong>（本章最完整的真实脚本）</p>
+<pre><code class="lang-yaml"># ① 资源声明：GPU 必须显式要，不写 = 永远调度不上
+resources:
+  limits: {nvidia.com/gpu: "1", memory: "24Gi"}
+  requests: {nvidia.com/gpu: "1", memory: "24Gi"}   # GPU 二者相等
+
+# ② 双探针：readiness 决定"接不接流量"，liveness 决定"要不要重启"
+readinessProbe: {httpGet: {path: /v1/models, port: 8000}, initialDelaySeconds: 60, periodSeconds: 10}
+livenessProbe:  {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 120, periodSeconds: 20}
+
+# ③ HPA：扩缩容看队列深度，不是 CPU——target 4 = 平均排队 4 个请求就扩
+metrics:
+  - type: Pods
+    pods:
+      metric: {name: vllm_num_requests_waiting}   # 队列深度，不是 CPU
+      target: {type: AverageValue, averageValue: "4"}</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径——部署后观测命令来自 <code>snippet_04.sh</code>）：</p>
+<pre><code class="lang-bash"># snippet_04.sh：上线前必跑三连（真实脚本，命令本身可直接用）
+curl -s http://127.0.0.1:8000/v1/models | python -m json.tool   # 服务活着
+curl -s http://127.0.0.1:8000/metrics | grep -E "num_requests|preempt|gpu_cache"  # 队列/抢占/KV
+nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv -l 1              # 显存与 SM
+# 输出形状示意（数字以你部署环境为准）：
+# vllm:num_requests_waiting 3     ← HPA 的扩缩容依据
+# vllm:num_preemptions_total 0    ← 有抢占 = TPOT 不算数
+# gpu_cache_usage_perc 0.82       ← KV 池吃紧程度</code></pre>
+<blockquote><p>口径标注：命令为真实脚本 <code>snippet_04.sh</code> 原文；后面的指标数值是示意（不同环境不同数字），但"看哪几个指标"是口径本身。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>只写 limits 不写 requests</strong>：调度器无法决策，Pod 可能被塞进显存不够的节点 → OOM；</li><li>⚠️ <strong>readiness 与 liveness 共用同一路径</strong>：liveness 挂了会重启，而 readiness 挂了只是不接流量——探针口径混用会"频繁重启"；</li><li>⚠️ <strong>HPA 用 CPU 指标扩推理服务</strong>：推理瓶颈在显存与算力，CPU 与真实负载错位——扩容要么不触发要么乱触发；</li><li>⚠️ <strong>冷启动不算进 SLO</strong>：扩了 10 个副本，5 分钟内都在加载模型，请求照样排队——预热/预留是扩容的一部分；</li><li>✅ <strong>灰度期间先查 <code>kubectl describe pod</code> 的 events</strong>：5xx 排查路径 = readiness → 冷启动 → events（u3 5.6 排障表）。</li></ul>
+<h4>3.7.2 技术点 (8)：监控、容量与成本——五类指标、SLO 拐点、每百万 token 成本</h4>
+<p><strong>图解：五类指标 = 一张"体检单"，五格都要有数</strong></p>
+<pre><code class="lang-text">① GPU 利用率      nvidia-smi / DCGM → 算力有没有打满
+② 显存            gpu_cache_usage_perc → KV 池吃紧程度
+③ 队列长度        vllm_num_requests_waiting → 排队（HPA 依据）
+④ TTFT           P50/P95 → 首字承诺
+⑤ 错误率          ok=0 的比例 → 有分母的
+
+缺任何一格，容量与成本都算不实</code></pre>
+<p><strong>图解：SLO 拐点 = 单实例的实际承载上限</strong></p>
+<pre><code class="lang-text">P95 TTFT
+1300ms ┤                          ● 64
+       │                       ●
+ 460ms ┤                 ● 32
+ 275ms ┤           ● 8
+ 235ms ┤     ● 1
+       └──┬────┬────┬────┬──────
+          1    8   32   64   并发
+       ← 拐点：32→64 之间 P95 陡升 → 单实例实际承载 ≈ 32~64 之间
+       容量建议：把并发压在拐点左侧，留余量</code></pre>
+<p><strong>三步推导（成本公式）</strong>：</p>
+<ol><li><strong>为什么 ×1e6</strong>：token 按"百万"为单位报价，先把单位对齐；</li><li><strong>为什么含利用率与失败重试</strong>：卡买了不用 = 闲置浪费；请求失败了重试 = 白烧卡时——只算"分配"不算"使用"是常见错（u3 5.6 排障表）；</li><li><strong>代入算例</strong>（示意，标注口径）：卡小时单价 <strong>¥15/小时</strong>（演示假设，不是报价）、单卡有效吞吐 500 tok/s、利用率 80%、无重试：</li></ol>
+<pre><code class="lang-text">讲义公式：每百万 token 成本 =（卡小时单价 × 卡数）÷（有效吞吐 × 利用率）× 1e6
+先把吞吐换算成"每小时产出"（单位对齐）：
+  1 小时产出 = 500 tok/s × 3600s × 0.8（利用率）= 1,440,000 token
+  每百万 token 成本 = 15 元 ÷ 1.44 ≈ ¥10.4 / 百万 token（示意）
+加失败重试：有效产出再打折，成本按比例上升</code></pre>
+<p><strong>代码解读：监控取数看 <code>snippet_04.sh</code>，拐点判断看 <code>results.csv</code>，成本教训看 <code>snippet_03.txt</code></strong></p>
+<pre><code class="lang-bash"># ① 参数设计：一行命令挑出五类指标里的②③④⑤（显存/队列/抢占）
+curl -s http://127.0.0.1:8000/metrics | grep -E "num_requests|preempt|gpu_cache"</code></pre>
+<pre><code class="lang-text"># ② 核心逻辑：results.csv（样例数据）演示的就是拐点判读
+并发 1→8→32 P95 平缓（235→275→460ms），32→64 陡升（460→1300ms）
+→ 拐点在 32~64 之间 → 容量建议"压在拐点左侧"</code></pre>
+<pre><code class="lang-markdown"># ③ 输出判断：snippet_03.txt 的故障演练 #03 超时级联，是成本口径的活教材
+- 根因：超时预算没预留排队时间；客户端未限制并发
+- 修复：超时分层设置（网关 &gt; 客户端 &gt; 下游），加连接池上限
+- 教训：排队时间不预留 → 错误率 12% → 重试再烧一轮卡时</code></pre>
+<p><strong>真实样例输出</strong>（真实脚本运行——拐点判读的依据数据）：</p>
+<pre><code class="lang-bash">$ uv run python summarize.py results.csv
+并发   1  错误率  0.0%  TTFT P50/P95 220/235ms  TPOT P50/P95 45.0/48.0ms
+并发   8  错误率  0.0%  TTFT P50/P95 260/275ms  TPOT P50/P95 52.0/55.0ms
+并发  32  错误率  0.0%  TTFT P50/P95 420/460ms  TPOT P50/P95 78.0/85.0ms
+并发  64  错误率  0.0%  TTFT P50/P95 1100/1300ms  TPOT P50/P95 220.0/260.0ms
+结论写法：先指拐点，再说瓶颈在 Prefill 还是 Decode，最后给容量建议</code></pre>
+<blockquote><p>口径标注：summarize.py 输出为真实脚本运行（样例 CSV）；成本算例为示意，卡小时单价 ¥15/小时 是演示假设不是报价，你的单价与利用率必须用自己环境的真实数。合规：本课不承诺任何性能提升或成本节省幅度。</p></blockquote>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>只算"分配"不算"使用"</strong>：按租了 10 张卡算成本，实际只用 3 张的算力 → 成本虚高；要用 DCGM 利用率积分算"使用"；</li><li>⚠️ <strong>成本不含闲置与失败重试</strong>：请求失败重试 = 白烧卡时；超时级联（<code>snippet_03.txt</code>）就是"排队不预留 → 错误率 12% → 重试烧钱"的完整案例；</li><li>⚠️ <strong>均价掩盖一切</strong>：报"每百万 token 成本 ¥10"不说明并发档、利用率、是否含重试——和基线一样，成本也要条件齐全；</li><li>✅ <strong>拐点就是容量建议</strong>：<code>summarize.py</code> 的"结论写法"三句 = 先指拐点 → 再说瓶颈在 Prefill 还是 Decode → 最后给容量建议；</li><li>✅ <strong>五类指标先齐再谈优化</strong>：少一格，就有一个"快"是假的。</li></ul>
+<p>---</p>
+<h2>四、总结（总）：把这一章带走</h2>
+<h3>4.1 面试考啥：7 步工作流就是七个面试题库</h3>
+<blockquote><p>面试官考的不是"知道名词"，是<strong>当场算、当场判断、能扛追问</strong>。每个题库：<strong>必问题 → 30 秒答法 → 追问链 → 加分点</strong>。</p></blockquote>
+<h4>题库 1：可信基线（技术点 1）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"你报告里的基线怎么定的？"</td></tr><tr><td>30 秒答法</td><td>五个条件：模型（镜像锁版本）、输入长度分布、并发梯度（1/8/32/64）、warmup 30s、采样窗口 ≥3 分钟；TTFT/TPOT 分开统计</td></tr><tr><td>追问链 ①</td><td>"为什么要有 warmup？" → 权重加载、KV 池、CUDA 预热期不是稳态，前 30s 是爬坡不是基线</td></tr><tr><td>追问链 ②</td><td>"报均值还是分位数？" → P50 是常态，P95/P99 是承诺；均值掩盖长尾</td></tr><tr><td>追问链 ③</td><td>"错误率有分母吗？" → <code>err = 1 - ok/total</code>，分子分母必须可查</td></tr><tr><td>加分点</td><td>当场背出 <code>summarize.py</code> 的 pct()：排序后取下标，就是分位数</td></tr></tbody></table></div>
+<h4>题库 2：KV Cache 显存账（技术点 2）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"7B 模型、24G 卡、4096 上下文，能扛多少并发？"</td></tr><tr><td>30 秒答法</td><td>背公式 <code>2×28×4×128×2 = 56 KiB/token</code>，4096 → 每请求 224 MiB；可用 KV = 24−4.5−1.5 = 18 GiB → <strong>上限 ≈ 82 并发</strong></td></tr><tr><td>追问链 ①</td><td>"8192 上下文呢？" → 每请求 448 MiB，上限 ≈ 41——<strong>答案是 f(上下文)，不是常数</strong></td></tr><tr><td>追问链 ②</td><td>"为什么只乘 4 个 KV head？" → GQA 下真正落显存的是 KV 头；换 MHA（28 头）上限降约 1/7</td></tr><tr><td>追问链 ③</td><td>"量化能救 KV 吗？" → 只救死账（权重 14→4.5 GiB）；活账每 token 还是 56 KiB</td></tr><tr><td>加分点</td><td>当场报"AWQ 4bit 权重 4.5 GiB、可用 KV 18 GiB"，并指出这是 kv_memory.py 的默认账</td></tr></tbody></table></div>
+<h4>题库 3：连续批处理与调度（技术点 3）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"为什么短请求被长请求拖慢？批大小怎么定？"</td></tr><tr><td>30 秒答法</td><td>静态批整批等完；连续批完成即退、新请求即插；<code>max-num-seqs</code> 是尾延迟刹车，以 SLO 拐点为上限</td></tr><tr><td>追问链 ①</td><td>"连续批的代价？" → 批大小每步动态变化 → P95 抖动，必须盯分位数</td></tr><tr><td>追问链 ②</td><td>"chunked prefill 什么时候不该开？" → 纯短文本业务，开了只降峰值吞吐</td></tr><tr><td>追问链 ③</td><td>"你的拐点数据呢？" → 并发梯度 1/8/32/64，P95 从 460 陡升到 1300ms，拐点 32~64 之间</td></tr><tr><td>加分点</td><td>把 TTFT 拆"排队+Prefill"、TPOT 拆"Decode 单步"——分开测、分开治</td></tr></tbody></table></div>
+<h4>题库 4：量化（技术点 4）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"量化省了什么？掉点怎么验收？"</td></tr><tr><td>30 秒答法</td><td>省权重死账：FP16 14 GiB → AWQ 4.5 GiB，KV 池 8.5 → 18 GiB，上限 38→82；验收四列：吞吐/显存/掉点/失败样本</td></tr><tr><td>追问链 ①</td><td>"为什么 4bit 不太掉点？" → AWQ 按激活敏感度保护重要通道</td></tr><tr><td>追问链 ②</td><td>"掉点多了怎么办？" → 先看失败样本归因：校准集不匹配 / 4bit 太激进 → 换校准集、换 AWQ、回退 8bit</td></tr><tr><td>追问链 ③</td><td>"量化后 KV 变少吗？" → 不变，56 KiB/token；要救活账得量化 KV Cache 或降上下文</td></tr><tr><td>加分点</td><td>报"4.5 GiB"这个数（AWQ 7B），并说"量化前后各算一遍账、质量四列一起验收"</td></tr></tbody></table></div>
+<h4>题库 5：投机解码（技术点 5）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"投机解码为什么有时快有时慢？"</td></tr><tr><td>30 秒答法</td><td>draft 连猜 k 个，target 一次验证；收益来自接受率 α 与低并发；高并发下主模型 batch 本来就满，验证是额外成本</td></tr><tr><td>追问链 ①</td><td>"α 怎么测？" → 开/关各跑一组，<code>summarize.py</code> 对比；模板固定 α 高</td></tr><tr><td>追问链 ②</td><td>"draft 模型怎么选？" → 0.5B 级配 7B 常见；draft 太慢会吃掉收益</td></tr><tr><td>追问链 ③</td><td>"加速比 < 1 你怎么写进报告？" → 写成"该场景不适用"的对照证据——能解释为什么关，就是好实验</td></tr><tr><td>加分点</td><td>当场写 <code>(1-α^(k+1))/(1-α)</code>，α=0.7、k=4 → 2.77；说"交叉点左边开、右边关"</td></tr></tbody></table></div>
+<h4>题库 6：多卡 TP/PP（技术点 6）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"7B 单卡就装得下，为什么还要多卡？"</td></tr><tr><td>30 秒答法</td><td>先分清：装不下（显存不够）才必须多卡；只是嫌慢先看单卡 batch 打满没有；加卡吞吐 = 单卡 × 扩展效率，通信与气泡在扣分</td></tr><tr><td>追问链 ①</td><td>"TP 和 PP 各切什么？" → TP 切一层（每层 AllReduce），PP 切层段（流水线气泡）</td></tr><tr><td>追问链 ②</td><td>"为什么加卡不提速？" → 无 NVLink 通信先成瓶颈；TP 后 batch 参数没放大，单卡利用率反而降</td></tr><tr><td>追问链 ③</td><td>"怎么判断值不值？" → 先 <code>nvidia-smi topo -m</code> 看拓扑，再测扩展效率 = 吞吐 ÷（单卡 × 卡数）</td></tr><tr><td>加分点</td><td>报"PCIe 环境扩展效率常见 60%~85%，不是 100%"（示意区间，自己测为准）</td></tr></tbody></table></div>
+<h4>题库 7：K8s 调度 + 监控成本（技术点 7、8）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"GPU 资源怎么声明？HPA 用什么指标？成本怎么算？"</td></tr><tr><td>30 秒答法</td><td><code>nvidia.com/gpu</code> 声明、requests=limits；HPA 看队列深度 <code>vllm_num_requests_waiting</code>；每百万 token 成本 =（卡小时单价×卡数）÷（有效吞吐×利用率）×1e6，含闲置与重试</td></tr><tr><td>追问链 ①</td><td>"readiness 和 liveness 有什么区别？" → readiness 决定接不接流量，liveness 决定要不要重启</td></tr><tr><td>追问链 ②</td><td>"冷启动算不算 SLO？" → 算：扩容触发到就绪有模型加载时间，就绪前是"不可服务时间"</td></tr><tr><td>追问链 ③</td><td>"拐点在哪、容量怎么建议？" → 并发梯度找 P95 陡升点，容量压在拐点左侧留余量</td></tr><tr><td>加分点</td><td>报"五类指标"（利用率/显存/队列/TTFT/错误率），说"缺一格就有一个快是假的"</td></tr></tbody></table></div>
+<h4>面试官最爱挖的三个坑（通用陷阱）</h4>
+<div class="tbl"><table><thead><tr><th>陷阱</th><th>面试官想听</th></tr></thead><tbody><tr><td>"你觉得调优最大的坑是什么？"</td><td>一次只动一个变量；先证伪客户端与网络，再怀疑引擎</td></tr><tr><td>"你的数字哪来的？"</td><td>自己测的 + 基线五条件齐全（模型/输入分布/并发/warmup/采样窗口）+ 标注样例与实测</td></tr><tr><td>"报的是均值还是分位数？"</td><td>P95/P99；均值掩盖尾延迟，SLO 全是分位数语言</td></tr></tbody></table></div>
+<h4>模拟追问实战：从一道题被连问四层</h4>
+<p><strong>第 0 层 · 开题</strong>：面试官只问一句——"Qwen2.5-7B、24G 单卡，能扛多少并发？"</p>
+<p>候选人（思路：先拆变量，再给公式，最后给数字）：</p>
+<blockquote><p>并发上限由显存的三本账决定：权重（死账）+ KV（活账）+ 框架开销。先算 KV：<code>2×28×4×128×2 = 56 KiB/token</code>。<strong>关键在假设</strong>——AWQ 4bit 权重 4.5 GiB，可用 KV ≈ 18 GiB；上下文 4096 时每请求 224 MiB，上限约 <strong>82 并发</strong>。</p></blockquote>
+<p>点评：先给"取决于什么"的框架，再报数字，最后点明假设——这句"取决于上下文"就是递给面试官的追问口。</p>
+<p><strong>第 1 层 · 改假设</strong>："我把上下文提到 8192 呢？"</p>
+<blockquote><p>每请求 448 MiB，上限约 <strong>41 并发</strong>。答案不是一个数，是函数：<strong>并发上限 = f(上下文)</strong>。</p></blockquote>
+<p>点评：参数化思考——公式里每个变量都能变成一种业务。</p>
+<p><strong>第 2 层 · 条件不够</strong>："业务要 8192 且必须扛 64 人，怎么办？"</p>
+<blockquote><p>① 压基线：先扫并发梯度，确认 64 人时 P95 是不是已经越过 SLO（拐点）；② 降上下文：RAG 片段裁剪、历史摘要压缩；③ 量化 KV Cache 或上 TP 多卡（要能接受扩展效率折扣）。按成本从低到高。</p></blockquote>
+<p>点评：每个方案都报"改完变成几"，而不是"可以优化一下"。</p>
+<p><strong>第 3 层 · 理论 vs 现实</strong>："量化完、上了 K8s，为什么实测到不了上限？"</p>
+<blockquote><p>显存账只约束"装不装得下"：① <strong>算力</strong>——并发高 TPOT 先恶化，可能先撞 SLO；② <strong>调度</strong>——<code>max-num-seqs</code>、队列与 HPA 触发节奏决定实际并发；③ <strong>客户端/网络</strong>——先证伪。正确流程是 <code>kv_memory.py</code> 算账 → <code>summarize.py</code> 找拐点 → <code>infer.yaml</code> 定平台参数。</p></blockquote>
+<p>点评：答出"理论计算是必要条件不是充分条件"，把 KV / 调度 / 量化 / 平台连成一条线——<strong>senior 和 junior 的分水岭</strong>。</p>
+<p><strong>第 4 层 · 成本与取舍</strong>："那这套服务每百万 token 多少钱？降本先动哪？"</p>
+<blockquote><p>先给公式：（卡小时单价 × 卡数）÷（有效吞吐 × 利用率）× 1e6，再报口径：单价 ¥15/卡时（示意）、有效吞吐 500 tok/s、利用率 80% → 约 ¥10.4/百万（示意）。降本顺序：先压拐点右侧的空转与重试 → 再提利用率 → 最后才换更贵的卡；只报"换了便宜卡"不报利用率，是假降本。</p></blockquote>
+<p>点评：成本不是除法，是"口径 + 取舍"——能说出"先动哪、为什么"，才像真的管过钱。</p>
+<p><strong>收尾 · 主动加分</strong>：自己补一句——</p>
+<blockquote><p>24G 卡不是被模型吃满的：AWQ 7B 权重才 4.5 GiB，最容易爆的是 KV 活账。面试被问并发，永远先报"取决于上下文"的公式，再报数字。</p></blockquote>
+<p>---</p>
+<h3>4.2 一页纸速查（面试前夜带走，8 个点一张表）</h3>
+<div class="tbl"><table><thead><tr><th>技术点</th><th>一句话</th><th>关键参数</th><th>关键数字</th><th>容易踩的坑 / 边界</th></tr></thead><tbody><tr><td>(1) 可信基线</td><td>五个条件固定才叫基线</td><td>模型/输入分布/并发/warmup/采样窗口</td><td>同参数重跑 P95 波动 < 10%</td><td>只测单请求、不 warmup、均值当承诺</td></tr><tr><td>(2) KV Cache 显存账</td><td>显存是算出来的，不是试出来的</td><td><code>--context</code>、<code>--weights_gib</code></td><td>56 KiB/token；4096→82、8192→41</td><td>漏乘 2；用假短上下文算假并发</td></tr><tr><td>(3) 连续批处理与调度</td><td>完成即退、即插；批大小是刹车</td><td><code>max-num-seqs</code>、chunked prefill</td><td>拐点：P95 460→1300ms（32→64）</td><td>短问题慢=排队不是服务慢；均值验收</td></tr><tr><td>(4) 量化</td><td>省死账不省活账，质量四列一起验收</td><td><code>--quantization awq/gptq/fp8</code></td><td>权重 14→4.5 GiB，上限 38→82</td><td>只报显存；校准集不匹配；活账没救</td></tr><tr><td>(5) 投机解码</td><td>收益来自接受率与低并发</td><td>draft model、k、并发档</td><td>α=0.7、k=4 → 2.77 token/次（示意）</td><td>高并发 <1×；只测低并发；不算 draft 成本</td></tr><tr><td>(6) 多卡 TP/PP</td><td>装得下 ≠ 更划算</td><td><code>--tensor-parallel-size</code>、micro-batch</td><td>PCIe 扩展效率 60%~85%（示意）</td><td>期待线性扩展；TP 后不改 batch；微批太小</td></tr><tr><td>(7) K8s GPU 调度</td><td>声明、双探针、看队列扩缩容</td><td><code>nvidia.com/gpu</code>、readiness/liveness、HPA 指标</td><td>HPA target=4 排队即扩；冷启动算 SLO</td><td>只写 limits；探针混用；CPU 指标 HPA</td></tr><tr><td>(8) 监控、容量与成本</td><td>五类指标 + 拐点 + 每百万 token 成本</td><td>DCGM、队列深度、卡时单价</td><td>每百万 token ≈ ¥10.4（示意算例）</td><td>只算分配不算使用；不含闲置与重试</td></tr></tbody></table></div>
+<p>---</p>
+<h3>4.3 交互式自测：5 道题，点选项即出对错</h3>
+<blockquote><p>每题凭本章记忆作答。<strong>点选项立刻看到对错</strong>：答对有鼓励，答错给正确答案和原因（并标出回看位置）。</p></blockquote>
+<div class="quiz">
+
+<p><strong>第 1 题（选择）</strong> 小王跑 <code>kv_memory.py</code>（AWQ 4bit 7B、24G 单卡、上下文 4096），理论上限最接近哪个？</p>
+
+<ul class="opts" data-q="1" data-ans="B">
+<li><button>A. 38 并发</button></li>
+<li><button>B. 82 并发</button></li>
+<li><button>C. 41 并发</button></li>
+<li><button>D. 128 并发</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 2 题（选择）</strong> 面试官问"你报告里的基线怎么定的"，哪个回答最专业？</p>
+
+<ul class="opts" data-q="2" data-ans="B">
+<li><button>A. 固定模型和并发，跑 5 分钟取平均值就行</button></li>
+<li><button>B. 固定模型、输入长度分布、并发、warmup、采样窗口五件事，TTFT/TPOT 分开统计，只算满足 SLO 的请求</button></li>
+<li><button>C. 我优化前后的吞吐都测了，基线不重要</button></li>
+<li><button>D. 并发越高越好，测到最大吞吐就是基线</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 3 题（选择）</strong> 小王压测并发 1→8→32→64，TTFT P95 是 235→275→460→1300ms。这说明？</p>
+
+<ul class="opts" data-q="3" data-ans="C">
+<li><button>A. 模型被自动换成了更大的版本</button></li>
+<li><button>B. 并发 64 时服务直接 OOM 了</button></li>
+<li><button>C. 服务进入 SLO 拐点，实际承载大约在 32~64 之间，容量建议压在拐点左侧</button></li>
+<li><button>D. 客户端网络抖动，和服务端无关</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 4 题（判断）</strong> 投机解码在白天 50 人满载时，比晚上 10 人时更划算。</p>
+
+<ul class="opts" data-q="4" data-ans="B">
+<li><button>A. 对</button></li>
+<li><button>B. 错</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 5 题（选择）</strong> 平台岗连环追问，哪一句说法是对的？</p>
+
+<ul class="opts" data-q="5" data-ans="C">
+<li><button>A. 2 卡 TP 的吞吐等于单卡 × 2，通信是免费的</button></li>
+<li><button>B. 推理服务的 HPA 应该看 CPU 利用率</button></li>
+<li><button>C. GPU 声明 requests=limits；readiness 决定接不接流量；HPA 看队列深度，冷启动算进 SLO</button></li>
+<li><button>D. 每百万 token 成本不用算闲置与失败重试</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<script>
+var QUIZ = {
+  1: {
+    right: "对！AWQ 权重 4.5 GiB → 可用 KV 18 GiB ÷ 每请求 224 MiB ≈ 82 并发。先报公式再报数字，这道题你已经过了 🎉",
+    wrong: {
+      A: "38 是 FP16 的账：权重 14 GiB → 可用 KV 只有 8.5 GiB。注意脚本里 --weights_gib 默认是 4.5（AWQ），回到 3.4 的「省死账」图重看一遍。",
+      C: "41 是上下文 8192 的答案（每请求 448 MiB）。题目是 4096 → 82。答案不是常数，是 f(上下文)——回到 3.2 的「代入小王场景」。",
+      D: "128 是拿 2048 的假短上下文算出来的假并发。上下文必须填真实业务值（RAG = 片段数 × 片段长），回到 3.2 的调优注意事项。",
+      _: "记住这个数：56 KiB/token。4096 上下文 → 每请求 224 MiB → 18 GiB ÷ 224 MiB ≈ 82。"
+    }
+  },
+  2: {
+    right: "对！基线是「一整套固定条件」不是一组数：五个条件缺一不可，这就是 30 秒答法的样板 👏",
+    wrong: {
+      A: "缺了三件事：输入长度分布、warmup、采样窗口。「取平均值」还会被长尾拖出假数字——均值不是承诺，P95 才是。回到 3.1 的图解。",
+      C: "没有基线的「优化后」数字，面试官只当你是嘴强。回到 3.1 的「小王的麻烦」。",
+      D: "扫到最大吞吐 ≠ 基线：拐点右侧的数字越测越难看，容量建议要压在拐点左侧。回到 3.3 的拐点讨论。"
+    }
+  },
+  3: {
+    right: "对！P95 从 460 陡升到 1300ms 就是拐点信号——先证伪客户端，再下「拐点在 32~64 之间」的结论，容量压左侧留余量 👍",
+    wrong: {
+      A: "模型不会自己变大。先证伪客户端与网络，再怀疑引擎——这是 3.1 就强调的排障顺序。",
+      B: "样例数据错误率是 0.0%，没有 OOM；是延迟越过 SLO，不是崩了。回到 3.3 的样例输出。",
+      D: "客户端抖动只会让整条曲线乱，不会只在 64 档陡升。这是典型的 SLO 拐点形状，回到 3.7.2 的拐点图。"
+    }
+  },
+  4: {
+    right: "对！投机的钱是「低并发」赚的：target 闲时验证白送；满载时 target 本来就满，验证是额外成本，加上接受率下降可能 <1×。默认态度是关 💪",
+    wrong: {
+      A: "恰恰相反：满载时主模型 batch 本来就够大，draft 是纯额外成本；只有低并发、模板固定（接受率高）才值得开。回到 3.5 的交叉点图。"
+    }
+  },
+  5: {
+    right: "全对！声明、双探针、看队列扩缩容、冷启动算 SLO——平台岗的送分题全拿 🎉",
+    wrong: {
+      A: "扩展效率 <1：通信（无 NVLink 先成瓶颈）+ 气泡在扣分。回到 3.6 的「装得下 ≠ 划算」。",
+      B: "推理瓶颈在显存与算力，不在 CPU——HPA 要看队列深度 vllm_num_requests_waiting。回到 3.7.1。",
+      D: "成本必须含利用率与失败重试，只算「分配」不算「使用」是 3.7.2 的头号坑。"
+    }
+  }
+};
+document.querySelectorAll(".opts").forEach(function (box) {
+  var q = box.getAttribute("data-q");
+  var ans = box.getAttribute("data-ans");
+  var fb = box.parentNode.querySelector(".fb");
+  box.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var picked = btn.textContent.replace(/^\s*/, "").charAt(0);
+      box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      if (picked === ans) {
+        btn.classList.add("right");
+        fb.className = "fb ok";
+        fb.innerHTML = "✅ <strong>" + QUIZ[q].right + "</strong>";
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "fb no";
+        fb.innerHTML = "❌ 答错了：<strong>" + (QUIZ[q].wrong[picked] || QUIZ[q].wrong._) + "</strong>";
+      }
+    });
+  });
+});
+</script>
+<blockquote><p><strong>5 题全对</strong>：这节你达标了——8 个技术点的核心你都拿到了，可以带着这张速查表去面试/答辩 🎉</p><p><strong>答错 1 题</strong>：只差一点点，回去重读对应小节（每题解读都标了出处）的「图解」和「代码解读」，再回来补考。</p><p><strong>答错 ≥2 题</strong>：建议把整节从头过一遍，然后重做一次自测。</p></blockquote>
+</body></html>

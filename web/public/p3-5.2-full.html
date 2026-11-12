@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>p3 · 5.2 关键技术微观拆解 —— 完整版（总分总 · 场景贯穿 · 13 个技术点全量重写）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#1a1a1a;max-width:820px;margin:0 auto;padding:40px 24px 80px;background:#fff}
+h1{font-size:1.9em;border-bottom:2px solid #2563eb;padding-bottom:8px;margin-top:8px}
+h2{font-size:1.35em;margin-top:36px;color:#111}
+h3{font-size:1.1em;margin-top:28px;color:#2563eb}
+blockquote{background:#f3f6ff;border-left:4px solid #2563eb;margin:16px 0;padding:10px 16px;border-radius:4px;color:#333}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.92em}
+code{font-family:Consolas,Menlo,monospace}
+p code{background:#eef2f7;padding:1px 5px;border-radius:4px;color:#c2410c}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95em}
+th{background:#2563eb;color:#fff;text-align:left;padding:8px 10px}
+td{border:1px solid #dbe1ea;padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+strong{color:#b91c1c}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+details{margin:12px 0 20px;border:1px solid #dbe1ea;border-radius:8px;background:#f8fafc;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;color:#2563eb;outline:none}
+details[open] summary{border-bottom:1px solid #e2e8f0;margin-bottom:10px}
+details p{margin:8px 0;font-size:.96em}
+details strong{color:#b91c1c}
+.quiz{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px 18px 14px;margin:16px 0}
+.opts{list-style:none;margin:10px 0;padding:0}
+.opts li{display:inline-block;margin:0 6px 6px 0}
+.opts button{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.95em;font-family:inherit;text-align:left}
+.opts button:hover{background:#eff6ff;border-color:#2563eb}
+.opts button.right{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+.opts button.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opts button:disabled{cursor:default;opacity:.85}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;background:#f8fafc;font-size:.95em;min-height:1.2em}
+.fb.ok{background:#f0fdf4;border-left:3px solid #16a34a}
+.fb.no{background:#fef2f2;border-left:3px solid #dc2626}
+</style></head><body>
+<h1>p3 · 5.2 关键技术微观拆解 —— 完整版（总分总 · 场景贯穿 · 13 个技术点全量重写）</h1>
+<blockquote><p>用途：把样例章节模式铺开到 p3 5.2 全部 13 个技术点（(1)~(13)），供验收后替换正式讲义。</p><p>场景：小王在星云科技做平台工程师，AI 团队从 1 个服务涨到 10+ 个训练/推理任务，<strong>4 张 A10（24G）要养 5 个团队</strong>；老板三条硬要求：5 个团队共用、任何一个团队不能吃满、每月算清每张卡花在谁身上。</p><p>结构：一、目标（总）→ 二、工作流路线图（总）→ 三、按 7 步工作流逐步展开 13 个技术点（分）→ 四、总结（总）。</p><p>版本口径：Kubernetes 1.32 / GPU Operator 25.x / DCGM 4.x / Prometheus 3.x / Grafana 11.x（与 p3 正式讲义一致）。</p><p>数字口径与 p3 正式讲义一致；代码解读全部基于真实脚本与配置：<code>snippet_02.sh</code> / <code>tenant-quota.yaml</code> / <code>tenant-a-full.yaml</code> / <code>snippet_04.yml</code> / <code>snippet_05.promql</code> / <code>snippet_06.sh</code> / <code>gpu-alerts.yaml</code> / <code>billing.py</code> / <code>pods.json</code> / <code>tco.py</code>。</p><p>输出口径：<code>billing.py</code> / <code>tco.py</code> 样例输出为真实运行结果（<code>pods.json</code> 为仓库样例数据）；kubectl / DCGM / PromQL 类输出为示意（本机无集群环境），已逐一标注。</p><p>价格口径：脚本中 12 元/卡小时为脚本示例单价，以公司合同为准；本课程价格带 ¥6,980~8,980 以订单为准。</p></blockquote>
+<p>---</p>
+<h2>一、目标（总）：这一章，你要做到什么</h2>
+<h3>1.1 场景：小王的 4 张 A10 要养 5 个团队</h3>
+<p>小王在<strong>星云科技</strong>做平台工程师。公司约 <strong>800 人</strong>（和 p1 是同一家公司），AI 团队两年前还只有一个客服机器人（那是 p1 的故事），现在从 1 个服务涨到 <strong>10+ 个训练/推理任务</strong>：算法、运营、客服、风控、数据五个团队都在申请卡。</p>
+<p>公司的算力家底很薄：<strong>只有 4 张 A10（每张 24G 显存）</strong>，申请新卡要等三个月的流程。老板先问"要不要干脆租云上的卡"？小王用仓库里的 <code>tco.py</code> 跑了一版 3 年对比（默认参数 32 卡，真实运行）：</p>
+<pre><code class="lang-bash">$ python tco.py
+自建：32 卡 / 4 节点，CAPEX ≈ 4,080,000 元，3 年 ≈ 5,916,000 元
+云租：32 卡 × 12 元/h × 3 年 × 利用率 60% ≈ 6,054,912 元
+差额（自建-云租）≈ -138,912 元；负值=自建更省，但未算弹性/合规/人力
+提醒：TCO 要同时比弹性、合规、人力、退出成本，只比卡价是拍脑袋</code></pre>
+<p>算完这笔账，老板拍板：<strong>先用手里的 4 张 A10 顶上，云作为弹性补充</strong>。这个"既要又要"的活就落在小王头上——把一台 K8s 集群变成"5 个团队共用的算力池"，从装驱动到月底出账单，全是他一个人从 0 到 1。</p>
+<p>老板给了三条<strong>硬要求</strong>：</p>
+<ol><li><strong>5 个团队共用这 4 张卡</strong>——卡是公共资源，不是哪个团队的私产；</li><li><strong>任何一个团队不能吃满</strong>——占满 4 张卡，别人就没活路；</li><li><strong>每月要算清"每张卡花在谁身上"</strong>——账单能贴到团队，不能一锅粥。</li></ol>
+<p><strong>上线时间线（也是本章的叙事主线）</strong>：</p>
+<div class="tbl"><table><thead><tr><th>时间</th><th>发生了什么</th><th>撞上哪堵墙</th><th>对应小节</th></tr></thead><tbody><tr><td>周一</td><td>装了 GPU Operator，节点 Ready 了，<code>kubectl get node</code> 里却看不到一张卡</td><td>墙 1 装不上</td><td>3.1</td></tr><tr><td>周三</td><td>算法团队一口气提交 5 个训练任务把 4 张卡占满，运营的线上推理排队 3 小时</td><td>墙 2 抢卡</td><td>3.2</td></tr><tr><td>第二周</td><td>老板甩来截图"利用率 98%"很满意，小王一查是瞬时值，一天平均不到 20%；另一边分配率 95% 还在排队</td><td>墙 3 看不见</td><td>3.3</td></tr><tr><td>第三周</td><td>训练任务普遍变慢，查了半天是数据集回源下载 + 网络降速，GPU 一直在等</td><td>墙 3 看不见（网络/存储）</td><td>3.4 / 3.5</td></tr><tr><td>第四周</td><td>想"把卡切小"多分几份，一查 A10 根本不支持 MIG</td><td>墙 2 延伸（卡不够分）</td><td>3.6</td></tr><tr><td>月底</td><td>老板要账单，没人说得清每张卡花在谁身上</td><td>墙 4 算不清</td><td>3.7</td></tr></tbody></table></div>
+<h3>1.2 业务目标（这章的验收标准）</h3>
+<div class="tbl"><table><thead><tr><th>目标</th><th>验收标准</th></tr></thead><tbody><tr><td>5 个团队共用 4 张卡</td><td>节点 GPU 容量正确上报，任何团队都能申请到卡</td></tr><tr><td>不能一个团队吃满</td><td>配额上限（老板口径：单团队最多 3 卡）+ 单 Pod 上限</td></tr><tr><td>高优任务不排队</td><td>线上推理 priority=1000，<strong>5 分钟内拿到卡</strong></td></tr><tr><td>指标口径不打架</td><td>分配率 / 利用率 / 排队 / 碎片同屏、同口径</td></tr><tr><td>每月算得清账</td><td>账单可归因到团队，闲置卡可识别、可回收</td></tr></tbody></table></div>
+<h3>1.3 本章可验证目标（学完你要能做到）</h3>
+<ol><li><strong>从零装 GPU Operator</strong>：能说清"节点 Ready 但没 GPU 容量"的完整排查链，卡型号、健康状态、分配链路全部能验证；</li><li><strong>配出组合拳</strong>：Quota + PriorityClass + 抢占三件事配齐，用事件证据证明高优任务 5 分钟内拿卡；</li><li><strong>说清指标口径</strong>：DCGM 四类指标"是什么、别当什么"，能造出"分配率 95% 还在排队、利用率 20%"并不矛盾的看板；</li><li><strong>定位"GPU 慢"</strong>：按固定顺序走 NCCL / 存储降速定位链，分清到底是谁慢，而不是一句"卡不够"；</li><li><strong>算出团队账单</strong>：用 <code>billing.py</code> 出账单，说出卡小时口径（从 GPU 分配起算）与"分配量 / 使用量"两本账，并提出治理方案。</li></ol>
+<blockquote><p>这 5 条就是总纲。第二节的工作流，是把"达成目标"拆成 7 个可执行步骤；第三节按步骤逐个展开 13 个技术点。</p></blockquote>
+<p>---</p>
+<h2>二、工作流路线图（总）：达成目标的一条主线</h2>
+<h3>2.1 7 步工作流（全章骨架，13 个技术点全部挂进来）</h3>
+<div class="tbl"><table><thead><tr><th>步骤</th><th>干什么</th><th>用什么</th><th>解决哪堵墙</th><th>挂载技术点</th><th>展开见</th></tr></thead><tbody><tr><td>① 装底盘</td><td>把 4 张 A10 变成 4 个"可调度资源"</td><td>GPU Operator + Device Plugin</td><td>墙 1 装不上</td><td>(1)(2)(8)</td><td>3.1</td></tr><tr><td>② 分资源</td><td>定每个团队的上限、谁先挑、能不能踢人</td><td><code>tenant-quota.yaml</code></td><td>墙 2 抢卡</td><td>(3)(9)(10)</td><td>3.2</td></tr><tr><td>③ 看健康</td><td>统一指标口径，别被瞬时值骗</td><td><code>snippet_04.yml</code> + PromQL</td><td>墙 3 看不见</td><td>(4)(11)</td><td>3.3</td></tr><tr><td>④ 拉高速</td><td>网络慢了能定位到链路，不是一句"网卡问题"</td><td>NCCL 诊断链</td><td>墙 3 看不见（网络）</td><td>(5)</td><td>3.4</td></tr><tr><td>⑤ 管数据</td><td>"GPU 慢"先查数据通路</td><td>缓存分层 + <code>iostat</code></td><td>墙 3 看不见（存储）</td><td>(6)(12)</td><td>3.5</td></tr><tr><td>⑥ 切共享</td><td>4 张卡怎么给 5 个团队分，能不能切小</td><td>MIG 支持矩阵</td><td>墙 2 延伸（卡不够分）</td><td>(7)</td><td>3.6</td></tr><tr><td>⑦ 定口径</td><td>每月说清每张卡花在谁身上</td><td><code>billing.py</code> + <code>pods.json</code></td><td>墙 4 算不清</td><td>(13)</td><td>3.7</td></tr></tbody></table></div>
+<p><strong>一句话主线</strong>：<strong>先能装上 → 再分得清 → 再看得见 → 再算得清。</strong> 顺序不能乱——装不上你分给谁，分不清你看什么，看不见你拿什么算账。</p>
+<h3>2.2 一张图看懂：七步如何拆掉四堵墙、喂饱十三个点</h3>
+<pre><code class="lang-text">10+ 任务、5 个团队 → 只有 4 张 A10 → 四堵墙依次拦住：
+
+墙 1  装不上       ← ① 装底盘（GPU Operator + Device Plugin） → (1)(2)(8)
+墙 2  抢卡         ← ② 分资源（Quota/Priority/抢占）         → (3)(9)(10)
+                     ⑥ 切共享（MIG/时间片）                  → (7)
+墙 3  看不见       ← ③ 看健康（DCGM 口径）                   → (4)(11)
+                     ④ 拉高速（NCCL/RDMA）                   → (5)
+                     ⑤ 管数据（缓存分层）                    → (6)(12)
+墙 4  算不清       ← ⑦ 定口径（billing.py）                 → (13)</code></pre>
+<p>---</p>
+<h2>三、按工作流逐步展开（分）</h2>
+<h3>3.1 步骤① 装底盘（墙 1：装不上）｜技术点 (1)(2)(8)</h3>
+<p><strong>小王的麻烦（本节共用）</strong>：周一，小王把 GPU Operator 装上，节点一个接一个变 Ready，他松了口气。然后 <code>kubectl get node</code> 一看——<code>nvidia.com/gpu</code> 那一栏<strong>什么都没有</strong>。再查 Pod 事件，一堆 <code>FailedScheduling: insufficient nvidia.com/gpu</code>。装个驱动而已，怎么这么难？"装不上"这堵墙，拆开是三个问题：驱动谁装、卡谁上报、升级怎么办。</p>
+<h4>技术点 (1)：GPU Operator 工作流——把"装驱动"从手工活变成自动活</h4>
+<p><strong>小王的麻烦</strong>：小王以为"装驱动 = 拷个安装包上去跑一遍"。结果 GPU Operator 一装，每台机器上自动多出来好几个容器，他完全不知道谁在干活、谁该验什么。</p>
+<p><strong>图解：GPU Operator 每个 GPU 节点上自动起三个容器</strong></p>
+<pre><code class="lang-text">GPU Operator（Helm 装一次，集群级）
+        │ 每个 GPU 节点上自动起 3 个容器（DaemonSet，每节点一份）
+        ▼
+┌──────────────────────────────┐
+│ ① driver 容器                 │  装驱动 → 健康检查 → 报告"驱动 OK"
+├──────────────────────────────┤
+│ ② container-toolkit 容器      │  配置 nvidia-container-runtime / CDI
+├──────────────────────────────┤
+│ ③ device-plugin 容器          │  向 kubelet 注册 nvidia.com/gpu，上报 4 张卡
+└──────────────────────────────┘
+        ▼
+节点 Ready，capacity.nvidia.com/gpu = 4  ← 调度器从此"看得见"这 4 张卡</code></pre>
+<p><strong>图解：从"装 Operator"到"Pod 跑起来"的全流程</strong></p>
+<pre><code class="lang-text">小王提交一个要 1 张卡的 Pod
+   │
+调度器  在 4 张卡的节点里选一个装得下的 → 绑定
+   │
+kubelet  发现 Pod 要 nvidia.com/gpu → 调 Device Plugin 的 Allocate
+   │
+Device Plugin  返回设备 ID（GPU-xxxx…）
+   │
+kubelet  把设备 ID 注入容器（NVIDIA_VISIBLE_DEVICES 或 CDI 注解）
+   │
+容器内 nvidia-smi 能看到那张卡   ← "卡真的分到我了"</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么装驱动不能靠人肉</strong>：节点会加、驱动要升级、装完还要验证健康——人肉在 2 台机器上都容易出错，何况以后要扩到 20 台；</li><li><strong>为什么拆成三个容器</strong>：驱动（装 / 升级）、运行时（配置容器怎么用 GPU）、设备注册（告诉 kubelet 有几张卡）三个职责独立，各自能单独升级、单独查故障，不互相拖累；</li><li><strong>代入小王场景</strong>：4 张卡挂 2 台机器 → 两个 driver DaemonSet 各装一次驱动 → 两台都 Ready 后 <code>capacity = 2 + 2 = 4</code>。如果一台机器挂了，容量自动变 2——<strong>卡数是活的，不是写死的</strong>。</li></ol>
+<p><strong>代码解读：<code>snippet_02.sh</code> 前 3 行——把"卡到底上没上来"变成两列数字</strong></p>
+<pre><code class="lang-bash"># ① 设计意图：capacity 与 allocatable 并排输出，一眼看出问题
+kubectl get node -o json | jq '.items[] | {name: .metadata.name,
+  cap: .status.capacity["nvidia.com/gpu"], alloc: .status.allocatable["nvidia.com/gpu"]}'</code></pre>
+<ul><li>① <strong>为什么查 JSON 不查表格</strong>：<code>kubectl get node</code> 的表格里没有 GPU 列，JSON 里 <code>capacity</code>（物理数）和 <code>allocatable</code>（还能分的数）两个字段并排，对比才看得见问题；</li><li>② <strong>为什么两列一起看</strong>：<code>cap=4 / alloc=4</code> 是干净状态；<code>cap=4 / alloc=2</code> 说明有 2 张卡被 Pod 占着或系统预留；<code>cap</code> 缺失说明设备没上报——问题在插件层；</li><li>③ <strong>输出判断</strong>：两列不一致 ≠ 没装好，先分清"被占了"还是"没上报"，再去 3.1.2 看插件日志。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：kubectl 命令需真实集群，本机无环境；格式与字段按真实 jq 输出）：</p>
+<pre><code class="lang-bash">$ kubectl get node -o json | jq '.items[] | {name: .metadata.name,
+  cap: .status.capacity["nvidia.com/gpu"], alloc: .status.allocatable["nvidia.com/gpu"]}'
+{
+  "name": "gpu-node-1",
+  "cap": 2,
+  "alloc": 2
+}
+{
+  "name": "gpu-node-2",
+  "cap": 2,
+  "alloc": 0          ← 两列不一致：2 张卡都被占（或插件异常）
+}</code></pre>
+<p><strong>调优注意事项（实战踩坑）</strong>：</p>
+<ul><li>⚠️ <strong>驱动版本与 CUDA 容器版本不匹配，是 Lab2 的头号坑</strong>：装完节点 Ready 但容器里 <code>nvidia-smi</code> 报错，先查 NVIDIA 官方兼容矩阵，别让 driver 镜像 tag 和训练镜像的 CUDA 版本打架；</li><li>⚠️ <strong>升级前必须锁镜像 tag</strong>：operator 默认参数可能拉到 <code>latest</code>，一次升级让所有节点版本漂移，回滚都不知道回哪一版；</li><li>⚠️ <strong>"节点 Ready" 不等于 "GPU 已注册"</strong>：Ready 是 kubelet 的状态，GPU 容量是插件上报的，两个信号不要混着看；</li><li>✅ 验收动作固定两件套：<code>kubectl get node</code> 看 capacity / allocatable 两列 + 提交一个要卡的 Pod，容器内 <code>nvidia-smi</code> 必须能看到卡。</li></ul>
+<h4>技术点 (2)：Device Plugin 协议（面试高频）——kubelet 和插件的"三次握手"</h4>
+<p><strong>小王的麻烦</strong>：面试官问"kubelet 怎么知道节点上有 4 张卡、怎么把卡分给 Pod？"小王只能说"装个插件呗"。细节一问三不知——他这才发现，自己会用命令，但不懂协议。</p>
+<p><strong>图解：三次握手，一次说完</strong></p>
+<pre><code class="lang-text">kubelet                      Device Plugin
+  │                                │
+  │─────① 注册（Unix socket）──────→│   插件说"我是谁、管什么资源"
+  │←──────── 验证通过 ──────────────│
+  │                                │
+  │←───② ListAndWatch 长连接 ──────│   持续上报：现在有 4 张卡（设备 ID 列表）
+  │       （插件掉线 = 这个流断了）    │
+  │                                │
+  │─────③ Allocate(请求 1 张卡)────→│   调度落定后按需分配
+  │←──────── 设备 ID 列表 ─────────│
+  │→ 注入 NVIDIA_VISIBLE_DEVICES / CDI → 容器内 nvidia-smi 可见</code></pre>
+<p><strong>图解：分配结果两种落地方式</strong></p>
+<pre><code class="lang-text">方式 A：环境变量（传统）
+  容器 env: NVIDIA_VISIBLE_DEVICES=GPU-6a1c…-8e2f
+  → CUDA 运行时只认这一张卡
+
+方式 B：CDI 注解（现代）
+  annotations: cdi.k8s.io/nvidia.com/gpu=...
+  → 容器运行时按 CDI 规格挂载设备节点 + 驱动库
+两者本质一样：把"物理卡"映射进"容器"，让容器里的程序用得上</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 GPU 要靠插件上报</strong>：CPU、内存是标准资源，kubelet 自己数；GPU 是异构设备，厂商才知道它健不健康、长什么样，得靠插件"告诉"kubelet；</li><li><strong>为什么用长连接而不是轮询</strong>：设备列表会变（插件掉线、卡热插拔），长连接一断 kubelet 立刻知道"容量该收回了"，轮询要等下一个周期才反应过来；</li><li><strong>代入小王场景</strong>：4 张卡 = 4 个设备 ID 进 <code>ListAndWatch</code> 的列表；一个 Pod 要 1 卡 → <code>Allocate</code> 返回 1 个 ID → 容器里 <code>nvidia-smi</code> 只看到 1 张——<strong>分配结果就是一张"设备 ID 清单"</strong>。</li></ol>
+<p><strong>代码解读：<code>snippet_02.sh</code> 后 3 行——插件掉线的第一现场</strong></p>
+<pre><code class="lang-bash"># ② 核心逻辑：插件进程在不在、日志报没报错——掉线了先看这里
+kubectl -n gpu-operator get pods
+kubectl -n gpu-operator logs -l app=nvidia-device-plugin-daemonset --tail=20</code></pre>
+<ul><li>① <strong>为什么先看 Pod 再看日志</strong>：<code>get pods</code> 告诉你插件进程死了没（<code>CrashLoopBackOff</code>？<code>Running</code>？），日志告诉你为什么死（NVML 初始化失败 = 驱动没装好）；</li><li>② <strong>为什么用 <code>-l</code> 标签选择器</strong>：DaemonSet 每个节点一份，用标签一次看全所有副本，不用挨个敲 Pod 名；</li><li>③ <strong>输出判断</strong>：插件掉线 → 节点 <code>capacity</code> 里的 GPU <strong>消失</strong> → 存量 Pod 不受影响（卡已经给了），但<strong>新 Pod 全部 Pending</strong>——这就是 W8 故障演练的经典场景，先复现、再修，别一上来就重启。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，格式按真实日志）：</p>
+<pre><code class="lang-bash">$ kubectl -n gpu-operator get pods
+NAME                                   READY   STATUS            RESTARTS
+nvidia-driver-daemonset-abc12           1/1     Running           0
+nvidia-container-toolkit-daemonset-def  1/1     Running           0
+nvidia-device-plugin-daemonset-gh56     0/1     CrashLoopBackOff  3   ← 插件挂了
+
+$ kubectl -n gpu-operator logs -l app=nvidia-device-plugin-daemonset --tail=20
+2026-11-12T08:10:12Z error: failed to detect NVML initialization ...   ← 驱动没装好</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>插件掉线的连锁反应必须背熟</strong>：capacity 消失 → 新 Pod Pending；存量 Pod 照跑——这解释了"为什么之前能跑的任务没事，新的起不来"；</li><li>⚠️ <strong>别把"重启插件"当修好</strong>：CrashLoopBackOff 的根因在日志里（多半是驱动/运行时版本），不查根因重启多少次都没用；</li><li>⚠️ <strong>节点重启后插件没自动拉起</strong>：DaemonSet 一般会自动补，但如果 operator 被误删或 <code>--set</code> 参数错了，节点要重新注册，检查 socket 文件与插件版本；</li><li>✅ 判断插件异常用 <code>kubectl describe node</code> 对比 capacity 与 allocatable，再用事件和日志佐证——<strong>证据链三件套，缺一不算排查完</strong>。</li></ul>
+<h4>技术点 (8)：GPU Operator 深入（核心组件与升级路径）——升级驱动的五步曲</h4>
+<p><strong>小王的麻烦</strong>：半年后要升级驱动。小王图省事，直接 <code>helm upgrade</code>——升级到一半，节点全变 NotReady，训练任务全掉。他这才知道：驱动升级有标准动作，跳一步都是事故。</p>
+<p><strong>图解：三个 DaemonSet 的分工与版本链</strong></p>
+<pre><code class="lang-text">GPU Operator chart（Helm）
+   ├── driver 镜像 tag  ──────→ 装驱动（DaemonSet）
+   ├── container-toolkit 镜像  → 配置运行时（DaemonSet）
+   └── device-plugin 镜像      → 注册设备（DaemonSet）
+                    │
+        四个版本必须对齐：chart 版本 + driver + toolkit + device-plugin
+        升级前先看官方 release note 的兼容矩阵</code></pre>
+<p><strong>图解：升级路径五步，一步都不能跳</strong></p>
+<pre><code class="lang-text">改前                   改中                   改后
+┌──────────┐ ① cordon ┌──────────┐ ⑤ uncordon ┌──────────┐
+│ 节点在调度 │────────→│ 新 Pod 进不来 │←─────────│ 恢复调度   │
+└──────────┘          └──────────┘            └──────────┘
+                       ② drain 清空节点（Pod 迁走）
+                       ③ 滚动升级 Operator（驱动/运行时/插件）
+                       ④ 验证 capacity 重新上报 + 能跑 GPU Pod
+                       ⚠️ 没验证就 uncordon = 把坏节点交给调度器</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么必须先 cordon</strong>：封锁节点，调度器不再把新 Pod 放上来，否则升级到一半新任务冲进来跟着炸；</li><li><strong>为什么必须 drain 清空</strong>：旧驱动还在被 GPU 任务用着，卸载/替换时正在跑的任务会直接挂，先清空、先止损；</li><li><strong>代入小王场景</strong>：2 台机器 4 张卡 → 先 cordon + drain 机器 A（2 卡）→ A 上的任务迁到 B → A 升级 → 验证 A 的 <code>capacity=2</code> 重新上报 → uncordon A → 再处理 B。<strong>全程只有 A 的 2 卡在"下线"，另外 2 卡继续干活</strong>。</li></ol>
+<p><strong>代码解读：<code>snippet_06.sh</code> 演练 2——升级路径的骨架就是这一组命令</strong></p>
+<pre><code class="lang-bash"># ① 设计意图：演练 2（节点 NotReady）用的命令，就是升级路径的骨架
+kubectl cordon &lt;gpu-node&gt;                                # 封锁：新 Pod 不许来
+kubectl drain &lt;gpu-node&gt; --ignore-daemonsets --delete-emptydir-data  # 清空：存量 Pod 迁走
+kubectl get nodes ; kubectl get pods -A | grep -i pending # 观察：迁移结果与 Pending</code></pre>
+<ul><li>① <strong>为什么 <code>--ignore-daemonsets</code></strong>：DaemonSet 的 Pod 是每个节点必有的，drain 会拒绝驱逐它们，不忽略就直接卡住不动；</li><li>② <strong>升级语义中间插入</strong>：drain 完成之后、uncordon 之前，做 <code>helm upgrade</code> + 验证 <code>nvidia.com/gpu</code> 重新上报——演练命令管"封、清、看"，升级在中间那一步；</li><li>③ <strong>输出判断</strong>：升级完成的定义不是"Operator 变成 Running"，而是<strong>容量重新上报 + 能跑 GPU Pod</strong>；没有回滚记录的升级不算完成。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，格式按真实事件）：</p>
+<pre><code class="lang-bash">$ kubectl cordon gpu-node-2
+node/gpu-node-2 cordoned
+$ kubectl get nodes
+NAME         STATUS                     ROLES    ...
+gpu-node-2   Ready,SchedulingDisabled   worker   ← cordon 生效
+$ kubectl drain gpu-node-2 --ignore-daemonsets --delete-emptydir-data
+pod/train-b-0 evicted
+pod/svc-a-1   evicted
+$ # …… 升级 Operator → 验证 capacity 重新上报 → 再 uncordon
+$ kubectl uncordon gpu-node-2
+node/gpu-node-2 uncordoned</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>升级前不查兼容矩阵 = 赌运气</strong>：驱动必须与 CUDA 容器版本对齐，四件套（chart / driver / toolkit / device-plugin）版本必须一起锁，官方 release note 是唯一事实源；</li><li>⚠️ <strong>没有回滚记录 = 升级白做</strong>：记录旧驱动镜像 tag、旧 chart 版本，出问题 5 分钟内能滚回去，这是"升级完成"的组成部分；</li><li>⚠️ <strong>drain 卡住的三大原因</strong>：忘 <code>--ignore-daemonsets</code>、PDB 不允许驱逐、本地数据没处理（<code>--delete-emptydir-data</code> 没加）——逐项排查，别硬删 Pod；</li><li>✅ <strong>先测一台，全绿再滚全集群</strong>：单节点走完五步曲、验证通过，再动下一台；一次滚全部节点 = 自己把墙 1 又撞一遍。</li></ul>
+<p>---</p>
+<h3>3.2 步骤② 分资源（墙 2：抢卡）｜技术点 (3)(9)(10)</h3>
+<p><strong>小王的麻烦（本节共用）</strong>：周三，算法团队一口气提交 5 个训练任务，把 4 张卡全占了；运营团队的线上推理排队 3 小时，老板发火。小王这才明白：卡够不够只是一半问题，另一半是<strong>谁来用、能不能抢回来</strong>。分资源要拆三个技术点：规则怎么定、调度器怎么选、单 Pod 怎么防。</p>
+<h4>技术点 (3)：配额 / 优先级 / 抢占——三件事缺一不可</h4>
+<p><strong>小王的麻烦</strong>：小王以为"配额就是限制"，配了 <code>ResourceQuota</code> 后信心满满。结果高优任务来了，照样排队——他才知道，配额只管"最多能要"，根本不管"谁先挑"。</p>
+<p><strong>图解：三件事，各管一段</strong></p>
+<pre><code class="lang-text">┌──────────────────────────────────────────┐
+│ ResourceQuota   管"最多能要"              │ 超过 → 拒绝（exceeded quota）
+│ PriorityClass   管"谁先挑"                │ 数字大 → 优先调度、优先被保护
+│ Preemption      管"能不能踢人"            │ 无位可调 → 驱逐低优 Pod 腾位
+└──────────────────────────────────────────┘
+只配 Quota 不配 Priority：高优任务来了照样排队 → 不插队
+三件都配：高优任务 5 分钟内拿到卡 ✅</code></pre>
+<p><strong>图解：抢占的完整时序</strong></p>
+<pre><code class="lang-text">t0  低优训练任务占满 4 张 A10（无 PriorityClass，默认优先级 0）
+t1  高优线上推理（priority=1000）到达：无位可调
+t2  调度器挑一个"可被驱逐"的低优 Pod → 发 Preempting 事件
+t3  低优 Pod 优雅退出（Terminating，有宽限期）→ 卡腾出
+t4  高优任务拿到卡，5 分钟内 ✅
+被踢的低优任务：回到队列等位，不是消失（有卡了会再调度）</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 Quota 管不住插队</strong>：ResourceQuota 是<strong>准入控制</strong>，只在"写操作"时拒绝超限（<code>exceeded quota</code> 事件），拒绝和排序是两码事；</li><li><strong>为什么 Priority 只是"数字"</strong>：优先级在"调度排序 / 驱逐排序"时才生效，任务没到调度这一步，数字再大也白搭；</li><li><strong>代入小王场景</strong>：配额 3 卡（老板口径：单团队最多 3 卡）且已占 3 卡 → 第 4 个请求被准入拒绝；高优任务 <code>value=1000</code> 无位可调 → 触发 Preemption → 驱逐低优 → 5 分钟内拿卡。<strong>没有优先级的配额只是数字</strong>（W3 记忆点）。</li></ol>
+<p><strong>代码解读：<code>tenant-quota.yaml</code>——一个文件装三件事</strong></p>
+<pre><code class="lang-yaml"># ① 设计意图：上限、优先级、要卡的 Pod，三段放一个文件，一次性 apply
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: tenant-a
+spec:
+  hard:
+    requests.nvidia.com/gpu: "8"     # 租户 A 最多 8 卡（讲义教学值，改 3 即老板口径）
+    limits.nvidia.com/gpu: "8"
+    pods: "20"                       # 顺便限 Pod 总数，防撒一堆小 Pod 卡死队列
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: online-infer
+value: 1000                         # ② 核心：1000 是排序数字，不是"插队开关"
+globalDefault: false                # 不设默认，防止所有 Pod 都变高优
+description: "线上推理，可抢占离线任务"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: online-infer-1
+  namespace: tenant-a
+spec:
+  priorityClassName: online-infer    # ③ 输出判断：带上它 = 高优；不带 = 默认 0
+  containers:
+    - name: vllm
+      image: vllm/vllm-openai:v0.11.0
+      resources:
+        requests: {nvidia.com/gpu: "1"}
+        limits:   {nvidia.com/gpu: "1"}</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，事件字段按真实 kubectl）：</p>
+<pre><code class="lang-bash">$ kubectl get events -n tenant-a --sort-by=.lastTimestamp | tail -8
+... Preempting    pod/online-infer-1 preempted 2/2 nodes for pod online-infer-1 ...
+... Terminating   pod/train-low-3                 ← 低优任务被优雅驱逐
+... Scheduled     pod/online-infer-1 successfully assigned ...
+$ kubectl get pods -n tenant-a | grep train-low-3
+train-low-3   0/1   Pending   0   2m            ← 回队列等位，不是消失</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>配额拒绝与抢占是两件事，报告里分开写证据</strong>：<code>exceeded quota</code> 是准入控制拦的；<code>Preempting</code> 是调度器踢的——写进故障报告要分开列，混着写 = 没分清机制；</li><li>⚠️ <strong>配额可以大于物理资源（超售），但必须有抢占兜底</strong>：3 个团队各配 3 卡 = 9 > 4，物理调度还是看节点 <code>allocatable</code>；超售部分是"承诺的额度"，兑现靠抢占；</li><li>⚠️ <strong><code>globalDefault: false</code> 必须显式写</strong>：不写或写成 true，所有 Pod 全变一个优先级，高优和低优没区别；</li><li>✅ 高优任务的验收标准写死：<strong>提交后 5 分钟内拿到卡</strong>，用事件时间线做证据，不靠感觉。</li></ul>
+<h4>技术点 (9)：调度深入（Extended Resource 与调度链路）——调度器看的不是"卡"，是账本</h4>
+<p><strong>小王的麻烦</strong>：小王把配额调到 3 卡，提交一个 4 卡任务，Pod 一直 Pending。他第一次认真看事件，上面写着 <code>0/2 nodes are available: insufficient nvidia.com/gpu</code>。原来调度器眼里没有"卡"，只有一串数字。</p>
+<p><strong>图解：调度链路全流程</strong></p>
+<pre><code class="lang-text">Pod spec: requests.nvidia.com/gpu: 1
+   │
+调度器   在所有节点里找 allocatable ≥ requests 的节点
+   │      allocatable = capacity − 已占 − 系统预留
+   ├─ 节点带 taint nvidia.com/gpu=present:NoSchedule
+   │    Pod 没 toleration → 直接被过滤掉（Pending 最常见原因之一）
+   ▼
+绑定 → kubelet → Device Plugin.Allocate → 容器拿到卡</code></pre>
+<p><strong>图解：默认调度器 vs Volcano/Kueue——各管一段</strong></p>
+<pre><code class="lang-text">K8s 原生调度器：管"这张卡空不空、放不放得下"（分配决策）
+Volcano / Kueue：在它上面加一层"队列 + 配额 + 优先级"
+   ┌──────────────────────────────────────────┐
+   │ 队列：谁先进先出？队列间配额怎么分？        │
+   │ 配额：这个队列最多几卡？                   │
+   │ 优先级：队列内部谁先挑？                   │
+   └──────────────────────────────────────────┘
+   → 解决"整卡粒度 + 排队"场景，与原生调度互补，不是替代</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 GPU 是 Extended Resource</strong>：标准资源（CPU/内存）kubelet 原生管理；GPU 是插件上报的"扩展资源"，调度器只把它当<strong>一个整数额度</strong>——它看不见卡长什么样，只数数；</li><li><strong>为什么匹配 <code>allocatable</code> 而不是 <code>capacity</code></strong>：<code>capacity=4</code> 是物理数，<code>allocatable</code> 已扣掉被占的卡和系统预留——按 <code>allocatable</code> 匹配才不会超卖；</li><li><strong>代入小王场景</strong>：4 卡集群，机器 A 2 卡全占、机器 B 2 卡空闲 → 请求 1 卡的 Pod 只能去 B；如果 Pod 没写 toleration，而节点带 taint → 直接过滤，Pending——<strong>Pending 的 reason 就是排障起点</strong>。</li></ol>
+<p><strong>代码解读：<code>snippet_06.sh</code> 演练 3——用事件验证调度链路</strong></p>
+<pre><code class="lang-bash"># ① 设计意图：配额占满后再提交，Pending 的 reason 把机制讲清楚
+kubectl apply -f tenant-quota.yaml
+kubectl get events -n tenant-a --sort-by=.lastTimestamp | tail -20</code></pre>
+<ul><li>① <strong>为什么"占满再提交"</strong>：复现"无位可调"的现场，看事件到底给什么 reason——是资源不够，还是配额拒绝；</li><li>② <strong>为什么按时间戳倒序取最后 20 条</strong>：抢占、驱逐、调度发生在几秒内，倒序一眼看到最新几条；</li><li>③ <strong>输出判断</strong>：<code>FailedScheduling ... insufficient nvidia.com/gpu</code> = 调度器数数不够（资源层）；<code>QuotaExceeded</code> = 准入控制拒绝（配额层）——<strong>两个 reason 是两件事，别混</strong>。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，事件字段按真实 kubectl）：</p>
+<pre><code class="lang-bash">$ kubectl apply -f tenant-quota.yaml
+resourcequota/gpu-quota created
+$ kubectl get events -n tenant-a --sort-by=.lastTimestamp | tail -6
+... FailedScheduling  pod/train-x   0/2 nodes are available: insufficient nvidia.com/gpu
+... FailedScheduling  pod/train-y   node(s) had untolerated taint {nvidia.com/gpu: present}
+... QuotaExceeded     pod/train-z   exceeded quota: requests.nvidia.com/gpu</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>requests 和 limits 只写一个，账就乱</strong>：调度看 <code>requests</code>，运行时隔离看 <code>limits</code>，两本账都写、写一样，别只写 limits；</li><li>⚠️ <strong>TP 推理的卡必须同一 NVLink 域</strong>：跨域会掉到 PCIe 带宽（p2 的 TP 分析）；A10 没有 NVLink，单机内也走 PCIe，选节点时先看拓扑再定卡数；</li><li>⚠️ <strong>别把 Pending 全算成"排队"</strong>：镜像拉取、PVC 挂载、无 toleration 都不是排队，排队时长口径要剔除这些（讲义 6.3）；</li><li>✅ 原生调度管"分配"，Volcano/Kueue 管"排队 + 配额 + 优先级"——面试答"调度"先把这两层分清。</li></ul>
+<h4>技术点 (10)：配额与 LimitRange 的关系——总量账 + 单 Pod 账，缺一个就出事故</h4>
+<p><strong>小王的麻烦</strong>：小王配完配额第三天，一个算法同事写了个要 8 卡的任务，提交就成功了——8 卡全被一个 Pod 吃满，整个租户瘫痪。他这才知道：<strong>配额管总量，管不住"单个 Pod 要多少"</strong>。</p>
+<p><strong>图解：总量账和单 Pod 账，各管各的</strong></p>
+<pre><code class="lang-text">ResourceQuota（命名空间总量）            LimitRange（单个 Pod 上下限）
+tenant-a 最多 8 卡                      单容器最多 4 卡、默认要 2 CPU / 8Gi
+┌───────────────────┐                  ┌──────────────────────┐
+│ Pod A: 4卡  ✅      │                  │ 没人能写 8 卡：         │
+│ Pod B: 4卡  ✅      │                  │ max.nvidia.com/gpu=4  │
+│ Pod C: 8卡  ❌ 超总量│                  │ → "一个 Pod 吃满租户"  │
+└───────────────────┘                  │    不可能              │
+                                       └──────────────────────┘
+两本账：requests.nvidia.com/gpu（调度 / 计费） ≠ limits.nvidia.com/gpu（隔离）</code></pre>
+<p><strong>图解：配额超售 + 单 Pod 上限的组合</strong></p>
+<pre><code class="lang-text">物理 4 卡，租户配额 3 卡（老板口径），LimitRange 单 Pod 最多 2 卡：
+  配额 3 卡 = 团队承诺上限（逻辑账）
+  LimitRange 2 卡 = 单个任务的天花板（物理账）
+  → 一个任务最多吃掉 2 卡，另外 1 卡额度留给同团队其他人</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么光有 Quota 不够</strong>：总量账只回答"团队最多要多少"，不回答"一个 Pod 能写多少"——大胃王 Pod 一写就是 8 卡，直接把租户占满；</li><li><strong>为什么 LimitRange 还要设默认值</strong>：<code>defaultRequest</code> 给没写 requests 的 Pod 兜底，防止裸奔 Pod 不受限地抢资源；</li><li><strong>代入小王场景</strong>：配额 8 卡 + LimitRange <code>max: 4 卡</code> → 单 Pod 最多吃一半，至少留 4 卡给同团队其他人；再把 requests 与 limits 分开记账，计费才知道"谁承诺了多少、实际隔离到多少"。</li></ol>
+<p><strong>代码解读：<code>tenant-a-full.yaml</code> 的 LimitRange 段——复制改名字即可开新租户</strong></p>
+<pre><code class="lang-yaml"># ① 设计意图：一个文件 = 一个租户的完整隔离四件套（Namespace/Quota/LimitRange/NetworkPolicy）
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: limits
+  namespace: tenant-a
+spec:
+  limits:
+    - type: Container
+      max: {nvidia.com/gpu: "4", cpu: "16", memory: 64Gi}   # ② 单 Pod 上限：最多 4 卡
+      defaultRequest: {cpu: "2", memory: 8Gi}               # ③ 兜底：没写 requests 也有下限</code></pre>
+<ul><li>① <strong>为什么和 Quota 放一个文件</strong>：配额是"团队总量"，LimitRange 是"单 Pod 上下限"，两者配合才能防"一个 Pod 要 8 卡把整个租户配额占满"；新租户 = 复制文件改名字；</li><li>② <strong><code>max</code> 是硬上限</strong>：提交超限 Pod 会被拒绝（Forbidden），这是准入控制的第二道闸；</li><li>③ <strong><code>defaultRequest</code> 的意义</strong>：开发者经常忘写 requests，默认值让"没写"的 Pod 也有下限，不会裸奔；</li><li>④ <strong>输出判断</strong>：被 LimitRange 拒绝的事件 reason 是 <code>LimitRange</code>（或 Forbidden），与 Quota 的 <code>QuotaExceeded</code> 分开看。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，输出按真实 kubectl）：</p>
+<pre><code class="lang-bash">$ kubectl apply -f tenant-a-full.yaml
+namespace/tenant-a created
+resourcequota/quota created
+limitrange/limits created
+networkpolicy.networking.k8s.io/deny-other-tenants created
+
+$ kubectl apply -f pod-want-5gpu.yaml
+Error from server (Forbidden): ... exceeds the max limit 4 ...   ← 单 Pod 上限拦下</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>只给总量配额不给 LimitRange = 一个 Pod 能吃满租户</strong>：这是真实事故现场（小王就栽在这），配 Quota 必须配 LimitRange；</li><li>⚠️ <strong>计量单位两本账必须写清</strong>：<code>requests.nvidia.com/gpu</code> 与 <code>limits.nvidia.com/gpu</code> 各自计、各自报，混着写看板上的配额就是错的；</li><li>⚠️ <strong>高级用法别漏</strong>：按 <code>scope</code> 给不同优先级类设<strong>子配额</strong>（如"高优最多 2 卡"），否则高优任务把额度全占了，低优任务永无机会；</li><li>✅ 新开租户的唯一标准动作：复制 <code>tenant-a-full.yaml</code> 改名字，五件套（Namespace + RBAC + NetworkPolicy + Quota + 审计）缺一不可。</li></ul>
+<p>---</p>
+<h3>3.3 步骤③ 看健康（墙 3：看不见）｜技术点 (4)(11)</h3>
+<p><strong>小王的麻烦（本节共用）</strong>：第二周，老板甩来一张截图：GPU 利用率 98%，很满意。小王查了查监控——那是 dcgm 在<strong>采样那一刻</strong>的瞬时值，那一刻 GPU 正好在跑一个 kernel；一整天按时间积分下来不到 20%。指标口径不对，全公司基于它的判断全是错的。看健康拆两个技术点：口径本身 + 指标家族怎么选。</p>
+<h4>技术点 (4)：DCGM 指标口径——瞬时值会骗人，看板必须积分</h4>
+<p><strong>小王的麻烦</strong>：小王盯着 <code>nvidia-smi</code> 里那个"98%"以为自己把卡用满了，实际上那只是一个瞬间的快照——就像一小时内只忙了一分钟，却说"这小时全在忙"。</p>
+<p><strong>图解：瞬时值 vs 积分，同样的数据两种结论</strong></p>
+<pre><code class="lang-text">1 分钟 = 60 个采样点，dcgm 按采样间隔出点（本课口径：1 分钟 1 个点）
+  ↑ 这一瞬 SM 忙 98%   ← 瞬时值，只代表那一刻
+整个小时 60 个点里只有 1 个是 98%，其余都 &lt;20%
+  → 按时间积分平均 ≈ 15%，不是 98%
+口径：平均 = Σ(采样值 × 采样间隔) ÷ 总时长，必须时间加权</code></pre>
+<p><strong>图解：四个指标各是什么、别当什么</strong></p>
+<pre><code class="lang-text">指标名                        它是什么              别把它当
+DCGM_FI_DEV_GPU_UTIL        SM 利用率（采样时刻）    平均利用率
+DCGM_FI_DEV_MEM_COPY_UTIL  显存搬运利用率          显存占用
+DCGM_FI_DEV_FB_USED        显存已用               算力占用
+DCGM_FI_DEV_POWER_USAGE    瞬时功率               直接算电费（要积分）</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 GPU_UTIL 是"采样时刻"</strong>：dcgm 每隔采样间隔抓一次 SM 忙/闲快照，它如实记录"那一刻"；</li><li><strong>为什么不能直接平均</strong>：平均必须按采样间隔做时间加权，直接对采样值求平均等于没加权——瞬时 98% 和积分 15% 都是"同一个集群"；</li><li><strong>代入小王场景</strong>：1 分钟间隔、60 个点、只有 1 个点 98% 其余 <20% → 积分平均 ≈ 15%。老板满意的 98% 是假象，真正要报的是 15%。</li></ol>
+<p><strong>代码解读：<code>snippet_04.yml</code>——采样间隔是口径的物理载体</strong></p>
+<pre><code class="lang-yaml"># ① 设计意图：采样间隔写死 60 秒，匹配讲义 6.3 的统一口径
+env:
+  - name: DCGM_EXPORTER_INTERVAL
+    value: "60000"     # 60 秒采样，匹配 6.3 口径
+# ② 核心逻辑：tolerations 让 exporter 能调度到 GPU 节点（节点带 taint，普通 Pod 上不去）
+spec:
+  tolerations:
+    - {key: nvidia.com/gpu, operator: Exists}
+# ③ 输出判断：生产必须锁定镜像 tag——latest 每次拉取都可能变，指标口径跟着变</code></pre>
+<ul><li>① <strong>为什么间隔写 60 秒</strong>：和讲义 6.3 四指标口径对齐，全平台一个采样节奏，看板/告警/计费才可比；</li><li>② <strong>为什么必须加 tolerations</strong>：GPU 节点带 taint（见 3.2 的 (9)），exporter 不加就调度不到 GPU 节点上，指标抓了个寂寞；</li><li>③ <strong>生产锁 tag 的纪律</strong>：<code>latest</code> 只作示例，生产锁版本，否则 exporter 升级 = 指标口径悄悄变。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，metrics 字段按真实 exporter 输出）：</p>
+<pre><code class="lang-bash">$ curl -s localhost:9400/metrics | grep dcgm_gpu_utilization | head -4
+dcgm_gpu_utilization{gpu="0",UUID="GPU-6a1c...",...} 98      ← 这一瞬
+dcgm_gpu_utilization{gpu="0",UUID="GPU-6a1c...",...} 12
+dcgm_gpu_utilization{gpu="1",UUID="GPU-9f2e...",...} 3
+dcgm_gpu_utilization{gpu="1",UUID="GPU-9f2e...",...} 41</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>看板必须按 1 分钟采样积分，瞬时值会骗人</strong>：这是本课口径的第一条纪律，任何"平均利用率"没有标注采样间隔，都按未完成处理；</li><li>⚠️ <strong>别把显存占用当算力占用</strong>：<code>FB_USED</code> 高但 <code>GPU_UTIL</code> 低 = 显存占满、算力闲着——大概率在等数据（3.5 的墙）；</li><li>⚠️ <strong>告警也按 <code>avg_over_time</code>，别用单点瞬时值</strong>：单点跳变触发告警 = 全是噪音，告警没响过一次不等于规则没用；</li><li>✅ 四个指标（分配 / 利用 / 排队 / 碎片）同屏、同口径——这是讲义 6.3 的地基，全章容量结论都站在它上面。</li></ul>
+<h4>技术点 (11)：DCGM 指标家族（看板设计基础）——一张看板放什么，由"你在看什么"决定</h4>
+<p><strong>小王的麻烦</strong>：小王想做一个"一眼看出卡在干嘛"的看板，打开 DCGM 指标手册，好几百个指标，不知道放哪几个。他按讲义抄了个"六面板"看板，还是看不懂。</p>
+<p><strong>图解：DCGM 指标家族——按需取用，别全堆上去</strong></p>
+<pre><code class="lang-text">DCGM 指标家族（看板按需取用）
+├─ 利用率：GPU_UTIL（SM 忙不忙）、MEM_COPY_UTIL（显存搬不搬）
+├─ 时钟：  SM_CLOCK、MEM_CLOCK（降频 = 撞 power cap，性能虚高）
+├─ 温度/功率：GPU_TEMP、POWER_USAGE（超温掉性能）
+├─ 显存：  FB_USED / FB_FREE（账本，不是忙）
+├─ 带宽：  PCIe / NVLink 吞吐（卡间通信通不通）
+└─ 错误：  ECC 计数、XID 错误（硬件健康，P1 级）
+
+训练看板：SM + 显存          推理看板：SM + 功率 + 显存</code></pre>
+<p><strong>图解：按卡积分 vs 按 Pod 平均——同一个集群，两种算法差一倍</strong></p>
+<pre><code class="lang-text">4 张卡各忙了 60 分钟：
+卡 A 90%   卡 B 85%   卡 C 2%   卡 D 1%
+按卡积分平均：(90+85+2+1) ÷ 4 = 44.5%   ← 真实集群利用率
+按 Pod 平均：3 个 Pod 全压在 A、B 上 → ≈88%
+        ↑ 大 Pod 掩盖了两张空闲卡 → "看着很忙，其实一半卡闲着"</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么看板不能只放 Util</strong>：SM 忙 ≠ 在产出——可能是碎片、可能在等数据、可能被共享邻居干扰，单指标看板必然误判；</li><li><strong>为什么时钟指标重要</strong>：撞 power cap 会降频，<code>GPU_UTIL=100%</code> 但 <code>SM_CLOCK</code> 掉了 → 性能虚高，利用率好看没用；</li><li><strong>为什么按卡积分不按 Pod 平均</strong>：Pod 平均让大 Pod 掩盖空闲卡——小王算出 44.5% 才知道一半卡在闲着，治理才有方向。</li></ol>
+<p><strong>代码解读：<code>snippet_05.promql</code>——口径在查询写法里</strong></p>
+<pre><code class="lang-promql"># ① 设计意图：把"瞬时值"变成"时间加权的平均"——口径全在 avg_over_time 里
+avg_over_time(dcgm_gpu_utilization[1m])
+avg_over_time(dcgm_fi_dev_fb_used[1m])
+# ② 核心逻辑：告警也走平均——温度持续 5 分钟超 85 才算事，单点跳变不告警
+avg_over_time(dcgm_gpu_temp[5m]) &gt; 85</code></pre>
+<ul><li>① <strong>为什么窗口写 <code>[1m]</code></strong>：与 exporter 的 60 秒采样对齐，1 分钟窗口 = 1 个采样点的平均，口径自洽；</li><li>② <strong>为什么用 <code>avg_over_time</code> 而不是裸指标</strong>：裸指标是瞬时值；加 <code>avg_over_time</code> 才是时间加权平均——一个函数，两种结论；</li><li>③ <strong>告警判断</strong>：<code>&gt; 85</code> 持续 5 分钟才触发，防止温度瞬时抖一下刷屏；同样写法可以扩展到 P1/P2/P3 分级（<code>gpu-alerts.yaml</code> 在 3.7 展开）。</li></ul>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，查询结果按真实 Grafana 格式）：</p>
+<pre><code class="lang-text">panel: GPU 利用率（1 分钟均值，按卡）
+gpu-0   12.4%        ← 不再是瞬时 98%
+gpu-1    8.1%
+gpu-2   95.2%
+gpu-3    0.3%
+→ 4 卡积分平均 ≈ 29%，一张卡在干活、三张在闲（或等数据）</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>任何"平均利用率"必须按卡积分，不按 Pod 平均</strong>：大 Pod 掩盖空闲卡是利用率被高估的头号原因；</li><li>⚠️ <strong>ECC 错误计数是硬件健康信号，别忽略</strong>：XID / ECC 在涨说明卡在变坏，这是 P1 级告警的素材（<code>gpu-alerts.yaml</code>），等它坏了再发现就晚了；</li><li>⚠️ <strong>六面板全用一张表</strong>：SM、显存带宽、温度、时钟、显存、错误——少一个都可能漏掉"卡坏 / 降频 / 等数据"的一种信号；</li><li>✅ 看板做出来先自己"造一次假"验证：人为触发温度/利用率阈值，告警真实到达才算数（Lab7 验收）。</li></ul>
+<p>---</p>
+<h3>3.4 步骤④ 拉高速（墙 3 的延伸：看不见的网络）｜技术点 (5)：RDMA / NCCL</h3>
+<p><strong>小王的麻烦</strong>：第三周，训练任务普遍变慢，老板说"加卡"！小王冷静地先查了查——4 张卡之间走的是 PCIe，因为 <strong>A10 根本没有 NVLink</strong>；跨节点通信又疑似降速。他想：加卡？先把路修好再说。</p>
+<p><strong>图解：卡间通信的两条路——绕 CPU 和不绕 CPU</strong></p>
+<pre><code class="lang-text">【CPU 一跳的慢路径】
+GPU → 显存 → PCIe → CPU 内存 → 网卡 → 网络 → 对端 CPU → 对端 GPU
+        两次拷贝 + 高延迟，通信量大时 CPU 就是瓶颈
+
+【GPUDirect RDMA】
+GPU → 显存 → 网卡 → 网络 → 网卡 → 对端 GPU 显存
+        跳过 CPU 内存这一跳，少两次拷贝</code></pre>
+<p><strong>图解：NCCL 慢 ≠ 网卡坏——定位顺序固定四步</strong></p>
+<pre><code class="lang-text">① 网卡速率     ethtool / ibstat      是不是降到了 1GbE？
+② 端口误码     ethtool -S            有没有 CRC 错误在涨？
+③ 交换机链路   到核心的链路 / 拥塞     单点 / 单链路限速？
+④ NCCL 日志    找 P2P / SHM / NVLink  实际走了哪条路？
+   └─ 顺序不能反：跳过前三步直接怪 NCCL，等于没定位</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么卡间通信要绕过 CPU</strong>：每经过 CPU 内存一次 = 数据拷贝两次 + 延迟叠加，通信量一大就卡在 CPU 总线上；</li><li><strong>为什么 A10 之间没有"高速通道"</strong>：A10 无 NVLink，单机内也走 PCIe（约 16 GB/s 量级，示意）；跨机走 RoCE/IB（约 12 GB/s 量级，示意）——拓扑决定带宽上限，不是调参能解决的；</li><li><strong>代入小王场景</strong>：4 卡训练做梯度 AllReduce，通信量随卡数涨；走 PCIe 与走 NVLink 的带宽差 2~3 倍（示意），通信占比越高，"加卡不加性能"的拐点来得越早。</li></ol>
+<p><strong>代码解读：示意诊断命令链</strong>（标注口径：基于讲义 5.2(5) / Lab6 的定位顺序编写；仓库无独立网络脚本，命令为示意）：</p>
+<pre><code class="lang-bash"># ① 网卡速率：100000Mb/s 正常；1000Mb/s = 降速了
+ethtool &lt;ifname&gt; | grep Speed
+# ② 端口误码：CRC 错误在涨 = 链路质量差
+ethtool -S &lt;ifname&gt; | grep -i crc
+# ③ 交换机链路（维护窗口内查）
+# ④ NCCL 日志：训练输出里找关键字
+grep -E "P2P|SHM|NVLink" nccl.log | head</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，NCCL 日志字段按真实输出格式）：</p>
+<pre><code class="lang-text"># nccl.log 片段（示意）
+[0] P2P transport: no request ... using SHM       ← 同机走共享内存
+[0] NET/IB : connected to 10.0.0.2 port 1         ← 跨机走 IB / RoCE
+[0] NCCL INFO NET : Using network AI 100G RDMA     ← 链路本身是好的</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>把 NCCL 慢都归因于网卡，是 Lab6 的头号坑</strong>：先走完"网卡速率 → 端口误码 → 交换机链路 → NCCL 日志"四步，最后才轮到网卡背锅；</li><li>⚠️ <strong>RoCE 要配无损 / ECN</strong>：走以太网没配 PFC/ECN，一拥塞就丢包，RoCE 直接降速——这不是"卡不行"，是网络配置不行；</li><li>⚠️ <strong>别忽略驱动与固件版本</strong>：网卡驱动、固件、交换机固件版本不匹配也会掉速，升级前先对版本表；</li><li>✅ GPUDirect RDMA 是"跳一跳"的功夫：能省 CPU 一跳就省，这通常不是调参，是选型（网卡直连方案）时定下来的。</li></ul>
+<p>---</p>
+<h3>3.5 步骤⑤ 管数据（墙 3 的延伸：看不见的存储）｜技术点 (6)(12)</h3>
+<p><strong>小王的麻烦（本节共用）</strong>：小王接到反馈"GPU 利用率不到 30%，训练任务却慢得离谱"。加卡没用。查到最后——<strong>数据集在对象存储上，每个 epoch 都回源下载，GPU 一直在等数据</strong>。管数据拆两个技术点：数据通路怎么走、缓存怎么分层。</p>
+<h4>技术点 (6)：存储与数据通路——"GPU 慢"先查数据，别急着怪卡</h4>
+<p><strong>小王的麻烦</strong>：小王第一反应是"卡被占满了"，一看监控——卡闲得很（利用率 20%），任务却慢。他第一次意识到：GPU 是算得快，<strong>喂不喂得饱数据是另一回事</strong>。</p>
+<p><strong>图解：数据从哪来、往哪走</strong></p>
+<pre><code class="lang-text">训练要吃数据，路径上每跳都可能卡：
+对象存储（便宜、慢） → 并行文件系统/缓存 → 本地 NVMe/内存 → GPU
+   ↑ 回源路径                            ↑ 命中路径
+"GPU 慢"先查这里：iostat / iotop、PVC 带宽、缓存命中率</code></pre>
+<p><strong>图解：同一个 epoch，两种读法差 40 倍</strong></p>
+<pre><code class="lang-text">10 GB 数据集每个 epoch 全量读一次：
+本地 NVMe 2 GB/s   → 5 秒        ← 命中路径
+对象存储 50 MB/s   → 200 秒      ← 回源路径
+同一个 epoch，差 40 倍 → GPU 一直在等数据</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 GPU 会等数据</strong>：训练每步先取 batch 再算，IO 跟不上计算就空转——利用率低 + 任务慢两个信号同时出现，先怀疑数据没喂进来；</li><li><strong>为什么先查数据通路再怪卡</strong>：<code>iostat</code> 看磁盘忙不忙、<code>iotop</code> 看谁在读写、PVC 带宽看卷的吞吐——三步走完再谈加卡；</li><li><strong>代入小王场景</strong>：10 GB 数据集，本地 NVMe 2 GB/s 读 5 秒，对象存储 50 MB/s 读 200 秒（3 分 20 秒）——每个 epoch 白等 3 分多钟，一天几十个 epoch，全浪费在 IO 上。</li></ol>
+<p><strong>代码解读：示意排查命令链</strong>（标注口径：基于讲义 5.2(6) / Lab5 流程；仓库无存储专项脚本，命令为示意）：</p>
+<pre><code class="lang-bash"># ① 磁盘到底忙不忙：await 高 = IO 在排队
+iostat -x 1 | grep nvme
+# ② 谁在读写：GPU Pod 的进程在不在读
+iotop -a | head
+# ③ 缓存命中率：对象存储网关 / 缓存层指标</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，iostat 字段按真实输出格式）：</p>
+<pre><code class="lang-text">Device   r/s    w/s   rkB/s   wkB/s   await
+nvme0n1  1234    0   2468      0     812ms      ← await 812ms，IO 在排队</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>"GPU 慢"先证伪存储，再谈优化引擎</strong>：<code>iostat</code> / <code>iotop</code>、PVC 带宽、缓存命中率三步走完，结论才有依据——这是 Lab5 的纪律；</li><li>⚠️ <strong>三种存储对比必须控变量</strong>：同任务、同批次、同数据量，只换存储后端——不控变量比出来的差异不可信；</li><li>⚠️ <strong>别用缓存冒充存储</strong>：命中率高的缓存测出来的速度不是存储的真实能力，报告里冷 / 热要分开写；</li><li>✅ 大文件 / 多文件场景先看 <code>iostat</code> 的 await 和带宽，命中率指标和 <code>iotop</code> 交叉验证，用数字定位到层。</li></ul>
+<h4>技术点 (12)：数据通路与缓存分层——热点预加载，命中先走上层</h4>
+<p><strong>小王的麻烦</strong>：小王"预加载"了热点数据集之后，训练一步从 10 分钟降到 2 分钟。他这才明白：数据通路不是一条线，是一套<strong>分层缓存</strong>，每一层都在换钱买时间。</p>
+<p><strong>图解：缓存分层金字塔——命中走快层，未命中才回源</strong></p>
+<pre><code class="lang-text">        ┌────────────┐
+        │ 内存 / 显存  │   最快，容量小，命中一次少一次拷贝
+        ├────────────┤
+        │ 本地 NVMe   │   训练前把热点数据集预加载到这里
+        ├────────────┤
+        │ 缓存/文件系统 │   便宜一点、快一点
+        ├────────────┤
+        │ 对象存储    │   最便宜、最慢，只当回源
+        └────────────┘
+读的顺序：先命中上层，未命中才往下层回源</code></pre>
+<p><strong>图解：预加载前后——同一个 10 GB，一个在等、一个在算</strong></p>
+<pre><code class="lang-text">预加载前：每个 epoch 回源对象存储 → 一步等 3 分 20 秒
+预加载后：热点数据在本地 NVMe → 一步等 5 秒
+             ↑ 同样是 10 GB，GPU 一个在等数据、一个在算</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么热点要预加载</strong>：训练每个 epoch 都读同一批数据，每次都回源就是重复浪费——预加载把"每 epoch 回源"变成"一次拷贝、n 次命中"；</li><li><strong>为什么命中率决定有效带宽</strong>：<code>有效带宽 = 命中率 × 本地带宽 + (1 − 命中率) × 回源带宽</code>——命中率就是性能杠杆；</li><li><strong>代入小王场景</strong>：命中率 90% → 0.9×2 GB/s + 0.1×0.05 GB/s ≈ 1.8 GB/s；命中率 0 → 0.05 GB/s——<strong>差 36 倍，改的是数据通路，不是 GPU</strong>。</li></ol>
+<p><strong>代码解读：示意预加载配置</strong>（标注口径：基于讲义 5.2(12)；仓库无存储专项脚本，命令为示意）：</p>
+<pre><code class="lang-bash"># ① 训练前把热点数据集拉到本地 NVMe（一次拷贝）
+cp -r /mnt/objstore/dataset /mnt/local/nvme/ 2&gt;&amp;1 | tail -1
+# ② 训练进程从本地读：命中即走 fast path，未命中才回源
+# ③ 输出判断：第一次（冷）与后续（热）的耗时差 = 缓存收益</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径：示意数据，用于说明冷热差异量级）：</p>
+<pre><code class="lang-text">cold: 10GB 回源，200.3s   ← 对象存储
+hot : 10GB 本地，  5.1s   ← 本地 NVMe
+→ 命中率 90% 场景，有效带宽 ≈ 1.8 GB/s</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>热点数据集不预加载 = GPU 给存储打工</strong>：epoch 越短、数据越热点，回源浪费越大——预加载是训练前必做动作；</li><li>⚠️ <strong>只测第一次读（冷缓存）当结论，严重低估性能</strong>：报告必须标注冷 / 热，Lab5 的验收就是看你会不会分开报；</li><li>⚠️ <strong>不是所有数据都值得缓存</strong>：一次性数据、无热点的场景，加缓存层是纯开销——先看访问模式再决定分层；</li><li>✅ 缓存分层按"热度"放：热点放内存 / 本地 NVMe，冷数据留在对象存储，用命中率指标说话，不靠感觉。</li></ul>
+<p>---</p>
+<h3>3.6 步骤⑥ 切共享（墙 2 的延伸：卡不够分）｜技术点 (7)：GPU 共享粒度——MIG 与时间片</h3>
+<p><strong>小王的麻烦</strong>：5 个团队抢 4 张卡，小王想"把一张卡切成 8 块分给 8 个人"。兴冲冲一查 NVIDIA 支持矩阵——<strong>A10 根本不支持 MIG</strong>。他这才知道：共享不是想切就能切，切法和卡的型号绑定。</p>
+<p><strong>图解：三种共享方式，隔离与成本各不同</strong></p>
+<pre><code class="lang-text">一张 24G 卡怎么给多个人用？
+┌──────────────┬───────────────────┬──────────────┐
+│ MIG（硬件切分） │ 时间片（轮流用）     │ 整卡独占       │
+│ 显存/算力独立  │ 共享整卡，切换有开销   │ 谁占谁用       │
+│ 隔离最好      │ 隔离弱              │ 最稳定         │
+│ A100/H100…支持│ 几乎所有卡都行       │ 所有卡         │
+└──────────────┴───────────────────┴──────────────┘
+A10 / L20：不支持 MIG！→ 只能时间片或整卡
+口诀：要隔离用 MIG，要省钱用时间片，要稳定用整卡独占</code></pre>
+<p><strong>图解：支持矩阵不是猜的，是查的</strong></p>
+<pre><code class="lang-text">卡                MIG？        常见切法（示意）
+A100 / H100       ✅ 支持      最多 7 个独立实例
+A30              ✅ 支持      最多 4 个
+A10 / L20         ❌ 不支持    别想了
+实施前必查：NVIDIA 官方 MIG 支持矩阵（讲义 5.4 有链接）</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么 MIG 隔离最好</strong>：硬件级切分，显存 / 算力 / L2 各自独立，一个实例崩了不影响邻居——隔离是它最大的卖点；</li><li><strong>为什么 A10 不支持</strong>：MIG 只支持 Ampere/Hopper 系列（A100/A30/H100 等），实施前必须先查 NVIDIA 支持矩阵——<strong>选型错，方案全错</strong>；</li><li><strong>代入小王场景</strong>：一张 A100 可切多个独立实例（示意最多 7 个）；而 4 张 A10 → MIG 路不通，<strong>只能时间片共享或整卡独占</strong>——共享方案先看卡，再谈切法。</li></ol>
+<p><strong>代码解读：示意查询命令</strong>（标注口径：基于讲义 5.2(7)；仓库无独立脚本，命令为示意）：</p>
+<pre><code class="lang-bash"># ① 设计意图：先确认卡支不支持 MIG，再谈共享方案
+nvidia-smi -q -d MIG
+# ② 核心字段：MIG Mode: N/A = 不支持；Enabled = 可切
+# ③ 输出判断：N/A → 走时间片或整卡；Enabled → 按实例规格切</code></pre>
+<p><strong>真实样例输出</strong>（示意，标注口径：无集群环境，nvidia-smi 字段按真实输出格式）：</p>
+<pre><code class="lang-text">$ nvidia-smi -q -d MIG
+MIG Mode:
+    Current      : N/A            ← A10 不支持，别想了
+$ nvidia-smi --query-gpu=name,mig.mode.current --format=csv
+name         mig.mode.current
+NVIDIA A10    N/A
+NVIDIA A100   Enabled           ← 支持，但你没这个卡</code></pre>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>机制与目标错配是 W4 的头号坑</strong>：要隔离用时间片、要省钱用整卡——反着来，两头不讨好；</li><li>⚠️ <strong>时间片共享 ≠ 免费</strong>：切换有开销、隔离弱，一个 Pod 打满会拖同卡邻居——共享的同时，配额 / 优先级照配，抢卡问题还在（回到 3.2）；</li><li>⚠️ <strong>别把时间片当 MIG 的替代品</strong>：隔离等级完全不同，线上推理和离线训练混在同一张时间片卡上，抖动会互相传染；</li><li>✅ 选型先查支持矩阵、再对业务需求：要隔离用 MIG、要省钱用时间片、要稳定用整卡独占——<strong>三条路选一条，写进决策表</strong>。</li></ul>
+<p>---</p>
+<h3>3.7 步骤⑦ 定口径（墙 4：算不清）｜技术点 (13)：计费与卡小时的口径</h3>
+<p><strong>小王的麻烦</strong>：月底，老板拍桌子："我要知道每张卡这个月花在谁身上！"小王翻出 <code>nvidia-smi</code> 截图，谁也说不清。他第一次意识到：计费不是"算个数"，是<strong>先定口径</strong>——从什么时候起算、按哪本账、贴到哪个团队。</p>
+<p><strong>图解：两本账，必须分开</strong></p>
+<pre><code class="lang-text">分配量（allocated）：卡被占了多久 = 卡数 × 占用时长（卡小时）
+使用量（used）：     DCGM 利用率按时间积分 = 卡小时 × 平均利用率
+
+账单怎么算，先回答：按哪本账？
+  按分配量：闲置卡也算钱 → 谁都不还卡 → 利用率越来越低（激励错位）
+  按使用量：闲置不付钱 → 有动力还卡 → 先治理再扩容
+口径建议：卡小时从"GPU 分配"起算（机会成本从分配那一刻就产生）</code></pre>
+<p><strong>图解：账单归因三维——回答"每张卡花在谁身上"</strong></p>
+<pre><code class="lang-text">每个 Pod 的卡小时都要贴三个标签：
+  namespace（哪个团队）+ priority（哪类任务）+ team label
+→ 账单才能回答三句话：
+  "研发花了多少"（namespace）
+  "线上推理花多少"（priority）
+  "哪个团队最费卡"（team label）
+反例：只按 Pod 名汇总 → 一张"一锅粥"账单，谁也答不上</code></pre>
+<p><strong>三步推导</strong>：</p>
+<ol><li><strong>为什么卡小时要从 GPU 分配起算</strong>：卡被占了别人就用不了，机会成本从分配那一刻就产生——"Pod Running 起算"会漏掉分配后加载、等待的时段；</li><li><strong>为什么使用量要 DCGM 积分</strong>：真实消耗 = 利用率 × 时长，与"占着不用"分开——两本账各报各的，账才对得上；</li><li><strong>代入小王场景</strong>：<code>pods.json</code> 里 research 团队 1 个 8 卡 Pod（示意数据）、team-ai 2 个 1 卡 Pod，运行 0.65 小时 → research 5.2 卡小时、team-ai 1.3 卡小时；单价 12 元 → 62 元 + 16 元 = 78 元（示例单价）。</li></ol>
+<p><strong>代码解读：<code>billing.py</code> 逐段拆</strong>（真实脚本，逐行对应）</p>
+<pre><code class="lang-python"># ① 参数设计：file 是 kubectl 导出的 Pod 快照，price 是单价入参（示例 12 元/卡小时）
+ap.add_argument("--file", default="pods.json")
+ap.add_argument("--price", type=float, default=12.0, help="卡小时单价（元）")
+# ② 核心逻辑：只数 limits.nvidia.com/gpu，按创建时间算小时，按 namespace 聚合
+for p in data["items"]:
+    gpus = 0
+    for c in p["spec"].get("containers", []):
+        gpus += int(c.get("resources", {}).get("limits", {}).get("nvidia.com/gpu", 0))
+    if gpus == 0:
+        continue                                # 无 GPU 的 Pod 直接跳过
+    start = p["metadata"].get("creationTimestamp")
+    ...
+    hours = max(0.0, (now - t0).total_seconds() / 3600)
+    bill[ns] = bill.get(ns, 0.0) + gpus * hours
+# ③ 输出判断：最后一行打印口径——分配量估算，生产用 DCGM 积分区分“分配”与“使用”
+print("口径：按 Pod 创建至今 × 卡数估算；生产请用 DCGM 利用率积分，区分“分配”与“使用”")</code></pre>
+<ul><li>① <strong>为什么单价是入参</strong>：单价随合同变，写死进代码 = 每次调价改代码，入参才是正解；</li><li>② <strong>为什么按 <code>limits</code> 而不是 <code>requests</code> 数卡</strong>：GPU 是稀缺资源，实际分配以 limits 为准（讲义 5.2(10) 的两本账之一）；</li><li>③ <strong>输出判断</strong>：脚本给的只是"分配量估算"，生产必须补 DCGM 积分得到"使用量"，两本账分列——<strong>一个数字讲三种事 = 账单没人信</strong>。</li></ul>
+<p><strong>真实样例输出</strong>（真实运行：<code>billing.py --file pods.json --price 12</code>；运行时刻 2026-11-12T08:43Z；<code>pods.json</code> 为仓库样例数据）：</p>
+<pre><code class="lang-bash">$ python billing.py --file pods.json --price 12
+research                    5.2 卡小时  ≈         62 元
+team-ai                     1.3 卡小时  ≈         16 元
+合计                          6.5 卡小时  ≈         78 元
+口径：按 Pod 创建至今 × 卡数估算；生产请用 DCGM 利用率积分，区分"分配"与"使用"</code></pre>
+<blockquote><p>口径说明：<code>pods.json</code> 中 research 的 8 卡 Pod 是仓库的示意样例数据——它只是为了演示计算逻辑；在 4 卡集群里，它会被调度器拒绝（见 3.2 的 (9) 调度链路）。跑脚本之前先看数据，别拿示意数据当真实负载。</p></blockquote>
+<p><strong>调优注意事项</strong>：</p>
+<ul><li>⚠️ <strong>用"分配量"当"使用量"计费，是最贵的口径错误</strong>：闲置卡也算消费，没人还卡，利用率越治越低（讲义 5.2(13) 反例）；</li><li>⚠️ <strong>起算时间不先定，账单就打架</strong>：Pod Running 起算 vs GPU 分配起算，月底两张账单能差一截——本课建议<strong>从 GPU 分配起算</strong>；</li><li>⚠️ <strong>闲置识别要接告警，不是月底手工翻</strong>：<code>gpu-alerts.yaml</code> 里 <code>GPUUtilLowWhileAllocated</code>（P3：分配后 30 分钟利用率 < 10%）就是干这个的——识别闲置 → 配额回收 → 再谈扩容（<strong>先治理再扩容</strong>，这是平台工程师和普通运维的分水岭）；</li><li>✅ 生产账单 = <code>billing.py</code>（分配量）+ DCGM 积分（使用量）+ 三维归因（namespace + priority + team label），三张表拼出"每张卡花在谁身上"。</li></ul>
+<p>---</p>
+<h2>四、总结（总）：把这一章带走</h2>
+<h3>4.1 面试考啥：七步工作流就是七个面试题库</h3>
+<blockquote><p>面试官考的不是"知道名词"，是<strong>当场算、当场判断、能扛追问</strong>。每个题库：<strong>必问题 → 30 秒答法 → 追问链 → 加分点</strong>。</p></blockquote>
+<h4>题库 1：GPU Operator 工作流（技术点 1）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"GPU Operator 装完，怎么确认卡真的接进来了？"</td></tr><tr><td>30 秒答法</td><td><code>kubectl get node</code> 看 capacity 与 allocatable 两列的 <code>nvidia.com/gpu</code>，再提交一个要卡的 Pod，容器内 <code>nvidia-smi</code> 必须可见</td></tr><tr><td>追问链 ①</td><td>"capacity=4 但 allocatable=0？" → 卡被 Pod 占光或有系统预留，不是没装好</td></tr><tr><td>追问链 ②</td><td>"节点 Ready 但 capacity 里没 GPU？" → device-plugin 没起来 / 驱动没装好，看 <code>gpu-operator</code> 命名空间 Pod 与日志</td></tr><tr><td>追问链 ③</td><td>"驱动版本怎么对齐？" → 查 NVIDIA 官方兼容矩阵，chart / driver / toolkit / device-plugin 四件套版本一起锁</td></tr><tr><td>加分点</td><td>直接报出三个 DaemonSet（driver / container-toolkit / device-plugin）的分工 = 超过多数候选人</td></tr></tbody></table></div>
+<h4>题库 2：Device Plugin 协议（技术点 2）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"kubelet 怎么知道节点上有几张卡、怎么把卡给 Pod？"</td></tr><tr><td>30 秒答法</td><td>插件通过 Unix socket 做三件事：注册、<code>ListAndWatch</code> 持续上报设备、Pod 落定后 <code>Allocate</code> 返回设备 ID 注入 <code>NVIDIA_VISIBLE_DEVICES</code> / CDI</td></tr><tr><td>追问链 ①</td><td>"插件掉线会发生什么？" → capacity 里 GPU 消失，存量 Pod 不受影响，新 Pod 全部 Pending</td></tr><tr><td>追问链 ②</td><td>"为什么用长连接而不是轮询？" → 设备状态会变（掉线 / 热插拔），长连接推送比轮询及时一个量级</td></tr><tr><td>追问链 ③</td><td>"分配结果为什么要注入环境变量 / CDI？" → 容器内 CUDA 靠它找到物理卡，不注入 = 容器里看不见卡</td></tr><tr><td>加分点</td><td>直接报三件套英文名：Register / ListAndWatch / Allocate</td></tr></tbody></table></div>
+<h4>题库 3：配额 / 优先级 / 抢占（技术点 3）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"5 个团队抢 4 张卡，怎么保证线上任务不排队？"</td></tr><tr><td>30 秒答法</td><td>三件事缺一不可：Quota 设上限、PriorityClass 定优先级、Preemption 允许驱逐；高优任务 5 分钟内拿卡</td></tr><tr><td>追问链 ①</td><td>"只配 Quota 为什么不行？" → 配额是准入控制，只拒绝超限，不管排队顺序</td></tr><tr><td>追问链 ②</td><td>"被驱逐的低优任务去哪了？" → 回到调度队列等位，不是消失；有优雅期</td></tr><tr><td>追问链 ③</td><td>"配额 8 卡，物理只有 4 张？" → 配额是逻辑上限可以超售，物理调度看 allocatable；超售部分靠抢占兜底</td></tr><tr><td>加分点</td><td>抢占只对"已调度未跑完的低优 Pod"生效；配额拒绝（exceeded quota）与抢占是两件事</td></tr></tbody></table></div>
+<h4>题库 4：DCGM 指标口径（技术点 4）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"看板显示 GPU 利用率 98%，能说卡很忙吗？"</td></tr><tr><td>30 秒答法</td><td>不能：<code>DCGM_FI_DEV_GPU_UTIL</code> 是采样时刻的 SM 利用率，要看 <code>avg_over_time[1m]</code> 按时间积分</td></tr><tr><td>追问链 ①</td><td>"MEM_COPY_UTIL 高说明什么？" → 显存搬运忙，不等于显存占用高</td></tr><tr><td>追问链 ②</td><td>"功率怎么算电费？" → 瞬时功率必须乘时间积分，不能直接拿瞬时值算</td></tr><tr><td>追问链 ③</td><td>"FB_USED 高但 Util 低？" → 显存占满但算力闲着，大概率在等数据（存储 / 网络）</td></tr><tr><td>加分点</td><td>四指标"是什么、别当什么"一张表背完：UTIL / MEM_COPY / FB_USED / POWER_USAGE</td></tr></tbody></table></div>
+<h4>题库 5：RDMA / NCCL（技术点 5）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"多卡训练变慢，怎么定位是不是网卡问题？"</td></tr><tr><td>30 秒答法</td><td>顺序查：网卡速率 → 端口误码 → 交换机链路 → NCCL 日志（P2P / SHM / NVLink 关键字）</td></tr><tr><td>追问链 ①</td><td>"NCCL 日志里 P2P 什么意思？" → 卡间直连路径；SHM = 共享内存；NVLink = NVLink 路径</td></tr><tr><td>追问链 ②</td><td>"RoCE 和 IB 差在哪？" → RoCE 走以太网 + 无损 / ECN 配置；IB 独立网络，贵但稳</td></tr><tr><td>追问链 ③</td><td>"GPUDirect RDMA 省了什么？" → 跳过 CPU 内存一跳，少两次拷贝</td></tr><tr><td>加分点</td><td>A10 没有 NVLink：单机内也走 PCIe，跨机必须 AI 网络——先看拓扑再调参</td></tr></tbody></table></div>
+<h4>题库 6：存储与数据通路（技术点 6）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"GPU 利用率 30%，任务却慢，先查什么？"</td></tr><tr><td>30 秒答法</td><td>先查数据通路：<code>iostat</code> / <code>iotop</code>、PVC 带宽、缓存命中率——大部分"GPU 慢"不是 GPU 的问题</td></tr><tr><td>追问链 ①</td><td>"10 GB 数据集，本地 NVMe vs 对象存储差多少？" → 2 GB/s 读 5 秒；50 MB/s 读 200 秒，一个 epoch 差 40 倍</td></tr><tr><td>追问链 ②</td><td>"怎么比出存储差异？" → 控变量：同任务、同批次、同数据量</td></tr><tr><td>追问链 ③</td><td>"冷缓存和热缓存要不要分开报？" → 必须：只测第一次读（冷）当结论，严重低估性能</td></tr><tr><td>加分点</td><td>当场报"10 GB 数据集，命中 5 秒 vs 回源 200 秒"，再补"变量受控"</td></tr></tbody></table></div>
+<h4>题库 7：MIG 与时间片（技术点 7）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"4 张 A10 想切小块分给 5 个团队，怎么切？"</td></tr><tr><td>30 秒答法</td><td>A10 不支持 MIG，只能时间片共享或整卡独占；要隔离用 MIG（A100/H100）、要省钱用时间片、要稳定用整卡</td></tr><tr><td>追问链 ①</td><td>"MIG 为什么隔离好？" → 硬件级切分，显存 / 算力独立，互不干扰</td></tr><tr><td>追问链 ②</td><td>"时间片的代价？" → 切换有开销、隔离弱，一个 Pod 打满会拖同卡邻居</td></tr><tr><td>追问链 ③</td><td>"时间片共享还要配额吗？" → 要！共享 ≠ 免费，抢卡问题照旧</td></tr><tr><td>加分点</td><td>直接报"实施前先查 NVIDIA MIG 支持矩阵"，A10 / L20 不支持</td></tr></tbody></table></div>
+<h4>题库 8：GPU Operator 深入 / 升级路径（技术点 8）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"要升级驱动，直接 helm upgrade 行不行？"</td></tr><tr><td>30 秒答法</td><td>不行：先 cordon 封节点 → drain 清空 → 滚动升级 → 验证 capacity 重新上报 → uncordon；留回滚记录</td></tr><tr><td>追问链 ①</td><td>"为什么要 drain？" → 旧驱动在用时不能换，正在跑的 GPU 任务会炸，先清空</td></tr><tr><td>追问链 ②</td><td>"升级完怎么算成功？" → <code>nvidia.com/gpu</code> 重新上报且能跑 GPU Pod；没有回滚记录的升级不算完成</td></tr><tr><td>追问链 ③</td><td>"drain 卡住了？" → 检查 <code>--ignore-daemonsets</code>、PDB、本地数据，逐项排查，别硬删 Pod</td></tr><tr><td>加分点</td><td>升级 = 五步曲：cordon → drain → 升级 → 验证 → uncordon</td></tr></tbody></table></div>
+<h4>题库 9：Extended Resource 与调度链路（技术点 9）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"调度器怎么知道节点有 4 张卡？Pod 的 GPU 请求怎么匹配？"</td></tr><tr><td>30 秒答法</td><td><code>nvidia.com/gpu</code> 是 Extended Resource：kubelet 经插件上报，调度器按 requests 匹配节点 allocatable；GPU 节点带 taint，Pod 要 toleration</td></tr><tr><td>追问链 ①</td><td>"capacity 和 allocatable 差在哪？" → capacity 物理量，allocatable 扣系统预留和已占用</td></tr><tr><td>追问链 ②</td><td>"TP 推理的卡怎么选？" → 同一 NVLink 域，跨域掉到 PCIe 带宽</td></tr><tr><td>追问链 ③</td><td>"原生调度器不够用时？" → Volcano / Kueue 加队列 + 配额 + 优先级，解决整卡粒度 + 排队</td></tr><tr><td>加分点</td><td>Pending 的 reason 就是排障起点：FailedScheduling（资源 / taint）与 QuotaExceeded（准入拒绝）是两件事</td></tr></tbody></table></div>
+<h4>题库 10：配额与 LimitRange（技术点 10）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"配额 8 卡，为什么一个 Pod 还能要 8 卡？"</td></tr><tr><td>30 秒答法</td><td>光有 ResourceQuota 不够，还要 LimitRange 管单个 Pod 上下限（max），防大胃王 Pod 吃满租户</td></tr><tr><td>追问链 ①</td><td>"requests 和 limits 为什么是两本账？" → 调度 / 计费看 requests，运行时隔离看 limits</td></tr><tr><td>追问链 ②</td><td>"怎么给高优任务单独设上限？" → 按 scope 给不同 PriorityClass 设子配额</td></tr><tr><td>追问链 ③</td><td>"新开租户要几步？" → 复制 <code>tenant-a-full.yaml</code> 改名字：Namespace + Quota + LimitRange + NetworkPolicy 一套</td></tr><tr><td>加分点</td><td>"一个 Pod 吃满租户"是常见事故：LimitRange 就是防它的</td></tr></tbody></table></div>
+<h4>题库 11：DCGM 指标家族（技术点 11）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"做一个 GPU 看板，最少放哪几个面板？"</td></tr><tr><td>30 秒答法</td><td>利用率（SM + 显存带宽）、显存（FB_USED / FB_FREE）、温度 / 功率、时钟（降频）、错误（ECC / XID）；训练看 SM + 显存，推理看 SM + 功率 + 显存</td></tr><tr><td>追问链 ①</td><td>"为什么不能只放 Util？" → SM 忙 ≠ 在产出，可能是碎片、等数据、共享干扰</td></tr><tr><td>追问链 ②</td><td>"利用率怎么平均？" → 按卡积分，不按 Pod 平均，否则大 Pod 掩盖空闲卡</td></tr><tr><td>追问链 ③</td><td>"告警怎么分级？" → P1 硬件（XID）、P2 性能（温度 / 队列）、P3 治理（闲置）</td></tr><tr><td>加分点</td><td>当场算：4 卡 90 / 85 / 2 / 1 → 按卡积分 44.5%，按 Pod 平均 ≈ 88%——一张表说清"看着忙其实闲"</td></tr></tbody></table></div>
+<h4>题库 12：数据通路与缓存分层（技术点 12）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"热点数据集要不要预加载？"</td></tr><tr><td>30 秒答法</td><td>要：训练每 epoch 反复读同一批数据，预加载后命中 5 秒 vs 回源 200 秒；有效带宽 = 命中率 × 本地 + (1 − 命中率) × 回源</td></tr><tr><td>追问链 ①</td><td>"命中率 90% 的有效带宽？" → 0.9 × 2 GB/s + 0.1 × 0.05 GB/s ≈ 1.8 GB/s</td></tr><tr><td>追问链 ②</td><td>"缓存层怎么放？" → 对象存储（回源）→ 缓存 / 文件系统 → 本地 NVMe / 内存</td></tr><tr><td>追问链 ③</td><td>"什么时候不该加缓存层？" → 一次性数据、无热点时，缓存是纯开销</td></tr><tr><td>加分点</td><td>有效带宽公式当场算：命中率就是性能杠杆</td></tr></tbody></table></div>
+<h4>题库 13：计费与卡小时口径（技术点 13）</h4>
+<div class="tbl"><table><thead><tr><th>层级</th><th>内容</th></tr></thead><tbody><tr><td>必问题</td><td>"月底怎么算出每张卡花在谁身上？"</td></tr><tr><td>30 秒答法</td><td>卡小时 = 卡数 × 占用时长（从 GPU 分配起算）；账单按 namespace + priority + team label 三维归因；分配量 / 使用量两本账分开报</td></tr><tr><td>追问链 ①</td><td>"用分配量计费会怎样？" → 闲置卡也算钱，没人还卡，利用率越治越低（激励错位）</td></tr><tr><td>追问链 ②</td><td>"起算时间怎么定？" → 从 GPU 分配起算更贴近真实成本；Pod Running 起算会漏分配后加载期</td></tr><tr><td>追问链 ③</td><td>"闲置卡怎么识别？" → P3 告警：<code>avg_over_time(util[30m]) &lt; 10</code> 持续 30 分钟 → 回收</td></tr><tr><td>加分点</td><td>真实输出：research 5.2 卡小时 ≈ 62 元、team-ai 1.3 ≈ 16 元（<code>pods.json</code> 样例数据，示例单价 12 元/卡小时）</td></tr></tbody></table></div>
+<h4>面试官最爱挖的三个坑（通用陷阱）</h4>
+<div class="tbl"><table><thead><tr><th>陷阱</th><th>面试官想听</th></tr></thead><tbody><tr><td>"平台调优最大的坑是什么？"</td><td>口径没先定：把分配率当利用率、瞬时值当平均、分配量当使用量——三种都是同一个错：<strong>一个数字讲三种事</strong></td></tr><tr><td>"你的数字哪来的？"</td><td>自己跑脚本 / 实测 + 标注口径（采样间隔、起算时间、冷 / 热缓存、是否有抢占）；不拿别人的数当自己的</td></tr><tr><td>"报告的是均值还是分位数？"</td><td>利用率看按卡积分平均；排队看 P50 / P95；SLO 全是分位数语言</td></tr></tbody></table></div>
+<h4>模拟追问实战：从一道题被连问四层</h4>
+<p><strong>第 0 层 · 开题</strong>：面试官只问一句——"4 张 A10，5 个团队，怎么分才不打架？"</p>
+<p>候选人（思路：先给框架，再给数字，最后点边界）：</p>
+<blockquote><p>三件事缺一不可：Quota 管最多能要、PriorityClass 管谁先挑、Preemption 管能不能踢人。老板口径单团队最多 3 卡（75%，留 1 卡给其他人），高优任务 priority=1000，低优训练可被驱逐。</p></blockquote>
+<p>点评：先给"三件事"框架，再给具体数字（3 卡 / 75%），最后点明"配额拒绝与抢占是两件事"——这句边界就是递给面试官的追问口。</p>
+<p><strong>第 1 层 · 改假设</strong>："如果有个团队非要 4 卡跑 TP 训练呢？"</p>
+<blockquote><p>单团队配额可以调成 4，但其他团队也要活路：配额 4 卡 + LimitRange 单 Pod 上限 2~4 卡，超售不超承诺；TP 4 卡必须同一 NVLink 域，A10 没有 NVLink 走 PCIe，跨域性能掉。</p></blockquote>
+<p>点评：把"配额 / 限长 / 拓扑"三个约束一起答，说明配额不是拍脑袋，是和业务需求对账的——参数化思考。</p>
+<p><strong>第 2 层 · 条件不够</strong>："高优任务来了，怎么保证它 5 分钟拿到卡？"</p>
+<blockquote><p>优先级的价值要在抢占里兑现：无位可调时驱逐"已调度未跑完"的低优 Pod，给它优雅期，让它回队列等位；被踢的任务不是消失。报告里抢占和配额拒绝分开写证据。</p></blockquote>
+<p>点评：说清"抢占的边界"（只对已调度未跑完的低优 Pod 生效），还主动区分两个容易混的概念——这是 senior 和 junior 的分水岭。</p>
+<p><strong>第 3 层 · 理论 vs 现实</strong>："抢占成功了，高优任务为什么还是慢？"</p>
+<blockquote><p>抢占只解决"有没有卡"，不解决"卡能不能用"：① 被驱逐任务重来，集群整体吞吐先降后升；② 卡虽然拿到了，数据在对象存储、网络降速，GPU 还是在等；③ 先按卡积分看利用率再下结论。正确顺序：先治理（闲置回收 / 配额回收）再扩容。</p></blockquote>
+<p>点评：从"调度"跳出来，把存储、网络、指标口径全串成一条线——答出"卡到手 ≠ 卡在用"，就是这道题的满分答案。</p>
+<p><strong>收尾 · 主动加分</strong>：自己补一句——</p>
+<blockquote><p>4 张 A10 没有 NVLink 也没有 MIG，能做的只有三件事：配额把上限讲清、优先级把顺序讲清、计费把账算清。共享 GPU 平台的本质不是技术，是<strong>先定口径</strong>。</p></blockquote>
+<p>---</p>
+<h3>4.2 一页纸速查（结业带走，13 个点一张表）</h3>
+<div class="tbl"><table><thead><tr><th>技术点</th><th>一句话</th><th>关键参数</th><th>关键数字</th><th>容易踩的坑 / 边界</th></tr></thead><tbody><tr><td>(1) GPU Operator 工作流</td><td>装驱动、配运行时、注册设备三件事自动完成</td><td>Helm chart + DaemonSet × 3</td><td>capacity / allocatable 两列 = 4</td><td>节点 Ready 但无容量 = 插件没起来</td></tr><tr><td>(2) Device Plugin 协议</td><td>插件向 kubelet 注册、上报、分配</td><td>Unix socket：Register / ListAndWatch / Allocate</td><td>掉线 → capacity 消失</td><td>存量 Pod 不受影响，新 Pod Pending</td></tr><tr><td>(3) 配额 / 优先级 / 抢占</td><td>Quota 管上限、Priority 管顺序、Preemption 管踢人</td><td>ResourceQuota + PriorityClass + preemptionPolicy</td><td>高优 5 分钟内拿卡</td><td>只配 Quota 不配 Priority = 不插队</td></tr><tr><td>(4) DCGM 指标口径</td><td>利用率是采样时刻，看板必须积分</td><td><code>avg_over_time[1m]</code></td><td>1 分钟采样</td><td>瞬时值会骗人；功率要积分算电费</td></tr><tr><td>(5) RDMA / NCCL</td><td>卡间通信要绕过 CPU</td><td>GPUDirect RDMA / RoCE / IB</td><td>定位顺序 4 步</td><td>A10 无 NVLink，单机内也走 PCIe</td></tr><tr><td>(6) 存储与数据通路</td><td>"GPU 慢"先查数据</td><td><code>iostat</code> / <code>iotop</code> / PVC 带宽</td><td>10 GB：NVMe 5s vs 对象存储 200s</td><td>不控变量比不出差异</td></tr><tr><td>(7) MIG 与时间片</td><td>硬件切分 vs 轮流用</td><td>NVIDIA 支持矩阵</td><td>A10 / L20 不支持 MIG</td><td>要隔离用 MIG、要省钱用时间片、要稳定用整卡</td></tr><tr><td>(8) GPU Operator 深入</td><td>三个 DaemonSet + 五步升级</td><td>driver / toolkit / device-plugin</td><td>cordon→drain→升级→验证→uncordon</td><td>没回滚记录的升级不算完成</td></tr><tr><td>(9) 调度深入</td><td>GPU 是 Extended Resource</td><td>requests 匹配 allocatable + taint/toleration</td><td>FailedScheduling vs QuotaExceeded</td><td>跨 NVLink 域 TP 掉到 PCIe</td></tr><tr><td>(10) 配额与 LimitRange</td><td>总量账 + 单 Pod 账</td><td><code>max.nvidia.com/gpu</code></td><td>配额 8 / 单 Pod 最多 4</td><td>一个 Pod 吃满租户 = 没配 LimitRange</td></tr><tr><td>(11) DCGM 指标家族</td><td>六类指标各看各的</td><td>SM / 时钟 / 温度功率 / 显存 / 带宽 / 错误</td><td>按卡积分：90/85/2/1 → 44.5%</td><td>按 Pod 平均掩盖空闲卡</td></tr><tr><td>(12) 数据通路与缓存分层</td><td>热点预加载，命中先走上层</td><td>本地 NVMe + 回源</td><td>命中 90% → 有效带宽 ≈ 1.8 GB/s</td><td>用缓存冒充存储；冷热不分</td></tr><tr><td>(13) 计费与卡小时口径</td><td>卡数 × 时长，三维归因</td><td><code>billing.py</code> + DCGM 积分</td><td>research 5.2 卡小时 ≈ 62 元（示例单价 12 元/卡小时）</td><td>用分配量当使用量 = 激励错位</td></tr></tbody></table></div>
+<p>---</p>
+<h3>4.3 交互式自测：5 道题，点选项即出对错</h3>
+<blockquote><p>每题凭本章记忆作答。<strong>点选项立刻看到对错</strong>：答对有鼓励，答错给正确答案和原因（并标出回看位置）。</p></blockquote>
+<div class="quiz">
+
+<p><strong>第 1 题（选择）</strong> 小王装完 GPU Operator，节点 Ready 了，但 <code>kubectl get node</code> 的 capacity 里没有 <code>nvidia.com/gpu</code>。最可能的原因？</p>
+
+<ul class="opts" data-q="1" data-ans="B">
+<li><button>A. Operator 没装成功，重装一遍就好了</button></li>
+<li><button>B. device-plugin 没起来或驱动没装好，卡没有上报给 kubelet</button></li>
+<li><button>C. 4 张 A10 太老，不支持标准 GPU 上报</button></li>
+<li><button>D. 需要重启所有节点，让 kubelet 重新发现</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 2 题（判断）</strong> 小王只配了 ResourceQuota（上限 3 卡），没配 PriorityClass 和抢占。高优任务来了会自动把低优任务踢走，5 分钟内拿到卡。</p>
+
+<ul class="opts" data-q="2" data-ans="B">
+<li><button>A. 对</button></li>
+<li><button>B. 错</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 3 题（选择）</strong> 看板上 <code>DCGM_FI_DEV_GPU_UTIL</code> 瞬时显示 98%，小王直接写报告"GPU 平均利用率 98%"。错在哪？</p>
+
+<ul class="opts" data-q="3" data-ans="B">
+<li><button>A. 没错，瞬时值就是平均利用率</button></li>
+<li><button>B. 应该看按 1 分钟采样的积分平均，瞬时值只代表那一刻</button></li>
+<li><button>C. 应该改成看显存占用（FB_USED）</button></li>
+<li><button>D. 应该改成看功率（POWER_USAGE）</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 4 题（判断）</strong> 小王想用 MIG 把一张 A10 切成 4 个小卡，分给 4 个团队。</p>
+
+<ul class="opts" data-q="4" data-ans="B">
+<li><button>A. 可行，A10 支持 MIG</button></li>
+<li><button>B. 不可行，A10 / L20 不支持 MIG</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 5 题（选择）</strong> 月底算账，老板要"每张卡花在谁身上"。小王用 <code>billing.py</code> 按 Pod 的 limits.nvidia.com/gpu × 创建至今时长算卡小时。这里最容易犯的错是？</p>
+
+<ul class="opts" data-q="5" data-ans="B">
+<li><button>A. 单价（--price）写错了</button></li>
+<li><button>B. 用"分配量"当"使用量"：闲置卡也算钱，激励错位</button></li>
+<li><button>C. 卡小时单位算错了</button></li>
+<li><button>D. 没什么坑，直接出账就行</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<script>
+var QUIZ = {
+  1: {
+    right: "答对了！节点 Ready ≠ GPU 已注册：卡要由 device-plugin 向 kubelet 上报后才会出现在 capacity 里。先看 gpu-operator 命名空间的 Pod 和日志，比盲目重装有说服力多了 🎉",
+    wrong: {
+      A: "装没装好要看结果：查 gpu-operator 命名空间有没有 Pod、插件日志有没有报错（多半是驱动没装好）。重装前先看日志，别用重装当诊断。回看 3.1.1 的代码解读。",
+      C: "A10 虽然不支持 MIG，但支持标准 Device Plugin 上报——卡型号不影响 capacity 上报。回看 3.1.2 的『三次握手』图解。",
+      D: "重启节点是最后手段，而且要留证据。先看插件日志：驱动没装好 / 插件没起来都能让 capacity 消失。回看 3.1.1 与 3.1.2。"
+    }
+  },
+  2: {
+    right: "对！配额只负责『超限就拒绝』，不负责排序也不负责踢人。优先级和抢占是另外两件事——三件缺一不可，这就是 3.2.1 的核心 🎉",
+    wrong: {
+      A: "配额只管上限，不管顺序。没有 PriorityClass 的高优任务和低优任务在调度器眼里优先级一样，只能排队；没有 Preemption 也不会有人被踢。回看 3.2.1 的『三件事分工』图解。"
+    }
+  },
+  3: {
+    right: "对！GPU_UTIL 是采样时刻的 SM 利用率，98% 只代表那一刻；平均必须按采样间隔时间加权（avg_over_time[1m]）。瞬时值会骗人，这就是 3.3.1 的口径课 👏",
+    wrong: {
+      A: "瞬时值只代表采样那一刻，一整天可能 59 个点都低于 20%。报告要用按 1 分钟采样的积分平均。回看 3.3.1 的『瞬时 vs 积分』图解。",
+      C: "显存占用（FB_USED）是另一本账：显存满 ≠ 算力忙，卡可能在等数据。回看 3.3.1 的四指标误用表。",
+      D: "功率是第三本账，瞬时功率要积分才能算电费——它也不能代表利用率。回看 3.3.1 的四指标误用表。"
+    }
+  },
+  4: {
+    right: "对！A10 / L20 不支持 MIG——实施前先查 NVIDIA 支持矩阵；4 张 A10 只能时间片共享或整卡独占。这个坑 W4 专门练过 💪",
+    wrong: {
+      A: "MIG 只支持 Ampere / Hopper 系列（A100 / A30 / H100 等），A10 / L20 不在列。先查支持矩阵再设计，别拿 A10 幻想 MIG。回看 3.6 的支持矩阵图解。"
+    }
+  },
+  5: {
+    right: "一针见血！billing.py 估算的是『分配量』（卡被占了多久），生产必须配 DCGM 利用率积分得到『使用量』，两本账分开报；再用 P3 闲置告警回收闲置卡——先治理再扩容 🎉",
+    wrong: {
+      A: "单价是入参（--price），可以改；真正的坑在口径：分配量 vs 使用量。回看 3.7 的两本账图解。",
+      C: "单位没错，卡小时 = 卡数 × 时长。坑在『时长从哪起算、按哪本账』。回看 3.7 的三步推导。",
+      D: "最大的坑恰恰是『直接出账』：分配量当使用量，闲置卡也算钱，没人还卡，利用率越来越低。回看 3.7 的调优注意事项。"
+    }
+  }
+};
+document.querySelectorAll(".opts").forEach(function (box) {
+  var q = box.getAttribute("data-q");
+  var ans = box.getAttribute("data-ans");
+  var fb = box.parentNode.querySelector(".fb");
+  box.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var picked = btn.textContent.replace(/^\s*/, "").charAt(0);
+      box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      if (picked === ans) {
+        btn.classList.add("right");
+        fb.className = "fb ok";
+        fb.innerHTML = "✅ <strong>" + QUIZ[q].right + "</strong>";
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "fb no";
+        fb.innerHTML = "❌ 答错了：<strong>" + (QUIZ[q].wrong[picked] || QUIZ[q].wrong._) + "</strong>";
+      }
+    });
+  });
+});
+</script>
+<blockquote><p><strong>5 题全对</strong>：这节你达标了——13 个技术点的核心你都拿到了，可以直接进 5.3 样例或领 p3 下一张地图 🎉</p><p><strong>答错 1 题</strong>：只差一点点，回去重读对应小节（每题解读都标了出处）的「图解」和「代码解读」，再回来补考。</p><p><strong>答错 ≥2 题</strong>：建议把整节从头过一遍，然后重做一次自测。</p></blockquote>
+</body></html>

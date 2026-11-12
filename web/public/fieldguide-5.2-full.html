@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fieldguide · 5.2 速查资料包：38 个参数怎么查、怎么用（完整版）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#1a1a1a;max-width:820px;margin:0 auto;padding:40px 24px 80px;background:#fff}
+h1{font-size:1.9em;border-bottom:2px solid #2563eb;padding-bottom:8px;margin-top:8px}
+h2{font-size:1.35em;margin-top:36px;color:#111}
+h3{font-size:1.1em;margin-top:28px;color:#2563eb}
+blockquote{background:#f3f6ff;border-left:4px solid #2563eb;margin:16px 0;padding:10px 16px;border-radius:4px;color:#333}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.92em}
+code{font-family:Consolas,Menlo,monospace}
+p code{background:#eef2f7;padding:1px 5px;border-radius:4px;color:#c2410c}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95em}
+th{background:#2563eb;color:#fff;text-align:left;padding:8px 10px}
+td{border:1px solid #dbe1ea;padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+strong{color:#b91c1c}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+details{margin:12px 0 20px;border:1px solid #dbe1ea;border-radius:8px;background:#f8fafc;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;color:#2563eb;outline:none}
+details[open] summary{border-bottom:1px solid #e2e8f0;margin-bottom:10px}
+details p{margin:8px 0;font-size:.96em}
+details strong{color:#b91c1c}
+.quiz{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px 18px 14px;margin:16px 0}
+.opts{list-style:none;margin:10px 0;padding:0}
+.opts li{display:inline-block;margin:0 6px 6px 0}
+.opts button{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font-size:.95em;font-family:inherit;text-align:left}
+.opts button:hover{background:#eff6ff;border-color:#2563eb}
+.opts button.right{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+.opts button.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opts button:disabled{cursor:default;opacity:.85}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;background:#f8fafc;font-size:.95em;min-height:1.2em}
+.fb.ok{background:#f0fdf4;border-left:3px solid #16a34a}
+.fb.no{background:#fef2f2;border-left:3px solid #dc2626}
+</style></head><body>
+<h1>fieldguide · 5.2 速查资料包：38 个参数怎么查、怎么用（完整版）</h1>
+<blockquote><p>用途：fieldguide（AI Infra 图解手册资料包）的速查章节——把三份 PDF 里的"参数怎么查、怎么用"组织成卡片索引，让"故障现象 → 该看哪张卡"能在一分钟内走通。</p><p>形态：非技术类四态模板 · 速查资料型（每卡六要素 + 主题索引 + 场景反查 + 场景查卡自测）。</p><p>骨架：一、处境（总）→ 二、地图（总）→ 三、展开（分·十张卡）→ 四、行动与验收（总）。</p><p>口径：所有数字带出处（三份 PDF / 导读 fieldguide-reading-map / academy.json / CURRICULUM.md）；示意数字已注明"示意"；外部与厂商数字以官方文档为准。</p></blockquote>
+<p>---</p>
+<h2>一、处境（总）：这页卡是给谁、什么时候用的</h2>
+<h3>1.1 三种对号入座，你是哪一种</h3>
+<div class="tbl"><table><thead><tr><th>你现在的状态</th><th>这页卡怎么帮你</th></tr></thead><tbody><tr><td><strong>画像 A</strong>：资料包刚到手，导读读完了，正在做 30 分钟起步练习，需要一张"现象 → 该查哪张图/哪个参数"的索引</td><td>直接跳到第二节的反查表，把练习里的问题（如"并发变大以后首 token 变慢"）塞进去，看它指向哪几张卡</td></tr><tr><td><strong>画像 B</strong>：服务上线了，遇到具体问题——首 token 慢、显存报 OOM、日志里一堆排队，想快速知道该看哪个参数</td><td>在 2.2 反查表里找到你的现象，先看入口卡，再顺着卡上的"相关卡片"继续走</td></tr><tr><td><strong>画像 C</strong>：想写一份调参/排障计划，需要先确认"改这个参数会动到链路的哪一段、瓶颈会转移到哪"</td><td>用卡 10 的"参数放回链路"把参数放回请求生命周期（卡 1），一次只动一个变量</td></tr></tbody></table></div>
+<h3>1.2 什么时候用它、什么时候不该用它</h3>
+<p><strong>用它</strong>：</p>
+<ul><li>查具体参数之前——先用卡 1 定位这个参数挂在请求链路的哪一段；</li><li>排障时——用 2.2 反查表找入口卡；</li><li>写实验计划时——用卡 10 确认"改参数 → 改哪个环节 → 瓶颈转移到哪"，用导读第 4 步的口径列可观察指标；</li><li>复习 38 个参数时——把每个参数往卡 1 的七个位置上放一遍。</li></ul>
+<p><strong>不用它</strong>：</p>
+<ul><li>还没读过导读，先读 <code>fieldguide-reading-map</code>（导读只有 8 分钟），这页卡是导读的配套速查，不是替代；</li><li>想系统学一遍模型架构、训练、推理与调优——去看 PDF-1《工作手册·图解练习版》（217 页）正文，这页卡只是索引；</li><li>想查某个参数的机制细节——去翻 PDF-2《38 参数完整版》（58 页）对应条目，这页卡只负责"定位"，不重复手册细节。</li></ul>
+<h3>1.3 用完这页卡，你能做到什么（可验证目标）</h3>
+<ol><li>看到一个故障现象，能在反查表里找到入口卡（目标：1 分钟内走通）；</li><li>给出任意一个参数，能说出它挂在请求生命周期七个位置里的哪一段，以及改完瓶颈可能转移到哪（用卡 1 + 卡 10）；</li><li>写实验计划时，能同时列出要量 TTFT、ITL/TPOT、吞吐、错误率四个维度，并保留输入长度、输出长度、并发、版本、硬件和质量条件（口径来自导读第 4 步与导读自检）；</li><li>能说出资料包里昇腾调优内容的边界——团队经验 ≠ 厂商官方文档，动手前先核对。</li></ol>
+<p>---</p>
+<h2>二、地图（总）：先给全貌，再查细节</h2>
+<h3>2.1 主题 → 卡片：总索引表</h3>
+<div class="tbl"><table><thead><tr><th>你想查的主题</th><th>先看哪张卡</th></tr></thead><tbody><tr><td>一个请求从进来到结束怎么走的（七个位置）</td><td>卡 1 请求生命周期</td></tr><tr><td>并发序列数量（同时几个请求进批）</td><td>卡 2 max-num-seqs</td></tr><tr><td>每轮调度搬多少 token 活</td><td>卡 3 max-num-batched-tokens</td></tr><tr><td>首 token 时间（等了多久才开始出字）</td><td>卡 4 TTFT</td></tr><tr><td>后续 token 速度（出一个字等多久）</td><td>卡 5 ITL / TPOT</td></tr><tr><td>显存花在哪、OOM 怎么查</td><td>卡 6 显存账</td></tr><tr><td>并发变大后首 token 变慢（现象入口）</td><td>卡 7 现象拆解</td></tr><tr><td>请求为什么排队、每轮怎么选人</td><td>卡 8 调度轮次与排队</td></tr><tr><td>昇腾调优内容怎么用才安全</td><td>卡 9 昇腾调优边界</td></tr><tr><td>改一个参数 → 动了哪个环节 → 瓶颈转移到哪</td><td>卡 10 参数放回链路</td></tr></tbody></table></div>
+<h3>2.2 场景 → 卡片：故障现象反查表</h3>
+<div class="tbl"><table><thead><tr><th>你看到的故障现象</th><th>先看</th><th>再顺着"相关卡片"往哪查</th></tr></thead><tbody><tr><td>并发变大以后首 token 变慢</td><td>卡 7（拆：排队慢还是 Prefill 慢）</td><td>卡 2（名额）、卡 3（每轮工作量）、卡 4（TTFT 两段）、卡 8（调度）</td></tr><tr><td>显存报 OOM / 显存不足</td><td>卡 6（显存四本账）</td><td>卡 1（KV 分配在链路的位置）、卡 2（名额放开后 KV 涨）</td></tr><tr><td>日志/指标里 max-num-seqs 排队</td><td>卡 2（并发序列数量上限）</td><td>卡 8（调度轮次怎么选人）、卡 3（每轮工作量也限制进批）</td></tr><tr><td>GPU 利用率一直很低</td><td>卡 8（是不是在等队列、每轮装不满）</td><td>卡 6（碎片塞不进更多请求）、卡 9（多卡通信/带宽是否成瓶颈）</td></tr><tr><td>输出一个字一个字地挤（ITL/TPOT 高）</td><td>卡 5（输出速度）</td><td>卡 3（每轮工作量调大了吗）、卡 8（单轮里混了长 Prefill）</td></tr><tr><td>短请求被长请求拖慢</td><td>卡 8（调度轮次）</td><td>卡 3（每轮 token 工作量）、卡 1（Prefill 在链路的位置）</td></tr><tr><td>调参后没效果 / 不知道动哪个参数</td><td>卡 10（参数放回链路）</td><td>卡 2 / 卡 3 / 卡 4 / 卡 5（按环节定位）</td></tr><tr><td>想照搬别人的昇腾调优参数表</td><td>卡 9（团队经验 ≠ 官方文档）</td><td>卡 10（照搬前先确认动了哪个环节）</td></tr></tbody></table></div>
+<h3>2.3 一张图：十张卡怎么连成一条链</h3>
+<pre><code class="lang-text">卡 1 请求生命周期（骨架：接入/排队/KV 分配/Prefill/Decode/采样/停止）
+   │
+   ├─ 排队段 ──────→ 卡 8 调度轮次 ←── 卡 2（名额）＋ 卡 3（每轮工作量）
+   ├─ KV 分配段 ───→ 卡 6 显存账
+   ├─ Prefill 段 ──→ 卡 4 TTFT
+   └─ Decode 段 ───→ 卡 5 ITL / TPOT
+
+入口卡：卡 7 现象拆解（并发变大首 token 慢）→ 散到上面各环节卡
+收尾卡：卡 10 参数放回链路（改参数 → 瓶颈转移）→ 串回卡 1
+边界卡：卡 9 昇腾调优边界（资料包经验 ≠ 官方文档）</code></pre>
+<blockquote><p>铁律：<strong>地图先于细节</strong>。任何问题都先在 2.2 里找到入口，再进入第三节展开的卡片；不要跳过入口直接改参数。</p></blockquote>
+<p>---</p>
+<h2>三、展开（分）：十张卡片，每卡六要素</h2>
+<h3>卡 1 · 请求生命周期：一个请求从进来到结束的七个位置</h3>
+<p><strong>① 一句话定义</strong>：一个请求从进来（接入）到结束（停止），会依次经过七个位置：接入、排队、KV 分配、Prefill、Decode、采样、停止。这张卡是"参数地图"的骨架——38 个参数都挂在某个位置上。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>七个位置的顺序是：接入 → 排队 → KV 分配 → Prefill → Decode → 采样 → 停止（出处：导读 30 分钟起步练习第 1 步原话）；</li><li>专门干这件事的是 PDF-3《38 参数全流程定位 · 两页图解》，共 <strong>2 页</strong>，用途是"先把参数放回请求链路，建立整体地图"（出处：导读"三份文件，三种用法"表格）；</li><li>38 个参数逐个查机制、配置思路与观察指标，去 PDF-2《系统推理架构 38 个参数完整版》，共 <strong>58 页</strong>（出处：导读表格）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">一个请求从进来到结束的七个位置（导读第 1 步的顺序）：
+
+① 接入  ── 请求进门（网关/API 入口）
+② 排队  ── 在调度器门外等"上车"
+③ KV 分配 ── 在 KV 池里占一块位置（放 K/V）
+④ Prefill ── 一次性把输入读完，算出第一个 token
+             ↑ TTFT 的主要组成部分，在②之后、⑤之前
+⑤ Decode ── 一轮生成一个 token（ITL/TPOT 在这里量）
+⑥ 采样  ── 从词表概率里挑一个 token 出来
+⑦ 停止  ── 遇到结束符 / 达到最大长度 / 被手动打断</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 把"排队慢"和"输出慢"当成同一件事——它们在 ② 和 ⑤ 两个位置，分别对应卡 4（TTFT）和卡 5（ITL/TPOT），拆开才能对症；</li><li>⚠️ 只看请求从 ① 到 ⑦ 的"总时长"不拆段——总时长变长，必须拆开看是哪一段变长，否则就是拿一个数猜三个原因；</li><li>⚠️ 忘了 KV 分配（③）在 Prefill（④）之前——KV 放不下，请求根本走不到 Prefill 就会停在排队/被拒（接卡 6）。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 4（TTFT＝排队＋Prefill）、卡 5（ITL/TPOT＝Decode 单步）、卡 6（KV 分配吃显存）、卡 8（排队与调度轮次）、卡 10（把参数放回本卡的位置）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：七个位置是主流 Transformer 生成式推理服务的通用骨架（不同框架都有这七个环节，环节叫法略有出入）；具体环节的开关与参数名以你使用框架版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 2 · max-num-seqs：管"并发序列数量"的上限</h3>
+<p><strong>① 一句话定义</strong>：max-num-seqs 约束"同时进批的序列（请求）数量上限"——队列里哪怕有 100 个请求，一次最多放 max-num-seqs 个进批，剩下的继续排队。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>定义出处：导读第 3 步——"max-num-seqs 与 max-num-batched-tokens。前者约束并发序列数量，后者约束调度轮次中的 token 工作量，二者不是同一个维度"；</li><li>它是 PDF-2（38 参数完整版，58 页）里的 38 个参数之一；机制、配置思路与观察指标见该手册对应条目（出处：导读表格）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">队列里有 100 个请求，max-num-seqs = 64：
+
+┌─ 队列 ───────────────────────────────┐
+│ 100 个请求等着"上车"                    │
+└───────────────────────────────────────┘
+          │ 每轮最多放 64 个进批
+          ▼
+┌─ 当前批次（最多 64 个序列）────────────┐
+│ 正在算的请求  ↔  名额满了 → 新请求继续排队 │
+└───────────────────────────────────────┘
+
+它管"多少个人同时算"，不管"一次算多少 token"（那是卡 3）</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 把 max-num-seqs 当"吞吐开关"直接调大——它只放开"名额"，名额放开后 KV 显存（卡 6）和每轮工作量（卡 3）可能先扛不住，首 token 反而更慢；</li><li>⚠️ 看到"日志里 max-num-seqs 排队"就只改这一个参数——排队还可能来自调度轮次（卡 8）或显存（卡 6），先拆原因再动参数；</li><li>⚠️ 把"并发序列数量"和"调度轮次里的 token 工作量"混为一谈——导读第 3 步原话：二者不是同一个维度。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 3（token 工作量维度）、卡 6（名额放开后看显存账）、卡 8（排队与调度轮次）、卡 7（"并发变大首 token 慢"的入口卡）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：max-num-seqs 是推理框架的调度参数，名称与默认值在不同框架可能不同；以你使用版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 3 · max-num-batched-tokens：管"每轮调度搬多少 token 活"的上限</h3>
+<p><strong>① 一句话定义</strong>：max-num-batched-tokens 约束"每一轮调度，所有请求加起来的 token 工作量上限"——它管"一次搬多少活"，不管"多少人"（那是卡 2）。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>定义出处：导读第 3 步——"后者约束调度轮次中的 token 工作量"；</li><li>与 max-num-seqs <strong>不是同一个维度</strong>（出处：导读第 3 步原话）；</li><li>提高预算 ≠ 所有请求延迟都降——导读"学习自检"原话：预算会影响每轮工作量与批处理机会；长 Prefill、资源竞争、实际调度策略以及工作负载可能改变首 token 和后续 token 延迟，不能用单一参数直接推断固定收益。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">每一轮调度，系统会同时问两个问题：
+① 多少人？  → max-num-seqs（卡 2）     管"并发序列数量"
+② 多少活？  → max-num-batched-tokens（本卡）管"这一轮所有请求加起来的 token 数"
+
+┌─ 一轮调度 ──────────────────────────────────┐
+│ 请求A 输入 2000 token                         │
+│ 请求B 输入 800 token，还要生成 200 个          │
+│ 请求C 输入 500 token                         │
+│ 加起来的 token 数 ≤ max-num-batched-tokens   │
+│ 才允许一起进批                                 │
+└──────────────────────────────────────────────┘
+
+调大它 → 每轮搬的活更多 → 排队的人少一些（卡 8）
+       但同时单轮算得更久 → ITL/TPOT 可能变慢（卡 5）</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 以为调大它就一定更快——导读自检：不能用单一参数直接推断固定收益，还要看长 Prefill、资源竞争、实际调度策略和工作负载；</li><li>⚠️ 把它和 max-num-seqs 混着乱调——先分别确认是"名额不够"（卡 2）还是"每轮工作量不够"（本卡），一次只动一个；</li><li>⚠️ 调完只看"首 token"或只看"吞吐"——导读自检口径：要用相同负载同时比较 TTFT、ITL/TPOT、吞吐和错误率。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 2（人数维度）、卡 5（ITL/TPOT 会受影响）、卡 8（排队与调度轮次）、卡 10（改参数后瓶颈转移到哪）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：参数名与默认值因框架而异；以你使用版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 4 · TTFT：首 token 时间</h3>
+<p><strong>① 一句话定义</strong>：TTFT（Time To First Token，首 token 时间）＝从请求发出到收到第一个 token 的等待时间。它由"排队 + Prefill"两段组成——对应你最直接的感受：按下去之后等了多久才开始出字。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>TTFT、ITL/TPOT、吞吐、错误率，是导读"学习自检"明确要求"用相同负载比较"的四个维度（出处：导读自检）；</li><li>TTFT 的两段组成：排队（生命周期 ②）＋ Prefill（生命周期 ④）——排队在 Prefill 之前（出处：导读第 1 步的七位置顺序；具体测法含不含排队，以你使用框架的官方文档为准）；</li><li>示意数字（教学算例，非真实测量）：同样的请求从 10 并发升到 50 并发，TTFT 变长的常见原因是"排队段"变长——示意，实际以你自己控制变量的实验为准（出处：导读第 4 步要求保留并发等条件写实验计划）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">TTFT = 排队时间 + Prefill 时间
+
+首 token 慢 ── 拆成两段查：
+  排队慢？      → 队列/调度/名额（卡 8、卡 2）
+  Prefill 慢？  → 输入长、KV 分配卡住（卡 1 ③④、卡 6）
+
+拆完才知道该动哪个环节，而不是调一个参数碰运气</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 首 token 慢就只盯"TTFT 这一个数"，不拆排队与 Prefill 两段——两段的解法完全不同；</li><li>⚠️ 只改一个参数就断言"首 token 会变快"——导读第 4 步：要保留输入长度、输出长度、并发、版本、硬件和质量条件做对比实验；</li><li>⚠️ 拿不同负载下测的 TTFT 直接比——导读自检口径：需要用相同负载比较。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 1（生命周期 ②④）、卡 2（名额）、卡 7（"并发变大首 token 慢"的入口卡）、卡 8（排队）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：TTFT 的测法（服务端还是客户端计时、含不含排队）各框架口径略有差异；以你使用版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 5 · ITL / TPOT：后续 token 速度</h3>
+<p><strong>① 一句话定义</strong>：这是"出字速度"的两个口径：ITL（inter-token latency，相邻两个输出 token 的间隔）和 TPOT（time per output token，每个输出 token 的平均时间）。它们衡量 Decode 阶段（生命周期 ⑤）每走一步快不快。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>与 TTFT 并列，是"相同负载比较"的四个维度之一（出处：导读自检——"需要用相同负载比较 TTFT、ITL/TPOT、吞吐和错误率"）；</li><li>对应生命周期第 ⑤ 步 Decode（出处：卡 1 七位置；ITL/TPOT 的具体计算公式以你使用框架的官方文档为准）；</li><li>示意数字（教学算例，非真实测量）：ITL/TPOT 变慢的常见来源——每轮 token 工作量调大（卡 3）、单轮里混进了长 Prefill、资源竞争；具体毫秒数以你自己的测量为准。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">Decode 阶段（生命周期 ⑤）：一轮出一个 token
+
+token1 ──间隔── token2 ──间隔── token3
+              ↑ ITL/TPOT 在这一段量
+
+输出"一个字一个字地挤"        → 看本卡（卡 5）
+输出"很久才开始、一开始就正常" → 看卡 4（TTFT）</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 把"开始慢"和"输出慢"混为一谈——开始慢是 TTFT（卡 4），输出慢才是 ITL/TPOT（本卡）；</li><li>⚠️ 只测平均值不看分布——同一批请求里，个别请求被长 Prefill 拖慢，平均值会掩盖掉；导读自检口径：要同时看四个维度；</li><li>⚠️ 调大每轮 token 工作量后只高兴"排队少了"，不回头量 ITL/TPOT 是否变慢（回看卡 3 的小图）。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 3（每轮工作量影响单步速度）、卡 4（TTFT 分工）、卡 1（Decode 环节）、卡 10（瓶颈转移到本卡）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：ITL 与 TPOT 的具体定义和计算公式各框架口径略有差异；以你使用版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 6 · 显存账：显存花在哪四本账</h3>
+<p><strong>① 一句话定义</strong>：一张卡上的显存是四本账：权重（模型参数，基本不变）、激活（计算中间量，算完释放）、KV 池（给所有请求的 K/V 占位，随并发×上下文涨）、碎片（分配剩下的空隙）。OOM / 显存不足要先分清是哪本账出了问题。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>四本账分类（权重 / 激活 / KV / 碎片）出自资料包工作手册 PDF-1 的显存图解练习内容；示意图与教学算例要与真实测量区分（出处：导读"阅读边界"）；</li><li>KV 是"活账"：随并发和上下文长度涨，并且 KV 分配（生命周期 ③）在 Prefill（④）之前（出处：导读第 1 步的七位置顺序）；</li><li>示意数字（教学算例，非真实测量）：同一模型，"权重 + 激活"占的显存相对固定，"KV"占的显存随"并发 × 上下文"线性涨；每 token 具体多少字节要按你的模型结构算，PDF-1 工作手册里有图解练习。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">一张卡上的显存四本账：
+
+┌──────────────────────────────────────┐
+│ ① 权重 ── 模型参数，加载后基本不变（死账）   │
+│ ② 激活 ── 计算中间量，算完就释放            │
+│ ③ KV 池 ── 给所有请求的 K/V 占位            │
+│           ↑ 随"并发 × 上下文长度"往上涨（活账） │
+│ ④ 碎片 ── 分配剩下的空隙，塞不下新请求        │
+└──────────────────────────────────────┘
+
+OOM 先问：是 ③ 涨穿了，还是 ④ 凑不出整块？</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ OOM 第一反应是"模型太大"——先分清死账（权重）和活账（KV）：并发和上下文升上去，涨的是 KV 这本活账；</li><li>⚠️ 只算"权重多少 G"就以为显存够——KV 池按"并发 × 上下文"占位，人一多、对话一长就会爆（回看卡 1 的 KV 分配环节）；</li><li>⚠️ 把碎片问题当容量问题——显存总量还有、但凑不出连续整块，是碎片；判断要看"还剩多少"和"新请求能不能塞进去"（示意图，具体以你的测量为准）。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 1（KV 分配环节）、卡 2（名额放开后 KV 会涨）、卡 7（"并发变大首 token 慢"的显存解释）、卡 10（改参数后显存去向）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：显存四本账是通用概念，适用于 GPU 推理服务的通用排障思路；具体每部分占用因模型结构与框架而异，数字以你自己的测量和你使用版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 7 · 现象拆解：并发变大后首 token 变慢</h3>
+<p><strong>① 一句话定义</strong>：这不是一张"参数卡"，而是一张"拆解卡"：当"并发变大以后首 token 变慢"时，先把它拆成"排队慢"还是"Prefill 慢"，再顺着拆出来的环节查对应的卡——一个现象对应多张卡，不靠单一参数解决。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>这个现象就是导读 30 分钟起步练习第 2 步的示例问题（出处：导读——"选一个实际问题，如'并发变大以后首 token 变慢'"）；</li><li>导读第 3 步给出的两个候选参数：max-num-seqs（并发序列数量）与 max-num-batched-tokens（调度轮次 token 工作量），二者不是同一个维度；</li><li>拆解出口（示意结构，以你的实验为准）：排队慢 → 卡 8 / 卡 2；Prefill 慢 → 卡 1③④ / 卡 6；输出也慢 → 卡 5。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">现象：并发从 10 → 50，首 token 变慢
+        │
+        ▼ 先拆（卡 4 的两段）
+┌─ 排队变慢了？ ─────────────────┐
+│  为什么进不去批：                 │
+│   名额满了？   → max-num-seqs（卡 2）     │
+│   每轮活满了？ → max-num-batched-tokens（卡 3）
+│   调度怎么选人？→ 卡 8                  │
+└───────────────────────────────┘
+┌─ Prefill 变慢了？ ──────────────┐
+│  输入更长？KV 放不下？→ 卡 6、卡 1③④    │
+└───────────────────────────────┘
+
+拆完再决定动哪个参数——一次只动一个</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 并发变慢就直接调大 max-num-seqs——没拆原因就动手，可能让显存（卡 6）和每轮工作量（卡 3）先爆；</li><li>⚠️ 用单一参数解释"并发变慢"——导读自检：不能用单一参数直接推断固定收益；</li><li>⚠️ 不保留变量就对比——导读第 4 步：要保留输入长度、输出长度、并发、版本、硬件和质量条件；先写实验计划，无 GPU 也能练习推理。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 2、卡 3、卡 4、卡 6、卡 8——本卡是它们的"入口卡"，顺着它散开。</p>
+<p><strong>⑥ 适用版本/边界</strong>：本卡是通用拆解思路，适用于任何"并发上升后变慢"的场景；不承诺"调某个参数就一定快"，最终结论以你自己控制变量的实验为准。</p>
+<p>---</p>
+<h3>卡 8 · 调度轮次与排队：每轮把哪些请求放进批里</h3>
+<p><strong>① 一句话定义</strong>：调度轮次决定"每一轮把哪些请求放进批里算"——它同时受名额（卡 2）和工作量（卡 3）两个上限约束；队列里等着的请求进不来，原因可能在这两个上限，也可能在显存（卡 6）。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>排队在生命周期第 ② 步、KV 分配（③）之前（出处：导读第 1 步的七位置顺序）；</li><li>"提高 token 预算未必降低所有请求的延迟"——导读自检：预算会影响每轮工作量与批处理机会；长 Prefill、资源竞争、实际调度策略以及工作负载可能改变首 token 和后续 token 延迟；</li><li>两个约束维度：并发序列数量（max-num-seqs，卡 2）、每轮 token 工作量（max-num-batched-tokens，卡 3），二者不是同一个维度（出处：导读第 3 步）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">每一轮调度：先看两个上限，再决定放谁
+
+  名额够吗？      max-num-seqs（卡 2）
+  工作量够吗？    max-num-batched-tokens（卡 3）
+  显存放得下吗？  KV 池（卡 6）
+        │ 都够
+        ▼
+  这一轮 = 选中一批请求进去算（Prefill/Decode 混着跑）
+  没选上的 → 继续在队列里等（生命周期 ②）</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 看到排队只怪"max-num-seqs 太小"——还有每轮工作量和显存两个约束（卡 3、卡 6）；</li><li>⚠️ 把"排队"当"服务坏了"——排队是正常机制，先看排多久、能不能接受，再决定要不要调；</li><li>⚠️ 调完调度参数只看"队列长度"不看延迟——导读自检口径：要用相同负载同时比较 TTFT、ITL/TPOT、吞吐和错误率。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 2（名额）、卡 3（工作量）、卡 6（显存约束）、卡 7（现象入口）、卡 1（排队位置）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：具体调度策略（按什么顺序选人、有没有抢占）各框架不同；以你使用框架版本的官方文档为准。</p>
+<p>---</p>
+<h3>卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档</h3>
+<p><strong>① 一句话定义</strong>：资料包里关于昇腾调优的内容，是"团队在实际使能中的经验总结"，不是厂商官方推荐配置——用它做参考、当练习，动手前核对官方文档。</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>出处：导读"阅读边界"——"团队的昇腾生态使能经验不代表厂商官方授权或认证"；"软件参数及硬件支持以你使用版本的官方文档为准"；</li><li>三份 PDF 是"作者的图解学习总结和练习材料"（出处：导读"阅读边界"）；</li><li>购买交付口径：三份 PDF 与文件校验清单，不包含视频、人工服务、GPU 或持续更新承诺（出处：导读"阅读边界" + academy.json 的 delivery/access 字段；课程口径 ¥99 / 自主阅读 / 277 页 PDF，出处：CURRICULUM.md 与 academy.json）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">资料包里关于昇腾的内容：
+
+┌─ 团队使能经验（图解、步骤、建议）────────┐
+│  用途：学习参考、练习、建立思路           │
+│  定位：作者的图解学习总结与练习材料        │
+└─────────────────────────────────────┘
+                ≠
+  动手前核对：你使用版本的官方文档
+  （参数名、默认值、硬件支持以官方文档为准）</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 把"团队经验"当"官方推荐配置"直接照搬——经验是参考系，不是结论；</li><li>⚠️ 不核对版本与硬件就抄参数表——软件参数及硬件支持以你使用版本的官方文档为准；</li><li>⚠️ 把示意图、教学算例当真实测量——导读"阅读边界"：示意图、教学算例与真实测量应区分。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 10（照搬前先走"参数放回链路"）、卡 2 / 卡 3（先知道它们管哪个环节再引用）。</p>
+<p><strong>⑥ 适用版本/边界</strong>：本卡适用于所有"引用资料包经验"的场景；任何外部或厂商数字以官方文档为准，本课不代答。</p>
+<p>---</p>
+<h3>卡 10 · 参数放回链路：改参数 → 改哪个环节 → 瓶颈转移到哪</h3>
+<p><strong>① 一句话定义</strong>：任何一个参数都不该孤立地看——改参数前先回答三个问题：它改变链路哪个环节？改完瓶颈会转移到哪里？转移后下一个该看的卡是哪张？</p>
+<p><strong>② 关键数字/口径</strong>：</p>
+<ul><li>这一步就是导读 30 分钟起步练习第 5 步：回到工作手册，把所选参数放回完整系统，说明它改变了哪个环节，可能把瓶颈转移到哪里（出处：导读第 5 步）；</li><li>38 个参数都挂在生命周期七位置的某个环节上——这正是 PDF-3（两页图解）的设计用途（出处：导读表格）；</li><li>完整系统图在 PDF-1《工作手册·图解练习版》（217 页）里，用来把参数放回完整系统看环节与瓶颈转移（出处：导读第 5 步）。</li></ul>
+<p><strong>③ 一张小图</strong>：</p>
+<pre><code class="lang-text">改参数 → 改变哪个环节 → 瓶颈转移到哪 → 下一个看哪张卡
+
+例：调大 max-num-batched-tokens（卡 3）
+  ① 改变环节：调度轮次（卡 8）——每轮搬的活变多
+  ② 瓶颈转移：排队的人少了，但单轮算得更久
+              → ITL/TPOT 可能变慢（卡 5）
+  ③ 下一张卡：卡 5 量输出速度；若还慢 → 回卡 6 看显存
+
+改一个参数 = 换一张卡接着查，不是"调完就结束"</code></pre>
+<p><strong>④ 常见错误</strong>：</p>
+<ul><li>⚠️ 一次改多个参数——改了三四个参数，出了问题不知道是哪一个起的作用（导读第 4 步的精神：保留变量，一次一个）；</li><li>⚠️ 改完只看一个指标——导读自检：要用相同负载同时比较 TTFT、ITL/TPOT、吞吐和错误率；</li><li>⚠️ 改了参数不写实验计划——导读第 4 步：先写实验计划，无 GPU 也能练习推理。</li></ul>
+<p><strong>⑤ 相关卡片</strong>：卡 3（示例参数）、卡 5（瓶颈转移去向）、卡 8（调度环节）、卡 6（显存去向）——本卡是"收尾卡"，其余卡片最终都通过它串回卡 1 连成一条链。</p>
+<p><strong>⑥ 适用版本/边界</strong>：适用于资料包里 38 个参数中的任意一个；具体参数行为以你使用版本的官方文档为准。</p>
+<p>---</p>
+<h2>四、行动与验收（总）：怎么用它排障 + 自测 + 阅读边界</h2>
+<h3>4.1 四步查卡流程：拿到一个故障现象怎么走</h3>
+<ol><li><strong>定现象</strong>：把问题写成一句话，尽量带上负载条件（并发、输入长度、输出长度、版本、硬件、质量条件）——口径来自导读第 4 步；</li><li><strong>反查卡</strong>：在 2.2 反查表里找到现象对应的入口卡，先看入口卡（如卡 7），再顺着卡上的"相关卡片"往下走；</li><li><strong>拆环节</strong>：用卡 1 把现象放回请求生命周期，确认变慢的是哪一段——排队？Prefill？还是 Decode？拆到环节才谈得上调哪个参数；</li><li><strong>定实验</strong>：用卡 10 把要改的参数放回链路，确认瓶颈会转移到哪；一次只动一个变量，同时量 TTFT、ITL/TPOT、吞吐、错误率四个维度（导读自检口径），先写实验计划再动手——无 GPU 也能练习推理（导读第 4 步）。</li></ol>
+<h3>4.2 场景查卡自测：5 道题，点选项即出对错</h3>
+<blockquote><p>每题给一个故障现象，凭上面的卡片作答——选该看哪张卡。<strong>点选项立刻看到对错</strong>：选对会告诉你"为什么看这张卡"，选错会告诉你"应该看哪张卡、为什么、回看哪段"。</p></blockquote>
+<div class="quiz">
+
+<p><strong>第 1 题（查卡）</strong> 你的服务并发从 10 升到 50，首 token 明显变慢。按四步查卡流程，第一步该看哪张卡？</p>
+
+<ul class="opts" data-q="1" data-ans="B">
+<li><button>A. 卡 6 显存账（先看显存够不够）</button></li>
+<li><button>B. 卡 7 现象拆解（先把"首 token 慢"拆成排队慢还是 Prefill 慢）</button></li>
+<li><button>C. 卡 2 max-num-seqs（直接把并发名额调大）</button></li>
+<li><button>D. 卡 9 昇腾调优（直接照搬调优参数）</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 2 题（查卡）</strong> 服务跑着跑着报显存不足（OOM 类报错），你想搞清楚显存花在哪、能不能救。该看哪张卡？</p>
+
+<ul class="opts" data-q="2" data-ans="B">
+<li><button>A. 卡 1 请求生命周期</button></li>
+<li><button>B. 卡 6 显存账（权重 / 激活 / KV / 碎片四本账）</button></li>
+<li><button>C. 卡 5 ITL / TPOT（输出速度）</button></li>
+<li><button>D. 卡 3 max-num-batched-tokens（每轮 token 工作量）</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 3 题（查卡）</strong> 日志和指标里看到请求大量排队，提示与 max-num-seqs 相关。你想搞清楚"为什么排队的进不来"，该看哪张卡？</p>
+
+<ul class="opts" data-q="3" data-ans="C">
+<li><button>A. 卡 2 max-num-seqs（只看并发序列数量上限）</button></li>
+<li><button>B. 卡 8 调度轮次（只看每轮怎么选人）</button></li>
+<li><button>C. 卡 2 和卡 8 一起看（名额上限 + 每轮选人规则）</button></li>
+<li><button>D. 卡 9 昇腾调优边界</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 4 题（查卡）</strong> 你把 max-num-batched-tokens 调大想让每轮多干点活，结果输出反而"一个字一个字地挤"（ITL/TPOT 变慢）。哪张卡先解释"为什么调大后反而慢"？</p>
+
+<ul class="opts" data-q="4" data-ans="A">
+<li><button>A. 卡 3 max-num-batched-tokens（每轮 token 工作量变大，单轮算得更久）</button></li>
+<li><button>B. 卡 10 参数放回链路（直接跳到瓶颈转移）</button></li>
+<li><button>C. 卡 4 TTFT（首 token 时间）</button></li>
+<li><button>D. 卡 7 现象拆解（并发变大首 token 慢）</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<div class="quiz">
+
+<p><strong>第 5 题（查卡）</strong> 你看到一份别人的昇腾调优参数表，想直接照搬到自己环境。动手前该先看哪张卡？</p>
+
+<ul class="opts" data-q="5" data-ans="A">
+<li><button>A. 卡 9 昇腾调优边界（团队经验 ≠ 官方文档，先核对版本与硬件）</button></li>
+<li><button>B. 卡 2 max-num-seqs（先看具体参数）</button></li>
+<li><button>C. 卡 10 参数放回链路（直接走链路）</button></li>
+<li><button>D. 不用看卡，直接抄就行</button></li>
+</ul>
+
+<p class="fb"></p>
+
+</div>
+<script>
+var QUIZ = {
+  1: {
+    right: "答对了！并发变大后首 token 慢，不是一个参数能解释的：可能是排队（卡 8）、可能是每轮工作量（卡 3）、可能是显存放不下更多 KV（卡 6）。所以先看卡 7，把现象拆成『排队慢』还是『Prefill 慢』，再顺着反查表往对应的卡走 🎉",
+    wrong: {
+      A: "显存账（卡 6）是要查的，但不是第一步——如果显存没爆，你还要继续查排队和调度。正确路径：先看卡 7 拆现象，再按拆出来的环节查卡 6 / 卡 2 / 卡 3。回看 4.1 四步查卡流程第 1、2 步。",
+      C: "直接调大 max-num-seqs 是『没拆原因就动手』。先确认瓶颈真的在并发序列数量，再动它；如果瓶颈在每轮 token 工作量（卡 3）或显存（卡 6），调它反而更糟。先看卡 7。",
+      D: "卡 9 是边界卡，教的是『照搬别人经验要谨慎』，不是排障入口。回到 4.1，先拆现象。回看卡 9 的适用边界。"
+    }
+  },
+  2: {
+    right: "对！显存是四本账：权重、激活、KV 池、碎片。OOM 先分清是『活账（KV）涨穿了』还是『碎片凑不出整块』，才能决定是降并发、减上下文，还是处理碎片。回看卡 6 的小图 👏",
+    wrong: {
+      A: "卡 1 告诉你有『KV 分配』这个环节，但不告诉你显存怎么分布。定位 OOM 先看卡 6 显存账，再回头看卡 1 的 KV 分配在链路哪个位置。",
+      C: "ITL/TPOT 是输出速度指标，不是显存指标。显存问题查卡 6。",
+      D: "max-num-batched-tokens 约束每轮工作量，改了它可能缓解排队，但 OOM 要看显存账（卡 6），先分清死账、活账、碎片。回看卡 6 的常见错误第 1 条。"
+    }
+  },
+  3: {
+    right: "对！max-num-seqs 决定『最多几个序列同时进批』（卡 2），调度轮次决定『这一轮先放谁进去』（卡 8）。排队排的是『进批名额』，两个维度都得看。回看卡 2 和卡 8 的小图 👍",
+    wrong: {
+      A: "max-num-seqs 是『名额上限』，但队列为什么堆、每轮怎么选人，是调度轮次（卡 8）的事。两张卡一起看才能回答『为什么排队的进不来』。",
+      B: "调度轮次解释『每轮选谁』，但『最多几个』是 max-num-seqs 定的（卡 2）。两张卡一起看。",
+      D: "卡 9 是边界卡，不是排队问题的主卡。回到卡 2 和卡 8。"
+    }
+  },
+  4: {
+    right: "对！max-num-batched-tokens 管『每轮搬多少 token 活』：调大后每轮工作量变大、单轮算得更久，后续 token 间隔（ITL/TPOT）就可能变慢——瓶颈从『排队』转移到了『单轮算得慢』。看完卡 3 再走卡 10 确认瓶颈转移到哪 💪",
+    wrong: {
+      B: "卡 10 方向是对的，但它要先定位『改了哪个环节』——把参数放回链路之前，先看卡 3 知道这个参数本身管什么，再走卡 10 看瓶颈转移。",
+      C: "TTFT 是首 token 的时间；你的现象是输出变慢（ITL/TPOT），对应卡 3 和卡 5。回看卡 4 与卡 5 的分工。",
+      D: "卡 7 是『并发变大首 token 慢』的拆解入口；你现在的现象是『调参后输出变慢』，属于改参数 → 环节变化 → 瓶颈转移，走卡 3 + 卡 10。回看 4.1 第 3、4 步。"
+    }
+  },
+  5: {
+    right: "对！资料包里团队的昇腾使能经验，不代表厂商官方授权或认证；软件参数与硬件支持以你使用版本的官方文档为准。别人的参数是参考系，不是结论——照搬前先看卡 9 的边界，再走卡 10 确认动了哪个环节 🎉",
+    wrong: {
+      B: "max-num-seqs 只是一个具体参数；照搬一套调优表的风险不在单个参数，而在『这些参数适不适合你的版本和硬件』——先看卡 9 的边界。",
+      C: "卡 10 教你把参数放回链路，但照搬前必须先确认『这些经验能不能跨环境用』，这是卡 9 的边界问题。",
+      D: "这是最大的坑：不做版本与硬件核对就照搬，出了问题不知道是参数问题还是环境问题。回看卡 9 的常见错误第 1、2 条。"
+    }
+  }
+};
+document.querySelectorAll(".opts").forEach(function (box) {
+  var q = box.getAttribute("data-q");
+  var ans = box.getAttribute("data-ans");
+  var fb = box.parentNode.querySelector(".fb");
+  box.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var picked = btn.textContent.replace(/^\s*/, "").charAt(0);
+      box.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      if (picked === ans) {
+        btn.classList.add("right");
+        fb.className = "fb ok";
+        fb.innerHTML = "✅ <strong>" + QUIZ[q].right + "</strong>";
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "fb no";
+        fb.innerHTML = "❌ 答错了：<strong>" + (QUIZ[q].wrong[picked] || QUIZ[q].wrong._) + "</strong>";
+      }
+    });
+  });
+});
+</script>
+<blockquote><p><strong>5 题全对</strong>：这节你达标了——现象 → 卡片的查法你已经走通，可以直接回去做导读的 30 分钟起步练习，把每一步都用卡片串起来。</p><p><strong>答错 1 题</strong>：只差一点，回看题目解读里标出的那张卡（每题的"应该看哪张卡"都给了回看位置），再回来补考。</p><p><strong>答错 ≥2 题</strong>：建议把 2.2 反查表和卡 1 的七位置图再从头过一遍，然后重做一次自测。</p></blockquote>
+<h3>4.3 阅读边界与合规口径（每条都带出处）</h3>
+<ul><li><strong>资料包的定位</strong>：三份 PDF 是作者的图解学习总结和练习材料；示意图、教学算例与真实测量要区分（出处：导读"阅读边界"）；</li><li><strong>外部与厂商数字</strong>：软件参数及硬件支持以你使用版本的官方文档为准，本课不代答（出处：导读"阅读边界"）；</li><li><strong>昇腾内容边界</strong>：团队的昇腾生态使能经验不代表厂商官方授权或认证（出处：导读"阅读边界"）；</li><li><strong>购买交付口径</strong>：交付为三份 PDF（共 277 页）与文件校验清单，不包含视频、人工服务、GPU 或持续更新承诺；购买成功后账户内下载，文件可离线保存（出处：导读"阅读边界" + academy.json 的 delivery/access 字段）；</li><li><strong>价格/课时口径</strong>：¥99 / 自主阅读 / 277 页 PDF（出处：CURRICULUM.md 课程表与 academy.json 的 kicker、subtitle、workload 字段）；</li><li><strong>性能口径</strong>：本页所有延迟、吞吐相关数字均为示意（教学算例），不构成任何性能承诺——结论要靠你自己保留变量做对比实验得出（出处：导读第 4 步与自检口径）。</li></ul>
+</body></html>
