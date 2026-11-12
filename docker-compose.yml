@@ -25,6 +25,8 @@ services:
       SECRET_KEY: ${SECRET_KEY:?set in .env}
       JWT_SECRET: ${JWT_SECRET:?set in .env}
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?set in .env}
+      ACADEMY_PRODUCTS_ROOT: /app/storage/products
+      CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:3000","https://academy.jinbei.com"]}'
       # VOD (fill when Tencent Cloud VOD is provisioned)
       VOD_SECRET_ID: ${VOD_SECRET_ID:-}
       VOD_SECRET_KEY: ${VOD_SECRET_KEY:-}
@@ -44,6 +46,8 @@ services:
         condition: service_healthy
     ports:
       - "8000:8000"
+    volumes:
+      - ./server/storage/products:/app/storage/products:ro
 
   web:
     build:
@@ -51,6 +55,8 @@ services:
       args:
         # public address of the API as reached from browsers
         API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
+        ACADEMY_CONTACT_EMAIL: ${ACADEMY_CONTACT_EMAIL:-}
+        ACADEMY_CONTACT_WECHAT: ${ACADEMY_CONTACT_WECHAT:-}
     restart: unless-stopped
     environment:
       API_BASE_URL: http://server:8000

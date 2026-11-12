@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { formatPrice, getCourse } from "@/lib/api";
+import { findProgram } from "@/lib/academy";
+import { ProgramDetail } from "@/app/components/program-detail";
+import { FieldguidePage } from "@/app/components/fieldguide-page";
 
 export async function generateMetadata({
   params,
@@ -10,6 +13,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const program = findProgram(slug);
+  if (program) return { title: program.title, description: program.subtitle };
   const course = await getCourse(slug);
   if (!course) return { title: "课程未找到" };
   return {
@@ -44,6 +49,9 @@ export default function CourseDetailPage({
 
 async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const program = findProgram(slug);
+  if (program?.sku === "fieldguide") return <FieldguidePage />;
+  if (program) return <ProgramDetail program={program} />;
   const course = await getCourse(slug);
   if (!course) notFound();
 
@@ -65,7 +73,7 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
           <div className="buy-card">
             <span className="buy-price">{formatPrice(course.price_cents)}</span>
             <span style={{ color: "var(--text-dim)", fontSize: 14 }}>
-              {totalLessons} 节课 · 一次买断 · 永久回看
+              {totalLessons} 节课 · 内容访问期以订单说明为准
             </span>
             <Link href={`/learn/${course.slug}`} className="btn btn-primary">
               立即学习

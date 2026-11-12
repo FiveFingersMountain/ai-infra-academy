@@ -37,6 +37,7 @@ async function fetchApi<T>(path: string, revalidate = 300): Promise<T | null> {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       next: { revalidate },
+      signal: AbortSignal.timeout(3500),
     });
     if (!res.ok) return null;
     return (await res.json()) as T;

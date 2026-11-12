@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+export function CostLab() {
+  const [hourly,setHourly] = useState(12); const [tokens,setTokens] = useState(240); const [pass,setPass] = useState(70);
+  const raw = hourly/(tokens/100); const qualified = raw/(pass/100);
+  return <section className="ac-lab-band"><div className="container ac-lab-layout"><div><p className="ac-eyebrow">TRY THE ENGINEERING MINDSET</p><h2>性能变好了，<br />业务真的更划算吗？</h2><p className="ac-muted">调参数之前，先算清一笔账。实测吞吐、达标产出和单位成本，必须放在同一个统计窗口里。</p><Link href="/preview/p1-inference-specialty/cost-capacity" className="ac-text-link">读免费样课：容量与成本决策 →</Link></div><div className="ac-cost-panel"><div className="ac-terminal-title"><span><i /> <i /> <i /></span><span>COST LAB / 教学算例</span></div><div className="ac-cost-inputs"><label><span>机器小时费用 <b>¥{hourly}</b></span><input aria-label="机器小时费用" type="range" min="1" max="50" value={hourly} onChange={(e) => setHourly(Number(e.target.value))} /></label><label><span>一小时实测输出 <b>{tokens} 万 tokens</b></span><input aria-label="一小时实测输出 token 万数" type="range" min="20" max="600" step="10" value={tokens} onChange={(e) => setTokens(Number(e.target.value))} /></label><label><span>其中满足质量与延迟目标的比例 <b>{pass}%</b></span><input aria-label="达标输出比例" type="range" min="10" max="100" step="5" value={pass} onChange={(e) => setPass(Number(e.target.value))} /></label></div><div className="ac-cost-result" aria-live="polite"><div><small>原始输出成本 / 百万 tokens</small><strong>¥{raw.toFixed(2)}</strong></div><div><small>达标输出成本 / 百万 tokens</small><strong>¥{qualified.toFixed(2)}</strong></div></div><p className="ac-cost-note">公式：窗口费用 ÷ 达标输出量 × 1,000,000。实测产出已含闲置影响，无需再乘利用率。此算例只计机器费，不含输入、检索、带宽等费用。</p></div></div></section>;
+}

@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import {findProgram} from "@/lib/academy";
+import {courseImage,courseVisuals} from "@/lib/course-visuals";
 import { useEffect, useState } from "react";
 import { api, type MyCourse, tokenStore } from "@/lib/client-api";
 
@@ -36,7 +39,7 @@ export default function LearnHome() {
               : 0;
           return (
             <Link key={course.id} href={`/learn/${course.slug}`} className="course-card">
-              <div className="course-cover" />
+              <div className="course-cover cx-learn-cover"><Image src={courseImage(findProgram(course.slug)?.sku??"u2")} alt={courseVisuals[findProgram(course.slug)?.sku??"u2"].alt} fill sizes="(max-width: 700px) 90vw, 360px"/></div>
               <div className="course-body">
                 <h3>{course.title}</h3>
                 <p>{course.subtitle}</p>

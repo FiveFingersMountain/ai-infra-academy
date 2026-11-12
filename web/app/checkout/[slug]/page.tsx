@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import type { CourseDetail } from "@/lib/api";
 import { api, tokenStore } from "@/lib/client-api";
+import { findProgram, programUnits } from "@/lib/academy";
 
 interface Order {
   order_no: string;
@@ -20,6 +21,8 @@ function Checkout() {
   const [channel, setChannel] = useState("wechat");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [accepted, setAccepted] = useState(false);
+  const program = findProgram(slug);
   useEffect(() => {
     if (!tokenStore.get()) {
       router.replace(`/login?next=${encodeURIComponent(`/checkout/${slug}`)}`);
@@ -33,7 +36,7 @@ function Checkout() {
   }, [slug, router]);
 
   async function createOrder() {
-    if (!course) return;
+    if (!course || !accepted || program?.consultationOnly) return;
     setBusy(true); setError("");
     try {
       setOrder(await api<Order>("/payments/orders", {
@@ -66,13 +69,22 @@ function Checkout() {
           <p style={{ color: "var(--text-dim)", margin: "12px 0" }}>{course.subtitle}</p>
           <p className="buy-price">¥{((order?.amount_cents ?? course.price_cents) / 100).toFixed(2)}</p>
           {!order ? <>
+            <div className="ac-project-brief" style={{marginTop:20}}>
+              <h3>本次课程内容</h3>
+              <p>{program?.sku === "fieldguide" ? "三份原始 PDF，共 277 页：217 页工作手册、58 页参数图谱、2 页全流程速查图。约 446 MB，购买后在账户内下载，可离线保存。个人自学使用，不含持续更新承诺。" : program ? `${programUnits(program).length} 节图文目录，含实验步骤、自检与参考分析。` : "课程交付内容以对应课程目录为准。"}</p>
+              <p>图文购买不默认包含直播、批改、GPU 配额或录播视频；这些服务需按班期另行约定。访问期、服务方及退款条件请在付款前确认。</p>
+              <Link href="/purchase-guide" className="ac-text-link">阅读购买与服务说明 →</Link>
+            </div>
+            {program?.consultationOnly ? <p style={{marginTop:18}}>本课程需先修评估或定制范围确认。<Link href="/about#contact" className="ac-text-link">查看联系与先修安排 →</Link></p> : <>
             <label className="field" style={{ marginTop: 24 }}>
               <span>支付方式</span>
               <select value={channel} onChange={(e) => setChannel(e.target.value)} disabled={busy}>
                 <option value="wechat">微信支付</option><option value="alipay">支付宝</option>
               </select>
             </label>
-            <button className="btn btn-primary" onClick={createOrder} disabled={busy}>{busy ? "创建中…" : "创建订单"}</button>
+            <label style={{display:"flex",gap:10,alignItems:"flex-start",fontSize:12,color:"var(--text-dim)",margin:"18px 0"}}><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)} />我已核对课程、价格和实际交付范围，并阅读购买与服务说明。</label>
+            <button className="btn btn-primary" onClick={createOrder} disabled={busy || !accepted}>{busy ? "创建中…" : "创建课程订单"}</button>
+            </>}
           </> : <>
             <p style={{ margin: "16px 0", overflowWrap: "anywhere" }}>订单号：{order.order_no}</p>
             {order.pay_payload.mode === "mock" ? <>

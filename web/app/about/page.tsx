@@ -1,18 +1,8 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = { title: "关于我们" };
-
-export default function AboutPage() {
-  return <section className="container" style={{ maxWidth: 800, padding: "64px 24px" }}>
-    <p className="tag">从原理到工程实践</p>
-    <h1 style={{ margin: "20px 0" }}>JINBEI AI Infra Academy</h1>
-    <p style={{ color: "var(--text-dim)", lineHeight: 1.9 }}>面向希望系统学习 AI 工程的开发者，围绕 Agent、RAG 和大模型基础设施，提供项目驱动的课程与实践材料。</p>
-    <div className="panel" style={{ marginTop: 28 }}>
-      <h2>你将在这里学习什么</h2>
-      <p style={{ margin: "16px 0", lineHeight: 1.9 }}>理解模型调用与工具协作，构建可验证的检索链路，并学习部署、可观测性和运行成本管理。通过课程目录选择适合自己的学习阶段，先试听，再决定是否购买。</p>
-      <Link href="/courses" className="btn btn-primary">浏览课程与试听</Link>
-    </div>
-    <p style={{ color: "var(--text-dim)" }}>网站目前处于开发验证阶段。开发沙箱支付不会实际扣款，正式课程服务与支付开通情况以实际发布信息为准。</p>
-  </section>;
+import { ConsultationBrief } from "@/app/components/consultation-brief";
+export const metadata={title:"关于 JINBEI：工程经验与教研团队"};
+export default function AboutPage(){
+const email=process.env.ACADEMY_CONTACT_EMAIL;
+const wechat=process.env.ACADEMY_CONTACT_WECHAT;
+return <><section className="ac-page-hero"><div className="container"><p className="ac-eyebrow">EXPERIENCE INTO UNDERSTANDING</p><h1>让工程经验，变成可迁移的能力。</h1><p className="ac-muted">JINBEI AI Infra Academy，面向希望构建、优化和运行 AI 系统的开发者。</p></div></section><div className="container ac-document"><section><h2>教研团队与经验</h2><p>团队具备华为昇腾生态使能经验，包含多名退休的资深工程师与架构师。课程把工程中的适配、交付、排障与方案取舍，转成有原理、有步骤、有验收标准的学习任务。</p><p>在技术内容中，我们同时关注通用工程能力与异构算力的适配边界。设备、驱动、运行时、模型、服务特性和监控口径需要逐层确认；相同接口不代表不同平台无需重新验收。</p><Link href="/preview/p3-platform-system/heterogeneous-deployment" className="ac-text-link">读样课：从 CUDA 假设到昇腾适配清单 ↗</Link></section><section><h2>我们怎样组织课程</h2><p>用“构建、测量、优化、运行”连接应用、推理、平台和训练。每节从问题出发，用因果与例子解释机制；实验保留版本、输入和原始结果，最终项目必须能够被他人复查。</p><p>设计参考目标与评估对齐、Bloom 认知目标分类与提取练习，并研究了 Full Stack Deep Learning、DeepLearning.AI 与 Udacity 的课程和项目呈现方式。</p><Link href="/methodology#references" className="ac-text-link">查看教学方法与公开来源 →</Link></section><section id="contact"><p className="ac-eyebrow">FIND THE RIGHT FIT</p><h2>先修、班期与定制需求</h2><p>系统课按先修能力进入；训练与 RL Infra 需要技术评估；企业课程需要明确团队目标、资源环境与试点范围。小班师资和服务安排以对应班期说明为准。</p>{(email||wechat)&&<p>课程咨询：{email&&<a className="ac-text-link" href={"mailto:"+email}>{email}</a>}{wechat&&<span> 微信：{wechat}</span>}</p>}<ConsultationBrief email={email}/><div className="ac-reading-tools"><Link href="/assessment" className="btn btn-ghost">做免费能力测评</Link><Link href="/courses#samples" className="btn btn-primary">先体验真实样课 ↗</Link></div></section><section><h2>把专业建立在证据上</h2><p>页面展示的机构、框架和论文用于说明技术与设计来源。课程不以未经授权的官方合作、名校认证或客户案例作背书。团队经历不等同于华为官方授权、认证或合作关系。</p><p>学习材料属于非学历教育，效果因人而异，不构成就业、薪资或固定性能收益保证。</p></section></div></>;
 }

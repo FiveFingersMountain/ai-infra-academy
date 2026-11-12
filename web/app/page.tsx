@@ -1,186 +1,33 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import { formatPrice, listCourses } from "@/lib/api";
-
-const VALUE_PROPS = [
-  {
-    icon: "🎯",
-    title: "真实项目驱动",
-    body: "每个课程都围绕一个可运行的生产级项目：多模型路由、RAG 系统、Agent 平台。学完带走的是代码和架构能力，不是笔记。",
-  },
-  {
-    icon: "🔍",
-    title: "源码级深度",
-    body: "带你看真实开源项目（Nexent、openjiuwen）的内部实现：路由策略、状态机、权限模型。知其所以然。",
-  },
-  {
-    icon: "🧭",
-    title: "体系化路径",
-    body: "从 LLM API 到 Agent 框架到推理 infra，一条进阶路线。每章配作业与源码，社群答疑陪跑到结业。",
-  },
-];
+import Image from "next/image";
+import {CurriculumHero,KnowledgeAtlas} from "./components/curriculum-experience";
+import {LearningEngine} from "./components/learning-engine";
+import { featuredPrograms, programs, units, previewHref } from "@/lib/academy";
+import { ProgramCard, FAQ } from "./components/academy";
+import { PathFinder } from "./components/path-finder";
+import { CostLab } from "./components/cost-lab";
 
 export default function HomePage() {
-  return (
-    <>
-      <section className="hero">
-        <div className="container">
-          <h1>
-            体系化掌握
-            <br />
-            <span className="hero-accent">AI Agent · RAG · Infra</span>
-          </h1>
-          <p className="hero-sub">
-            从调用 API 到构建生产级 AI 系统。真实开源项目源码级讲解，
-            每一章都可运行、可复用、可写进简历。
-          </p>
-          <div className="hero-actions">
-            <Link href="/assessment" className="btn btn-primary">
-              10 分钟免费测评 →
-            </Link>
-            <Link href="/courses" className="btn btn-ghost">
-              浏览课程
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="value-props container">
-        {VALUE_PROPS.map((prop) => (
-          <div key={prop.title} className="value-card">
-            <div className="value-icon">{prop.icon}</div>
-            <h3>{prop.title}</h3>
-            <p>{prop.body}</p>
-          </div>
-        ))}
-      </section>
-
-      <Suspense fallback={null}>
-        <SkillTree />
-      </Suspense>
-
-      <Suspense fallback={<FeaturedSkeleton />}>
-        <FeaturedCourses />
-      </Suspense>
-
-      <section className="cta-band">
-        <div className="container">
-          <h2>从第一行代码到生产级 AI 系统</h2>
-          <p>第一章免费试听，感受源码级讲解的密度。</p>
-          <Link href="/courses" className="btn btn-primary btn-lg">
-            开始学习
-          </Link>
-        </div>
-      </section>
-    </>
-  );
-}
-
-/* ---------------- Skill tree (L0→L3) + audience paths ---------------- */
-
-const TREE_LEVELS = [
-  { key: "L3", name: "树冠 · 作品与面试", body: "capstone、压测报告、故障演练、答辩 —— 拿得出手的作品", courses: "u3 / u4 / p2 / p3 / p4" },
-  { key: "L2", name: "方向 · 四选一", body: "推理服务 / 训练 Infra / 算力平台 / AI 应用工程", courses: "u3 / u4 / p1 / p2 / p3 / p4" },
-  { key: "L1", name: "树干 · AI 工程通识", body: "Transformer 机制、PyTorch、推理与训练流程、云原生、性能成本", courses: "g2 / u2 / 全部进阶前置" },
-  { key: "L0", name: "根系 · 数字底座", body: "Python、Linux、Git、网络、开发环境 —— 一切课程的门槛", courses: "g2 / u2" },
-];
-
-const PATHS = [
-  { label: "高考生 / 家长", steps: ["专业地图 g1 ¥99 起", "先修营 g2 4 周", "开学接 u2"], href: "/courses/g1-major-map" },
-  { label: "大学生 / 转行", steps: ["免费测评 u1", "底座营 u2 8 周", "实战就业营 u3 12 周"], href: "/assessment" },
-  { label: "在职工程师", steps: ["推理优化专题 p1 4 周", "系统班 p2/p3 10 周", "训练营 p4 需面试"], href: "/courses/p1-inference-specialty" },
-];
-
-async function SkillTree() {
-  return (
-    <section className="container featured" style={{ paddingTop: 8 }}>
-      <div className="section-head">
-        <h2>能力树 · 你的成长路径</h2>
-        <Link href="/courses" className="see-all">完整课程体系 →</Link>
-      </div>
-      <p style={{ color: "var(--text-dim)", margin: "0 0 24px", fontSize: 14 }}>
-        一棵树（L0 → L3），三种剪枝。每一级都「能做什么」可验证，不做纸面知识。
-      </p>
-
-      <div className="tree-ladder">
-        {TREE_LEVELS.map((lv) => (
-          <div key={lv.key} className={`tree-node ${lv.key === "L0" ? "tree-root" : ""}`}>
-            <div className="tree-key">{lv.key}</div>
-            <div className="tree-body">
-              <b>{lv.name}</b>
-              <span>{lv.body}</span>
-              <em>对应课程：{lv.courses}</em>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="path-cards">
-        {PATHS.map((p) => (
-          <Link key={p.label} href={p.href} className="path-card">
-            <h4>{p.label}</h4>
-            <ol>
-              {p.steps.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-            <span className="path-cta">查看路线 →</span>
-          </Link>
-        ))}
-      </div>
+  const rag = programs.find((p) => p.sku === "rag")!;
+  return <div className="ac-home">
+    <CurriculumHero />
+    <div className="ac-tech-strip"><div className="container"><span>从工具走向系统</span>{["Python","PyTorch","vLLM / SGLang","Kubernetes","RAG / Agent","Observability"].map((s) => <b key={s}>{s}</b>)}</div></div>
+    <section className="container ac-guide-entry"><div className="cx-guide-entry-art"><Image src="/images/courses/fieldguide.png" alt="模型、推理参数与工程手册相连接的系统概览" fill sizes="(max-width: 600px) 90vw, 180px"/><span>277 PAGES / 3 PDFs</span></div><div><p className="ac-eyebrow">¥99 / 先把知识框架搭起来</p><h2>从一套图解，走进 AI 工程。</h2><p>模型架构、38 个推理参数与昇腾调优。三份学习手册，先看真实内页，再决定是否带走。</p><Link href="/fieldguide" className="ac-text-link">翻开内页，了解 ¥99 完整资料包 ↗</Link></div></section>
+    <section className="ac-section container" id="programs">
+      <div className="ac-section-top"><div><p className="ac-eyebrow">CHOOSE YOUR NEXT CAPABILITY</p><h2>学一门课，解决一类真实问题。</h2><p className="ac-muted">基础、专题、系统三个层次。按你的经验选起点。</p></div><Link href="/courses" className="ac-text-link">比较全部课程 ↗</Link></div>
+      <div className="ac-program-grid">{featuredPrograms.map((p) => <ProgramCard key={p.slug} program={p} />)}</div>
+      <Link href={`/courses/${rag.slug}`} className="ac-rag-entry"><div className="cx-rag-entry-art"><Image src="/images/courses/rag.png" alt="文档、检索与引用生成连接的 RAG 系统" fill sizes="100px"/></div><span className="ac-free-label">应用工程入口</span><div><strong>想先做出第一个 AI 应用？从 RAG 开始。</strong><p>已有 13 节图文与 5 份配套代码，从最小原型到检索、引用与评测。</p></div><span className="ac-text-link">查看课程 →</span></Link>
     </section>
-  );
-}
-
-function FeaturedSkeleton() {
-  return (
-    <section className="container featured">
-      <div className="section-head">
-        <h2>精选课程</h2>
-      </div>
-      <div className="course-grid">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="course-card" style={{ opacity: 0.4 }}>
-            <div className="course-cover" />
-            <div className="course-body">
-              <h3>加载中…</h3>
-            </div>
-          </div>
-        ))}
-      </div>
+    <KnowledgeAtlas />
+    <PathFinder />
+    <LearningEngine />
+    <CostLab />
+    <section className="ac-section container ac-evidence">
+      <div><p className="ac-eyebrow">THE WORK SPEAKS FOR ITSELF</p><h2>你带走的，<br />是一份能被追问的作品。</h2><p className="ac-muted">用可检查的交付物，说明你理解了什么、验证了什么、还有哪些局限。</p><Link href="/projects" className="ac-text-link">查看项目要求与评分方式 ↗</Link></div>
+      <div className="ac-delivery-sheet"><div className="ac-sheet-header"><span>FINAL DELIVERY / 工程交付包</span><span className="ac-free-label">公开验收标准</span></div>{[["01","可复现的代码与环境","README · 依赖版本 · 模型与数据版本"],["02","有对照的实验与原始数据","基线 · 单变量实验 · 失败与局限"],["03","容量、成本与运行手册","统计窗口 · 成本口径 · 恢复与回滚"],["04","十分钟架构答辩","问题 · 证据 · 备选方案 · 工程取舍"]].map(([n,t,d]) => <div className="ac-delivery-row" key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">↗</span></div>)}</div>
     </section>
-  );
-}
-
-async function FeaturedCourses() {
-  const courses = await listCourses();
-  const featured = courses?.slice(0, 3) ?? [];
-
-  return (
-    <section className="container featured">
-      <div className="section-head">
-        <h2>精选课程</h2>
-        <Link href="/courses" className="see-all">
-          查看全部 →
-        </Link>
-      </div>
-      {featured.length > 0 ? (
-        <div className="course-grid">
-          {featured.map((course) => (
-            <Link key={course.id} href={`/courses/${course.slug}`} className="course-card">
-              <div className="course-cover" />
-              <div className="course-body">
-                <h3>{course.title}</h3>
-                <p>{course.subtitle}</p>
-                <div className="course-meta">
-                  <span className="price">{formatPrice(course.price_cents)}</span>
-                  <span className="difficulty">{course.difficulty}</span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      ) : (
-        <p className="empty-hint">课程即将上线，先去公众号看免费内容 →</p>
-      )}
-    </section>
-  );
+    <section className="ac-section container ac-faculty"><div><p className="ac-eyebrow">ENGINEERING EXPERIENCE, SHARED CLEARLY</p><h2>来自工程现场的视角，<br />讲清方案背后的取舍。</h2><p className="ac-muted">团队具备华为昇腾生态使能经验，由资深工程师与架构师参与教研。把模型适配、系统交付与问题定位的经验，转化成有步骤、可检查的学习任务。</p><Link href="/about" className="ac-text-link">了解教研背景与课程方式 ↗</Link></div><div className="ac-faculty-topics"><span>昇腾生态使能经验</span><span>资深工程师与架构师</span><span>异构算力选型与迁移</span><Link href="/preview/p3-platform-system/heterogeneous-deployment">公开样课：从 CUDA 假设到昇腾适配清单 ↗</Link></div></section>
+    <FAQ />
+    <section className="ac-final-cta container"><div><p className="ac-eyebrow">START WITH ONE GOOD LESSON</p><h2>下一步，从一次真实的理解开始。</h2><p>现在就能读到 {Object.values(units).filter((u) => u.free).length} 节公开内容。先体验深度，再选择课程。</p></div><Link href="/courses#samples" className="btn btn-primary">挑一节免费样课 ↗</Link></section>
+  </div>;
 }

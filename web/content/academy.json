@@ -1,0 +1,1309 @@
+{
+  "version": "2026.11-v2",
+  "courses": [
+    {
+      "sku": "fieldguide",
+      "slug": "ai-infra-fieldguide",
+      "title": "AI Infra 图解手册资料包",
+      "kicker": "FIELD GUIDE / ¥99 图解入门",
+      "subtitle": "277 页，把模型架构、38 个推理参数与昇腾调优，连成一张系统地图。",
+      "audience": "有编程基础的大学生 / 在职工程师",
+      "weeks": "自主阅读",
+      "workload": "277 页 PDF",
+      "priceCents": 9900,
+      "priceHigh": 99,
+      "level": "入门",
+      "prerequisite": "具备基础编程概念；有 Linux 和模型使用经验更容易理解",
+      "outcomes": [
+        "用全流程图定位推理参数的位置",
+        "把模型、训练、推理与系统知识串起来",
+        "获得三份可离线阅读的原始 PDF"
+      ],
+      "project": "用参数全流程图，完成一次性能问题的定位假设与实验计划。",
+      "modules": [
+        {
+          "title": "三份图解手册与阅读导航",
+          "outcome": "原始 PDF 全量下载 + 导读练习",
+          "units": [
+            "fieldguide-reading-map"
+          ]
+        }
+      ],
+      "color": "amber",
+      "featured": false,
+      "consultationOnly": false,
+      "delivery": "三份 PDF，共 277 页，附导读与 SHA-256 文件校验清单；无视频及人工服务",
+      "access": "购买成功后账户内下载，文件可离线保存；不承诺持续更新"
+    },
+    {
+      "sku": "rag",
+      "slug": "rag-production",
+      "title": "RAG 从入门到生产",
+      "kicker": "APPLICATION / 从原型到产品",
+      "subtitle": "复用已有完整教材，从最小检索原型到混合检索、引用、拒答与评测。",
+      "audience": "会 Python 的开发者 / 大学生",
+      "weeks": "4 周建议路径",
+      "hours": "13 节图文 + 5 份配套代码",
+      "priceCents": 69000,
+      "priceHigh": 690,
+      "level": "进阶",
+      "prerequisite": "基础 Python、文件操作与 HTTP 概念",
+      "outcomes": [
+        "运行最小 RAG 与向量检索",
+        "比较混合检索、重排和分块策略",
+        "完成引用、拒答与逐题评测"
+      ],
+      "project": "企业知识库问答原型，配检索质量评测与失败案例分析。",
+      "modules": [
+        {
+          "title": "开始之前",
+          "outcome": "可复现代码与章节练习",
+          "units": [
+            "rag-01",
+            "rag-02"
+          ]
+        },
+        {
+          "title": "第一章 · 概念与骨架",
+          "outcome": "可复现代码与章节练习",
+          "units": [
+            "rag-03",
+            "rag-04",
+            "rag-05"
+          ]
+        },
+        {
+          "title": "第二章 · 检索质量三件套",
+          "outcome": "可复现代码与章节练习",
+          "units": [
+            "rag-06",
+            "rag-07",
+            "rag-08"
+          ]
+        },
+        {
+          "title": "第三章 · 生成收口与评估体系",
+          "outcome": "可复现代码与章节练习",
+          "units": [
+            "rag-09",
+            "rag-10"
+          ]
+        },
+        {
+          "title": "第四章 · 进阶与结业",
+          "outcome": "可复现代码与章节练习",
+          "units": [
+            "rag-11",
+            "rag-12",
+            "rag-13"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": false,
+      "delivery": "13 节图文讲义 · 5 份配套代码 · 练习与参考分析",
+      "access": "图文内容访问期以订单约定为准",
+      "consultationOnly": false
+    },
+    {
+      "sku": "u2",
+      "slug": "u2-foundation-camp",
+      "title": "AI 工程底座：从代码到上线",
+      "kicker": "FOUNDATION / 工程入门",
+      "subtitle": "把会写代码，变成能交付一个可部署、可监控、可验收的 AI 服务。",
+      "audience": "有编程基础的大学生 / 初级转行开发者",
+      "weeks": "8 周",
+      "hours": "64–80h",
+      "priceCents": 198000,
+      "priceHigh": 2980,
+      "level": "入门",
+      "prerequisite": "会基础 Python；薄弱项先完成免费预科",
+      "outcomes": [
+        "将脚本整理为可复现项目",
+        "用 Docker / K8s 部署并回滚",
+        "建立 RAG 评测、监控与故障记录"
+      ],
+      "project": "带引用与拒答评测的知识库问答服务，配部署清单、监控设计和验收报告。",
+      "modules": [
+        {
+          "title": "01 · 工程契约与开发环境",
+          "outcome": "需求验收单 + 可复现项目",
+          "units": [
+            "engineering-contract",
+            "python-project"
+          ]
+        },
+        {
+          "title": "02 · Linux 与网络排障",
+          "outcome": "三类故障的证据链",
+          "units": [
+            "linux-debug"
+          ]
+        },
+        {
+          "title": "03 · 容器交付",
+          "outcome": "带健康检查的容器服务",
+          "units": [
+            "container-delivery"
+          ]
+        },
+        {
+          "title": "04 · Kubernetes 基础",
+          "outcome": "部署、探针与服务清单",
+          "units": [
+            "k8s-service"
+          ]
+        },
+        {
+          "title": "05 · 发布与回退",
+          "outcome": "可追踪的发布记录",
+          "units": [
+            "cicd-rollback"
+          ]
+        },
+        {
+          "title": "06 · 可观测与服务可靠性",
+          "outcome": "指标看板 + 超时预算",
+          "units": [
+            "observability",
+            "service-reliability"
+          ]
+        },
+        {
+          "title": "07 · RAG 评测与工具边界",
+          "outcome": "检索评测表 + 工具契约",
+          "units": [
+            "rag-evaluation",
+            "agent-boundary"
+          ]
+        },
+        {
+          "title": "08 · 毕业交付与答辩",
+          "outcome": "知识库服务工程决策包",
+          "units": [
+            "capstone",
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": true,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "p1",
+      "slug": "p1-inference-specialty",
+      "title": "vLLM / SGLang 推理优化",
+      "kicker": "SPECIALTY / 热门专题",
+      "subtitle": "从默认配置到有证据的优化：同时看延迟、吞吐、质量与每百万 token 成本。",
+      "audience": "后端 / 算法 / 模型服务工程师",
+      "weeks": "4 周",
+      "hours": "28h",
+      "priceCents": 298000,
+      "priceHigh": 3980,
+      "level": "进阶",
+      "prerequisite": "Python + Linux + 单卡部署经验",
+      "outcomes": [
+        "解释 TTFT、TPOT 与排队成因",
+        "验证调度、缓存和量化的收益边界",
+        "交付可复查的压测与成本决策报告"
+      ],
+      "project": "同一负载下的基线、三项单变量实验、质量对照和容量建议。",
+      "modules": [
+        {
+          "title": "01 · 请求生命周期与可信基线",
+          "outcome": "时序图 + 压测设计",
+          "units": [
+            "inference-lifecycle",
+            "benchmark-design"
+          ]
+        },
+        {
+          "title": "02 · 显存与调度",
+          "outcome": "显存预算 + 长短请求对照",
+          "units": [
+            "memory-budget",
+            "batch-scheduling"
+          ]
+        },
+        {
+          "title": "03 · 缓存、量化与投机",
+          "outcome": "三组优化实验与质量对照",
+          "units": [
+            "prefix-cache",
+            "quantization",
+            "speculation"
+          ]
+        },
+        {
+          "title": "04 · 成本决策与交付",
+          "outcome": "优化报告 + 容量建议",
+          "units": [
+            "cost-capacity",
+            "capstone"
+          ]
+        }
+      ],
+      "color": "amber",
+      "featured": true,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "p3",
+      "slug": "p3-platform-system",
+      "title": "GPU 算力平台与调度",
+      "kicker": "SYSTEM / 平台工程",
+      "subtitle": "把 GPU 资源变成可分配、可观测、可恢复的多租户平台。",
+      "audience": "平台工程师 / 运维 / SRE",
+      "weeks": "10 周",
+      "hours": "80h",
+      "priceCents": 698000,
+      "priceHigh": 8980,
+      "level": "高级",
+      "prerequisite": "Linux + Docker + Kubernetes 基础",
+      "outcomes": [
+        "实现租户配额、权限和资源隔离验证",
+        "比较 GPU 共享与调度策略",
+        "建立设备到业务的可观测与故障恢复流程"
+      ],
+      "project": "多租户 GPU 平台方案与实验清单，含隔离负例、调度数据及故障 Runbook。",
+      "modules": [
+        {
+          "title": "01 · GPU 资源发现",
+          "outcome": "设备到调度的检查链",
+          "units": [
+            "gpu-resource"
+          ]
+        },
+        {
+          "title": "02 · Kubernetes 资源语义",
+          "outcome": "Pod 资源与探针方案",
+          "units": [
+            "k8s-service"
+          ]
+        },
+        {
+          "title": "03 · 多租户权限与配额",
+          "outcome": "权限矩阵与负例",
+          "units": [
+            "tenancy-quota"
+          ]
+        },
+        {
+          "title": "04 · GPU 共享机制",
+          "outcome": "隔离与利用率决策表",
+          "units": [
+            "gpu-sharing"
+          ]
+        },
+        {
+          "title": "05 · 调度与抢占",
+          "outcome": "队列等待与回收记录",
+          "units": [
+            "scheduling"
+          ]
+        },
+        {
+          "title": "06 · 数据、网络与异构适配",
+          "outcome": "数据瓶颈报告 + 昇腾迁移清单",
+          "units": [
+            "storage-network",
+            "heterogeneous-deployment"
+          ]
+        },
+        {
+          "title": "07 · GPU 与业务可观测",
+          "outcome": "设备—任务—租户看板设计",
+          "units": [
+            "gpu-observe",
+            "observability"
+          ]
+        },
+        {
+          "title": "08 · 发布与恢复",
+          "outcome": "变更清单与回滚演练",
+          "units": [
+            "cicd-rollback",
+            "incident-drill"
+          ]
+        },
+        {
+          "title": "09 · 成本与容量",
+          "outcome": "资源账本与预算",
+          "units": [
+            "cost-capacity"
+          ]
+        },
+        {
+          "title": "10 · 平台交付评审",
+          "outcome": "多租户平台工程决策包",
+          "units": [
+            "capstone"
+          ]
+        }
+      ],
+      "color": "blue",
+      "featured": true,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "u3",
+      "slug": "u3-employment-camp",
+      "title": "AI Infra 作品集实战营",
+      "kicker": "PORTFOLIO / 实战进阶",
+      "subtitle": "沿着部署、测量、优化、故障和答辩，把分散知识串成一份工程作品。",
+      "audience": "大三 / 大四 / 研一 / 有底座的转行开发者",
+      "weeks": "12 周",
+      "hours": "120–144h",
+      "priceCents": 498000,
+      "priceHigh": 6980,
+      "level": "进阶",
+      "prerequisite": "完成底座营或具备等价工程能力",
+      "outcomes": [
+        "部署可观测的推理与 RAG 服务",
+        "用受控实验定位性能瓶颈",
+        "完成故障演练与十分钟项目答辩"
+      ],
+      "project": "推理服务 + RAG 评测 + 压测报告 + 故障演练组成的作品集。",
+      "modules": [
+        {
+          "title": "01 · 工程契约与开发环境",
+          "outcome": "需求验收单 + 可复现项目",
+          "units": [
+            "engineering-contract",
+            "python-project"
+          ]
+        },
+        {
+          "title": "02 · Linux 与网络排障",
+          "outcome": "三类故障的证据链",
+          "units": [
+            "linux-debug"
+          ]
+        },
+        {
+          "title": "03 · 容器交付",
+          "outcome": "带健康检查的容器服务",
+          "units": [
+            "container-delivery"
+          ]
+        },
+        {
+          "title": "01 · 请求生命周期与可信基线",
+          "outcome": "时序图 + 压测设计",
+          "units": [
+            "inference-lifecycle",
+            "benchmark-design"
+          ]
+        },
+        {
+          "title": "02 · 显存与调度",
+          "outcome": "显存预算 + 长短请求对照",
+          "units": [
+            "memory-budget",
+            "batch-scheduling"
+          ]
+        },
+        {
+          "title": "03 · 缓存、量化与投机",
+          "outcome": "三组优化实验与质量对照",
+          "units": [
+            "prefix-cache",
+            "quantization",
+            "speculation"
+          ]
+        },
+        {
+          "title": "07 · 服务边界",
+          "outcome": "网关与权限设计",
+          "units": [
+            "gateway-routing",
+            "service-reliability"
+          ]
+        },
+        {
+          "title": "08 · 故障恢复",
+          "outcome": "Runbook",
+          "units": [
+            "incident-drill"
+          ]
+        },
+        {
+          "title": "08 · 毕业交付与答辩",
+          "outcome": "知识库服务工程决策包",
+          "units": [
+            "capstone",
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "p2",
+      "slug": "p2-inference-system",
+      "title": "生产级推理系统设计",
+      "kicker": "SYSTEM / 模型服务",
+      "subtitle": "从单卡优化走向多卡、多租户与灰度发布，为真实负载设计容量。",
+      "audience": "具备部署经验的模型服务工程师",
+      "weeks": "10 周",
+      "hours": "80h",
+      "priceCents": 698000,
+      "priceHigh": 8980,
+      "level": "高级",
+      "prerequisite": "完成推理专题或有 6 个月服务部署经验",
+      "outcomes": [
+        "比较多卡并行与多副本方案",
+        "设计网关配额、分池与过载保护",
+        "交付灰度、回滚和容量方案"
+      ],
+      "project": "可追踪的推理服务发布包，含多卡方案、容量曲线、成本模型和恢复记录。",
+      "modules": [
+        {
+          "title": "01 · 请求生命周期与可信基线",
+          "outcome": "时序图 + 压测设计",
+          "units": [
+            "inference-lifecycle",
+            "benchmark-design"
+          ]
+        },
+        {
+          "title": "02 · 显存与调度",
+          "outcome": "显存预算 + 长短请求对照",
+          "units": [
+            "memory-budget",
+            "batch-scheduling"
+          ]
+        },
+        {
+          "title": "03 · 缓存、量化与投机",
+          "outcome": "三组优化实验与质量对照",
+          "units": [
+            "prefix-cache",
+            "quantization",
+            "speculation"
+          ]
+        },
+        {
+          "title": "04 · 多卡与多副本",
+          "outcome": "扩展效率对照",
+          "units": [
+            "parallelism"
+          ]
+        },
+        {
+          "title": "05 · 路由与公平",
+          "outcome": "多租户网关方案",
+          "units": [
+            "gateway-routing"
+          ]
+        },
+        {
+          "title": "06 · 服务保护",
+          "outcome": "时间预算",
+          "units": [
+            "service-reliability"
+          ]
+        },
+        {
+          "title": "07 · 可观测",
+          "outcome": "端到端指标",
+          "units": [
+            "observability"
+          ]
+        },
+        {
+          "title": "08 · 灰度发布",
+          "outcome": "版本与止损",
+          "units": [
+            "slo-rollout"
+          ]
+        },
+        {
+          "title": "09 · 故障与成本",
+          "outcome": "Runbook + 预算",
+          "units": [
+            "incident-drill",
+            "cost-capacity"
+          ]
+        },
+        {
+          "title": "10 · 系统答辩",
+          "outcome": "工程决策包",
+          "units": [
+            "capstone",
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "amber",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "u4",
+      "slug": "u4-advanced-track",
+      "title": "高阶方向：工程研究项目",
+      "kicker": "CAPSTONE / 方向深研",
+      "subtitle": "在推理或平台方向定义一个问题，以可复查实验完成研究式工程交付。",
+      "audience": "高年级本科生 / 研究生 / 具备实战基础者",
+      "weeks": "8 周",
+      "hours": "72h",
+      "priceCents": 698000,
+      "priceHigh": 9980,
+      "level": "高级",
+      "prerequisite": "u3 / p1 / p3 结业或提交等价作品",
+      "outcomes": [
+        "阅读原始资料并提出可检验假设",
+        "完成可复现的性能或平台实验",
+        "用数据和边界完成方向答辩"
+      ],
+      "project": "二选一：混合负载推理优化，或多租户资源调度研究；公共基础后按方向选修。",
+      "modules": [
+        {
+          "title": "01 · 研究问题",
+          "outcome": "研究验收单",
+          "units": [
+            "engineering-contract"
+          ]
+        },
+        {
+          "title": "02 · 实验设计",
+          "outcome": "对照矩阵",
+          "units": [
+            "benchmark-design"
+          ]
+        },
+        {
+          "title": "03 · 性能剖析",
+          "outcome": "关键路径",
+          "units": [
+            "profiling"
+          ]
+        },
+        {
+          "title": "04 · 推理方向选修",
+          "outcome": "调度与扩展",
+          "units": [
+            "batch-scheduling",
+            "parallelism"
+          ]
+        },
+        {
+          "title": "05 · 平台方向选修",
+          "outcome": "隔离与排队",
+          "units": [
+            "tenancy-quota",
+            "scheduling"
+          ]
+        },
+        {
+          "title": "06 · 成本边界",
+          "outcome": "敏感性分析",
+          "units": [
+            "cost-capacity"
+          ]
+        },
+        {
+          "title": "07 · 可复现交付",
+          "outcome": "复现记录",
+          "units": [
+            "capstone"
+          ]
+        },
+        {
+          "title": "08 · 答辩",
+          "outcome": "研究表达",
+          "units": [
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "blue",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "p4",
+      "slug": "p4-training-rl-infra",
+      "title": "分布式训练与 RL Infra",
+      "kicker": "ADVANCED / 需先修评估",
+      "subtitle": "理解训练状态、通信与恢复，再建立有版本约束的后训练流水线。",
+      "audience": "资深工程师 / 有训练经验的研究生",
+      "weeks": "12 周",
+      "hours": "144h",
+      "priceCents": 1280000,
+      "priceHigh": 19800,
+      "level": "高级",
+      "prerequisite": "PyTorch 训练 + 多卡概念 + 技术评估",
+      "outcomes": [
+        "核对训练状态与分布式显存预算",
+        "排查通信卡顿并验证断点恢复",
+        "设计有背压和版本边界的 RL 数据流"
+      ],
+      "project": "多卡训练与中断恢复实验，外加 CPU 可跑的 RL 流水线模拟和设计评审。",
+      "modules": [
+        {
+          "title": "01 · 目标与先修",
+          "outcome": "训练验收单",
+          "units": [
+            "engineering-contract"
+          ]
+        },
+        {
+          "title": "02 · 显存状态",
+          "outcome": "状态预算",
+          "units": [
+            "training-memory"
+          ]
+        },
+        {
+          "title": "03 · 数据供给",
+          "outcome": "输入瓶颈",
+          "units": [
+            "storage-network"
+          ]
+        },
+        {
+          "title": "04 · 分布式分片",
+          "outcome": "DDP/FSDP 对照",
+          "units": [
+            "distributed-training"
+          ]
+        },
+        {
+          "title": "05 · 多维并行",
+          "outcome": "拓扑方案",
+          "units": [
+            "parallelism"
+          ]
+        },
+        {
+          "title": "06 · Collective",
+          "outcome": "rank 级证据",
+          "units": [
+            "collectives"
+          ]
+        },
+        {
+          "title": "07 · 性能剖析",
+          "outcome": "关键路径报告",
+          "units": [
+            "profiling"
+          ]
+        },
+        {
+          "title": "08 · Checkpoint",
+          "outcome": "恢复验证",
+          "units": [
+            "checkpoint"
+          ]
+        },
+        {
+          "title": "09 · 作业调度",
+          "outcome": "可恢复抢占",
+          "units": [
+            "scheduling"
+          ]
+        },
+        {
+          "title": "10 · RL 流水线",
+          "outcome": "版本与背压模拟",
+          "units": [
+            "rl-pipeline"
+          ]
+        },
+        {
+          "title": "11 · 监控与故障",
+          "outcome": "Runbook",
+          "units": [
+            "gpu-observe",
+            "incident-drill"
+          ]
+        },
+        {
+          "title": "12 · 结业答辩",
+          "outcome": "训练工程决策包",
+          "units": [
+            "capstone",
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "blue",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": true
+    },
+    {
+      "sku": "g1",
+      "slug": "g1-major-map",
+      "title": "AI Infra 专业与方向地图",
+      "kicker": "EXPLORE / 方向认知",
+      "subtitle": "给升学家庭一份任务、能力与四年学习安排之间的清晰地图。",
+      "audience": "高考生 / 家长",
+      "weeks": "3 小时",
+      "hours": "3h",
+      "priceCents": 9900,
+      "priceHigh": 299,
+      "level": "入门",
+      "prerequisite": "无需编程基础",
+      "outcomes": [
+        "区分四类 AI 工程方向",
+        "识别共享基础能力",
+        "制作个人学习计划"
+      ],
+      "project": "方向选择与四年学习路线初稿。",
+      "modules": [
+        {
+          "title": "方向与任务",
+          "outcome": "方向比较表",
+          "units": [
+            "direction-map"
+          ]
+        },
+        {
+          "title": "学习计划",
+          "outcome": "路线图",
+          "units": [
+            "learning-plan"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "g2",
+      "slug": "g2-prep-camp",
+      "title": "大学先修：第一个 AI 工程作品",
+      "kicker": "PREPARE / 零基础起步",
+      "subtitle": "先熟悉开发环境与工程思维，再做一个可解释的小作品。",
+      "audience": "准大学生 / 大一 / 编程基础薄弱者",
+      "weeks": "4 周",
+      "hours": "32h",
+      "priceCents": 198000,
+      "priceHigh": 2980,
+      "level": "入门",
+      "prerequisite": "能使用电脑，每周投入练习时间",
+      "outcomes": [
+        "运行并解释 Python 小项目",
+        "定位基础 Linux 与网络错误",
+        "理解检索评测和工程交付"
+      ],
+      "project": "能复现、能解释的知识库检索小作品。",
+      "modules": [
+        {
+          "title": "01 · 学习路线",
+          "outcome": "计划与验收",
+          "units": [
+            "learning-plan",
+            "engineering-contract"
+          ]
+        },
+        {
+          "title": "02 · Python 项目",
+          "outcome": "文件与配置",
+          "units": [
+            "python-project"
+          ]
+        },
+        {
+          "title": "03 · 环境排障",
+          "outcome": "证据链",
+          "units": [
+            "linux-debug"
+          ]
+        },
+        {
+          "title": "04 · 检索作品",
+          "outcome": "评测与展示",
+          "units": [
+            "rag-evaluation",
+            "architecture-defense"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "u1",
+      "slug": "u1-job-map",
+      "title": "岗位地图与学习诊断",
+      "kicker": "FREE / 找到起点",
+      "subtitle": "用短测评和可观察任务，找到你下一步最该补的能力。",
+      "audience": "大学生 / 转行初筛 / 在职自查",
+      "weeks": "自主安排",
+      "hours": "约 40 分钟",
+      "priceCents": 0,
+      "priceHigh": 0,
+      "level": "入门",
+      "prerequisite": "无",
+      "outcomes": [
+        "了解四个方向的真实任务",
+        "识别先修能力缺口",
+        "排出下一阶段补课顺序"
+      ],
+      "project": "能力自查与个人学习计划；短测评不替代完整能力评估。",
+      "modules": [
+        {
+          "title": "方向与计划",
+          "outcome": "能力差距清单",
+          "units": [
+            "direction-map",
+            "learning-plan"
+          ]
+        }
+      ],
+      "color": "mint",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": false
+    },
+    {
+      "sku": "b1",
+      "slug": "b1-enterprise",
+      "title": "企业内训与工程方案评审",
+      "kicker": "TEAMS / 定制交付",
+      "subtitle": "围绕已有系统的瓶颈，约定试点、课程与方案评审产物。",
+      "audience": "平台 / 模型服务 / AI 产品团队",
+      "weeks": "2–6 周定制",
+      "hours": "按需求约定",
+      "priceCents": 3000000,
+      "priceHigh": 100000,
+      "level": "高级",
+      "prerequisite": "完成需求调研与资源确认",
+      "outcomes": [
+        "定义可验收的团队试点",
+        "按瓶颈定制技能与实验",
+        "形成可复查的优化方案"
+      ],
+      "project": "需求诊断、定制实验与方案评审；不含未约定的生产运维。",
+      "modules": [
+        {
+          "title": "需求与验收",
+          "outcome": "试点范围",
+          "units": [
+            "enterprise-discovery",
+            "engineering-contract"
+          ]
+        },
+        {
+          "title": "评审与交付",
+          "outcome": "工程决策包",
+          "units": [
+            "capstone"
+          ]
+        }
+      ],
+      "color": "amber",
+      "featured": false,
+      "delivery": "图文讲义 · 实验手册 · 自检与项目评审标准",
+      "access": "图文内容访问期以订单约定为准；小班回放按对应班期说明提供",
+      "consultationOnly": true
+    }
+  ],
+  "units": {
+    "engineering-contract": {
+      "id": "engineering-contract",
+      "title": "第一课：把一个模糊需求变成工程验收单",
+      "minutes": 35,
+      "free": true,
+      "objective": "写出有指标、测试条件和失败边界的交付合同。"
+    },
+    "linux-debug": {
+      "id": "linux-debug",
+      "title": "Linux 排障：从现象到最小证据链",
+      "minutes": 35,
+      "free": false,
+      "objective": "区分进程、监听、网络与应用错误，提交一份可复查的排障记录。"
+    },
+    "python-project": {
+      "id": "python-project",
+      "title": "Python 工程化：配置、依赖和可复现运行",
+      "minutes": 35,
+      "free": false,
+      "objective": "把单文件脚本整理为别人能按 README 执行的项目。"
+    },
+    "container-delivery": {
+      "id": "container-delivery",
+      "title": "容器交付：镜像、配置和健康状态",
+      "minutes": 35,
+      "free": false,
+      "objective": "解释镜像与运行实例的关系，并交付带健康检查的最小镜像。"
+    },
+    "k8s-service": {
+      "id": "k8s-service",
+      "title": "Kubernetes：让流量只到达可用副本",
+      "minutes": 35,
+      "free": false,
+      "objective": "用 Deployment、Service、探针和资源声明解释一次请求的路径。"
+    },
+    "cicd-rollback": {
+      "id": "cicd-rollback",
+      "title": "CI/CD：一次发布必须带一条回退路径",
+      "minutes": 35,
+      "free": false,
+      "objective": "建立提交、镜像与部署之间的可追溯关系。"
+    },
+    "observability": {
+      "id": "observability",
+      "title": "可观测性：从四个黄金信号到模型链路",
+      "minutes": 35,
+      "free": false,
+      "objective": "为 RAG 服务定义请求量、延迟、错误、饱和度及一条可行动告警。"
+    },
+    "rag-evaluation": {
+      "id": "rag-evaluation",
+      "title": "RAG 验收：把‘感觉回答得不错’变成证据",
+      "minutes": 35,
+      "free": true,
+      "objective": "在不调用模型 API 的情况下计算 Hit@k、MRR 和拒答混淆矩阵。"
+    },
+    "service-reliability": {
+      "id": "service-reliability",
+      "title": "服务可靠性：超时、重试、限流与幂等",
+      "minutes": 35,
+      "free": false,
+      "objective": "为一个有外部模型依赖的接口建立时间预算和降级策略。"
+    },
+    "inference-lifecycle": {
+      "id": "inference-lifecycle",
+      "title": "一次推理请求：排队、Prefill 与 Decode",
+      "minutes": 35,
+      "free": true,
+      "objective": "解释首字慢和输出慢的不同成因，绘制测量边界。"
+    },
+    "memory-budget": {
+      "id": "memory-budget",
+      "title": "显存预算：权重、KV Cache 与并发上限",
+      "minutes": 35,
+      "free": false,
+      "objective": "用模型配置计算理论 KV 大小，并解释与实测的差额。"
+    },
+    "benchmark-design": {
+      "id": "benchmark-design",
+      "title": "可信压测：负载、暖机、失败与 Goodput",
+      "minutes": 35,
+      "free": false,
+      "objective": "设计能复查的压测矩阵，区分吞吐和达标吞吐。"
+    },
+    "batch-scheduling": {
+      "id": "batch-scheduling",
+      "title": "批处理与调度：吞吐和尾延迟如何互相牵制",
+      "minutes": 35,
+      "free": false,
+      "objective": "用混合长短请求解释连续批处理与分块 Prefill 的取舍。"
+    },
+    "prefix-cache": {
+      "id": "prefix-cache",
+      "title": "前缀缓存：收益来自命中，不来自开关",
+      "minutes": 35,
+      "free": false,
+      "objective": "构造冷缓存、热缓存和低重复三组实验，解释收益条件。"
+    },
+    "quantization": {
+      "id": "quantization",
+      "title": "量化：显存节省必须与质量一起验收",
+      "minutes": 35,
+      "free": false,
+      "objective": "比较同一任务的高精度和量化模型，并写出采纳或拒绝理由。"
+    },
+    "speculation": {
+      "id": "speculation",
+      "title": "投机解码：为什么有时加速，有时变慢",
+      "minutes": 35,
+      "free": false,
+      "objective": "根据接受率、草稿成本和并发解释投机收益。"
+    },
+    "cost-capacity": {
+      "id": "cost-capacity",
+      "title": "容量与成本：把实验结果变成采购建议",
+      "minutes": 35,
+      "free": true,
+      "objective": "在同一统计窗口计算有效产出成本，并区分实测与预测。"
+    },
+    "parallelism": {
+      "id": "parallelism",
+      "title": "多卡并行：模型能装下与服务更划算是两件事",
+      "minutes": 35,
+      "free": false,
+      "objective": "对 TP、PP、DP 写出适用条件与通信代价。"
+    },
+    "gateway-routing": {
+      "id": "gateway-routing",
+      "title": "推理网关：路由、配额与公平排队",
+      "minutes": 35,
+      "free": false,
+      "objective": "设计可观测、可回退且保持权限边界的模型入口。"
+    },
+    "slo-rollout": {
+      "id": "slo-rollout",
+      "title": "生产发布：影子流量、灰度与回滚门槛",
+      "minutes": 35,
+      "free": false,
+      "objective": "为模型版本变更制定可执行的放量与止损条件。"
+    },
+    "gpu-resource": {
+      "id": "gpu-resource",
+      "title": "GPU 资源：从设备发现到可调度资源",
+      "minutes": 35,
+      "free": true,
+      "objective": "解释驱动、运行时、Device Plugin 与调度器各自负责什么。"
+    },
+    "tenancy-quota": {
+      "id": "tenancy-quota",
+      "title": "多租户：Namespace 不是完整安全边界",
+      "minutes": 35,
+      "free": false,
+      "objective": "组合 RBAC、资源配额与网络控制，验证两个租户的权限矩阵。"
+    },
+    "gpu-sharing": {
+      "id": "gpu-sharing",
+      "title": "GPU 共享：整卡、MIG 与时间片的选择",
+      "minutes": 35,
+      "free": false,
+      "objective": "根据隔离、利用率与计费要求选择共享方式。"
+    },
+    "scheduling": {
+      "id": "scheduling",
+      "title": "调度与抢占：公平、优先级和排队等待",
+      "minutes": 35,
+      "free": false,
+      "objective": "为在线服务和可恢复批任务设计优先级与配额规则。"
+    },
+    "storage-network": {
+      "id": "storage-network",
+      "title": "数据与网络：GPU 空闲时该查哪里",
+      "minutes": 35,
+      "free": false,
+      "objective": "用分层测量区分数据加载、存储、网络与计算瓶颈。"
+    },
+    "gpu-observe": {
+      "id": "gpu-observe",
+      "title": "GPU 可观测：利用率、显存与业务吞吐",
+      "minutes": 35,
+      "free": false,
+      "objective": "建立节点到任务到租户的指标关联，避免错误归因。"
+    },
+    "incident-drill": {
+      "id": "incident-drill",
+      "title": "故障演练：把一次救火沉淀为 Runbook",
+      "minutes": 35,
+      "free": false,
+      "objective": "在隔离环境复现三个故障并写出可执行的恢复与预防步骤。"
+    },
+    "training-memory": {
+      "id": "training-memory",
+      "title": "训练显存：为什么能推理却不能训练",
+      "minutes": 35,
+      "free": true,
+      "objective": "建立参数、梯度、优化器和激活的独立预算。"
+    },
+    "distributed-training": {
+      "id": "distributed-training",
+      "title": "分布式训练：DDP、FSDP 与通信账单",
+      "minutes": 35,
+      "free": false,
+      "objective": "在参数复制和状态分片之间做有证据的选择。"
+    },
+    "collectives": {
+      "id": "collectives",
+      "title": "通信排障：从 Rank 卡住到 Collective 一致性",
+      "minutes": 35,
+      "free": false,
+      "objective": "按 rank 日志与拓扑定位一次分布式卡顿。"
+    },
+    "checkpoint": {
+      "id": "checkpoint",
+      "title": "Checkpoint：保存文件不等于可恢复训练",
+      "minutes": 35,
+      "free": false,
+      "objective": "设计一次中断恢复实验并核对恢复后的训练语义。"
+    },
+    "profiling": {
+      "id": "profiling",
+      "title": "性能剖析：先找关键路径，再做优化",
+      "minutes": 35,
+      "free": false,
+      "objective": "用时间分解和 Amdahl 定律筛选值得优化的环节。"
+    },
+    "rl-pipeline": {
+      "id": "rl-pipeline",
+      "title": "RL Infra：Rollout、Reward 与 Learner 的流水线",
+      "minutes": 35,
+      "free": false,
+      "objective": "画出带版本与背压的最小后训练数据流。"
+    },
+    "agent-boundary": {
+      "id": "agent-boundary",
+      "title": "Agent 工程：工具契约、预算与可回放轨迹",
+      "minutes": 35,
+      "free": false,
+      "objective": "为有副作用的工具调用加入权限、确认和审计边界。"
+    },
+    "capstone": {
+      "id": "capstone",
+      "title": "毕业设计：提交一个可复查的工程决策包",
+      "minutes": 35,
+      "free": false,
+      "objective": "把代码、原始数据、架构和取舍整理成可验收作品。"
+    },
+    "architecture-defense": {
+      "id": "architecture-defense",
+      "title": "架构表达：十分钟讲清问题、证据与取舍",
+      "minutes": 35,
+      "free": false,
+      "objective": "用事实而非术语堆砌完成项目答辩。"
+    },
+    "direction-map": {
+      "id": "direction-map",
+      "title": "方向地图：应用、推理、平台与训练如何衔接",
+      "minutes": 35,
+      "free": true,
+      "objective": "从任务与先修条件选择一条可执行路径。"
+    },
+    "learning-plan": {
+      "id": "learning-plan",
+      "title": "学习计划：让每周投入换成一份作品增量",
+      "minutes": 35,
+      "free": true,
+      "objective": "制定带任务、检查点和复习窗口的四周学习计划。"
+    },
+    "enterprise-discovery": {
+      "id": "enterprise-discovery",
+      "title": "企业需求诊断：把培训转成可验收试点",
+      "minutes": 35,
+      "free": true,
+      "objective": "完成一份包含业务、资源、权限、基线和验收责任人的试点方案。"
+    },
+    "heterogeneous-deployment": {
+      "id": "heterogeneous-deployment",
+      "title": "异构算力迁移：从 CUDA 假设到昇腾适配清单",
+      "minutes": 35,
+      "free": true,
+      "objective": "列出模型、算子、运行时、服务接口与运维的兼容性检查项。"
+    },
+    "rag-01": {
+      "id": "rag-01",
+      "title": "环境准备：20 分钟跑通全部代码",
+      "minutes": 27,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-02": {
+      "id": "rag-02",
+      "title": "学习路线：4 周从入门到作品集",
+      "minutes": 15,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-03": {
+      "id": "rag-03",
+      "title": "01 背景介绍：为什么 2026 年的工程师绕不开 RAG",
+      "minutes": 44,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-04": {
+      "id": "rag-04",
+      "title": "02 架构介绍：离线索引 + 在线问答两大阶段",
+      "minutes": 30,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-05": {
+      "id": "rag-05",
+      "title": "03 关键技术地图：全景图与选型速查",
+      "minutes": 36,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-06": {
+      "id": "rag-06",
+      "title": "04 深度解读：文档分块（Contextual Retrieval / Late Chunking）",
+      "minutes": 27,
+      "free": true,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-07": {
+      "id": "rag-07",
+      "title": "05 深度解读：Embedding 与向量检索",
+      "minutes": 28,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-08": {
+      "id": "rag-08",
+      "title": "06 深度解读：混合检索与重排",
+      "minutes": 30,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-09": {
+      "id": "rag-09",
+      "title": "07 深度解读：Prompt 生成与引用",
+      "minutes": 25,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-10": {
+      "id": "rag-10",
+      "title": "08 深度解读：评估与优化（Bad Case 分类树）",
+      "minutes": 29,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-11": {
+      "id": "rag-11",
+      "title": "09 进阶专题：GraphRAG / Agentic RAG / 多模态",
+      "minutes": 88,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-12": {
+      "id": "rag-12",
+      "title": "10 练习题与答案（每章 3 题）",
+      "minutes": 43,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "rag-13": {
+      "id": "rag-13",
+      "title": "11 延伸学习地图：课程 / 频道 / 论文",
+      "minutes": 34,
+      "free": false,
+      "objective": "复现本节检索链路，解释关键取舍并完成配套练习。"
+    },
+    "fieldguide-reading-map": {
+      "id": "fieldguide-reading-map",
+      "title": "图解手册导读：先建立系统地图，再查参数",
+      "minutes": 8,
+      "free": true,
+      "objective": "掌握三份手册的阅读顺序，用一张参数地图制定一次有指标的实验。"
+    }
+  }
+}

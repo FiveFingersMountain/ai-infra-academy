@@ -30,6 +30,10 @@ function Player() {
   const [play, setPlay] = useState<PlayInfo | null>(null);
   const [error, setError] = useState("");
   const [courseError, setCourseError] = useState("");
+  const [progressMessage, setProgressMessage] = useState("");
+  const [savingProgress, setSavingProgress] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadMessage, setDownloadMessage] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastReport = useRef(0);
 
@@ -61,6 +65,7 @@ function Player() {
     if (currentLessonId == null) return;
     let active = true;
     setError("");
+    setProgressMessage("");
     setPlay(null);
     lastReport.current = 0;
     api<PlayInfo>(`/learning/lessons/${currentLessonId}/play-url`)
@@ -94,13 +99,31 @@ function Player() {
   }, [play, currentLessonId]);
 
   const isTextLesson = Boolean(play && play.content_md);
-  const markTextDone = useCallback(() => {
-    if (!play || !tokenStore.get()) return;
-    api("/learning/progress", {
+  const markTextDone = useCallback(async () => {
+    if (!play) return;
+    if (!tokenStore.get()) { setProgressMessage("登录后可保存正式课程进度。"); return; }
+    setSavingProgress(true); setProgressMessage("");
+    try { await api("/learning/progress", {
       method: "POST",
       body: JSON.stringify({ lesson_id: play.lesson_id, position_s: 1, duration_s: 1 }),
-    }).catch(() => undefined);
+    }); setProgressMessage("本节阅读进度已保存。继续完成实验，用交付物检查理解。");
+    } catch (e) { setProgressMessage(e instanceof Error ? e.message : "进度保存失败，请重试"); }
+    finally { setSavingProgress(false); }
   }, [play]);
+
+  async function downloadPack() {
+    const token = tokenStore.get();
+    if (!token) { setDownloadMessage("请登录后下载已购课程资料；公开起始包可在项目与交付页获取。"); return; }
+    setDownloading(true); setDownloadMessage("");
+    try {
+      const link = await api<{url:string}>(`/learning/coursepack/${encodeURIComponent(slug)}/download-link`,{method:"POST"});
+      const anchor = document.createElement("a");
+      anchor.href=`${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"}${link.url}`;
+      anchor.referrerPolicy="no-referrer";document.body.appendChild(anchor);anchor.click();anchor.remove();
+      setDownloadMessage(slug==="ai-infra-fieldguide" ? "已交给浏览器下载。完整资料包约 446 MB，请在浏览器下载列表查看进度。" : "已交给浏览器下载，完成情况请查看浏览器下载列表。");
+    } catch (e) { setDownloadMessage(e instanceof Error ? e.message : "资料下载失败"); }
+    finally { setDownloading(false); }
+  }
 
   if (courseError) return <p className="empty-hint" role="alert">课程加载失败：{courseError} <Link href="/courses">返回课程列表</Link></p>;
   if (!course) return <p className="empty-hint">加载中…</p>;
@@ -144,7 +167,8 @@ function Player() {
               </div>
             )}
             <div style={{ marginTop: 24 }}>
-              <button className="btn btn-primary" onClick={markTextDone}>✅ 标记本节已完成</button>
+              <button className="btn btn-primary" onClick={markTextDone} disabled={savingProgress}>{savingProgress ? "保存中…" : "标记本节已读"}</button>
+              {progressMessage && <p className="ac-reading-status" role="status" style={{marginTop:12}}>{progressMessage}</p>}
             </div>
           </article>
         ) : !play.play_url ? (
@@ -191,6 +215,9 @@ function Player() {
       </div>
 
       <aside className="player-aside">
+        <Link href={`/courses/${slug}`} className="ac-text-link">← 课程目标与项目要求</Link>
+        <button className="btn btn-ghost" style={{width:"100%",margin:"16px 0"}} onClick={downloadPack} disabled={downloading}>{downloading ? "准备资料中…" : "下载完整课程资料 ↓"}</button>
+        {downloadMessage && <p className="ac-reading-status" role="status">{downloadMessage}</p>}
         <h3 style={{ fontSize: 16, marginBottom: 14 }}>课程目录</h3>
         {course.chapters.map((chapter) => (
           <div key={chapter.id} style={{ marginBottom: 18 }}>

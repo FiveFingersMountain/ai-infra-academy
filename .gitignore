@@ -5,6 +5,9 @@ server/.venv/
 __pycache__/
 *.pyc
 .env
+_internal/backups/
+_internal/qa/
+server/storage/products/
 
 # deploy secrets
 .env

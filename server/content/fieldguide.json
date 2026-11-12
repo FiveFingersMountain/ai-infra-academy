@@ -1,0 +1,55 @@
+{
+  "slug": "ai-infra-fieldguide",
+  "priceCents": 9900,
+  "files": [
+    {
+      "name": "大模型架构师与昇腾调优工作手册-图解练习版.pdf",
+      "pages": 217,
+      "bytes": 331354405,
+      "sha256": "6ce93377fa25adcd207b1c8a9b909c8b38327d09bfadec0bb80a937a49ba8c6d"
+    },
+    {
+      "name": "系统推理架构38个参数完整版 whx.pdf",
+      "pages": 58,
+      "bytes": 111098299,
+      "sha256": "2fd93f0fa87cd62c24e61bac2d8e4febbfc7952ae25ab4478544045ce3378e6c"
+    },
+    {
+      "name": "38参数全流程定位-两页图解.pdf",
+      "pages": 2,
+      "bytes": 4023411,
+      "sha256": "10abdab46a1d72b1a043a443e36f6fe819c9d1770b0988fd6d07abbab4e69b38"
+    }
+  ],
+  "pages": 277,
+  "samples": [
+    {
+      "key": "business-choice",
+      "title": "RAG、增训、SFT、RL：从业务失败类型选择技术",
+      "file": "大模型架构师与昇腾调优工作手册-图解练习版.pdf",
+      "page": 8,
+      "src": "/images/fieldguide/business-choice.jpg",
+      "width": 1400,
+      "height": 990
+    },
+    {
+      "key": "token-budget",
+      "title": "max-num-batched-tokens：图解每轮 token 预算",
+      "file": "系统推理架构38个参数完整版 whx.pdf",
+      "page": 3,
+      "src": "/images/fieldguide/token-budget.jpg",
+      "width": 1400,
+      "height": 934
+    },
+    {
+      "key": "parameter-map",
+      "title": "38 个参数，放回一次真实请求的全流程",
+      "file": "38参数全流程定位-两页图解.pdf",
+      "page": 1,
+      "src": "/images/fieldguide/parameter-map.jpg",
+      "width": 1400,
+      "height": 788
+    }
+  ],
+  "archiveBytes": 446479381
+}

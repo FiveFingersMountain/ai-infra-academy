@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir \
     alembic psycopg2-binary
 
 COPY app ./app
+COPY content ./content
+COPY import_coursepack.py ./
 COPY alembic.ini ./
 COPY migrations ./migrations
 

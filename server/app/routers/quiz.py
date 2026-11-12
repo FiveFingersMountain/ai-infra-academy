@@ -54,9 +54,9 @@ QUESTIONS: list[dict] = [
         "id": 4,
         "dim": "L0",
         "prompt": "浏览器访问 https://example.com 时，默认使用的端口是？",
-        "options": ["21", "80", "8080", "3306"],
+        "options": ["21", "443", "8080", "3306"],
         "answer": 1,
-        "partial": {2: 2},  # knows it is a web-ish port, http vs https nuance
+        "partial": {2: 2},  # recognizes a web-service port; HTTPS defaults to 443
         "point": "网络基础常识",
     },
     # --- L1: can you follow the u2/u3 classes ---

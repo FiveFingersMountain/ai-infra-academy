@@ -1,4 +1,9 @@
 import type { ReactNode } from "react";
+import { MermaidDiagram } from "@/app/components/mermaid-diagram";
+
+function safeHref(value: string): string | undefined {
+  return /^(https?:\/\/|\/(?!\/)|#)/i.test(value.trim()) ? value.trim() : undefined;
+}
 
 /**
  * Minimal markdown renderer for lesson bodies (headings, lists, tables,
@@ -26,7 +31,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     } else if (tok.startsWith("[")) {
       const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok)!;
       nodes.push(
-        <a key={key} href={mm[2]} target="_blank" rel="noreferrer">{mm[1]}</a>
+        <a key={key} href={safeHref(mm[2])} target={/^https?:/.test(mm[2]) ? "_blank" : undefined} rel="noreferrer">{mm[1]}</a>
       );
     } else {
       nodes.push(
@@ -50,6 +55,7 @@ export function Markdown({ source }: { source: string }) {
 
     // fenced code
     if (line.trimStart().startsWith("```")) {
+      const language = line.trim().slice(3).trim();
       const buf: string[] = [];
       i += 1;
       while (i < lines.length && !lines[i].trimStart().startsWith("```")) {
@@ -57,6 +63,10 @@ export function Markdown({ source }: { source: string }) {
         i += 1;
       }
       i += 1; // closing fence
+      if (language === "mermaid") {
+        blocks.push(<MermaidDiagram key={`k${key++}`} source={buf.join("\n")} />);
+        continue;
+      }
       blocks.push(
         <pre className="md-code" key={`k${key++}`}>
           <code>{buf.join("\n")}</code>
