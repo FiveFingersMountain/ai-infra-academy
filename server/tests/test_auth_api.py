@@ -126,8 +126,9 @@ def test_play_permission_gate(client):
     assert http.get(f"/learning/lessons/{preview_id}/play-url", headers=headers).status_code == 200
     # paid lesson blocked before purchase
     assert http.get(f"/learning/lessons/{paid_id}/play-url", headers=headers).status_code == 403
-    # anonymous access blocked even for preview
-    assert http.get(f"/learning/lessons/{preview_id}/play-url").status_code == 401
+    # Anonymous previews are public; paid lessons still require login.
+    assert http.get(f"/learning/lessons/{preview_id}/play-url").status_code == 200
+    assert http.get(f"/learning/lessons/{paid_id}/play-url").status_code == 401
 
 
 def test_progress_completion_rule(client):
@@ -156,3 +157,83 @@ def test_progress_completion_rule(client):
         json={"lesson_id": lesson_id, "position_s": 280, "duration_s": 300},
     )
     assert resp.json()["completed"] is True
+
+
+def _login(http, phone="13800000009"):
+    code = http.post("/auth/sms-code", json={"phone": phone}).json()["debug_code"]
+    token = http.post("/auth/login", json={"phone": phone, "code": code}).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+def test_checkout_grants_access_only_after_payment_and_is_idempotent(client):
+    from app.models import Entitlement
+
+    http, session = client
+    course = _seed_published_course(session)
+    headers = _login(http)
+    lessons = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"]
+    paid_url = f"/learning/lessons/{lessons[1]['id']}/play-url"
+    response = http.post("/payments/orders", headers=headers, json={"course_id": course.id, "channel": "wechat"})
+    assert response.status_code == 200
+    order = response.json()
+    assert order["amount_cents"] == 99000
+    assert order["pay_payload"]["mode"] == "mock"
+    assert http.get(paid_url, headers=headers).status_code == 403
+    for _ in range(2):
+        assert http.post("/payments/mock/pay", headers=headers, json={"order_no": order["order_no"]}).status_code == 200
+    assert http.get(f"/payments/orders/{order['order_no']}", headers=headers).json()["status"] == "paid"
+    assert http.get(paid_url, headers=headers).status_code == 200
+    assert session.query(Entitlement).count() == 1
+    assert http.get("/learning/my", headers=headers).json()[0]["slug"] == course.slug
+
+
+def test_cannot_pay_another_learners_order(client):
+    http, session = client
+    course = _seed_published_course(session)
+    owner = _login(http)
+    other = _login(http, "13800000008")
+    order = http.post("/payments/orders", headers=owner, json={"course_id": course.id, "channel": "alipay"}).json()
+    assert http.post("/payments/mock/pay", headers=other, json={"order_no": order["order_no"]}).status_code == 404
+    assert http.get(f"/payments/orders/{order['order_no']}", headers=owner).json()["status"] == "pending"
+
+
+def test_sandbox_and_unsigned_callbacks_unavailable_in_production(client, monkeypatch):
+    from app.config import settings
+
+    http, session = client
+    course = _seed_published_course(session)
+    headers = _login(http)
+    monkeypatch.setattr(settings, "environment", "prod")
+    assert http.post("/payments/mock/pay", headers=headers, json={"order_no": "anything"}).status_code == 404
+    assert http.post("/payments/orders", headers=headers, json={"course_id": course.id, "channel": "wechat"}).status_code == 503
+    assert http.post("/payments/notify/wechat", json={"order_no": "anything"}).status_code == 503
+
+
+def test_unpurchased_progress_is_rejected_without_writes(client):
+    from app.models import LessonProgress
+
+    http, session = client
+    _seed_published_course(session)
+    headers = _login(http)
+    paid_id = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"][1]["id"]
+    response = http.post("/learning/progress", headers=headers, json={"lesson_id": paid_id, "position_s": 1, "duration_s": 1})
+    assert response.status_code == 403
+    assert session.query(LessonProgress).count() == 0
+
+
+def test_progress_uses_stored_duration(client):
+    http, session = client
+    _seed_published_course(session)
+    headers = _login(http)
+    lesson_id = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"][0]["id"]
+    response = http.post("/learning/progress", headers=headers, json={"lesson_id": lesson_id, "position_s": 1, "duration_s": 1})
+    assert response.json()["completed"] is False
+
+
+def test_unpublished_previews_are_not_public(client):
+    http, session = client
+    course = _seed_published_course(session)
+    lesson = session.query(Lesson).filter(Lesson.is_free_preview.is_(True)).one()
+    course.published = False
+    session.commit()
+    assert http.get(f"/learning/lessons/{lesson.id}/play-url").status_code == 404

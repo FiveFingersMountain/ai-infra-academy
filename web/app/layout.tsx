@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { href: "/courses", label: "课程" },
   { href: "/blog", label: "文章" },
   { href: "/about", label: "关于" },
+  { href: "/learn", label: "学习中心" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -70,7 +70,7 @@ async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {
             <Link href={`/learn/${course.slug}`} className="btn btn-primary">
               立即学习
             </Link>
-            <button className="btn btn-ghost">购买课程</button>
+            <Link href={`/checkout/${course.slug}`} className="btn btn-ghost">购买课程</Link>
           </div>
         </div>
       </section>

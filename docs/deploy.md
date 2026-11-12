@@ -33,7 +33,9 @@ curl -X POST http://localhost:8000/admin/bootstrap
 
 > 注意：compose 里 `ENVIRONMENT=prod` 时，`/auth/sms-code` 不再返回
 > `debug_code`（会因未配置短信服务而失败）。部署验证阶段可在
-> `.env` 临时把 server 环境改 `ENVIRONMENT: dev`，体验完再改回。
+> `.env` 临时设置 `ENVIRONMENT=dev` 并重建 server，体验完再改回。
+> 开发环境提供模拟支付确认，任何非 dev 环境均禁用模拟支付和模拟回调。
+> 当前尚未实现真实商户网关，生产支付返回 503，不会模拟成功。
 
 ## 二、云服务器生产部署
 
@@ -80,9 +82,9 @@ SECRET_KEY/JWT_SECRET/ADMIN_SESSION_SECRET=<三个独立随机值>
 ```
 
 ```bash
-# 服务器上建议移除 ports 暴露，只留 Nginx 内部访问（编辑 compose）：
-#   server: 去掉 "8000:8000"（Nginx 用 127.0.0.1:8000）
-#   web:   去掉 "3000:3000"
+# 宿主机 Nginx 反代时，将端口绑定到回环地址（编辑 compose）：
+#   server: "127.0.0.1:8000:8000"
+#   web:    "127.0.0.1:3000:3000"
 docker compose up -d --build
 ```
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, tokenStore, type PlayInfo } from "@/lib/client-api";
 import type { CourseDetail } from "@/lib/api";
@@ -22,19 +23,23 @@ function fmt(seconds: number): string {
 
 function Player() {
   const params = useSearchParams();
-  const slug = window.location.pathname.split("/").pop() ?? "";
+  const { slug } = useParams<{ slug: string }>();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [currentLessonId, setCurrentLessonId] = useState<number | null>(null);
   const [play, setPlay] = useState<PlayInfo | null>(null);
   const [error, setError] = useState("");
+  const [courseError, setCourseError] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastReport = useRef(0);
 
   // load course outline
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"}/courses/${slug}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then(setCourse);
+    let active = true;
+    setCourse(null); setCourseError(""); setPlay(null); setCurrentLessonId(null);
+    api<CourseDetail>(`/courses/${encodeURIComponent(slug)}`)
+      .then((data) => { if (active) setCourse(data); })
+      .catch((e) => { if (active) setCourseError(e.message); });
+    return () => { active = false; };
   }, [slug]);
 
   const allLessons =
@@ -48,37 +53,34 @@ function Player() {
     const wanted = params.get("lesson");
     const found = wanted ? allLessons.find((l) => l.id === Number(wanted)) : null;
     setCurrentLessonId((found ?? allLessons.find((l) => l.is_free_preview) ?? allLessons[0]).id);
-  }, [course]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [course, params]);
 
   // resolve play info whenever the lesson changes
   useEffect(() => {
     if (currentLessonId == null) return;
-    if (!tokenStore.get()) {
-      window.location.href = "/login";
-      return;
-    }
+    let active = true;
     setError("");
+    setPlay(null);
+    lastReport.current = 0;
     api<PlayInfo>(`/learning/lessons/${currentLessonId}/play-url`)
       .then((info) => {
+        if (!active) return;
         setPlay(info);
-        // resume playback in the next tick after src updates
-        setTimeout(() => {
-          if (videoRef.current && info.resume_position_s > 0) {
-            videoRef.current.currentTime = info.resume_position_s;
-          }
-        }, 300);
       })
       .catch((e) => {
+        if (!active) return;
         setPlay(null);
         setError(e.message);
       });
+    return () => { active = false; };
   }, [currentLessonId]);
 
-  const reportProgress = useCallback(() => {
+  const reportProgress = useCallback((force = false) => {
     const video = videoRef.current;
-    if (!video || !play) return;
+    if (!video || !play || play.lesson_id !== currentLessonId || !tokenStore.get()) return;
+    if (!Number.isFinite(video.currentTime) || !Number.isFinite(video.duration)) return;
     const now = Date.now();
-    if (now - lastReport.current < 5000) return; // throttle 5s
+    if (!force && now - lastReport.current < 5000) return; // throttle 5s
     lastReport.current = now;
     api("/learning/progress", {
       method: "POST",
@@ -88,8 +90,9 @@ function Player() {
         duration_s: Math.floor(video.duration || 0),
       }),
     }).catch(() => undefined);
-  }, [play]);
+  }, [play, currentLessonId]);
 
+  if (courseError) return <p className="empty-hint" role="alert">课程加载失败：{courseError} <Link href="/courses">返回课程列表</Link></p>;
   if (!course) return <p className="empty-hint">加载中…</p>;
 
   const currentIndex = allLessons.findIndex((l) => l.id === currentLessonId);
@@ -107,18 +110,23 @@ function Player() {
           <div className="player-blocked">
             <p>🔒 {error}</p>
             <p style={{ fontSize: 13.5, color: "var(--text-dim)" }}>
-              本节课需要购买课程后观看。
+              若尚未购买，请先购买课程；播放失败时可重新选择章节，或联系课程管理员。
             </p>
-            <button className="btn btn-primary">购买课程</button>
+            <Link href={`/checkout/${slug}`} className="btn btn-primary">购买课程</Link>
           </div>
         ) : (
-          <video
+          !play ? <p className="empty-hint" role="status">正在加载本节课程…</p> : !play.play_url ? <p className="empty-hint">本节视频尚未上传，请先查看课程资料。</p> : <video
             ref={videoRef}
             src={play?.play_url}
             controls
             playsInline
-            onTimeUpdate={reportProgress}
-            onEnded={reportProgress}
+            onLoadedMetadata={() => {
+              if (videoRef.current && play.resume_position_s > 0) videoRef.current.currentTime = play.resume_position_s;
+            }}
+            onTimeUpdate={() => reportProgress()}
+            onPause={() => reportProgress(true)}
+            onEnded={() => reportProgress(true)}
+            onError={() => setError("视频暂时无法播放，请稍后重试或联系课程管理员")}
             style={{ width: "100%", aspectRatio: "16/9", background: "#000", borderRadius: 12 }}
           />
         )}
@@ -139,7 +147,7 @@ function Player() {
           </button>
           <button
             className="btn btn-primary"
-            disabled={currentIndex >= allLessons.length - 1}
+            disabled={currentIndex < 0 || currentIndex >= allLessons.length - 1}
             onClick={() => setCurrentLessonId(allLessons[currentIndex + 1].id)}
           >
             下一节 →

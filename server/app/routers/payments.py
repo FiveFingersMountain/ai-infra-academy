@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.config import settings
 from app.deps import get_current_user
 from app.models import Course, PayChannel, User
 from app.services import orders as order_service
@@ -29,6 +30,28 @@ class CreateOrderResponse(BaseModel):
     amount_cents: int
     # wechat: code_url for Native QR; alipay: redirect url
     pay_payload: dict
+
+
+class MockPayRequest(BaseModel):
+    order_no: str
+
+
+@router.post("/mock/pay")
+def mock_pay(
+    req: MockPayRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Complete an owned sandbox order; unavailable outside development."""
+    if settings.environment != "dev":
+        raise HTTPException(404, "not found")
+    order = db.scalars(_select_order(req.order_no, user.id)).one_or_none()
+    if order is None:
+        raise HTTPException(404, "order not found")
+    if order.status.value not in ("pending", "paid"):
+        raise HTTPException(409, "order cannot be paid")
+    order_service.apply_payment(db, order.order_no, f"mock-{order.order_no}")
+    return {"status": "paid", "order_no": order.order_no}
 
 
 @router.post("/orders", response_model=CreateOrderResponse)

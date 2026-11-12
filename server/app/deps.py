@@ -19,10 +19,24 @@ def get_current_user(
     claims = decode_access_token(authorization.removeprefix("Bearer ").strip())
     if not claims or "sub" not in claims:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token")
-    user = db.get(User, int(claims["sub"]))
+    try:
+        user_id = int(claims["sub"])
+    except (TypeError, ValueError):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid learner token")
+    user = db.get(User, user_id)
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "user not found")
     return user
+
+
+def get_optional_user(
+    authorization: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """Allow anonymous previews; supplied credentials must still be valid."""
+    if authorization is None:
+        return None
+    return get_current_user(authorization, db)
 
 
 def get_current_admin(

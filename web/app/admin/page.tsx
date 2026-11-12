@@ -87,6 +87,7 @@ export default function AdminPage() {
 /* ---------------- Dashboard ---------------- */
 
 function Dashboard() {
+  const [error, setError] = useState("");
   const [data, setData] = useState<{
     totals: Totals;
     series: Record<string, [string, number][]>;
@@ -96,9 +97,9 @@ function Dashboard() {
       "/admin/dashboard?days=30"
     )
       .then(setData)
-      .catch(() => undefined);
+      .catch((e) => setError(e.message));
   }, []);
-  if (!data) return <p className="empty-hint">加载中…</p>;
+  if (!data) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
   const t = data.totals;
   const cards = [
     { label: "注册学员", value: t.users, hint: "累计" },
@@ -159,12 +160,15 @@ interface AdminCourse {
 function Courses() {
   const [list, setList] = useState<AdminCourse[] | null>(null);
   const [saving, setSaving] = useState<number | null>(null);
+  const [error, setError] = useState("");
   useEffect(() => {
-    adminApi<AdminCourse[]>("/admin/courses").then(setList).catch(() => undefined);
+    adminApi<AdminCourse[]>("/admin/courses").then(setList).catch((e) => setError(e.message));
   }, []);
 
   async function togglePublish(course: AdminCourse) {
     setSaving(course.id);
+    setError("");
+    try {
     await adminApi(`/admin/courses/${course.id}`, {
       method: "PATCH",
       body: JSON.stringify({
@@ -173,17 +177,20 @@ function Courses() {
         price_cents: course.price_cents,
         published: !course.published,
       }),
-    }).catch(() => undefined);
+    });
     setList((prev) =>
       prev ? prev.map((c) => (c.id === course.id ? { ...c, published: !c.published } : c)) : prev
     );
-    setSaving(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "保存失败");
+    } finally { setSaving(null); }
   }
 
-  if (!list) return <p className="empty-hint">加载中…</p>;
+  if (!list) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
   return (
     <section>
       <h1 style={{ fontSize: 24, marginBottom: 20 }}>课程管理</h1>
+      {error && <p className="form-error" role="alert">{error}</p>}
       <table className="admin-table">
         <thead>
           <tr>
@@ -218,13 +225,14 @@ function Courses() {
 /* ---------------- Orders ---------------- */
 
 function Orders() {
+  const [error, setError] = useState("");
   const [data, setData] = useState<{ total: number; items: Record<string, string | number>[] } | null>(null);
   useEffect(() => {
     adminApi<{ total: number; items: Record<string, string | number>[] }>("/admin/orders")
       .then(setData)
-      .catch(() => undefined);
+      .catch((e) => setError(e.message));
   }, []);
-  if (!data) return <p className="empty-hint">加载中…</p>;
+  if (!data) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
   return (
     <section>
       <h1 style={{ fontSize: 24, marginBottom: 20 }}>订单（共 {data.total}）</h1>
@@ -252,13 +260,14 @@ function Orders() {
 /* ---------------- Learners ---------------- */
 
 function Learners() {
+  const [error, setError] = useState("");
   const [data, setData] = useState<{ total: number; items: Record<string, string | number>[] } | null>(null);
   useEffect(() => {
     adminApi<{ total: number; items: Record<string, string | number>[] }>("/admin/learners")
       .then(setData)
-      .catch(() => undefined);
+      .catch((e) => setError(e.message));
   }, []);
-  if (!data) return <p className="empty-hint">加载中…</p>;
+  if (!data) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
   return (
     <section>
       <h1 style={{ fontSize: 24, marginBottom: 20 }}>学员（共 {data.total}）</h1>
@@ -288,8 +297,11 @@ function Learners() {
 function CourseGen() {
   const [json, setJson] = useState(JSON.stringify(DEFAULT_GEN_SPEC, null, 2));
   const [result, setResult] = useState<string>("");
+  const [busy, setBusy] = useState(false);
 
   async function run() {
+    setBusy(true);
+    setResult("");
     try {
       const spec = JSON.parse(json);
       const body = await adminApi<Record<string, unknown>>("/admin/coursegen/run", {
@@ -299,7 +311,7 @@ function CourseGen() {
       setResult(JSON.stringify(body, null, 2));
     } catch (e) {
       setResult(`错误: ${e instanceof Error ? e.message : String(e)}`);
-    }
+    } finally { setBusy(false); }
   }
 
   return (
@@ -315,8 +327,8 @@ function CourseGen() {
         rows={20}
         spellCheck={false}
       />
-      <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={run}>
-        运行生成
+      <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={run} disabled={busy}>
+        {busy ? "生成中…" : "运行生成"}
       </button>
       {result && (
         <div className="panel" style={{ marginTop: 20 }}>

@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.deps import get_current_user
+from app.deps import get_current_user, get_optional_user
 from app.models import Chapter, Course, Entitlement, Lesson, LessonProgress, User
 from app.services.entitlements import has_access
 from app.services.vod import vod_service
@@ -72,7 +72,7 @@ class ProgressReport(BaseModel):
 @router.get("/lessons/{lesson_id}/play-url")
 def get_play_url(
     lesson_id: int,
-    user: User = Depends(get_current_user),
+    user: User | None = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ) -> dict:
     """Return the VOD play URL after an entitlement check.
@@ -89,8 +89,13 @@ def get_play_url(
         select(Course).where(Course.id == chapter.course_id)
     ).one()
 
-    if not lesson.is_free_preview and not has_access(db, user.id, course.id):
-        raise HTTPException(403, "course not purchased")
+    if not course.published:
+        raise HTTPException(404, "lesson not found")
+    if not lesson.is_free_preview:
+        if user is None:
+            raise HTTPException(401, "login required")
+        if not has_access(db, user.id, course.id):
+            raise HTTPException(403, "course not purchased")
 
     service = vod_service()
     return {
@@ -98,7 +103,7 @@ def get_play_url(
         "title": lesson.title,
         "video_file_id": lesson.video_file_id,
         "play_url": service.play_url(lesson.video_file_id),
-        "resume_position_s": _last_position(db, user.id, lesson.id),
+        "resume_position_s": _last_position(db, user.id, lesson.id) if user else 0,
     }
 
 
@@ -111,6 +116,10 @@ def report_progress(
     lesson = db.get(Lesson, report.lesson_id)
     if lesson is None:
         raise HTTPException(404, "lesson not found")
+    if not lesson.chapter.course.published:
+        raise HTTPException(404, "lesson not found")
+    if not lesson.is_free_preview and not has_access(db, user.id, lesson.chapter.course_id):
+        raise HTTPException(403, "course not purchased")
     progress = db.scalars(
         select(LessonProgress).where(
             LessonProgress.user_id == user.id,
@@ -120,10 +129,10 @@ def report_progress(
     if progress is None:
         progress = LessonProgress(user_id=user.id, lesson_id=report.lesson_id)
         db.add(progress)
-    progress.position_s = report.position_s
-    duration = report.duration_s or lesson.duration_s
+    duration = lesson.duration_s or report.duration_s
+    progress.position_s = min(report.position_s, duration) if duration else report.position_s
     progress.completed = progress.completed or (
-        duration > 0 and report.position_s >= duration * COMPLETION_RATIO
+        duration > 0 and progress.position_s >= duration * COMPLETION_RATIO
     )
     db.flush()
     return {"completed": progress.completed, "position_s": progress.position_s}

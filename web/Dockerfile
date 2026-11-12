@@ -20,5 +20,6 @@ COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
 COPY --from=build /app/node_modules ./node_modules
 COPY package.json ./
+COPY next.config.ts ./
 EXPOSE 3000
 CMD ["npm", "start"]

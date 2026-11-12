@@ -27,14 +27,16 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       ...init?.headers,
     },
   });
-  if (res.status === 401) {
+  if (res.status === 401 && !path.startsWith("/auth/")) {
     tokenStore.clear();
-    window.location.href = "/login";
+    const next = window.location.pathname + window.location.search;
+    window.location.href = `/login?next=${encodeURIComponent(next)}`;
     throw new Error("unauthorized");
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.detail ?? `request failed: ${res.status}`);
+    const detail = typeof body.detail === "string" ? body.detail : `请求失败（${res.status}），请检查输入后重试`;
+    throw new Error(detail);
   }
   return res.json();
 }

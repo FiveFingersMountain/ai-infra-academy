@@ -10,10 +10,11 @@ official SDK docs and is wired in Sprint 3.
 from dataclasses import dataclass
 from typing import Protocol
 
-from fastapi import Request
+from fastapi import HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.models import Course, Coupon, Order, PayChannel
+from app.config import settings
 
 
 @dataclass
@@ -70,7 +71,8 @@ _GATEWAYS: dict[PayChannel, PaymentGateway] = {
 
 def get_gateway(channel: PayChannel) -> PaymentGateway:
     """Swap in real gateway implementations here per environment."""
-
+    if settings.environment != "dev":
+        raise HTTPException(503, "payment provider is not configured")
     return _GATEWAYS[channel]
 
 

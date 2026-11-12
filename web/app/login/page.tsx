@@ -11,6 +11,8 @@ export default function LoginPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [resendAt, setResendAt] = useState(0);
 
   async function sendCode() {
     setError("");
@@ -18,12 +20,24 @@ export default function LoginPage() {
       setError("请输入正确的手机号");
       return;
     }
-    const res = await api<{ sent: boolean; debug_code?: string }>("/auth/sms-code", {
+    if (Date.now() < resendAt) {
+      setError("验证码已发送，请稍后重试");
+      return;
+    }
+    setSending(true);
+    try {
+      const res = await api<{ sent: boolean; debug_code?: string }>("/auth/sms-code", {
       method: "POST",
       body: JSON.stringify({ phone }),
     });
     setSent(true);
+    setResendAt(Date.now() + 60000);
     if (res.debug_code) setCode(res.debug_code); // dev convenience
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "验证码发送失败");
+    } finally {
+      setSending(false);
+    }
   }
 
   async function login() {
@@ -35,7 +49,8 @@ export default function LoginPage() {
         body: JSON.stringify({ phone, code }),
       });
       tokenStore.set(res.access_token);
-      router.push("/learn");
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/learn");
     } catch (e) {
       setError(e instanceof Error ? e.message : "登录失败");
     } finally {
@@ -68,8 +83,8 @@ export default function LoginPage() {
               placeholder="6 位验证码"
               inputMode="numeric"
             />
-            <button className="btn btn-ghost" onClick={sendCode} disabled={sent && !code}>
-              {sent ? "已发送" : "获取验证码"}
+            <button className="btn btn-ghost" onClick={sendCode} disabled={sending || busy}>
+              {sending ? "发送中…" : sent ? "重新发送" : "获取验证码"}
             </button>
           </div>
         </label>
