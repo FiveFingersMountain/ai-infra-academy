@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="container header-inner">
             <Link href="/" className="brand">
-              AI Infra <span className="brand-accent">Academy</span>
+              JINBEI <span className="brand-accent">Academy</span>
             </Link>
             <nav>
               {NAV_ITEMS.map((item) => (
@@ -33,6 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {item.label}
                 </Link>
               ))}
+              {/* 静态招生页：web/public/enroll/index.html，由 Next 直接以 /enroll/ 提供 */}
+              <a href="/enroll/" className="nav-link">
+                课程体系
+              </a>
             </nav>
           </div>
         </header>
