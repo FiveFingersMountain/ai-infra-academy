@@ -9,6 +9,21 @@ from app.models import Chapter, Course, Lesson
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 
+# course-slug prefix -> product line label (matches CURRICULUM.md section 3.1).
+# Own-production courses (no SKU prefix) fall into the self-paced line.
+LINE_BY_PREFIX = {
+    "g1-": "g", "g2-": "g",
+    "u1-": "u", "u2-": "u", "u3-": "u", "u4-": "u",
+    "p1-": "p", "p2-": "p", "p3-": "p", "p4-": "p",
+}
+
+
+def _line_of(slug: str) -> str:
+    for prefix, line in LINE_BY_PREFIX.items():
+        if slug.startswith(prefix):
+            return line
+    return "x"  # self-paced / own-production courses
+
 
 @router.get("")
 def list_courses(db: Session = Depends(get_db)) -> list[dict]:
@@ -25,6 +40,7 @@ def list_courses(db: Session = Depends(get_db)) -> list[dict]:
             "price_cents": c.price_cents,
             "difficulty": c.difficulty,
             "tags": [t for t in c.tags.split(",") if t],
+            "line": _line_of(c.slug),
         }
         for c in courses
     ]

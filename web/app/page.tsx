@@ -55,6 +55,10 @@ export default function HomePage() {
         ))}
       </section>
 
+      <Suspense fallback={null}>
+        <SkillTree />
+      </Suspense>
+
       <Suspense fallback={<FeaturedSkeleton />}>
         <FeaturedCourses />
       </Suspense>
@@ -69,6 +73,60 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+/* ---------------- Skill tree (L0→L3) + audience paths ---------------- */
+
+const TREE_LEVELS = [
+  { key: "L3", name: "树冠 · 作品与面试", body: "capstone、压测报告、故障演练、答辩 —— 拿得出手的作品", courses: "u3 / u4 / p2 / p3 / p4" },
+  { key: "L2", name: "方向 · 四选一", body: "推理服务 / 训练 Infra / 算力平台 / AI 应用工程", courses: "u3 / u4 / p1 / p2 / p3 / p4" },
+  { key: "L1", name: "树干 · AI 工程通识", body: "Transformer 机制、PyTorch、推理与训练流程、云原生、性能成本", courses: "g2 / u2 / 全部进阶前置" },
+  { key: "L0", name: "根系 · 数字底座", body: "Python、Linux、Git、网络、开发环境 —— 一切课程的门槛", courses: "g2 / u2" },
+];
+
+const PATHS = [
+  { label: "高考生 / 家长", steps: ["专业地图 g1 ¥99 起", "先修营 g2 4 周", "开学接 u2"], href: "/courses/g1-major-map" },
+  { label: "大学生 / 转行", steps: ["免费测评 u1", "底座营 u2 8 周", "实战就业营 u3 12 周"], href: "/assessment" },
+  { label: "在职工程师", steps: ["推理优化专题 p1 4 周", "系统班 p2/p3 10 周", "训练营 p4 需面试"], href: "/courses/p1-inference-specialty" },
+];
+
+async function SkillTree() {
+  return (
+    <section className="container featured" style={{ paddingTop: 8 }}>
+      <div className="section-head">
+        <h2>能力树 · 你的成长路径</h2>
+        <Link href="/courses" className="see-all">完整课程体系 →</Link>
+      </div>
+      <p style={{ color: "var(--text-dim)", margin: "0 0 24px", fontSize: 14 }}>
+        一棵树（L0 → L3），三种剪枝。每一级都「能做什么」可验证，不做纸面知识。
+      </p>
+
+      <div className="tree-ladder">
+        {TREE_LEVELS.map((lv) => (
+          <div key={lv.key} className={`tree-node ${lv.key === "L0" ? "tree-root" : ""}`}>
+            <div className="tree-key">{lv.key}</div>
+            <div className="tree-body">
+              <b>{lv.name}</b>
+              <span>{lv.body}</span>
+              <em>对应课程：{lv.courses}</em>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="path-cards">
+        {PATHS.map((p) => (
+          <Link key={p.label} href={p.href} className="path-card">
+            <h4>{p.label}</h4>
+            <ol>
+              {p.steps.map((s, i) => <li key={i}>{s}</li>)}
+            </ol>
+            <span className="path-cta">查看路线 →</span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 

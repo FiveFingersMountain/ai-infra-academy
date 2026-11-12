@@ -11,6 +11,7 @@ export interface CourseCard {
   price_cents: number;
   difficulty: string;
   tags: string[];
+  line: string;
 }
 
 export interface CourseDetail extends CourseCard {
