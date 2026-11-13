@@ -1,0 +1,23 @@
+# 学员 CPU 沙箱镜像（阶段 1 样例）
+# 用法: docker build -f Dockerfile.cpu -t academy/cpu:u2 .
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Asia/Shanghai \
+    PASSWORD=academy-demo-2026
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl git jq vim unzip ca-certificates \
+    python3 python3-pip nodejs npm \
+    && rm -rf /var/lib/apt/lists/*
+
+# code-server
+RUN curl -fsSL https://code-server.dev/install.sh | sh
+
+# 课程代码挂载点（平台创建实例时按课程 slug 注入对应镜像内容）
+RUN mkdir -p /home/coder/workspace && chown -R coder:coder /home/coder
+
+USER coder
+WORKDIR /home/coder/workspace
+EXPOSE 8080
+CMD ["code-server", "--bind-addr", "0.0.0.0:8080", "--disable-telemetry"]

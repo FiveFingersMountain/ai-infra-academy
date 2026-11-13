@@ -1,0 +1,71 @@
+.ws-section { padding: 8px 0 48px; }
+.ws-card {
+  background: linear-gradient(160deg, #0f1728, #131c31);
+  border: 1px solid var(--border, #243049);
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+}
+.ws-head { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
+.ws-eyebrow {
+  color: var(--accent, #4f8cff);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 6px;
+}
+.ws-card h2 { margin: 0 0 8px; font-size: 22px; }
+.ws-sub { margin: 0; color: var(--text-dim, #93a1bd); font-size: 13.5px; line-height: 1.7; max-width: 560px; }
+.ws-facts { display: flex; gap: 12px; }
+.ws-facts > div {
+  background: #0b1220;
+  border: 1px solid var(--border, #243049);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 150px;
+}
+.ws-facts b { display: block; font-size: 14.5px; }
+.ws-facts span { display: block; font-size: 12px; color: var(--text-dim, #93a1bd); margin-top: 4px; }
+.ws-error { color: #ff6b6b; font-size: 13.5px; margin: 12px 0 0; }
+.ws-body { margin-top: 18px; }
+.ws-empty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: #0b1220;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.ws-empty p { margin: 0; color: var(--text-dim, #93a1bd); font-size: 13.5px; }
+.ws-status-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(79, 140, 255, 0.14);
+  color: #9cbcff;
+}
+.ws-badge.ws-running { background: rgba(46, 204, 113, 0.14); color: #4ade80; }
+.ws-badge.ws-queued { background: rgba(243, 156, 18, 0.14); color: #f0b84b; }
+.ws-badge.ws-paused { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+.ws-badge.ws-error { background: rgba(255, 107, 107, 0.14); color: #ff8a8a; }
+.ws-badge.ws-stopped, .ws-badge.ws-recycled { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
+.ws-tip { color: var(--text-dim, #93a1bd); font-size: 12.5px; }
+.ws-open { margin-left: auto; }
+.ws-quota { margin-top: 16px; background: #0b1220; border-radius: 12px; padding: 14px 16px; }
+.ws-quota-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-dim, #93a1bd); margin-bottom: 8px; }
+.ws-quota-bar {
+  height: 8px;
+  background: #1b2540;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ws-quota-bar > div { height: 100%; background: linear-gradient(90deg, #4f8cff, #7aa7ff); border-radius: 8px; transition: width 0.3s; }
+.ws-quota-note { margin: 8px 0 0; font-size: 12px; color: var(--text-dim, #93a1bd); }
+.ws-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }

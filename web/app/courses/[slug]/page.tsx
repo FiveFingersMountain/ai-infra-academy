@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { formatPrice, getCourse } from "@/lib/api";
 import { findProgram } from "@/lib/academy";
 import { ProgramDetail } from "@/app/components/program-detail";
+import { WorkspaceLaunchSection } from "@/app/components/workspace-launch";
 import {findPlanned} from "@/lib/curriculum";
 import {PlannedCoursePanel} from "@/app/components/curriculum-map";
 import { FieldguidePage } from "@/app/components/fieldguide-page";
@@ -39,16 +40,26 @@ export default function CourseDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="container" style={{ padding: 64, color: "var(--text-dim)" }}>
-          加载中…
-        </div>
-      }
-    >
-      <CourseBody params={params} />
-    </Suspense>
+    <>
+      <Suspense
+        fallback={
+          <div className="container" style={{ padding: 64, color: "var(--text-dim)" }}>
+            加载中…
+          </div>
+        }
+      >
+        <CourseBody params={params} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CourseWorkspace params={params} />
+      </Suspense>
+    </>
   );
+}
+
+async function CourseWorkspace({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <WorkspaceLaunchSection slug={slug} />;
 }
 
 async function CourseBody({ params }: { params: Promise<{ slug: string }> }) {

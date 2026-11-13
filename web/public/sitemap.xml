@@ -10,6 +10,7 @@
   <url><loc>https://academy.example.com/projects</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://academy.example.com/purchase-guide</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://academy.example.com/rag-quiz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://academy.example.com/workspaces</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
   <url><loc>https://academy.example.com/courses/rag-production</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://academy.example.com/courses/u1-job-map</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>

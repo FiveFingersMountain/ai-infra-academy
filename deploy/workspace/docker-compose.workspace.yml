@@ -1,0 +1,16 @@
+# 学员 CPU 沙箱（阶段 1 单机样例）
+# 用法: docker compose -f docker-compose.workspace.yml up -d
+services:
+  code-server:
+    image: academy/cpu:u2
+    container_name: academy-ws-sample
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PASSWORD=${CODE_SERVER_PASSWORD:-academy-demo-2026}
+    volumes:
+      - ./workspace-sample:/home/coder/workspace
+      - workspace-persist:/home/coder/.local  # 挂起/恢复保留用户状态
+volumes:
+  workspace-persist:

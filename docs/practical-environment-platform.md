@@ -1,0 +1,209 @@
+# 实战环境平台落地文档（培训 + 线上实战环境）
+
+> 版本 v1.0 · 配套代码已落地：`server/app/models_workspaces.py`、`server/app/services/workspaces.py`、`server/app/routers/workspaces.py`、
+> `web/app/workspaces/`、`web/app/components/workspace-launch.tsx`、`web/app/admin/workspace-panel.tsx`。
+> 基础三容器部署见 [`docs/deploy.md`](deploy.md)。
+
+## 一、一句话方案
+
+> 学员在课程页点「启动实战环境」，1 分钟内得到一个浏览器里的 VS Code + 终端，课程代码与数据已预置；
+> 后台可视化管控云 GPU（英伟达 + 昇腾）的**额度 / 配额 / 闲置回收 / 按分钟计费 / 成本看板 / 阈值告警 / 扩容**。
+> 算力**按量购买云服务**，不自购服务器；起步阶段低成本、单卡 24G 为主、训练用 LoRA/小模型。
+
+## 二、总体架构
+
+```
+┌───────────────┐    ┌──────────────────────────┐    ┌──────────────────────────────┐
+│ 学员端 (Next.js)│    │ FastAPI (现有 server)      │    │ 调度服务 (同一进程内线程)         │
+│ 课程页/环境中心  │───▶│ /workspaces/*            │───▶│ tick():                       │
+│ /workspaces    │    │ /admin/workspaces/*      │    │  1. 排队补位（扩容即生效）       │
+│ 课程页启动区     │    │ 鉴权：JWT / Admin RBAC     │    │  2. 按分钟计费 → 计费流水       │
+└───────────────┘    └──────────────┬─────────────┘    │  3. 闲置 15 分钟自动挂起        │
+                                    │                  │  4. 每日 07:00 强制回收         │
+                                    │                  │  5. 阈值告警检查                │
+                                    ▼                  └──────────────┬───────────────┘
+                    ┌─────────────────────────────┐                   ▼
+                    │ Provider 适配层（可插拔）      │        ┌─────────────────────┐
+                    │  Local    = 开发/模拟驱动      │        │ SQLite/PostgreSQL    │
+                    │  Tencent  = 腾讯云按量 GPU     │───────▶│ workspaces / ledger  │
+                    │  Huawei   = 华为云昇腾(910B)  │        │ quota_grants / pools │
+                    │  Aliyun   = 阿里云 PAI/ECS GPU │        │ alert_rules / events │
+                    └─────────────────────────────┘        └─────────────────────┘
+                                   │
+                                   ▼
+                    ┌─────────────────────────────┐
+                    │ 云实例：CPU 沙箱 / NVIDIA 24G/80G │
+                    │        / 昇腾 16G/64G           │
+                    │ code-server + 预烘焙课程镜像      │
+                    └─────────────────────────────┘
+```
+
+- **学员端**：课程页新增「实战环境」区块 + 独立页 `/workspaces`（我的环境中心）。
+- **后台**：`/admin` 新增「算力环境」页签：概览 / 环境列表 / 额度管理 / 成本看板 / 成本告警 / 资源池扩容。
+- **调度**：随 FastAPI 启动的内置线程（`TICK_SECONDS` 可调），无独立微服务，起步最简单。
+
+## 三、学员端体验（学员视角）
+
+| 触点 | 体验 |
+|---|---|
+| 课程页 | 「实战环境」区块：显示档位、单价、附赠额度；未登录→「登录后启动」 |
+| 点击启动 | 资源充足→立即 running，给出访问地址与 token；资源占满→排队（显示第几位），扩容自动补位 |
+| 打开环境 | 浏览器直接进 VS Code + 终端（code-server），课程镜像预置代码/数据/权重 |
+| 用中 | 前端 60s 心跳，防止被闲置回收误挂起 |
+| 停用 | 关标签 15 分钟自动挂起（不花钱）；再点「恢复」秒回 |
+| 额度 | GPU 按分钟计费，附赠额度用尽自动暂停并提示加购入口；CPU 沙箱免费不限时 |
+| 故障 | 一键「重置到本节初始状态」；启动失败显示原因，后台可在环境列表强制重置/恢复 |
+
+## 四、课程 → 环境映射表（额度与价格）
+
+价格均为「按量参考价」，实际以所选云厂商当日报价为准；GPU 为抢占式/按量为主。
+
+| 课程 | 档位（默认） | 厂商 | 单价 | 附赠额度 | 镜像 |
+|---|---|---|---|---|---|
+| ai-infra-fieldguide / u1 / g1 | a1.cpu.small | CPU | 免费 | — | academy/cpu:u2 |
+| rag-production | b1.gpu-24g | NVIDIA（可选昇腾 16G） | ≈¥1.8/时 | 4 小时 GPU | academy/rag:docpilot-v1 |
+| g2-prep-camp | b1.gpu-24g | NVIDIA | ≈¥1.8/时 | 8 小时 | academy/rag:docpilot-v1 |
+| u2-foundation-camp | a1.cpu.medium | CPU（GPU 可选 240 分） | 免费 | 4 小时 GPU | academy/cpu:u2 |
+| u3-employment-camp | b1.gpu-24g | NVIDIA | ≈¥1.8/时 | 8 小时 | academy/infer:vllm-7b-q4 |
+| u4-advanced-track | b1.gpu-24g | NVIDIA | ≈¥1.8/时 | 8 小时 | academy/train:torch-lora |
+| p1-inference-specialty | b1.gpu-24g | NVIDIA（可选昇腾 16G） | ≈¥1.8/时 | 8 小时 | academy/infer:vllm-7b-q4 |
+| p2-inference-system | b1.gpu-24g | NVIDIA（可选昇腾 16G） | ≈¥1.8/时 | 8 小时 | academy/infer:vllm-7b-q4 |
+| p3-platform-system | b1.gpu-24g（共享池） | NVIDIA（可选昇腾 16G） | ≈¥1.8/时 | 8 小时 | academy/platform:k8s-lab |
+| p4-training-rl-infra | b1.gpu-24g（LoRA/1B） | NVIDIA（可选昇腾 64G） | ≈¥1.8/时 | 8 小时 | academy/train:torch-lora |
+| b1-enterprise | —（方案评审） | — | — | — | — |
+
+- **主推单卡 24G**；高阶（p4 全参演示等）用 c1 档（A100/80G、昇腾 64G，≈¥12/时）。
+- **昇腾适配**：同课程提供 `b1.ascend-16g / c1.ascend-64g` 互换，对应华为云 910B 按量实例。
+  昇腾运行契约可复用 `server/content/materials/p1-trustworthy/profiles/ascend-a2.json`（镜像 digest / 驱动 / firmware 校验）。
+
+## 五、成本模型（30 人 / 4 周 / 省钱档参考）
+
+| 项 | 算法 | 估算 |
+|---|---|---|
+| CPU 沙箱（u2/u1/g1/rag 阅读） | 30 × 20 时 × 免费 | ¥0 |
+| p1/p2 单卡 24G | 30 × 8h × ¥1.8 × 2 门 | ≈¥860 |
+| p3 共享 4 卡池 | 8h × 4 卡 × ¥1.8 | ≈¥58/班 |
+| p4 LoRA 小模型 | 30 × 8h × ¥1.8 | ≈¥430 |
+| **合计** | | **≈¥1,400–2,400** |
+
+GPU 成本占课程定价（rag ¥690 / p1 ¥2980 / p4 ¥12800）< 1%。**风险可控，核心投入在内容与运营。**
+
+控制机制（均已实现）：赠额上限、按分钟计费、闲置 15 分钟挂起、每日 07:00 强制回收、额度用尽自动暂停、
+抢占式（生产选型）、花费看板、阈值告警、后台加购/扣减。
+
+## 六、后台能力对照需求
+
+| 需求 | 落地 |
+|---|---|
+| 可视化管控 | `/admin` → 算力环境：概览卡片、环境列表（过滤/操作）、额度管理、成本看板、告警、资源池 |
+| 易用 | 全部一键操作：挂起/恢复/停止/重置/加购/扩容/「一键空闲回收+补位」；中文界面，无需 SSH |
+| 易运维 | 启动失败原因直接可见（last_error）；环境列表可按状态/厂商/课程过滤；实例 ID 可见 |
+| 成本统计 | 今日/7天/30天、按日曲线、按课程、按厂商、Top 学员；计费流水 `workspace_ledger` |
+| 快速恢复 | 环境重置（回到课程镜像初始态）；后台强制恢复/停止；失败环境一键重置重试 |
+| 资源充足与扩容成功率 | 排队机制替代失败：资源满→排队显示第几位；`+1/+5` 扩容立即补位；启动成功率指标在概览 |
+| 双厂商 | NVIDIA / 昇腾分池管理、各自容量与单价、同课程互换；云 API 失败计入成功率并标记 ERROR |
+
+## 七、双厂商适配层（英伟达 + 昇腾）
+
+`services/workspaces.py` 定义 `BaseProvider`（`provision / start / stop / destroy`）：
+
+- **LocalProvider**（默认，开发/演示）：完整模拟生命周期，后台全流程可测。
+- **CloudProvider**：`WS_PROVIDER=tencent|huawei|aliyun` 时启用，凭据齐备即切真实按量实例：
+  - `tencent`：腾讯云 GPU 按量（TKE/CCS GPU CVM）
+  - `huawei`：华为云昇腾（ECS GPU + ModelArts / 910B），对应 `ascend-*` 档位
+  - `aliyun`：阿里云 PAI-DLC / ECS GPU
+- 容量按厂商分池（`workspace_pools`）：`nvidia` 默认 5、`ascend` 默认 2，均可运行时扩容。
+
+环境变量（`server` 侧，均可覆盖）：
+
+```
+WS_PROVIDER=local|tencent|huawei|aliyun        # 默认 local
+WS_IDLE_TIMEOUT_MINUTES=15                     # 闲置挂起分钟
+WS_RECYCLE_HOUR=7                              # 每日强制回收小时
+WS_NVIDIA_CAPACITY=5  WS_ASCEND_CAPACITY=2     # 起步容量
+WS_TICK_SECONDS=60                             # 计费/回收节拍
+TENCENT_SECRET_ID/SECRET_KEY                   # 腾讯云
+HUAWEI_ACCESS_KEY/SECRET_KEY                   # 华为云（昇腾）
+ALIYUN_ACCESS_KEY/SECRET_KEY                   # 阿里云
+```
+
+## 八、分阶段落地
+
+| 阶段 | 内容 | 成本 |
+|---|---|---|
+| **1 CPU 沙箱（已完成代码）** | 单机 Docker + code-server + 课程镜像；闲置回收；学员先有「买到环境」的感觉 | 服务器租费 ≈0 |
+| **2 GPU 按量（代码就绪）** | 1 个 4090 池（+1 个昇腾池）+ 额度/计费/回收 + 队列扩容 | ¥1.8/时起步 |
+| **3 成本后台（已完成代码）** | 花费看板 + 阈值告警 + 限额按钮 + 用量导出 | — |
+| **4 K8s 多租户（按需）** | 大卡池 + 多租户调度（正好是 p3 课程内容） | 开班规模决定 |
+
+## 九、阶段 1 部署样例（本地/云单机验证）
+
+见 [`deploy/workspace/README.md`](../deploy/workspace/README.md)：
+
+```bash
+# 1) 预烘焙课程镜像（一次性）
+cd deploy/workspace
+docker build -f Dockerfile.cpu -t academy/cpu:u2 .
+# 2) 起一个学员环境（教师演示 / 阶段1验收）
+docker compose -f docker-compose.workspace.yml up -d
+# 3) 打开 http://localhost:8080（code-server，token 见 README）
+```
+
+> 阶段 1 与「平台后台」的关系：后台调度已就绪（本地 Provider 模拟），
+> 验证期学员端启动走模拟实例；接入真实云只需切换 `WS_PROVIDER` 并配置密钥。
+
+## 十、API 清单
+
+### 学员端（`/workspaces`）
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /workspaces/plans | 全部课程环境方案（公开） |
+| GET | /workspaces/plans/{course_slug} | 单课方案 |
+| GET | /workspaces/my | 我的环境列表 |
+| POST | /workspaces/start | 启动（幂等；满则排队） |
+| POST | /workspaces/{id}/pause \| resume \| stop \| reset | 挂起/恢复/停止/重置 |
+| POST | /workspaces/{id}/heartbeat | 心跳（防误挂起） |
+
+### 后台（`/admin/workspaces`，Admin JWT）
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | /overview | 概览：总量/状态/成功率/成本/资源池 |
+| GET | /list?status=&vendor=&course_slug=&q= | 环境列表 |
+| POST | /{id}/suspend \| resume \| stop \| reset | 强制管控 |
+| POST | /recycle-now | 一键空闲回收 + 队列补位 |
+| GET/POST | /quotas, /quotas/adjust | 额度基线 / 加购扣减 |
+| GET | /costs?days= | 成本看板（日/课程/厂商/Top 学员） |
+| GET/POST | /alerts, /alerts/{id}/toggle, /alerts/events/{id}/ack | 告警规则与事件 |
+| POST | /scale | 资源池扩容（`{vendor, delta}`，立即补位） |
+
+## 十一、成本看板与告警
+
+- **看板**：概览卡片（今日/7天/30天、成功率、额度使用）→ 每日曲线 → 按课程/厂商 → Top 学员。
+- **告警**：三条默认规则（学员单日 ¥20、单工作区 ¥10、平台单日 ¥100），后台可改阈值、启停、事件标记已处理；可接 webhook。
+
+## 十二、运维 Runbook（高频动作）
+
+| 场景 | 动作 |
+|---|---|
+| 学员说环境打不开 | 后台→算力环境→列表过滤该学员→查看状态/error→「恢复」或「重置」 |
+| 某学员跑飞（挂机烧钱） | 列表点「停止」；告警事件里直接定位；可再「挂起」冻结 |
+| 开班当日人多 | 资源池→nvidia `+5` / ascend `+2` 扩容，排队自动补位 |
+| 过夜占用 | 每日 07:00 自动强制回收；也可点「一键空闲回收+补位」 |
+| 学员额度用完 | 额度管理→该学员该课程「+60m/+480m」，原因记账 |
+| 启动大面积失败 | 概览看成功率下降→资源池看容量→云厂商侧查欠费/配额→重置失败环境 |
+| 换云厂商/接昇腾 | `WS_PROVIDER=huawei` + 密钥 + 选 ascend 档位（镜像 digest 参照 p1 昇腾 runbook） |
+
+## 十三、合规声明（对外口径）
+
+- 对外文案：**「附赠 X 小时 GPU 额度」**，不写「无限畅玩」；不承诺就业/薪资/性能。
+- 环境为**教学沙箱**，不承诺「可部署生产」；镜像与页面标注教学合成口径。
+- 价格/额度/课时与 `CURRICULUM.md`、`academy.json` 一致；「实测」一律标注教学环境。
+
+## 十四、验收清单（本版本已达成）
+
+- [x] 学员端 `/workspaces` 页、课程页启动区、我的环境中心（启停/挂起/恢复/重置/排队/额度/花费）
+- [x] 后台「算力环境」：概览 / 列表管控 / 额度加购 / 成本看板 / 阈值告警 / 资源池扩容
+- [x] 按分钟计费流水 + 闲置挂起 + 每日回收 + 额度用尽自动暂停
+- [x] NVIDIA / 昇腾分池与适配层、云厂商可插拔（先买云、不自购）
+- [x] 启动成功率指标 + 排队补位（扩容下学员环境成功率体验）
+- [x] 端到端冒烟：16 项基础 + 7 项排队扩容链路全部通过
