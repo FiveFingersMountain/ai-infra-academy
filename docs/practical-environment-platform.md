@@ -152,6 +152,65 @@ docker compose -f docker-compose.workspace.yml up -d
 > 阶段 1 与「平台后台」的关系：后台调度已就绪（本地 Provider 模拟），
 > 验证期学员端启动走模拟实例；接入真实云只需切换 `WS_PROVIDER` 并配置密钥。
 
+## 九·补、接入华为云（昇腾优先，已接线）
+
+生产默认云端：**华为云 ECS（昇腾 910B NPU，GPU 档位可映射华为 GPU 规格）**。
+`WS_PROVIDER=huawei` 后，`services/workspaces.py` 用 AK/SK 签名直接调用华为云
+ECS REST API，按量创建/关机/开机/删除实例，不自购服务器。
+
+### 异步生命周期（重要）
+
+云上建实例要 1~3 分钟。适配器因此是**异步**的：
+
+1. `provision()` 下发创建请求，解析出 `server_id`，工作区保持 **`starting`**（学员看到「启动中」）；
+2. 调度器每 `WS_TICK_SECONDS`（默认 60s）调 `poll()` 轮询实例状态；
+3. 实例 `ACTIVE` 且拿到弹性公网 IP → 回写 `access_url`，工作区转 **`running`**，**此刻才开始计费**；
+4. 创建超时（默认 30 分钟）或云 API 报错 → **`error`**，计入启动成功率，后台可一键重置恢复。
+
+> 排队（`queued`）与启动中（`starting`）都占容量名额；关机（`paused/stopped`）释放名额，
+> 排队学员自动补位。
+
+### 环境变量
+
+| 变量 | 必填 | 说明 |
+|---|---|---|
+| `WS_PROVIDER` | 是 | 设为 `huawei`；缺 AK/SK 会**明确报错**，不会静默退回模拟驱动 |
+| `HUAWEI_ACCESS_KEY` / `HUAWEI_SECRET_KEY` | 是 | 华为云 AK/SK |
+| `HUAWEI_PROJECT_ID` | 是 | IAM 项目 ID（创建/查询 ECS 需要） |
+| `HUAWEI_VPC_ID` / `HUAWEI_SUBNET_ID` | 是 | 实例所属网络 |
+| `HUAWEI_REGION` | 是 | 如 `cn-north-4`（昇腾资源一般在此区） |
+| `HUAWEI_SECURITY_GROUP` | 否 | 默认 `default`，需放行 `HUAWEI_CODE_PORT` |
+| `HUAWEI_CODE_PORT` | 否 | 预烘焙镜像内 code-server 端口，默认 `8080` |
+| `HUAWEI_EIP_BANDWIDTH` | 否 | 弹性 IP 带宽（Mbps），默认 `10`，流量计费控成本 |
+| `HUAWEI_FLAVOR_<档位>` | GPU/NPU 必填 | 档位 → 账号内实际 ECS flavor，如 `HUAWEI_FLAVOR_B1_ASCEND_16G` |
+| `HUAWEI_IMAGE_<镜像TAG>` | 是 | 课程镜像 tag → 账号内镜像 UUID，如 `HUAWEI_IMAGE_ACADEMY_INFER_ASCEND_910B` |
+| `HUAWEI_ASCEND_IMAGE_DIGEST` | 昇腾必填 | 昇腾镜像 digest（参照 `p1-trustworthy/profiles/ascend-a2.json`） |
+| `HUAWEI_SWR_ENDPOINT` | 校验时必填 | 如 `https://swr.cn-north-4.myhuaweicloud.com` |
+| `HUAWEI_ASCEND_SKIP_DIGEST` | 否 | 首次联调设 `1` 临时跳过 digest 校验 |
+| `HUAWEI_POLL_MAX_MINUTES` | 否 | 建实例超时，默认 `30` |
+| `HUAWEI_DELETE_VOLUME` | 否 | reset/回收是否连数据卷删，默认 `1` |
+
+> 档位环境变量名规则：`b1.ascend-16g → HUAWEI_FLAVOR_B1_ASCEND_16G`；
+> 镜像 tag 规则：`academy/infer:ascend-910b → HUAWEI_IMAGE_ACADEMY_INFER_ASCEND_910B`。
+> CPU 沙箱默认映射 `c6.large.2 / c6.xlarge.2`（可用同名环境变量覆盖）。
+
+### 首次联调（拿到账号后按顺序做）
+
+```bash
+# 1) 只读验证签名 + 账号权限（不会创建任何资源）
+python deploy/workspace/huawei_smoke.py
+
+# 2) 控制台确认可用规格，填入 HUAWEI_FLAVOR_*；镜像导入后填入 HUAWEI_IMAGE_*
+# 3) 昇腾镜像确认 digest 后填 HUAWEI_ASCEND_IMAGE_DIGEST（首次可 SKIP）
+# 4) 起服务，后台「算力环境」→ 开班管理 → 一键开班，观察 starting -> running
+```
+
+### 失败处理
+
+云 API 4xx/5xx、实例进入 ERROR、建实例超时，都会映射为工作区 **`error`** + 失败原因，
+并计入「启动成功率」指标；后台环境列表可一键「重置」重新创建。镜像 digest 不匹配会**拒绝创建**，
+避免用到未经 runbook 校验的昇腾镜像。
+
 ## 十、API 清单
 
 ### 学员端（`/workspaces`）
@@ -194,7 +253,7 @@ docker compose -f docker-compose.workspace.yml up -d
 | 过夜占用 | 每日 07:00 自动强制回收；也可点「一键空闲回收+补位」 |
 | 学员额度用完 | 额度管理→该学员该课程「+60m/+480m」，原因记账 |
 | 启动大面积失败 | 概览看成功率下降→资源池看容量→云厂商侧查欠费/配额→重置失败环境 |
-| 换云厂商/接昇腾 | `WS_PROVIDER=huawei` + 密钥 + 选 ascend 档位（镜像 digest 参照 p1 昇腾 runbook） |
+| 换云厂商/接昇腾 | `WS_PROVIDER=huawei` + AK/SK/项目/网络变量；先跑 `deploy/workspace/huawei_smoke.py` 验证签名；档位/镜像/digest 见「九·补」 |
 
 ## 十二·补、两种运营模式
 
@@ -221,3 +280,6 @@ docker compose -f docker-compose.workspace.yml up -d
 - [x] 买课成功 → 环境中心自动开环境；`/workspaces/guide` 新人使用指南
 - [x] 导师开班：一键开班（按已购学员）/ 就绪检查 / 下课回收（批量 7 项测试通过）
 - [x] GPU 额度对外口径全站统一（purchase-guide / checkout / FAQ / 课程页 / 环境中心）
+- [x] 华为云（昇腾优先）适配器接线：AK/SK 签名、ECS 创建/关机/开机/删除、异步轮询（starting→running）、
+      公网地址回写、昇腾镜像 digest 门禁、失败计入启动成功率（离线测试 31 项通过）
+- [x] `deploy/workspace/huawei_smoke.py` 只读联调脚本（真实账号到手后先验证签名）

@@ -7,9 +7,13 @@ Responsibilities
   capacity (Tencent / Huawei / Aliyun), NOT to self-host servers:
   * LocalProvider  - dev/simulation driver so the whole admin flow is
                      testable without cloud credentials.
-  * CloudProvider  - production skeleton: wiring points to the cloud SDK
-                     are marked with `# cloud:` comments. Enabling it only
-                     requires credentials + the vendor adapter calls.
+  * HuaweiProvider - production adapter (昇腾优先): rents Huawei Cloud
+                     ECS GPU/NPU instances via AK/SK-signed REST calls.
+                     Cloud provisioning is asynchronous: provision()
+                     issues the create call, the scheduler tick polls
+                     (provider.poll) until the instance is ACTIVE and has
+                     a public IP, then the workspace flips to RUNNING and
+                     billing starts. Tencent/Aliyun stay skeleton adapters.
 - Quota & billing: baseline minutes per course + admin top-ups; cost is
   accrued every scheduler tick at the flavor rate into the ledger.
 - Idle suspension (default 15 min), daily force recycle, capacity queueing
@@ -19,12 +23,20 @@ Responsibilities
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
+import json
 import os
+import re
 import secrets
 import threading
 import time
 from datetime import datetime, timedelta
 from typing import Any
+from urllib.parse import parse_qsl, quote, urlsplit
+
+import httpx
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -170,6 +182,10 @@ class ProviderError(RuntimeError):
 
 class BaseProvider:
     name = "base"
+    # Cloud adapters (Huawei ...) build instances asynchronously: provision()
+    # issues the create call and the workspace stays STARTING; the scheduler
+    # calls poll() every tick until it reports ready (or raises on failure).
+    async_provision = False
 
     def available(self) -> bool:
         return False
@@ -178,6 +194,11 @@ class BaseProvider:
         """Create the cloud instance; sets instance_id / access_url / region.
         Raises ProviderError on failure (caller marks the workspace ERROR)."""
         raise NotImplementedError
+
+    def poll(self, ws: Workspace) -> bool:
+        """Async adapters: True = instance ready (access_url filled), False =
+        still building, ProviderError = failed. Local adapters are instant."""
+        return True
 
     def stop(self, ws: Workspace) -> None:
         raise NotImplementedError
@@ -223,19 +244,16 @@ class LocalProvider(BaseProvider):
 
 
 class CloudProvider(BaseProvider):
-    """Production skeleton for renting cloud GPU (no self-hosted servers).
+    """Skeleton adapters for Tencent / Aliyun (Huawei has its own adapter).
 
-    Enable by setting WS_PROVIDER=tencent|huawei|aliyun and providing the
-    credentials for that vendor. Wiring points below map 1:1 to the vendor
-    SDK. For 昇腾 choose WS_PROVIDER=huawei with an Ascend-A2/910B flavor
-    (the p1-trustworthy profiles/ascend-a2.json documents the image digest).
-
-    Concurrency guarantee: capacity limits are enforced *before* calling
-    provision(), so a cloud API failure marks the workspace ERROR and is
-    counted into the success-rate metric.
+    Enable by setting WS_PROVIDER=tencent|aliyun and providing the vendor
+    credentials. Wiring points map 1:1 to the vendor SDK. For 昇腾 use
+    WS_PROVIDER=huawei (HuaweiProvider below) with an Ascend 910B flavor;
+    the p1-trustworthy profiles/ascend-a2.json documents the image digest.
     """
 
     name = "cloud"
+    async_provision = True
 
     def __init__(self, vendor: str):
         self.vendor = vendor
@@ -243,30 +261,426 @@ class CloudProvider(BaseProvider):
     def available(self) -> bool:
         creds = {
             "tencent": ["TENCENT_SECRET_ID", "TENCENT_SECRET_KEY"],
-            "huawei": ["HUAWEI_ACCESS_KEY", "HUAWEI_SECRET_KEY"],
             "aliyun": ["ALIYUN_ACCESS_KEY", "ALIYUN_SECRET_KEY"],
         }.get(self.vendor, [])
         return all(os.environ.get(k) for k in creds)
 
     def provision(self, ws: Workspace) -> None:
         if self.vendor == "tencent":
-            # cloud: Tencent Cloud CCS (TKE) / GPU CVM
-            #   body = {... instance_type: ws.flavor ...}
-            #   self._post("/ccs/instances", body)
             raise ProviderError("tencent adapter: credentials ok, API wiring pending")
-        if self.vendor == "huawei":
-            # cloud: Huawei Cloud ECS GPU / ModelArts (Ascend 910B)
-            #   body = {... server_flavor: ws.flavor ...}
-            raise ProviderError("huawei adapter: credentials ok, API wiring pending")
         if self.vendor == "aliyun":
-            # cloud: Aliyun PAI-DLC / ECS GPU
             raise ProviderError("aliyun adapter: credentials ok, API wiring pending")
         raise ProviderError(f"unknown cloud vendor {self.vendor}")
 
+    def poll(self, ws: Workspace) -> bool:
+        raise ProviderError(f"{self.vendor} adapter not wired yet")
+
+
+def _safe_json(resp: httpx.Response) -> str:
+    try:
+        return json.dumps(resp.json(), ensure_ascii=False)
+    except Exception:
+        return resp.text[:200]
+
+
+class HuaweiSigner:
+    """华为云 AK/SK 请求签名（SDK-HMAC-SHA256）。
+
+    与华为云官方 SDK 的签名算法一致，纯标准库实现：
+      canonical request = METHOD + '\\n' + uri + '\\n' + query + '\\n'
+                          + canonical headers + '\\n' + signed headers + '\\n'
+                          + hex(sha256(body))
+      string to sign    = 'SDK-HMAC-SHA256' + '\\n' + x-sdk-date + '\\n'
+                          + hex(sha256(canonical request))
+      派生密钥链：kDate(YYYYMMDD) -> kRegion -> kService -> kSigning('sdk_request')
+    参考华为云 ECS API「请求签名」章节；首次联调用 deploy/workspace/huawei_smoke.py
+    验证签名（GET 只读接口）后再开通创建。
+    """
+
+    def __init__(self, ak: str, sk: str):
+        self.ak = ak
+        self.sk = sk
+
+    @staticmethod
+    def _quote(value: str) -> str:
+        return quote(value, safe="-_.~")
+
+    def sign(
+        self,
+        method: str,
+        url: str,
+        service: str,
+        region: str,
+        body: bytes | None = None,
+        headers: dict[str, str] | None = None,
+        x_sdk_date: str | None = None,
+    ) -> dict[str, str]:
+        parts = urlsplit(url)
+        host = parts.netloc or parts.hostname or ""
+        path = parts.path or "/"
+        query = dict(parse_qsl(parts.query, keep_blank_values=True))
+        content_type = (headers or {}).get("content-type") or "application/json"
+        payload_hash = hashlib.sha256(body or b"").hexdigest()
+        x_date = x_sdk_date or datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+
+        canonical_uri = quote(path, safe="/-_.~")  # '/' 保留，其余按 RFC3986 编码
+        canonical_query = "&".join(
+            f"{self._quote(k)}={self._quote(str(query[k]))}" for k in sorted(query)
+        )
+        signed_names = ["content-type", "host", "x-sdk-date"]
+        canonical_headers = (
+            f"content-type:{content_type}\n"
+            f"host:{host}\n"
+            f"x-sdk-date:{x_date}\n"
+        )
+        signed_headers = ";".join(signed_names)
+        canonical_request = (
+            f"{method.upper()}\n{canonical_uri}\n{canonical_query}\n"
+            f"{canonical_headers}\n{signed_headers}\n{payload_hash}"
+        )
+        string_to_sign = (
+            f"SDK-HMAC-SHA256\n{x_date}\n"
+            f"{hashlib.sha256(canonical_request.encode()).hexdigest()}"
+        )
+
+        date = x_date[:8]
+        k_date = hmac.new(self.sk.encode(), date.encode(), hashlib.sha256).digest()
+        k_region = hmac.new(k_date, region.encode(), hashlib.sha256).digest()
+        k_service = hmac.new(k_region, service.encode(), hashlib.sha256).digest()
+        k_signing = hmac.new(k_service, b"sdk_request", hashlib.sha256).digest()
+        signature = hmac.new(k_signing, string_to_sign.encode(), hashlib.sha256).hexdigest()
+        authorization = (
+            f"SDK-HMAC-SHA256 Credential={self.ak}/{date}/{region}/{service}/sdk_request, "
+            f"SignedHeaders={signed_headers}, Signature={signature}"
+        )
+        return {
+            "x-sdk-date": x_date,
+            "authorization": authorization,
+            "content-type": content_type,
+            "host": host,
+        }
+
+
+class HuaweiProvider(BaseProvider):
+    """华为云（昇腾优先）生产适配器 —— 按量租用 ECS GPU/NPU，不自购服务器。
+
+    生命周期：
+      provision()  下发创建实例请求并解析 server_id（异步），写 instance_id /
+                   access_token（code-server 密码随 user_data 注入）；
+      scheduler    每 tick 调 poll() 轮询，实例 ACTIVE 且拿到公网 IP 后回写
+                   access_url，工作区置 RUNNING 开始计费；超时判失败进 ERROR。
+      stop/start   实例软关机/开机（保留数据卷，停止计费）。
+      destroy()    删除实例 + 弹性 IP（reset / recycle 用，默认连数据卷删）。
+
+    配置（环境变量，全部可覆盖）：
+      HUAWEI_ACCESS_KEY / HUAWEI_SECRET_KEY  必填 AK/SK
+      HUAWEI_PROJECT_ID   必填，IAM 项目 ID
+      HUAWEI_VPC_ID / HUAWEI_SUBNET_ID      必填，实例网络
+      HUAWEI_REGION       默认 cn-north-4（昇腾资源一般在此区）
+      HUAWEI_SECURITY_GROUP  默认 default（需放行 HUAWEI_CODE_PORT）
+      HUAWEI_ECS_ENDPOINT 默认 https://ecs.<region>.myhuaweicloud.com
+      HUAWEI_CODE_PORT    默认 8080（预烘焙镜像内 code-server 端口）
+      HUAWEI_EIP_BANDWIDTH 默认 10 Mbps（流量计费，控制成本）
+      HUAWEI_FLAVOR_<LOGICAL> 档位 -> 账号内实际 ECS flavor（GPU/NPU 必配）
+      HUAWEI_IMAGE_<TAG>   课程镜像 tag -> 账号内镜像 UUID（必配）
+      HUAWEI_ASCEND_IMAGE_DIGEST  昇腾镜像 digest（参照 ascend-a2 runbook）
+      HUAWEI_ASCEND_SKIP_DIGEST=1  首次联调跳过 digest 校验
+      HUAWEI_SWR_ENDPOINT  做 digest 校验时必填（https://swr.<region>.myhuaweicloud.com）
+      HUAWEI_POLL_MAX_MINUTES 默认 30，创建超时判失败
+    """
+
+    name = "huawei"
+    async_provision = True
+
+    # logical flavor -> env key for the account's actual ECS flavor ID
+    _FLAVOR_ENV = {
+        "a1.cpu.small": "HUAWEI_FLAVOR_A1_CPU_SMALL",
+        "a1.cpu.medium": "HUAWEI_FLAVOR_A1_CPU_MEDIUM",
+        "b1.gpu-24g": "HUAWEI_FLAVOR_B1_GPU_24G",
+        "c1.gpu-80g": "HUAWEI_FLAVOR_C1_GPU_80G",
+        "b1.ascend-16g": "HUAWEI_FLAVOR_B1_ASCEND_16G",
+        "c1.ascend-64g": "HUAWEI_FLAVOR_C1_ASCEND_64G",
+    }
+    # CPU 沙箱给通用 x86 ECS 默认值；GPU/NPU 规格留空 -> 明确报错让运维按账号实际可用配置
+    _FLAVOR_DEFAULTS = {
+        "a1.cpu.small": "c6.large.2",    # 2C4G
+        "a1.cpu.medium": "c6.xlarge.2",  # 4C8G
+        "b1.gpu-24g": "",
+        "c1.gpu-80g": "",
+        "b1.ascend-16g": "",
+        "c1.ascend-64g": "",
+    }
+
+    def __init__(self) -> None:
+        self.ak = os.environ.get("HUAWEI_ACCESS_KEY", "")
+        self.sk = os.environ.get("HUAWEI_SECRET_KEY", "")
+        self.region = os.environ.get("HUAWEI_REGION", "cn-north-4")
+        self.project_id = os.environ.get("HUAWEI_PROJECT_ID", "").strip()
+        self.vpc_id = os.environ.get("HUAWEI_VPC_ID", "").strip()
+        self.subnet_id = os.environ.get("HUAWEI_SUBNET_ID", "").strip()
+        self.security_group = os.environ.get("HUAWEI_SECURITY_GROUP", "default").strip()
+        self.ecs_endpoint = os.environ.get(
+            "HUAWEI_ECS_ENDPOINT", f"https://ecs.{self.region}.myhuaweicloud.com"
+        ).rstrip("/")
+        self.swr_endpoint = os.environ.get("HUAWEI_SWR_ENDPOINT", "").rstrip("/")
+        self.code_port = _env_int("HUAWEI_CODE_PORT", 8080)
+        self.eip_bandwidth = _env_int("HUAWEI_EIP_BANDWIDTH", 10)
+        self.http_timeout = _env_int("HUAWEI_HTTP_TIMEOUT", 30)
+        self.poll_max_seconds = _env_int("HUAWEI_POLL_MAX_MINUTES", 30) * 60
+        self.ascend_digest = os.environ.get("HUAWEI_ASCEND_IMAGE_DIGEST", "").strip().lower()
+        self.skip_digest = os.environ.get("HUAWEI_ASCEND_SKIP_DIGEST", "0").strip().lower() in ("1", "true", "yes")
+        self._signer = HuaweiSigner(self.ak, self.sk)
+        self._build_started: dict[int, float] = {}
+
+    def available(self) -> bool:
+        return bool(self.ak and self.sk)
+
+    # -- request helpers ---------------------------------------------------
+
+    def _signed_request(
+        self, method: str, url: str, service: str = "ecs", body: dict[str, Any] | None = None
+    ) -> httpx.Response:
+        payload = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+        headers = self._signer.sign(
+            method, url, service, self.region, payload, {"content-type": "application/json"}
+        )
+        with httpx.Client(timeout=self.http_timeout) as client:
+            resp = client.request(method, url, headers=headers, content=payload)
+        if resp.status_code >= 400:
+            raise ProviderError(
+                f"华为云 {service} API {resp.status_code}: {_safe_json(resp)[:240]}"
+            )
+        return resp
+
+    def _flavor_id(self, ws: Workspace) -> str:
+        env_key = self._FLAVOR_ENV.get(ws.flavor)
+        if env_key is None:
+            raise ProviderError(f"未知档位 {ws.flavor}，无法映射华为云实例规格")
+        raw = (os.environ.get(env_key, "").strip()
+               or self._FLAVOR_DEFAULTS.get(ws.flavor, "").strip())
+        if not raw:
+            raise ProviderError(
+                f"华为云档位 {ws.flavor} 未映射实例规格：请在环境变量 {env_key} 配置账号内实际可用的 "
+                "flavor ID（控制台购买页选规格后从 URL 获取；昇腾选 NPU 加速型 910B 系列）。"
+            )
+        return raw
+
+    def _image_ref(self, tag: str) -> str:
+        env_key = "HUAWEI_IMAGE_" + re.sub(r"[^A-Za-z0-9]", "_", tag).upper()
+        ref = os.environ.get(env_key, "").strip()
+        if not ref:
+            raise ProviderError(
+                f"课程镜像 {tag} 未在华为云登记：请在环境变量 {env_key} 配置镜像 UUID "
+                "（预烘焙镜像导入账号后，从镜像列表获取 ID）。"
+            )
+        return ref
+
+    # -- ascnd image digest gate (p1 ascend-a2 runbook) ---------------------
+
+    def _verify_ascend_digest(self, ws: Workspace) -> None:
+        if ws.vendor != VendorKind.ASCEND or self.skip_digest:
+            return
+        if not self.ascend_digest:
+            raise ProviderError(
+                "昇腾档位需要镜像 digest 校验：请在 HUAWEI_ASCEND_IMAGE_DIGEST 配置账号内昇腾镜像的 "
+                "实际 digest（参照 p1-trustworthy/profiles/ascend-a2.json 的 image_digest 字段；"
+                "首次联调可设 HUAWEI_ASCEND_SKIP_DIGEST=1 跳过）。"
+            )
+        if not self.swr_endpoint:
+            raise ProviderError(
+                "昇腾 digest 校验需要 HUAWEI_SWR_ENDPOINT（如 https://swr.cn-north-4.myhuaweicloud.com）"
+            )
+        actual = self._fetch_swr_digest(ws.image)
+        expected = self.ascend_digest
+        if not (actual and (actual == expected or actual.startswith(expected) or expected.startswith(actual))):
+            raise ProviderError(
+                f"昇腾镜像 {ws.image} digest 校验失败：期望 {expected}，SWR 实际 {actual}。"
+                "请确认 HUAWEI_IMAGE_* 指向的是 runbook 校验过的版本。"
+            )
+
+    def _fetch_swr_digest(self, tag: str) -> str:
+        repo, _, ref = tag.partition(":")
+        if not ref:
+            ref = "latest"
+        url = f"{self.swr_endpoint}/v2/{repo}/manifests/{ref}"
+        data = self._signed_request("GET", url, service="swr").json()
+        digest = (data.get("digest") or "").strip()
+        if not digest:
+            for m in data.get("manifests", []):
+                if m.get("digest"):
+                    digest = m["digest"]
+                    break
+        return digest.lstrip("sha256:").lower()
+
+    # -- lifecycle -----------------------------------------------------------
+
+    def provision(self, ws: Workspace) -> None:
+        if not self.project_id:
+            raise ProviderError("华为云缺少 HUAWEI_PROJECT_ID（IAM 项目 ID），无法创建实例")
+        if not (self.vpc_id and self.subnet_id):
+            raise ProviderError("华为云缺少 HUAWEI_VPC_ID / HUAWEI_SUBNET_ID，无法创建实例")
+
+        flavor_id = self._flavor_id(ws)
+        image_ref = self._image_ref(ws.image)
+        self._verify_ascend_digest(ws)
+
+        password = secrets.token_urlsafe(12)
+        payload: dict[str, Any] = {
+            "server": {
+                "name": f"academy-ws-{ws.id}-{ws.course_slug}"[:64],
+                "imageRef": image_ref,
+                "flavorRef": flavor_id,
+                "vpcid": self.vpc_id,
+                "nics": [{"subnet_id": self.subnet_id}],
+                "security_groups": [{"id": self.security_group}],
+                "publicip": {
+                    "eip": {
+                        "iptype": "5_bgp",
+                        "bandwidth": {
+                            "size": self.eip_bandwidth,
+                            "sharetype": "PER",
+                            "chargemode": "traffic",
+                        },
+                    }
+                },
+                "count": 1,
+                "metadata": {"course_slug": ws.course_slug, "code_server_password": password},
+                "user_data": self._user_data(password),
+                "tags": [
+                    {"key": "academy", "value": "workspace"},
+                    {"key": "course", "value": ws.course_slug},
+                ],
+            }
+        }
+        resp = self._signed_request(
+            "POST", f"{self.ecs_endpoint}/v1/{self.project_id}/cloudservers", body=payload
+        )
+        data = resp.json()
+        server_id = (data.get("server") or {}).get("id") or ""
+        if not server_id and data.get("job_id"):
+            server_id = self._resolve_server_id(data["job_id"])
+        if not server_id:
+            raise ProviderError(f"华为云创建实例响应缺少 server.id/job_id：{str(data)[:200]}")
+
+        ws.instance_id = server_id
+        ws.access_token = password
+        ws.region = self.region
+        ws.last_error = ""
+        self._build_started[ws.id] = time.time()
+
+    def _resolve_server_id(self, job_id: str) -> str:
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            data = self._signed_request(
+                "GET", f"{self.ecs_endpoint}/v1/{self.project_id}/jobs/{job_id}"
+            ).json()
+            status = data.get("status", "")
+            if status == "FAIL":
+                raise ProviderError(f"华为云创建实例任务失败：{str(data)[:240]}")
+            if status == "SUCCESS":
+                for sub in (data.get("entities", {}) or {}).get("sub_jobs", []) or []:
+                    sid = (sub.get("entities") or {}).get("server_id")
+                    if sid:
+                        return sid
+            time.sleep(3)
+        raise ProviderError("华为云创建实例任务长时间未返回 server_id")
+
+    def poll(self, ws: Workspace) -> bool:
+        if not ws.instance_id:
+            raise ProviderError("实例未创建（缺少 instance_id）")
+        since = self._build_started.get(ws.id) or time.time()
+        if time.time() - since > self.poll_max_seconds:
+            raise ProviderError(
+                f"华为云实例创建超时（>{self.poll_max_seconds // 60} 分钟），请到控制台检查并清理"
+            )
+        data = self._signed_request(
+            "GET", f"{self.ecs_endpoint}/v1/{self.project_id}/cloudservers/{ws.instance_id}"
+        ).json().get("server", {})
+        status = data.get("status", "")
+        if status in ("ERROR", "DELETED", "REBOOT"):
+            fault = data.get("fault") or {}
+            msg = fault.get("message", "") if isinstance(fault, dict) else ""
+            raise ProviderError(f"华为云实例进入 {status}：{(msg or '查看控制台')[:300]}")
+        if status != "ACTIVE":
+            return False  # BUILD / SHUTOFF 等：继续等
+        ip = self._public_ip(data)
+        if not ip:
+            return False  # 弹性 IP 尚未分配
+        ws.access_url = f"http://{ip}:{self.code_port}"
+        self._build_started.pop(ws.id, None)
+        return True
+
+    @staticmethod
+    def _public_ip(server: dict[str, Any]) -> str:
+        addresses = server.get("addresses") or {}
+        for ports in addresses.values():
+            if not isinstance(ports, list):
+                continue
+            for p in ports:
+                if p.get("addr") and p.get("OS-EXT-IPS:type") == "floating":
+                    return p["addr"]
+        for ports in addresses.values():
+            if not isinstance(ports, list):
+                continue
+            for p in ports:
+                if p.get("version") == "4" and p.get("addr"):
+                    return p["addr"]
+        return ""
+
+    def _user_data(self, password: str) -> str:
+        script = (
+            "#!/bin/bash\n"
+            "set -e\n"
+            f"echo '{password}' > /etc/academy-code-password\n"
+            "touch /etc/academy-provisioned\n"
+        )
+        return base64.b64encode(script.encode()).decode()
+
+    def stop(self, ws: Workspace) -> None:
+        if not ws.instance_id:
+            return
+        self._signed_request(
+            "POST", f"{self.ecs_endpoint}/v1/{self.project_id}/cloudservers/action",
+            body={"os-stop": {"type": "SOFT"}},
+        )
+
+    def start(self, ws: Workspace) -> None:
+        if not ws.instance_id:
+            return
+        self._signed_request(
+            "POST", f"{self.ecs_endpoint}/v1/{self.project_id}/cloudservers/action",
+            body={"os-start": {}},
+        )
+
+    def destroy(self, ws: Workspace) -> None:
+        if not ws.instance_id:
+            return
+        delete_volume = os.environ.get("HUAWEI_DELETE_VOLUME", "1").strip().lower() in ("1", "true", "yes")
+        self._signed_request(
+            "POST", f"{self.ecs_endpoint}/v1/{self.project_id}/cloudservers/delete",
+            body={
+                "servers": [{"id": ws.instance_id}],
+                "delete_publicip": True,
+                "delete_volume": delete_volume,
+            },
+        )
+        self._build_started.pop(ws.id, None)
+
 
 def get_provider() -> BaseProvider:
-    if PROVIDER != "local" and CloudProvider(PROVIDER).available():
-        return CloudProvider(PROVIDER)
+    if PROVIDER == "huawei":
+        p = HuaweiProvider()
+        if not p.available():
+            raise ProviderError(
+                "WS_PROVIDER=huawei 但缺少 HUAWEI_ACCESS_KEY / HUAWEI_SECRET_KEY；"
+                "配置后再启动，避免误用模拟驱动。"
+            )
+        return p
+    if PROVIDER in ("tencent", "aliyun"):
+        p = CloudProvider(PROVIDER)
+        if p.available():
+            return p
+        raise ProviderError(f"WS_PROVIDER={PROVIDER} 但缺少对应云厂商密钥")
     return LocalProvider()
 
 
@@ -505,18 +919,25 @@ def _provision(db: Session, ws: Workspace) -> None:
     ws.status = WsStatus.STARTING
     ws.last_error = ""
     db.flush()
-    ok = True
+    provider = get_provider()
+    ws.provider = provider.name
     try:
-        get_provider().provision(ws)
-        ws.status = WsStatus.RUNNING
-        ws.started_at = ws.started_at or datetime.utcnow()
-        ws.last_heartbeat_at = datetime.utcnow()
-        ws.paused_at = None
+        provider.provision(ws)
     except Exception as exc:  # provider failure -> ERROR, counted in success-rate
         ws.status = WsStatus.ERROR
         ws.last_error = str(exc)[:480]
-        ok = False
-    record_start(db, ws, ok)
+        record_start(db, ws, False)
+        db.flush()
+        return
+    if getattr(provider, "async_provision", False):
+        # 云上实例创建中：保持 STARTING，由 scheduler 的 poll_pending 轮询推进到 RUNNING。
+        db.flush()
+        return
+    ws.status = WsStatus.RUNNING
+    ws.started_at = ws.started_at or datetime.utcnow()
+    ws.last_heartbeat_at = datetime.utcnow()
+    ws.paused_at = None
+    record_start(db, ws, True)
     db.flush()
 
 
@@ -535,6 +956,39 @@ def promote_queue(db: Session) -> int:
             _provision(db, ws)
             promoted += 1
     return promoted
+
+
+def poll_pending(db: Session) -> dict[str, int]:
+    """推进 STARTING 工作区：云上实例就绪后置 RUNNING 并开始计费。
+
+    - provider.poll() 返回 True  -> RUNNING + record_start(ok)
+    - 抛 ProviderError         -> ERROR + record_start(fail)（计入启动失败率）
+    - 返回 False                -> 保持 STARTING，下个 tick 再查
+    """
+    try:
+        provider = get_provider()
+    except ProviderError:
+        return {"ready": 0, "failed": 0}
+    if not getattr(provider, "async_provision", False):
+        return {"ready": 0, "failed": 0}
+    ready = failed = 0
+    for ws in db.scalars(select(Workspace).where(Workspace.status == WsStatus.STARTING)).all():
+        try:
+            if not provider.poll(ws):
+                continue
+            ws.status = WsStatus.RUNNING
+            ws.started_at = ws.started_at or datetime.utcnow()
+            ws.last_heartbeat_at = datetime.utcnow()
+            ws.paused_at = None
+            record_start(db, ws, True)
+            ready += 1
+        except Exception as exc:
+            ws.status = WsStatus.ERROR
+            ws.last_error = str(exc)[:480]
+            record_start(db, ws, False)
+            failed += 1
+    db.flush()
+    return {"ready": ready, "failed": failed}
 
 
 def pause_workspace(db: Session, ws: Workspace, reason: str = "") -> None:
@@ -733,6 +1187,7 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
     seed_pools(db)
     _default_rules(db)
 
+    polled = poll_pending(db)
     promoted = promote_queue(db)
 
     billable = db.scalars(
@@ -771,6 +1226,8 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
     events = check_alerts(db, now)
     db.commit()
     return {
+        "poll_ready": polled["ready"],
+        "poll_failed": polled["failed"],
         "promoted": promoted,
         "billed_minutes": billed,
         "auto_paused": auto_paused,
@@ -786,8 +1243,8 @@ def run_scheduler() -> None:
         try:
             with SessionLocal() as db:
                 tick(db)
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - keep the loop alive
+            print(f"[ws-scheduler] tick error: {exc}", flush=True)
         time.sleep(TICK_SECONDS)
 
 

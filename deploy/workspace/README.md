@@ -24,8 +24,22 @@ docker compose -f docker-compose.workspace.yml up -d
 
 - 后台当前默认 `WS_PROVIDER=local`（模拟驱动）：学员端「启动环境」即创建一条 workspace 记录，
   计费/额度/回收/队列/看板全部真实生效，实例本体可用本 compose 手动拉起做演示；
-- 接真实云：`WS_PROVIDER=tencent|huawei|aliyun` + 密钥，云 API 按 `BaseProvider.provision()`
-  契约创建等价容器/实例（code-server + 端口映射），并回写 `access_url`。
+- **生产默认华为云（昇腾优先）**：`WS_PROVIDER=huawei` + AK/SK + 项目/网络变量，
+  `HuaweiProvider` 按量创建 ECS GPU/NPU 实例并异步轮询到就绪（详见
+  `docs/practical-environment-platform.md` 第九·补节）。
+- 首次联调先跑只读冒烟（不创建资源），确认签名/权限后再开班：
+
+```powershell
+$env:HUAWEI_ACCESS_KEY="..."
+$env:HUAWEI_SECRET_KEY="..."
+$env:HUAWEI_PROJECT_ID="..."
+$env:HUAWEI_REGION="cn-north-4"
+python deploy/workspace/huawei_smoke.py
+```
+
+- 预烘焙镜像是创建实例的前提：镜像导入华为云后，把镜像 UUID 配到
+  `HUAWEI_IMAGE_<镜像TAG>`；档位规格配到 `HUAWEI_FLAVOR_<档位>`（昇腾选 910B NPU 规格）；
+  昇腾镜像还需配置 `HUAWEI_ASCEND_IMAGE_DIGEST`（参照 p1 昇腾 runbook）做版本校验。
 
 ## 镜像构建要点（生产预烘焙）
 

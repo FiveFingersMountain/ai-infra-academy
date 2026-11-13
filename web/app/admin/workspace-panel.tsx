@@ -615,9 +615,11 @@ function Pools() {
       <div className="panel" style={{ marginTop: 20 }}>
         <h3>接入生产云（切换方式）</h3>
         <p style={{ color: "var(--text-dim)", fontSize: 13, lineHeight: 1.8 }}>
-          当前调度器：<b>{data.costs.provider}</b>。生产环境设置 <code>WS_PROVIDER=tencent|huawei|aliyun</code> 并配置对应云厂商密钥即可切换到真实按量实例；
-          昇腾选用 <code>huawei</code> + <code>b1.ascend-16g / c1.ascend-64g</code>。
-          云 API 失败会自动计入启动失败率并标记 ERROR，可在环境列表一键重置恢复。
+          当前调度器：<b>{data.costs.provider}</b>。生产默认华为云昇腾：设置 <code>WS_PROVIDER=huawei</code> + AK/SK/项目/网络变量，
+          按量租用 ECS GPU/NPU（昇腾选 <code>b1.ascend-16g / c1.ascend-64g</code>，NVIDIA 走 <code>huawei</code> GPU 规格）。
+          建实例是异步的：学员看到「启动中」= 云上创建中，调度器轮询到就绪才回写访问地址并开始计费；
+          云 API 失败会自动计入启动失败率并标记 ERROR，可在环境列表一键重置恢复。首次联调先跑
+          <code>deploy/workspace/huawei_smoke.py</code> 验证签名。
         </p>
       </div>
     </div>
