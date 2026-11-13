@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import admin, auth, content, coursegen, coursepack, courses, learning, local_preview, materials, payments, quiz, workspaces
+from app.routers import admin, analytics, auth, content, coursegen, coursepack, courses, learning, local_preview, materials, payments, quiz, workspaces
 
 
 @asynccontextmanager
@@ -42,6 +42,7 @@ app.include_router(materials.router)
 app.include_router(coursepack.router)
 app.include_router(payments.router)
 app.include_router(admin.router)
+app.include_router(analytics.router)
 app.include_router(coursegen.router)
 app.include_router(content.router)
 app.include_router(quiz.router)

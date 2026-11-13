@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { AnalyticsPanel } from "./analytics";
 import { WorkspacePanel } from "./workspace-panel";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -34,6 +35,7 @@ interface Totals {
 
 const TABS = [
   { key: "dashboard", label: "数据看板" },
+  { key: "analytics", label: "运营数据" },
   { key: "workspaces", label: "算力环境" },
   { key: "courses", label: "课程管理" },
   { key: "orders", label: "订单" },
@@ -78,6 +80,7 @@ export default function AdminPage() {
       </aside>
       <main className="admin-main">
         {tab === "dashboard" && <Dashboard />}
+        {tab === "analytics" && <AnalyticsPanel />}
         {tab === "workspaces" && <WorkspacePanel />}
         {tab === "courses" && <Courses />}
         {tab === "orders" && <Orders />}
