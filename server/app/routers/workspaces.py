@@ -294,6 +294,19 @@ def overview(admin: AdminUser = Depends(get_current_admin), db: Session = Depend
     total_granted = int(db.query(func.coalesce(func.sum(Workspace.granted_minutes), 0)).scalar() or 0)
     total_used = int(db.query(func.coalesce(func.sum(Workspace.used_minutes), 0)).scalar() or 0)
 
+    # 调度器健康：读单例租约（过期/无主 = 调度可能已停）
+    scheduler_healthy = False
+    scheduler_owner = ""
+    lease_expires = None
+    try:
+        lease = db.get(ws.SchedulerLease, 1)
+        if lease is not None:
+            scheduler_owner = lease.owner or ""
+            lease_expires = lease.expires_at.isoformat() if lease.expires_at else None
+            scheduler_healthy = bool(lease.expires_at and lease.expires_at > now)
+    except Exception:  # noqa: BLE001 - 旧库未迁移时不影响概览
+        pass
+
     return {
         "totals": {
             "workspaces": total,
@@ -305,6 +318,12 @@ def overview(admin: AdminUser = Depends(get_current_admin), db: Session = Depend
             "success_rate": success_rate,
             "granted_minutes": total_granted,
             "used_minutes": total_used,
+        },
+        "scheduler": {
+            "healthy": scheduler_healthy,
+            "owner": scheduler_owner,
+            "lease_expires_at": lease_expires,
+            "tick_seconds": ws.TICK_SECONDS,
         },
         "costs": {
             "today_cents": _cost_between(db, today),

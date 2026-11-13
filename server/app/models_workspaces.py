@@ -115,6 +115,21 @@ class WorkspacePool(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)
 
 
+class SchedulerLease(Base):
+    """调度器单例租约（防多 worker 重复计费）。
+
+    多进程/多容器部署时，每个进程都会尝试运行计费/回收调度；用一行 DB 租约
+    让同一时刻只有一个调度者生效。持有者每个 tick 续租，进程崩溃后租约到期，
+    其他进程自动接管。
+    """
+
+    __tablename__ = "scheduler_lease"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)  # 固定为 1
+    owner: Mapped[str] = mapped_column(String(128), default="")
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
 class AdminOpLog(Base):
     """后台敏感操作审计：谁在何时对什么对象做了什么。
 

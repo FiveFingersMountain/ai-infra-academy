@@ -103,6 +103,9 @@ interface OverviewData {
     error: number; recycled: number; success_rate: number;
     granted_minutes: number; used_minutes: number;
   };
+  scheduler: {
+    healthy: boolean; owner: string; lease_expires_at: string | null; tick_seconds: number;
+  };
   costs: { today_cents: number; week_cents: number; month_cents: number; provider: string; idle_timeout_min: number; recycle_hour: number };
   vendors: { vendor: string; label: string; running: number; queued: number; limit: number; unlimited: boolean; price_per_min_cents: number }[];
 }
@@ -164,7 +167,12 @@ function Overview() {
         <div className="wsp-panel-head">
           <div>
             <h3>资源池状态</h3>
-            <p>空闲超过 {data.costs.idle_timeout_min} 分钟自动挂起；每日 {data.costs.recycle_hour}:00 强制回收；当前调度 {data.costs.provider}。</p>
+            <p>空闲超过 {data.costs.idle_timeout_min} 分钟自动挂起；每日 {data.costs.recycle_hour}:00 强制回收；当前调度 {data.costs.provider}。
+              {" "}调度器：<span className={data.scheduler?.healthy ? "wsb wsb-muted" : "wsb wsb-warn"} style={{ fontSize: 12 }}>
+                {data.scheduler?.healthy ? "运行中" : "异常 / 未接管"}
+              </span>
+              {data.scheduler?.owner ? `（${data.scheduler.owner}，tick ${data.scheduler.tick_seconds}s）` : ""}
+            </p>
           </div>
           <button className="btn btn-ghost" onClick={recycleNow} disabled={busy}>
             {busy ? "执行中…" : "一键空闲回收 + 队列补位"}

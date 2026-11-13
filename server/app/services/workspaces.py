@@ -30,6 +30,7 @@ import json
 import os
 import re
 import secrets
+import socket
 import threading
 import time
 from datetime import datetime, timedelta
@@ -45,6 +46,7 @@ from app.models import User
 from app.models_workspaces import (
     CostAlertEvent,
     CostAlertRule,
+    SchedulerLease,
     VendorKind,
     Workspace,
     WorkspaceLedger,
@@ -70,6 +72,8 @@ IDLE_TIMEOUT_MINUTES = _env_int("WS_IDLE_TIMEOUT_MINUTES", 15)
 RECYCLE_HOUR = _env_int("WS_RECYCLE_HOUR", 7)  # 07:00 daily force recycle
 # 孤儿实例清理频率：每 N 个 tick 做一次云上实例对账（默认 30 tick ≈ 30 分钟）
 ORPHAN_SWEEP_TICKS = _env_int("WS_ORPHAN_SWEEP_TICKS", 30)
+# 调度器单例租约时长：持有者每个 tick 续租；进程崩溃后到期由其他 worker 接管
+SCHEDULER_LEASE_SECONDS = max(90, TICK_SECONDS * 2)
 PROVIDER = os.environ.get("WS_PROVIDER", "local")  # local|tencent|huawei|aliyun
 # Demo/local sandbox: when set, LocalProvider hands out this browser URL
 # (e.g. http://localhost:8080 -> a real code-server container) instead of the
@@ -1270,8 +1274,44 @@ def reclaim_orphans(db: Session) -> int:
     return cleaned
 
 
+def scheduler_owner() -> str:
+    return f"{socket.gethostname()}:{os.getpid()}"
+
+
+def _acquire_scheduler_lease(db: Session, now: datetime) -> bool:
+    """抢占/续租调度器单例租约；返 False 表示别的进程正在跑调度。
+
+    防止多 worker/多容器各自起调度线程导致 N 倍计费。单 worker 场景永远成功。
+    """
+    owner = scheduler_owner()
+    row = db.get(SchedulerLease, 1)
+    if row is None:
+        db.add(SchedulerLease(id=1, owner=owner, expires_at=now + timedelta(seconds=SCHEDULER_LEASE_SECONDS)))
+        db.flush()
+        return True
+    if row.expires_at and row.expires_at > now and row.owner not in ("", owner):
+        return False
+    row.owner = owner
+    row.expires_at = now + timedelta(seconds=SCHEDULER_LEASE_SECONDS)
+    db.flush()
+    return True
+
+
 def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
     now = now or datetime.utcnow()
+    if not _acquire_scheduler_lease(db, now):
+        db.rollback()
+        return {
+            "skipped": "scheduler_lease_held",
+            "poll_ready": 0,
+            "poll_failed": 0,
+            "promoted": 0,
+            "billed_minutes": 0,
+            "auto_paused": 0,
+            "recycled": 0,
+            "orphans_cleaned": 0,
+            "alerts": 0,
+        }
     seed_pools(db)
     _default_rules(db)
 
