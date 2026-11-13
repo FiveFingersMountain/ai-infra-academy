@@ -52,8 +52,7 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     steps:
-      - name: 部署（需先配置 SSH secrets）
-        if: ${{ secrets.SSH_HOST != '' }}
+      - name: 部署到生产（未配置 secrets 时自动跳过）
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -61,11 +60,12 @@ jobs:
           DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
           REF: ${{ github.ref_name }}
         run: |
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_KEY" ]; then
+            echo "未配置 SSH_HOST/SSH_USER/SSH_KEY secrets，本次仅验证不部署。"
+            exit 0
+          fi
           echo "$SSH_KEY" > /tmp/deploy_key
           chmod 600 /tmp/deploy_key
           ssh -i /tmp/deploy_key -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
             "cd '$DEPLOY_DIR' && git fetch --tags origin && git checkout '$REF' && \
              docker compose -f deploy/prod/docker-compose.yml up -d --build"
-      - name: 跳过部署
-        if: ${{ secrets.SSH_HOST == '' }}
-        run: echo "未配置 SSH_HOST 等 secrets，本次仅验证不部署。"
