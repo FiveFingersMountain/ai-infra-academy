@@ -58,12 +58,19 @@ IDLE_TIMEOUT_MINUTES = _env_int("WS_IDLE_TIMEOUT_MINUTES", 15)
 RECYCLE_HOUR = _env_int("WS_RECYCLE_HOUR", 7)  # 07:00 daily force recycle
 PROVIDER = os.environ.get("WS_PROVIDER", "local")  # local|tencent|huawei|aliyun
 
-# Capacity defaults: keep the start-up cheap (single small shared pool).
-# `ws:` admin scale endpoint adjusts these at runtime (rows in workspace_pools).
+# Capacity defaults (first cohort <= 20 learners).
+#
+# IMPORTANT: pool limit is a concurrency GATE, not a reserved capacity — no
+# cloud instance is pre-purchased, so a larger gate costs nothing. The real
+# cost ceiling comes from per-course quota (e.g. 480 min) and the idle/force
+# reclaim rules. For a 20-learner class the worst-case GPU bill is bounded:
+#   20 cards x 8 h x ~1.8 CNY/h = ~288 CNY per batch.
+# So set the gate high enough that learners never queue; the actual ceiling
+# becomes the cloud account's GPU quota (request it when opening the class).
 DEFAULT_POOL_LIMITS = {
     "cpu": 0,        # 0 = unlimited
-    "nvidia": _env_int("WS_NVIDIA_CAPACITY", 5),
-    "ascend": _env_int("WS_ASCEND_CAPACITY", 2),
+    "nvidia": _env_int("WS_NVIDIA_CAPACITY", 20),
+    "ascend": _env_int("WS_ASCEND_CAPACITY", 6),
 }
 MAX_QUEUED = _env_int("WS_MAX_QUEUED", 40)
 

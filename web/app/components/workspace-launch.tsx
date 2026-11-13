@@ -114,7 +114,7 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
             <p className="ws-eyebrow">CLOUD SANDBOX · 实战环境</p>
             <h2>点一下，环境就绪。</h2>
             <p className="ws-sub">
-              浏览器里打开 VS Code + 终端，课程代码与数据已预置。关掉 15 分钟自动挂起；GPU 按分钟计费，赠送额度用尽自动暂停。
+              浏览器里打开 VS Code + 终端，课程代码与数据已预置。关掉 15 分钟自动挂起；GPU 按分钟计费，教学额度用尽自动暂停。
             </p>
           </div>
           <div className="ws-facts">
@@ -124,7 +124,7 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
             </div>
             <div>
               <b>{pricePerHour(plan.price_per_min_cents)}</b>
-              <span>{gpu ? `本课附赠 ${fmtMinutes(plan.gpu_minutes)}` : "CPU 沙箱不额外计费"}</span>
+              <span>{gpu ? `随课附赠 ${fmtMinutes(plan.gpu_minutes)}教学额度` : "CPU 沙箱不额外计费"}</span>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
             <div className="ws-empty">
               <p>
                 {gpu
-                  ? `本课附赠 ${fmtMinutes(plan.gpu_minutes)} GPU 额度（${plan.flavor_name}），用完可联系管理员加购。`
+                  ? `随课附赠 ${fmtMinutes(plan.gpu_minutes)}教学 GPU 额度（${plan.flavor_name}，教学沙箱，按分钟计费），用完可联系管理员加购。`
                   : "本课提供免费 CPU 沙箱，适合工程底座与 RAG 阅读实验。"}
               </p>
               <button className="btn btn-primary" onClick={() => act("start")} disabled={busy}>

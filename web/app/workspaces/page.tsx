@@ -211,7 +211,7 @@ export default function WorkspacesPage() {
                 <p className="ws-catalog-desc">{p.flavor_desc}</p>
                 <div className="ws-catalog-facts">
                   <span>{pricePerHour(p.price_per_min_cents)}</span>
-                  <span>{gpu ? `附赠 ${fmtMinutes(p.gpu_minutes)}` : "免费不限时"}</span>
+                  <span>{gpu ? `随课附赠 ${fmtMinutes(p.gpu_minutes)} 教学额度` : "免费不限时"}</span>
                 </div>
                 {active ? (
                   <div className="ws-catalog-active">

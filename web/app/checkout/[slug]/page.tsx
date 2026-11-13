@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import type { CourseDetail } from "@/lib/api";
 import { api, tokenStore } from "@/lib/client-api";
 import { findProgram, programUnits } from "@/lib/academy";
+import { wsApi, fmtMinutes, type WorkspacePlan } from "@/lib/workspace-api";
 
 interface Order {
   order_no: string;
@@ -18,6 +19,7 @@ function Checkout() {
   const router = useRouter();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
+  const [plan, setPlan] = useState<WorkspacePlan | null>(null);
   const [channel, setChannel] = useState("wechat");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -32,6 +34,9 @@ function Checkout() {
     api<CourseDetail>(`/courses/${encodeURIComponent(slug)}`)
       .then((data) => { if (active) setCourse(data); })
       .catch((e) => { if (active) setError(e.message); });
+    wsApi<WorkspacePlan>(`/workspaces/plans/${encodeURIComponent(slug)}`)
+      .then((data) => { if (active) setPlan(data); })
+      .catch(() => { if (active) setPlan(null); });
     return () => { active = false; };
   }, [slug, router]);
 
@@ -72,7 +77,8 @@ function Checkout() {
             <div className="ac-project-brief" style={{marginTop:20}}>
               <h3>本次课程内容</h3>
               <p>{program?.sku === "fieldguide" ? "三份原始 PDF，共 277 页：217 页工作手册、58 页参数图谱、2 页全流程速查图。约 446 MB，购买后在账户内下载，可离线保存。个人自学使用，不含持续更新承诺。" : program ? `${programUnits(program).length} 节图文目录，含实验步骤、自检与参考分析。` : "课程交付内容以对应课程目录为准。"}</p>
-              <p>图文购买不默认包含直播、批改、GPU 配额或录播视频；这些服务需按班期另行约定。访问期、服务方及退款条件请在付款前确认。</p>
+              {plan && <p className="ac-project-brief" style={{ marginTop: 10 }}>{plan.vendor === "cpu" ? "随课附赠免费 CPU 教学沙箱（浏览器打开 VS Code + 终端，课程代码与数据已预置，不限时）。" : `随课附赠 ${fmtMinutes(plan.gpu_minutes)}教学 GPU 额度（${plan.flavor_name}，教学沙箱，按分钟计费、额度用尽自动暂停，可联系管理员加购）。`}</p>}
+              <p>直播、批改与答疑仅在具体班期另行约定时提供。访问期、服务方及退款条件请在付款前确认。</p>
               <Link href="/purchase-guide" className="ac-text-link">阅读购买与服务说明 →</Link>
             </div>
             {program?.consultationOnly ? <p style={{marginTop:18}}>本课程需先修评估或定制范围确认。<Link href="/about#contact" className="ac-text-link">查看联系与先修安排 →</Link></p> : <>
