@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN curl -fsSL https://code-server.dev/install.sh | sh
 
 # 课程代码挂载点（平台创建实例时按课程 slug 注入对应镜像内容）
-RUN mkdir -p /home/coder/workspace && chown -R coder:coder /home/coder
+RUN useradd -m coder && mkdir -p /home/coder/workspace && chown -R coder:coder /home/coder
 
 USER coder
 WORKDIR /home/coder/workspace

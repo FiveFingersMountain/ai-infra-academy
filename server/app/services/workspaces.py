@@ -69,6 +69,10 @@ TICK_SECONDS = _env_int("WS_TICK_SECONDS", 60)
 IDLE_TIMEOUT_MINUTES = _env_int("WS_IDLE_TIMEOUT_MINUTES", 15)
 RECYCLE_HOUR = _env_int("WS_RECYCLE_HOUR", 7)  # 07:00 daily force recycle
 PROVIDER = os.environ.get("WS_PROVIDER", "local")  # local|tencent|huawei|aliyun
+# Demo/local sandbox: when set, LocalProvider hands out this browser URL
+# (e.g. http://localhost:8080 -> a real code-server container) instead of the
+# synthetic *.academy.lan host. Empty = keep the synthetic URL (tests/CI).
+LOCAL_BASE_URL = os.environ.get("WS_LOCAL_BASE_URL", "").strip().rstrip("/")
 
 # Capacity defaults (first cohort <= 20 learners).
 #
@@ -226,7 +230,7 @@ class LocalProvider(BaseProvider):
 
     def provision(self, ws: Workspace) -> None:
         ws.instance_id = f"sim-{ws.id}-{secrets.token_hex(4)}"
-        ws.access_url = f"https://ws-{ws.id}-{ws.course_slug}.academy.lan"
+        ws.access_url = LOCAL_BASE_URL or f"https://ws-{ws.id}-{ws.course_slug}.academy.lan"
         ws.access_token = "dev-" + secrets.token_urlsafe(16)
         ws.region = "sim-east-1"
         ws.last_error = ""

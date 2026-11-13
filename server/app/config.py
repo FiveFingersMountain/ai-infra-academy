@@ -1,8 +1,39 @@
 """Application settings loaded from environment variables (.env supported)."""
 
+import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ENV_FILE = os.environ.get("ACADEMY_ENV_FILE", ".env")
+
+
+def _load_env_file_into_os_environ() -> None:
+    """Mirror .env keys into os.environ.
+
+    pydantic-settings reads the dotenv file into the Settings object but does
+    not populate os.environ. Service modules (workspaces.py, HuaweiProvider)
+    read WS_*/HUAWEI_* via os.environ.get(), so a local `uvicorn` run (CWD =
+    server/) would silently miss server/.env. Mirror keys here so local config
+    behaves like the Docker deploy (real environment variables). Never
+    override keys already present: process/compose env wins over .env.
+    """
+    try:
+        with open(_ENV_FILE, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, _, val = line.partition("=")
+                key = key.strip()
+                if not key or key in os.environ:
+                    continue
+                os.environ[key] = val.strip().strip('"').strip("'")
+    except OSError:
+        pass  # no .env next to CWD -> rely on real environment variables
+
+
+_load_env_file_into_os_environ()
 
 
 class Settings(BaseSettings):

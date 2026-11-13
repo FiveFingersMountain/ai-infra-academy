@@ -1,8 +1,10 @@
 # 学员 CPU 沙箱（阶段 1 单机样例）
 # 用法: docker compose -f docker-compose.workspace.yml up -d
+# 默认用官方 code-server 镜像，开箱即用；如需课程预烘焙镜像，
+# 把 image 换成你自己构建的 academy/cpu:<slug>（模板见 Dockerfile.cpu）。
 services:
   code-server:
-    image: academy/cpu:u2
+    image: codercom/code-server:latest
     container_name: academy-ws-sample
     restart: unless-stopped
     ports:
