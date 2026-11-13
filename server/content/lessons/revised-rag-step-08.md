@@ -1,5 +1,12 @@
 # 步骤⑧ 评估验收：评测体系与 Bad Case 分类树（墙 4：讲不清为什么好/坏 + 怕泄漏）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-rag-step-08"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"rag","task":"evaluate"}
 ```
@@ -136,3 +143,49 @@ python run_course.py --task evaluate
 增加未见材料再验收，说明题集规模与标签局限。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/rag-production?unit=standard-rag-project)；[查看实训与环境要求](/courses/rag-production/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：平均分变高，为什么仍然要拒绝上线？
+
+优化后的系统在常见问题上答得更好，却在一条权限题中泄漏资料，还把两个超时请求从统计表删除了。你需要给负责人一份可以复查的采用或拒绝决定，说明改善、退化、分母和硬性边界。
+
+先修是相关材料标签、引用支持与失败分类。本章实际对教学逐题记录评分；不声称这几条题代表通用 RAG 能力。真实验收应使用与你的业务分布、风险和资料版本对应的未见题，并记录标注来源。
+
+### 先拆三个分母
+
+| 指标 | 分母 | 主要问题 |
+| --- | --- | --- |
+| Recall@k / 本章相关材料命中率 | 存在相关材料的题 | 是否把相关材料放进候选 |
+| MRR@k | 同一相关题集合 | 第一个相关材料排得多靠前 |
+| 回答质量通过 | 全部需要验收的题，含合理拒答 | 答案、权限与失败是否满足契约 |
+
+本章每道正向题只标一组相关 ID，命中率按“是否至少命中一条”统计；若一题有多个必须找到的证据片段，就需要另定义文档级或证据级 Recall，不能沿用一个名字掩盖差异。无依据题不应混入相关题分母，却仍需纳入拒答质量验收。
+
+### 三条题的手算
+
+q1 命中正确材料并回答 10；q2 没有相关材料，正确拒答；q3 存在答案材料但没有召回，回答 UNKNOWN。相关题分母为 2，命中率和 MRR 都为 0.5；全部三题中质量通过两题。把 q2 从所有质量题中删除，会丢掉拒答能力的观察；把 q3 当“没有相关资料”则会掩盖漏检。
+
+```bash
+python run_chapter.py --case baseline --out eval-baseline
+python run_chapter.py --case fault --out eval-fault
+python run_chapter.py --case transfer --out eval-transfer
+```
+
+故障组把 q1 候选改成无权材料，并把 q3 标为 timeout。all_attempts 仍应为 3，unauthorized 为 1，failures 为 1。迁移组使用新的资料 ID，相关材料排第二，因此 Recall 可以为 1，而 MRR 仍只有 0.5。两个指标描述不同现象，不能互换。
+
+### 将 Bad Case 分到可行动的一层
+
+先检查问题与标签是否清楚，再依次区分解析/分块缺失、检索漏召回、排序/截断、生成不支持引用、权限越界和系统失败。一个坏答案可能同时涉及多个原因，保留主因与次因，不强行把所有失败塞进“模型幻觉”。
+
+开发题可以用于调参数；最终验收题要避免反复看答案后继续针对性调整。资料、题集、模型或模板改变都应记录版本。小题集的单题变化会强烈影响比例，报告应给出逐题列表和样本量，不能仅报一个带很多小数位的百分比。
+
+```answer
+故障组即使其他题进步，也不能抵消越权；超时属于完整尝试的一部分，不能删除后再算“成功率”。迁移组说明排序位置与命中覆盖不同。一个合格的决定可以是暂不采用，原因是硬性权限门禁失败；同时保留在哪些正常题上改善，以及下一项最有区分力的检查。
+```
+
+### 独立验收与交付
+
+增加一条未见材料题、一条无依据题和一条权限题，冻结预期标签后比较一个单变量改动。提交全部逐题结果、明确分母、至少一个退化或局限、采用/拒绝/补测决定和可推翻它的条件。只有亲自核对输入、来源与失败，才能把图表变成可交付的工程证据。
+
+原始依据：[Stanford IR 评估](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html)、[Google SRE SLO](https://sre.google/sre-book/service-level-objectives/)。
+<!-- commercial-depth:end -->

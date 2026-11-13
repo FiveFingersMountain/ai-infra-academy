@@ -1,5 +1,12 @@
 # 两条路的结果（摆事实，不喊口号）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-u1-step-03"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"u1","task":"tradeoff"}
 ```
@@ -80,3 +87,23 @@ python run_course.py --task tradeoff
 每轮复盘按新证据调整，保留旧计划。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/u1-job-map?unit=standard-u1-project)；[查看实训与环境要求](/courses/u1-job-map/practice)。
+
+<!-- commercial-depth:start -->
+## 独立交付实训：先补基础还是直接做专项，用依赖与反馈决定
+
+基础路线解决终端、代码、容器、服务与观测；专项路线解决推理、平台或训练中的某一组深问题。基础薄弱时直接堆专项术语，往往无法复现；基础已具备时重复整套入门也可能浪费时间。先用诊断任务确定缺口，再选择最小必要路径。
+
+教学基础路线10小时：路径与文件2、版本管理2、服务3、排障3；专项路线14小时：可信基线3、状态预算3、调度4、报告4。12小时预算下前者可安排，后者需延长或减范围。路线工时是输入假设，不是课程承诺或就业时间预测。
+
+```bash
+python run_chapter.py --case baseline --out evidence-baseline
+python run_chapter.py --case fault --out evidence-fault
+python run_chapter.py --case transfer --out evidence-transfer
+```
+
+基线检查基础路线；故障专项超预算；迁移增加预算后可安排。程序不判断路线优劣。需要独立运行、解释故障和新输入迁移三个行为证据，才能决定跳过哪些基础内容。学完章节数不能直接兑换岗位等级。
+
+独立作业：选一项专项任务，列出它真实依赖的基础技能和已有证据，将缺口嵌入专项前的短练习。每周只设一个主交付物，允许停止无收益路线。参考答案可以选择混合路线，但必须明确减少了哪些内容与对应风险。昇腾环境是专项适配的一部分，不应让没有设备阻断所有基础准备。
+
+参考：[CMU：目标、活动与评价对齐](https://www.cmu.edu/teaching/assessment/basics/alignment.html)。
+<!-- commercial-depth:end -->

@@ -1,0 +1,104 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "heterogeneous-deployment",
+  "operation": "capability",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "name": "teaching-candidate-A",
+        "available": [
+          "model-format",
+          "stream-usage",
+          "quality-set",
+          "version-reference"
+        ],
+        "required": [
+          "model-format",
+          "stream-usage",
+          "quality-set",
+          "version-reference"
+        ]
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": []
+        },
+        {
+          "path": "ready_for_probe",
+          "equals": true
+        },
+        {
+          "path": "actual_engine_verified",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "name": "teaching-candidate-B",
+        "available": [
+          "model-format",
+          "version-reference"
+        ],
+        "required": [
+          "model-format",
+          "stream-usage",
+          "quality-set",
+          "version-reference"
+        ]
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "quality-set",
+            "stream-usage"
+          ]
+        },
+        {
+          "path": "ready_for_probe",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "name": "new-environment",
+        "available": [
+          "stream-usage",
+          "quality-set",
+          "version-reference"
+        ],
+        "required": [
+          "model-format",
+          "stream-usage",
+          "quality-set",
+          "version-reference"
+        ]
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "model-format"
+          ]
+        },
+        {
+          "path": "ready_for_probe",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-fieldguide-step-09",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

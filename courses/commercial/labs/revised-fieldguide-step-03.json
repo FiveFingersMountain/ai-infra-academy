@@ -1,0 +1,89 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-fieldguide-step-03",
+  "operation": "batch",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "budget": 4,
+        "prefill_units": 64,
+        "short_arrival": 0.1,
+        "decode_units": 3,
+        "unit_seconds": 0.01,
+        "round_overhead": 0.02
+      },
+      "checks": [
+        {
+          "path": "trace.0.prefill",
+          "equals": 4
+        },
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "short_wait_s",
+          "max": 0.15
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "budget": 64,
+        "prefill_units": 64,
+        "short_arrival": 0.1,
+        "decode_units": 3,
+        "unit_seconds": 0.01,
+        "round_overhead": 0.02
+      },
+      "checks": [
+        {
+          "path": "trace.0.prefill",
+          "equals": 64
+        },
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "short_wait_s",
+          "min": 0.5
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "budget": 16,
+        "prefill_units": 64,
+        "short_arrival": 0.1,
+        "decode_units": 3,
+        "unit_seconds": 0.01,
+        "round_overhead": 0.02
+      },
+      "checks": [
+        {
+          "path": "trace.0.prefill",
+          "equals": 16
+        },
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "short_wait_s",
+          "max": 0.2
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p1-step-03",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

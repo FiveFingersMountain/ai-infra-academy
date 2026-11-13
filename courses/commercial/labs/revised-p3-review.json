@@ -1,0 +1,746 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p3-review",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-p3-step-01",
+          "revised-p3-step-02",
+          "revised-p3-step-03",
+          "revised-p3-step-04",
+          "revised-p3-step-05",
+          "revised-p3-step-06",
+          "revised-p3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p3-step-01",
+            "operation": "capability",
+            "input": {
+              "name": "declared-full-chain",
+              "required": [
+                "host-device",
+                "runtime",
+                "plugin-registration",
+                "allocatable",
+                "business-probe"
+              ],
+              "available": [
+                "host-device",
+                "runtime",
+                "plugin-registration",
+                "allocatable",
+                "business-probe"
+              ]
+            },
+            "rules": [
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-02",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 2,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "jobs.0.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "jobs.1.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "remaining",
+                "equals": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "operation": "observe",
+            "input": {
+              "windows": [
+                {
+                  "duration": 1,
+                  "utilization": 80,
+                  "completed": 2
+                },
+                {
+                  "duration": 1,
+                  "utilization": 20,
+                  "completed": 0
+                }
+              ],
+              "counter_before": 10,
+              "counter_after": 12
+            },
+            "rules": [
+              {
+                "path": "weighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "unweighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "counter_delta",
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "operation": "network",
+            "input": {
+              "bytes": 8192
+            },
+            "rules": [
+              {
+                "path": "received_bytes",
+                "equals": 8192
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "rdma_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "operation": "storage",
+            "input": {
+              "bytes": 4096
+            },
+            "rules": [
+              {
+                "path": "written_bytes",
+                "equals": 4096
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "os_cache_controlled",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2
+              ],
+              "quotas": {
+                "a": 1,
+                "b": 1
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 1
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 1,
+                  "duration_s": 1
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "remaining",
+                "equals": [
+                  0
+                ]
+              },
+              {
+                "path": "data_isolation_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-07",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "allocated_device_seconds",
+                "equals": 50
+              },
+              {
+                "path": "resource_time_complete",
+                "equals": true
+              },
+              {
+                "path": "price",
+                "equals": null
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-p3-step-01",
+          "revised-p3-step-02",
+          "revised-p3-step-03",
+          "revised-p3-step-04",
+          "revised-p3-step-05",
+          "revised-p3-step-06",
+          "revised-p3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p3-step-01",
+            "operation": "capability",
+            "input": {
+              "required": [
+                "host-device",
+                "runtime",
+                "plugin-registration",
+                "allocatable",
+                "business-probe"
+              ],
+              "available": [
+                "host-device"
+              ]
+            },
+            "rules": [
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-02",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 2,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "jobs.0.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "jobs.1.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "remaining",
+                "equals": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "operation": "observe",
+            "input": {
+              "windows": [
+                {
+                  "duration": 1,
+                  "utilization": 80,
+                  "completed": 2
+                },
+                {
+                  "duration": 1,
+                  "utilization": 20,
+                  "completed": 0
+                }
+              ],
+              "counter_before": 10,
+              "counter_after": 12
+            },
+            "rules": [
+              {
+                "path": "weighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "unweighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "counter_delta",
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "operation": "network",
+            "input": {
+              "bytes": 8192
+            },
+            "rules": [
+              {
+                "path": "received_bytes",
+                "equals": 8192
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "rdma_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "operation": "storage",
+            "input": {
+              "bytes": 4096
+            },
+            "rules": [
+              {
+                "path": "written_bytes",
+                "equals": 4096
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "os_cache_controlled",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2
+              ],
+              "quotas": {
+                "a": 1,
+                "b": 1
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 1
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 1,
+                  "duration_s": 1
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "remaining",
+                "equals": [
+                  0
+                ]
+              },
+              {
+                "path": "data_isolation_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-07",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "allocated_device_seconds",
+                "equals": 50
+              },
+              {
+                "path": "resource_time_complete",
+                "equals": true
+              },
+              {
+                "path": "price",
+                "equals": null
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-p3-step-01",
+          "revised-p3-step-02",
+          "revised-p3-step-03",
+          "revised-p3-step-04",
+          "revised-p3-step-05",
+          "revised-p3-step-06",
+          "revised-p3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p3-step-01",
+            "operation": "capability",
+            "input": {
+              "name": "declared-full-chain",
+              "required": [
+                "host-device",
+                "runtime",
+                "plugin-registration",
+                "allocatable",
+                "business-probe"
+              ],
+              "available": [
+                "host-device",
+                "runtime",
+                "plugin-registration",
+                "allocatable",
+                "business-probe"
+              ]
+            },
+            "rules": [
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-02",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 2,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "jobs.0.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "jobs.1.status",
+                "equals": "allocated"
+              },
+              {
+                "path": "remaining",
+                "equals": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "operation": "observe",
+            "input": {
+              "windows": [
+                {
+                  "duration": 1,
+                  "utilization": 80,
+                  "completed": 2
+                },
+                {
+                  "duration": 1,
+                  "utilization": 20,
+                  "completed": 0
+                }
+              ],
+              "counter_before": 10,
+              "counter_after": 12
+            },
+            "rules": [
+              {
+                "path": "weighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "unweighted_utilization",
+                "equals": 50
+              },
+              {
+                "path": "counter_delta",
+                "equals": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "operation": "network",
+            "input": {
+              "bytes": 8192
+            },
+            "rules": [
+              {
+                "path": "received_bytes",
+                "equals": 8192
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "rdma_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "operation": "storage",
+            "input": {
+              "bytes": 4096
+            },
+            "rules": [
+              {
+                "path": "written_bytes",
+                "equals": 4096
+              },
+              {
+                "path": "matches",
+                "equals": true
+              },
+              {
+                "path": "os_cache_controlled",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2
+              ],
+              "quotas": {
+                "a": 1,
+                "b": 1
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 1
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 1,
+                  "duration_s": 1
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "remaining",
+                "equals": [
+                  0
+                ]
+              },
+              {
+                "path": "data_isolation_proven",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-p3-step-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

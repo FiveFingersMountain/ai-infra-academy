@@ -1,0 +1,91 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u2-step-07",
+  "operation": "retry",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "outcomes": [
+          "error",
+          "ok"
+        ],
+        "max_attempts": 2,
+        "attempt_ms": 40,
+        "backoff_ms": 10,
+        "deadline_ms": 100
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "ok"
+        },
+        {
+          "path": "attempt_count",
+          "equals": 2
+        },
+        {
+          "path": "elapsed_ms",
+          "equals": 90
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "outcomes": [
+          "error",
+          "ok"
+        ],
+        "max_attempts": 2,
+        "attempt_ms": 40,
+        "backoff_ms": 10,
+        "deadline_ms": 70
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "failed"
+        },
+        {
+          "path": "attempt_count",
+          "equals": 1
+        },
+        {
+          "path": "elapsed_ms",
+          "equals": 40
+        },
+        {
+          "path": "deadline_exhausted",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "outcomes": [
+          "unauthorized",
+          "ok"
+        ],
+        "max_attempts": 2,
+        "attempt_ms": 40,
+        "backoff_ms": 10,
+        "deadline_ms": 100
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "failed"
+        },
+        {
+          "path": "attempt_count",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

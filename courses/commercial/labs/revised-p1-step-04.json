@@ -1,0 +1,167 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p1-step-04",
+  "operation": "cache",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "block": 2,
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "r2",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "id": "r3",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              9,
+              4
+            ]
+          },
+          {
+            "id": "r4",
+            "tenant": "b",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "hits",
+          "equals": 2
+        },
+        {
+          "path": "misses",
+          "equals": 2
+        },
+        {
+          "path": "requests.1.reused_tokens",
+          "equals": 4
+        },
+        {
+          "path": "requests.2.reused_tokens",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "r2",
+            "tenant": "a",
+            "model": "r2",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "hits",
+          "equals": 0
+        },
+        {
+          "path": "misses",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t1",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "id": "r2",
+            "tenant": "a",
+            "model": "r1",
+            "template": "t2",
+            "tokens": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "hits",
+          "equals": 0
+        },
+        {
+          "path": "misses",
+          "equals": 2
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

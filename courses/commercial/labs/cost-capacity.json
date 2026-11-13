@@ -1,0 +1,138 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "cost-capacity",
+  "operation": "resources",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          2,
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 3
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2,
+            "duration_s": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "allocated_device_seconds",
+          "equals": 50
+        },
+        {
+          "path": "resource_time_complete",
+          "equals": true
+        },
+        {
+          "path": "price",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          2,
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 3
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "resource_time_complete",
+          "equals": false
+        },
+        {
+          "path": "missing_duration_ids",
+          "equals": [
+            "b1"
+          ]
+        },
+        {
+          "path": "price",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          2,
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 1
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2,
+            "duration_s": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "allocated_device_seconds",
+          "equals": 10
+        },
+        {
+          "path": "jobs.1.status",
+          "equals": "quota-rejected"
+        },
+        {
+          "path": "price",
+          "equals": null
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p3-step-07",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

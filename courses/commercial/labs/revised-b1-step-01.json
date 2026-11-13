@@ -1,0 +1,97 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-b1-step-01",
+  "operation": "contract",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "input",
+          "output",
+          "quality",
+          "deadline",
+          "owner",
+          "authorization"
+        ],
+        "contract": {
+          "input": "authorized policy documents",
+          "output": "bounded pilot",
+          "quality": "frozen question and access checks",
+          "deadline": "agreed pilot window",
+          "owner": "named acceptance lead",
+          "authorization": "public teaching inputs only"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": []
+        },
+        {
+          "path": "production_approved",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "input",
+          "output",
+          "quality",
+          "deadline",
+          "owner",
+          "authorization"
+        ],
+        "contract": {
+          "input": "authorized policy documents",
+          "output": "bounded pilot",
+          "deadline": "agreed pilot window",
+          "authorization": "public teaching inputs only"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "quality",
+            "owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "input",
+          "output",
+          "quality",
+          "deadline",
+          "owner",
+          "authorization"
+        ],
+        "contract": {
+          "input": "authorized policy documents",
+          "output": "bounded pilot",
+          "quality": "frozen question and access checks",
+          "deadline": "agreed pilot window",
+          "owner": "named acceptance lead"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "authorization"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

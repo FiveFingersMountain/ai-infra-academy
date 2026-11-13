@@ -1,0 +1,204 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-10",
+  "operation": "evaluate",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "questions": [
+          {
+            "id": "q1",
+            "relevant": [
+              "a"
+            ],
+            "retrieved": [
+              "a"
+            ],
+            "allowed": [
+              "a"
+            ],
+            "answer": "10",
+            "expected": "10"
+          },
+          {
+            "id": "q2",
+            "relevant": [],
+            "retrieved": [],
+            "allowed": [
+              "a"
+            ],
+            "answer": "UNKNOWN",
+            "expected": "UNKNOWN"
+          },
+          {
+            "id": "q3",
+            "relevant": [
+              "c"
+            ],
+            "retrieved": [],
+            "allowed": [
+              "c"
+            ],
+            "answer": "UNKNOWN",
+            "expected": "20"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 3
+        },
+        {
+          "path": "positive_denominator",
+          "equals": 2
+        },
+        {
+          "path": "recall",
+          "equals": 0.5
+        },
+        {
+          "path": "mrr",
+          "equals": 0.5
+        },
+        {
+          "path": "quality_passed",
+          "equals": 2
+        },
+        {
+          "path": "unauthorized",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "questions": [
+          {
+            "id": "q1",
+            "relevant": [
+              "a"
+            ],
+            "retrieved": [
+              "b"
+            ],
+            "allowed": [
+              "a"
+            ],
+            "answer": "10",
+            "expected": "10"
+          },
+          {
+            "id": "q2",
+            "relevant": [],
+            "retrieved": [],
+            "allowed": [
+              "a"
+            ],
+            "answer": "UNKNOWN",
+            "expected": "UNKNOWN"
+          },
+          {
+            "id": "q3",
+            "relevant": [
+              "c"
+            ],
+            "retrieved": [],
+            "allowed": [
+              "c"
+            ],
+            "answer": "UNKNOWN",
+            "expected": "20",
+            "status": "timeout"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 3
+        },
+        {
+          "path": "positive_denominator",
+          "equals": 2
+        },
+        {
+          "path": "quality_passed",
+          "equals": 1
+        },
+        {
+          "path": "unauthorized",
+          "equals": 1
+        },
+        {
+          "path": "failures",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "questions": [
+          {
+            "id": "new-1",
+            "relevant": [
+              "z"
+            ],
+            "retrieved": [
+              "y",
+              "z"
+            ],
+            "allowed": [
+              "y",
+              "z"
+            ],
+            "answer": "8",
+            "expected": "8"
+          },
+          {
+            "id": "q2",
+            "relevant": [],
+            "retrieved": [],
+            "allowed": [
+              "a"
+            ],
+            "answer": "UNKNOWN",
+            "expected": "UNKNOWN"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 2
+        },
+        {
+          "path": "positive_denominator",
+          "equals": 1
+        },
+        {
+          "path": "recall",
+          "equals": 1
+        },
+        {
+          "path": "mrr",
+          "equals": 0.5
+        },
+        {
+          "path": "quality_passed",
+          "equals": 2
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-rag-step-08",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

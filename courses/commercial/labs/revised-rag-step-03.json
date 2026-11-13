@@ -1,0 +1,154 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-rag-step-03",
+  "operation": "vector",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "query": "leave policy ten",
+        "tenant": "a",
+        "tokenizer": "words",
+        "k": 3
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": [
+            "a-leave"
+          ]
+        },
+        {
+          "path": "semantic_model_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "query": "holiday entitlement",
+        "tenant": "a",
+        "tokenizer": "words",
+        "k": 3
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": []
+        },
+        {
+          "path": "query_norm",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "query": "service port eight",
+        "tenant": "a",
+        "tokenizer": "words",
+        "k": 3
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": [
+            "public-port"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

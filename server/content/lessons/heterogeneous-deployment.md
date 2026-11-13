@@ -1,5 +1,12 @@
 # 异构算力迁移：从 CUDA 假设到昇腾适配清单
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "heterogeneous-deployment"}
+```
+
+<!-- commercial-depth:end -->
+
 > 学习目标：列出模型、算子、运行时、服务接口与运维的兼容性检查项。
 > 建议阅读与推演：35 分钟；实验时间另计。课程版本：2026.11。
 
@@ -55,3 +62,51 @@ API 只约定交互层。模型计算、采样、数值精度、算子、并行�
 
 - [官方文档或原始资料](https://docs.vllm.ai/projects/ascend/en/latest/)
 - 框架命令和指标名以上课验证的镜像与官方对应版本文档为准。课堂数字均明确区分教学算例和本人实测，不构成性能保证。
+
+<!-- commercial-depth:start -->
+## 专题独立任务：异构算力迁移：从 CUDA 假设到昇腾适配清单
+
+从CUDA迁移到昇腾，接口相似不代表算子、精度与性能等价。
+
+### 本专题的交付目标
+
+替换profile而非全篇硬编码；未知支持不自动通过。
+
+### 机制与完整实验说明
+
+本专题与主线课程复用同一机制实验，下面嵌入完整说明供独立学习，不把重复机制计为新增原创实验。专题图、场景、迁移追问与验收目的另行设计。
+
+### 复用机制：卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档
+
+
+### 机制：把昇腾经验沉淀成可更新的能力档案
+
+经验建议有价值，但“某个项目用过”不能替代当前版本验证。本节把硬件、驱动、CANN、框架、推理引擎/插件、模型revision、量化格式和启动参数分开记录。每个能力项保存来源URL、检索日期、适用版本、实际探针结果和负责人；未知状态不能默认通过。
+
+```bash
+python run_chapter.py --case baseline --out evidence-baseline
+python run_chapter.py --case fault --out evidence-fault
+python run_chapter.py --case transfer --out evidence-transfer
+```
+
+基线能力清单完整，仅表示可以开始探针；故障缺少stream-usage与quality-set，应阻断可比较压测；迁移换模型格式，要求重新核对model-format。actual_engine_verified 始终为false，因为本练习只运行清单分析，实际昇腾环境尚未提供。
+
+### 环境变化如何更新
+
+新增环境profile并保留旧版，不能覆盖已经生成报告的版本组。先完成最小业务响应、流式计量、错误/取消、长度边界，再运行质量与负载测试。HTTP兼容不代表量化、投机、图模式、共享机制和性能等价。CUDA开关不作为昇腾默认配置；设备资源键和API地址放到适配文件。
+
+独立任务：为“支持量化模型”拆出格式可加载、算子支持、质量、峰值内存、有效吞吐五项证据。参考答案应允许“文档声称支持、当前环境未执行”的状态存在，不把它改写成产品承诺。验收交付一份可替换档案、三条最小探针和明确的待验项，以后环境升级只改档案并重跑相关验证。
+
+参考：[vLLM Ascend 功能矩阵](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/feature_matrix.html)。
+
+
+### 本专题迁移题
+
+把驱动、运行时、框架、引擎与模型分别版本化，先协议后质量再性能。
+
+先独立预测，再运行本专题课包的baseline、fault与transfer。复用机制的参考答案只覆盖教学输入；新场景须提交自己的证据和决定。
+
+### 专题验收
+
+替换profile而非全篇硬编码；未知支持不自动通过。 以原始结果为依据，补齐环境、命令、失败、反证、结论和局限；没有执行的设备项继续待验。
+<!-- commercial-depth:end -->

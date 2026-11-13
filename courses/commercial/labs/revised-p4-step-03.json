@@ -1,0 +1,67 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p4-step-03",
+  "operation": "parallel",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "ranks": 2,
+        "gradient_bytes": 1073741824,
+        "assumed_link_bytes_s": 8589934592,
+        "compute_seconds": 0.5
+      },
+      "checks": [
+        {
+          "path": "bytes_per_rank",
+          "equals": 1073741824
+        },
+        {
+          "path": "ideal_communication_seconds",
+          "equals": 0.125
+        },
+        {
+          "path": "collective_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "ranks": 8,
+        "gradient_bytes": 1073741824,
+        "assumed_link_bytes_s": 1073741824,
+        "compute_seconds": 0.5
+      },
+      "checks": [
+        {
+          "path": "ideal_communication_seconds",
+          "equals": 1.75
+        },
+        {
+          "path": "communication_ratio",
+          "equals": 3.5
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "ranks": 8,
+        "gradient_bytes": 1073741824,
+        "assumed_link_bytes_s": 17179869184,
+        "compute_seconds": 0.5
+      },
+      "checks": [
+        {
+          "path": "ideal_communication_seconds",
+          "equals": 0.109375
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

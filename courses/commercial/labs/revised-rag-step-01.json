@@ -1,0 +1,100 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-rag-step-01",
+  "operation": "contract",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "contract": {
+          "input": "visible documents and six questions",
+          "output": "answer plus supporting citation or refusal",
+          "quality": "no unauthorized sources; validate support",
+          "deadline": "declared before comparison",
+          "owner": "student reviewer",
+          "tenant_policy": "filter before top-k"
+        },
+        "required": [
+          "input",
+          "output",
+          "quality",
+          "deadline",
+          "owner",
+          "tenant_policy"
+        ]
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "ready-for-experiment"
+        },
+        {
+          "path": "missing",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "contract": {
+          "input": "visible documents and six questions",
+          "output": "answer plus supporting citation or refusal",
+          "quality": "",
+          "deadline": "declared before comparison",
+          "owner": "student reviewer",
+          "tenant_policy": ""
+        },
+        "required": [
+          "input",
+          "output",
+          "quality",
+          "deadline",
+          "owner",
+          "tenant_policy"
+        ]
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "needs-clarification"
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "quality",
+            "tenant_policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "contract": {
+          "input": "no authoritative documents",
+          "output": "request documents before RAG",
+          "quality": "no unauthorized sources; validate support",
+          "deadline": "declared before comparison",
+          "owner": "",
+          "tenant_policy": "filter before top-k"
+        }
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "needs-clarification"
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "owner"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,5 +1,12 @@
 # 步骤④ 上 K8s：调度与探针，为什么 readiness 比 liveness 更常用（墙 3）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-u2-step-04"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"u2","task":"probes"}
 ```
@@ -138,3 +145,53 @@ python run_course.py --task probes
 部署Kubernetes后核对Endpoint和重启次数。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/u2-foundation-camp?unit=standard-u2-project)；[查看实训与环境要求](/courses/u2-foundation-camp/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：进程还活着，为什么不应该继续接流量？
+
+模型服务加载配置后启动了 HTTP 进程，但模型尚未准备好。负载均衡把请求送过去，用户看到大量失败。团队把所有探针都接到同一个“进程存在就返回 200”的接口。本章要建立的是“可连接”“进程活着”“可以处理业务”和“业务质量合格”之间的边界。
+
+你需要先理解 HTTP 状态和容器入口。本章真实运行本机 HTTP 交互；Kubernetes 行为通过目标集群上的 Pod、EndpointSlice 和事件复核。没有 Kubernetes 时，可以完成协议与状态实验，但不能报告集群路由已经验证。
+
+### 三种探针的责任
+
+| 探针 | 核心问题 | 失败后的典型影响 |
+| --- | --- | --- |
+| startup | 应用是否完成启动阶段 | 启动探针成功前，存活/就绪探针不应过早干预 |
+| liveness | 当前状态是否需要通过重启恢复 | 达到失败条件后重启对应容器 |
+| readiness | 现在是否适合接新流量 | 未就绪端点通常不作为常规 Service 流量目标 |
+
+具体流量行为还受 Service、端点传播、连接复用和应用处理在途请求的方式影响。图里的“摘流量”是控制链，不代表所有已建立连接在同一瞬间消失。readiness 失败也不应被画成必然删除 Pod。
+
+### 时间轴算例：探针不是瞬时开关
+
+假定探针每 5 秒检查一次，连续 3 次失败才触发相关动作。若故障恰好发生在一次检查之后，后续检查可能在第 5、10、15 秒才依次观察失败；实际动作还会受到请求超时和控制面传播影响。这里不能直接承诺“15 秒内所有流量完全摘除”。用事件时间和真实请求状态核对，而不是从配置算出一个精确恢复保证。
+
+慢启动模型如果需要几分钟，过于激进的 liveness 可能反复打断加载。临时下游不可用如果被绑定到 liveness，也可能把一个外部故障变成重启风暴。设计探针时先问：重启能解决它吗？它只是暂时不该接新请求吗？
+
+### 实际执行三组状态
+
+```bash
+python run_chapter.py --case baseline --out probes-baseline
+python run_chapter.py --case fault --out probes-fault
+python run_chapter.py --case transfer --out probes-transfer
+```
+
+基线按顺序观察 /healthz=200、/readyz=503、恢复后的 /readyz=200。故障组持续未就绪，程序仍应保留三条 503，不能只汇总成功项。迁移组换一个应用版本，核对两个响应的版本身份与请求 ID。
+
+`statuses` 是实际 HTTP 状态；`client_seconds` 是本机客户端测得的壁钟时长，不能解释为模型计算耗时。包内没有假造 Kubernetes 重启事件或 NPU 加载日志。
+
+### 在实际集群上怎样核对
+
+把包内 CPU 部署模板的镜像替换成自己构建并确认的镜像，再在已授权的测试环境部署。记录 Pod 条件、容器重启次数、相关 EndpointSlice 与用户请求结果。修改 readiness 依赖时先明确影响范围，保留回退配置。对真实模型服务，必须核对引擎所选版本的健康接口语义：/health 不一定表示模型已经可用，不能仅靠路径名称推断。
+
+```answer
+基线说明进程存活与就绪不同；它没有证明 Kubernetes 已摘流量。故障组应该留下持续失败，而不是伪造一次自动恢复。若观察到 readiness 503 但容器没有重启，这与探针职责并不冲突。若请求仍失败，需要核对端点传播、连接复用、在途请求及业务接口契约。反证可能来自实例身份：探针检查的是一个副本，而失败请求到达另一个副本。
+```
+
+### 独立任务与验收
+
+设计一个“慢启动—可接流量—依赖暂失—恢复”的四状态表，为每个状态指定探针响应、用户请求行为与期望事件。只给同伴状态说明，让他选择探针并解释为什么不把临时下游故障直接绑定到重启。提交状态表、三组原始结果和实际集群证据或明确的未执行记录。
+
+原始依据：[Kubernetes 探针配置](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)、[EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)。
+<!-- commercial-depth:end -->

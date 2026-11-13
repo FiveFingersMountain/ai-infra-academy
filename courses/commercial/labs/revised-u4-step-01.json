@@ -1,0 +1,146 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u4-step-01",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "sources",
+            "hours": 2
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "sources"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 4,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 2,
+            "depends": [
+              "controlled-change"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 12
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "sources",
+            "hours": 2
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "sources"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 4,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 2,
+            "depends": [
+              "controlled-change",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "sources",
+            "hours": 2
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "sources"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 4,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 2,
+            "depends": [
+              "controlled-change"
+            ]
+          }
+        ],
+        "budget_hours": 11
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

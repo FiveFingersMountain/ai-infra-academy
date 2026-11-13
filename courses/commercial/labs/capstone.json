@@ -1,0 +1,101 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "capstone",
+  "operation": "evidence",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "files": {
+          "README.md": "reproduction",
+          "raw.json": "all paired rows",
+          "environment.json": "declared scope",
+          "review.md": "counterexamples and limits"
+        },
+        "required": [
+          "README.md",
+          "raw.json",
+          "environment.json",
+          "review.md"
+        ]
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": true
+        },
+        {
+          "path": "authenticity_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "files": {
+          "README.md": "reproduction",
+          "raw.json": "all paired rows",
+          "environment.json": "declared scope",
+          "review.md": "counterexamples and limits"
+        },
+        "required": [
+          "README.md",
+          "raw.json",
+          "environment.json",
+          "review.md"
+        ],
+        "remove": "raw.json"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "raw.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "files": {
+          "README.md": "reproduction",
+          "raw.json": "all paired rows",
+          "environment.json": "declared scope",
+          "review.md": "counterexamples and limits"
+        },
+        "required": [
+          "README.md",
+          "raw.json",
+          "environment.json",
+          "review.md"
+        ],
+        "tamper": "raw.json"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "mismatched",
+          "equals": [
+            "raw.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u4-step-04",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p4-step-02",
+  "operation": "gradient",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "shards": [
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "weighted_mean",
+          "equals": 4
+        },
+        {
+          "path": "unweighted_is_correct",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "shards": [
+          [
+            1
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "weighted_mean",
+          "equals": 3
+        },
+        {
+          "path": "unweighted_rank_mean",
+          "equals": 2.5
+        },
+        {
+          "path": "unweighted_is_correct",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "shards": [
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            8
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "weighted_mean",
+          "equals": 5
+        },
+        {
+          "path": "unweighted_rank_mean",
+          "equals": 6
+        },
+        {
+          "path": "ddp_loss_scales",
+          "equals": [
+            1.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

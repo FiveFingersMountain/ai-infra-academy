@@ -1,0 +1,376 @@
+{
+  "handbooks": [
+    {
+      "uid": "source-u2-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-u2-step-01",
+          "sha256": "40189b39b433c8b86939c0639e613f8fd47321fc198c74516cc2f015ff666b87"
+        },
+        {
+          "uid": "revised-u2-step-02",
+          "sha256": "7d24873e249eb2f00d7f81a31bf21d792a79f838f9c3acfd0716c37ecb304e8f"
+        },
+        {
+          "uid": "revised-u2-step-03",
+          "sha256": "8fc128ad87babb545fab5af6f028d81d737c356317bde710504366907afa9bd0"
+        },
+        {
+          "uid": "revised-u2-step-04",
+          "sha256": "ed86a596f0003c3326f45ff80cedbbb083765e491dcf20a5079408f378fc6dcd"
+        },
+        {
+          "uid": "revised-u2-step-05",
+          "sha256": "55843df8580d32474c28dbcdced1b178676bea3936eecbbbdf5f37d5e3779177"
+        },
+        {
+          "uid": "revised-u2-step-06",
+          "sha256": "415096af89f5fb0976d97bd50c27fdea9dbf8db1d9b962515718819dab0bf7eb"
+        },
+        {
+          "uid": "revised-u2-step-07",
+          "sha256": "e1fe7402546d6c705a13e67b88de14269c8a62c67207daf1faf8f8b34918af5c"
+        }
+      ]
+    },
+    {
+      "uid": "source-p1-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-p1-step-01",
+          "sha256": "c1c8a4a40c657c822e9d982c49d2f878fc39a6328867aa3c958166e31a824e9e"
+        },
+        {
+          "uid": "revised-p1-step-02",
+          "sha256": "029054acbf81b5f0488b25ee4905e744dbbe7f8ca0d179d3ee603731ac6fa6c0"
+        },
+        {
+          "uid": "revised-p1-step-03",
+          "sha256": "747f495dc63290ce215c656d5b51289de9af4a276563a2aa38cf6f94897a5cab"
+        },
+        {
+          "uid": "revised-p1-step-04",
+          "sha256": "cdc0c0b4ca5bd4e0ba0ea8835718d51c6e273fba26aa0f6d626c3e63614655b3"
+        },
+        {
+          "uid": "revised-p1-step-05",
+          "sha256": "027dc12a5f757f0bad7cb28bcf469e987cdc90cec4d516e22c1b37855559e440"
+        },
+        {
+          "uid": "revised-p1-step-06",
+          "sha256": "3ee275a47241d5fb7f915bdb93674b9ed79729852366eebefed79175a5226fdb"
+        },
+        {
+          "uid": "revised-p1-step-07",
+          "sha256": "eff318296b80c96aab4f77f6cacb4a621f8568c51eeee298d538c0e9e1a6f712"
+        },
+        {
+          "uid": "revised-p1-step-08",
+          "sha256": "a795269897e91614fbde50b216f7118d7202e5810147d0bedf7e075daddb2afe"
+        },
+        {
+          "uid": "p1-lab-01",
+          "sha256": "c46a47ec11f6c94e7b6bec494e7e36e1eb789ba502e9d89bd311fbd8ca3d29e4"
+        },
+        {
+          "uid": "p1-lab-02",
+          "sha256": "fa1741a55a120b7ca62e035f81a2ca2e71df3fd13dc80e9ee1972669e7ef0c27"
+        },
+        {
+          "uid": "p1-lab-03",
+          "sha256": "b9fe59d064c2d2dfcf7a2199594d789be9f54185b7fbeaf74ae40fda928833e2"
+        },
+        {
+          "uid": "p1-lab-04",
+          "sha256": "65aedc6c5e185dc80e089fbf9f5e0438023385debd688abe29a6e15ad75b7f3d"
+        },
+        {
+          "uid": "p1-lab-05",
+          "sha256": "6b3d46595120dd49c0c20ca28731cfa44a058c038f7eea7e6715dd168539ce57"
+        },
+        {
+          "uid": "p1-lab-06",
+          "sha256": "8316c5a0bbec9dcf7d2c6e2bad4499163edac545b131117add26464009767b2b"
+        },
+        {
+          "uid": "p1-lab-07",
+          "sha256": "8e14cee27aa321fd32892fbced5da6b82aa679550bd2be2d379b3c2854c26a1f"
+        },
+        {
+          "uid": "p1-lab-08",
+          "sha256": "b95b9e0b9421625a3f60cf8f487069c3927779a60dcf47281cba52777e892051"
+        }
+      ]
+    },
+    {
+      "uid": "source-p3-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-p3-step-01",
+          "sha256": "618025174dbafdb209a48ebef80db782f10aa46af1ac6799f6ab68f0d6d57b43"
+        },
+        {
+          "uid": "revised-p3-step-02",
+          "sha256": "1b65d7f73870e9288082b6097a5077bf8eb4b975afb8c26270e8962e5f4f16d0"
+        },
+        {
+          "uid": "revised-p3-step-03",
+          "sha256": "65d3aa9a64cfb35c08c208e70f71e1399a77b66bc26d55415d5bf40e93c0efa8"
+        },
+        {
+          "uid": "revised-p3-step-04",
+          "sha256": "2435d0e912a00cc1fd63060bf71c831beeb8f8cca022f7975eabce866dc514bf"
+        },
+        {
+          "uid": "revised-p3-step-05",
+          "sha256": "2fdd0f2f37225a8f47a0f36ca694ca37a50a8a84db269cd17b1a3ac71dd7900e"
+        },
+        {
+          "uid": "revised-p3-step-06",
+          "sha256": "6f5dda3ae85d4486d3c052988b8d18f5926d757a1fb88cd4351f1a68b9543757"
+        },
+        {
+          "uid": "revised-p3-step-07",
+          "sha256": "4afe449a45da47df178b9070b8ec9068c60c27bcc6a04baa281266cf5e1669fb"
+        }
+      ]
+    },
+    {
+      "uid": "source-u3-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-u3-step-01",
+          "sha256": "c3537e75a120ce2e8ebf2cd2a85cac4139d8a89f8f8cf9fa317f768ec5f73fe1"
+        },
+        {
+          "uid": "revised-u3-step-02",
+          "sha256": "40a91cbec675f24d2343db3c50fa9104a943397792137be927bd906ede82b94e"
+        },
+        {
+          "uid": "revised-u3-step-03",
+          "sha256": "1f407fcb79579b1af827506f9a053089c0c14ebd0c7c59cfc57806b2e4ee0c17"
+        },
+        {
+          "uid": "revised-u3-step-04",
+          "sha256": "9f642fbada89481475baf15baa00bdf12b33a1d5896c523e5e04298cfb1504de"
+        },
+        {
+          "uid": "revised-u3-step-05",
+          "sha256": "20beac28ea3f7c8900d8d6bda1334f8777992967bca45e55c904b177089958df"
+        },
+        {
+          "uid": "revised-u3-step-06",
+          "sha256": "6b5b913d598a6c87e3f1638c0e69334e774686c8a706d46621ca836edc4ef5a7"
+        },
+        {
+          "uid": "revised-u3-step-07",
+          "sha256": "33d3b53358da07a5220520cf903a8f613b61aacb3d6fb009088581171b455770"
+        }
+      ]
+    },
+    {
+      "uid": "source-p2-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-p2-step-01",
+          "sha256": "ada51259a564626bc28050203a08fbc327ffc2cb63c39e78df447a7ef90287ff"
+        },
+        {
+          "uid": "revised-p2-step-02",
+          "sha256": "dc01ab1bd36707bd55625dbef5803b153051fbed1360cedc90ae0d93d9b49291"
+        },
+        {
+          "uid": "revised-p2-step-03",
+          "sha256": "5892826b4a8a42248bc636fb5191acb84af3175e4ccd342d89ac53e03cac33a7"
+        },
+        {
+          "uid": "revised-p2-step-04",
+          "sha256": "4cd612becf5e40ac608ed02ce2011bc19b34b7c2637988e94bfd903adc257d72"
+        },
+        {
+          "uid": "revised-p2-step-05",
+          "sha256": "4e0d52d40fa49656975dad6ab33bf522736c6d1496132cb1bbef197a5e056f2c"
+        },
+        {
+          "uid": "revised-p2-step-06",
+          "sha256": "bc9b0d0224f1298682c116f2aebd548818bf37baf1b9bc1a611c2ec9ccf7656b"
+        },
+        {
+          "uid": "revised-p2-step-07",
+          "sha256": "569911f6a2d60e60e6b9ce573ca2814ef1f855efc325cd11c691e693d33e6bd7"
+        }
+      ]
+    },
+    {
+      "uid": "source-u4-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-u4-step-01",
+          "sha256": "49519baf22289649b68fd768c2757289e75ec2894242e80d8d6228286bf5ea2d"
+        },
+        {
+          "uid": "revised-u4-step-02",
+          "sha256": "ebceb080da4892add434fef1415017135e101f279d5721e99d2cf958f04747e5"
+        },
+        {
+          "uid": "revised-u4-step-03",
+          "sha256": "791f1de9f5956fb7f908a4ee8405c26a095e4e4568f32b8eeca4e1c475e17644"
+        },
+        {
+          "uid": "revised-u4-step-04",
+          "sha256": "439fcaf1652d96229a4ab613e5eca019fe5311aca12b9189471a51ee89957c92"
+        }
+      ]
+    },
+    {
+      "uid": "source-p4-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-p4-step-01",
+          "sha256": "7c21e6f44b9d10bfa68a35345d3a08584a6e02d7e5920f67c42dfadc6a45544f"
+        },
+        {
+          "uid": "revised-p4-step-02",
+          "sha256": "739981542e068214101014aa9e1d3673116d22bb2c6009995cb209493068d7e2"
+        },
+        {
+          "uid": "revised-p4-step-03",
+          "sha256": "b784a05247e10dfb67e400793292981359817ef7de7a302b4d901e22a5194356"
+        },
+        {
+          "uid": "revised-p4-step-04",
+          "sha256": "77f35819742690dba43355d401d359dd0a9541eae7ecdb78dbcf8acb733cc373"
+        },
+        {
+          "uid": "revised-p4-step-05",
+          "sha256": "15597b7566a4061df776427184ed0cb124d81e396c9d10ef98f53576a8b38d29"
+        },
+        {
+          "uid": "revised-p4-step-06",
+          "sha256": "99f8203b7c5eef207dfe129ab590cb556ff2079389a364edf298899a03f969ee"
+        },
+        {
+          "uid": "revised-p4-step-07",
+          "sha256": "14a65675cdacfbb0e36e5d793f5015d65c544d4a72d11920bebfa70daaa5d952"
+        }
+      ]
+    },
+    {
+      "uid": "source-g1-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-g1-step-01",
+          "sha256": "5cc6cafa8c1fcc60479aab3bcc27f859c057bd9b87b0e035378fab495e716e37"
+        },
+        {
+          "uid": "revised-g1-step-02",
+          "sha256": "2343fbc1dbfeb6d56123c1ce918a61c7f8e8242acdd2d287a7707e4e8e26b5ee"
+        },
+        {
+          "uid": "revised-g1-step-03",
+          "sha256": "b5f47d972cc655b61781687c1eab7c4b80aaa258b42f332c084da2ee1f84557f"
+        },
+        {
+          "uid": "revised-g1-step-04",
+          "sha256": "cb0da0bbf38808a8c1c9de31b90b774125c8f81839e981bb5c434f79d7803601"
+        }
+      ]
+    },
+    {
+      "uid": "source-g2-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-g2-step-01",
+          "sha256": "a431dddbfc386c7a8c4432865d58adaa0c02e8fe89bd0f51fa3edecc731f78dc"
+        },
+        {
+          "uid": "revised-g2-step-02",
+          "sha256": "f76cadb6bcc7085f13a7b6289a73d81e7fcb8a84a22b38c8b69b3df87ef6ac21"
+        },
+        {
+          "uid": "revised-g2-step-03",
+          "sha256": "b020d277e42c3a13e841a4c443de27e2ba5907d85cb668c899a70c96f2cd5ad1"
+        },
+        {
+          "uid": "revised-g2-step-04",
+          "sha256": "529fce74e555a5a0db7cbfc32d7f15059543417661fd0509d7564bde660a0f4e"
+        }
+      ]
+    },
+    {
+      "uid": "source-u1-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-u1-step-01",
+          "sha256": "7b5c1e27bec565668ec109d018dee5c44d5271659dd9cd7a22fc0e367dd1bd62"
+        },
+        {
+          "uid": "revised-u1-step-02",
+          "sha256": "52f51ed29f31362b51a84d605eab2b2d77dad762c9dc38b1beece851d414b2bf"
+        },
+        {
+          "uid": "revised-u1-step-03",
+          "sha256": "b8dd87c91b892fae61d6ee919fcab93ec572f90fcd9d41aee59f1a4c892bb658"
+        },
+        {
+          "uid": "revised-u1-step-04",
+          "sha256": "c1f0b6630f1a3925356bfaaaf8e627b30accc16b2d445baf1926ac849469bc1c"
+        }
+      ]
+    },
+    {
+      "uid": "source-b1-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-b1-step-01",
+          "sha256": "9920ff324a480e25719b9a6ceab689c59c3d622b76eb108b26d3703c7ce8bd66"
+        },
+        {
+          "uid": "revised-b1-step-02",
+          "sha256": "1f48ac51344e60d85f7a77ea300ff99f52c172790fcebbec6d3a7fb8af5dd4a0"
+        },
+        {
+          "uid": "revised-b1-step-03",
+          "sha256": "9f816e8f09c6a15b47ef581072dbff9e4d173050e42f769737c637b3e98903f2"
+        }
+      ]
+    },
+    {
+      "uid": "source-rag-handbook",
+      "compiled_from": [
+        {
+          "uid": "revised-rag-step-01",
+          "sha256": "8981f2434e972d68ca3f738b5c6d18b32ddfab8b1ba7ed0929d922870bdf47db"
+        },
+        {
+          "uid": "revised-rag-step-02",
+          "sha256": "6bd198073aa54248949c5997e28df5b3e31f7941fbe18cce0ca4ebc84b73f1c3"
+        },
+        {
+          "uid": "revised-rag-step-03",
+          "sha256": "2bbfa631b817e84050466189f0482e6d0ef636b8a330aa24d10dada9961ea25e"
+        },
+        {
+          "uid": "revised-rag-step-04",
+          "sha256": "d1b58987c3011a363a3a7e0316d6adc2a17684da0b6b25128dd1387ad9001a54"
+        },
+        {
+          "uid": "revised-rag-step-05",
+          "sha256": "1ef118798896530cda7e015404759100e02756fe7454c7e093482704ae924ae4"
+        },
+        {
+          "uid": "revised-rag-step-06",
+          "sha256": "aaa50c6fd96e04228e12add74070838fd4aa71d367fb874121fa3961bc1b21df"
+        },
+        {
+          "uid": "revised-rag-step-07",
+          "sha256": "5f58d9c7b28af68e11abf46b708f20648e6d647a112f56bd1c369f1ec69a4803"
+        },
+        {
+          "uid": "revised-rag-step-08",
+          "sha256": "e99a9e1310ad3f07a2086cd92c9d5c12988b388af56d5ea75344cc818a849584"
+        }
+      ]
+    }
+  ]
+}

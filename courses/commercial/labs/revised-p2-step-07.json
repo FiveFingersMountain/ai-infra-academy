@@ -1,0 +1,98 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p2-step-07",
+  "operation": "autoscale",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "initial": 1,
+        "minimum": 1,
+        "maximum": 3,
+        "queue_per_replica": 4,
+        "startup_ticks": 2,
+        "down_hold": 3,
+        "queues": [
+          0,
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "path": "action_count",
+          "equals": 0
+        },
+        {
+          "path": "final_replicas",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "initial": 1,
+        "minimum": 1,
+        "maximum": 3,
+        "queue_per_replica": 4,
+        "startup_ticks": 2,
+        "down_hold": 3,
+        "queues": [
+          12,
+          12,
+          12
+        ]
+      },
+      "checks": [
+        {
+          "path": "action_count",
+          "equals": 1
+        },
+        {
+          "path": "trace.1.pending",
+          "equals": 2
+        },
+        {
+          "path": "final_replicas",
+          "equals": 3
+        },
+        {
+          "path": "cloud_resources_created",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "initial": 1,
+        "minimum": 1,
+        "maximum": 3,
+        "queue_per_replica": 4,
+        "startup_ticks": 0,
+        "down_hold": 3,
+        "queues": [
+          12,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "path": "action_count",
+          "equals": 2
+        },
+        {
+          "path": "final_replicas",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

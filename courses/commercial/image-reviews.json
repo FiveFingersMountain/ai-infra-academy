@@ -1,0 +1,13 @@
+{
+  "reviewer": "AI editorial and technical review; not external expert certification",
+  "chapters": {
+    "revised-rag-step-01": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Replace screenshot-like document/vector counts with the actual six-field contract example", "Do not imply a real execution receipt"]},
+    "revised-rag-step-02": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Expected overlap is not an error", "Model input limits depend on model/tokenizer/version", "Use characters consistently in the arithmetic example"]},
+    "revised-rag-step-03": {"reviewed_version": 1, "status": "needs-revision", "issues": ["TF-IDF is not a BM25 implementation", "No universal semantic-retrieval superiority or score threshold"]},
+    "revised-rag-step-04": {"reviewed_version": 1, "status": "needs-revision", "issues": ["No universal 100000-chunk Flat/HNSW boundary", "Larger k does not guarantee recovery of missing evidence"]},
+    "revised-u2-step-01": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Reproducibility is conditional on a declared environment, not every machine", "Remove invented observed tool versions and real-measurement labels"]},
+    "revised-u2-step-02": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Local success plus remote failure does not prove a security-group root cause", "Check binding, namespace, routes and policy before changes"]},
+    "revised-u2-step-03": {"reviewed_version": 1, "status": "needs-revision", "issues": ["No unmeasured 500MB acceptance limit or build/push speed promise", "Distinguish static definition checks and actual builds"]},
+    "revised-u2-step-04": {"reviewed_version": 1, "status": "needs-revision", "issues": ["A newly unready Pod should not wait for three failed probes before initial traffic exclusion", "Separate readyz and healthz semantics", "Remove zero-failure rollout promise"]}
+  }
+}

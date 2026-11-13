@@ -1,0 +1,117 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "python-project",
+  "operation": "config",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "before": {
+          "batch": 8,
+          "model_revision": "r1",
+          "template": "t1"
+        },
+        "after": {
+          "batch": 16,
+          "model_revision": "r1",
+          "template": "t1"
+        },
+        "required": [
+          "model_revision",
+          "template"
+        ]
+      },
+      "checks": [
+        {
+          "path": "changed",
+          "equals": [
+            "batch"
+          ]
+        },
+        {
+          "path": "single_variable",
+          "equals": true
+        },
+        {
+          "path": "versions_complete",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "before": {
+          "batch": 8,
+          "model_revision": "r1",
+          "template": "t1"
+        },
+        "after": {
+          "batch": 16,
+          "model_revision": "r2",
+          "template": "t2"
+        },
+        "required": [
+          "model_revision",
+          "template"
+        ]
+      },
+      "checks": [
+        {
+          "path": "changed",
+          "equals": [
+            "batch",
+            "model_revision",
+            "template"
+          ]
+        },
+        {
+          "path": "single_variable",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "before": {
+          "batch": 8,
+          "model_revision": "r1",
+          "template": "t1"
+        },
+        "after": {
+          "batch": 8,
+          "model_revision": "r1",
+          "template": ""
+        },
+        "required": [
+          "model_revision",
+          "template"
+        ]
+      },
+      "checks": [
+        {
+          "path": "changed",
+          "equals": [
+            "template"
+          ]
+        },
+        {
+          "path": "single_variable",
+          "equals": true
+        },
+        {
+          "path": "versions_complete",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u2-step-01",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

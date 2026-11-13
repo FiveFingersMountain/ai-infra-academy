@@ -1,5 +1,12 @@
 # 步骤② 分资源（墙 2：抢卡）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p3-step-02"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p3","task":"resources"}
 ```
@@ -278,3 +285,31 @@ CPU模拟器只验证规则，不验证实际Kubernetes调度和设备隔离。
 在真实集群只读核对Pod事件和节点资源。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p3-platform-system?unit=standard-p3-project)；[查看实训与环境要求](/courses/p3-platform-system/practice)。
+
+<!-- commercial-depth:start -->
+## 独立交付实训：总量够，不代表某个任务能排进去
+
+集群有两台节点，每台两张卡，A、B 租户各提交一个两卡任务。两个任务可以各占一台节点。如果改成两台单卡节点，集群卡数仍然是二，但要求单节点两卡的任务无法运行。课程中必须把总容量、节点局部可满足性和租户配额分开，避免把碎片都归因于“调度器不好”。
+
+### 明确调度模型
+
+本节使用整数设备、单节点分配、先到先服务的可检查 CPU 模型；没有模拟抢占、时间片、显存共享、跨节点 gang scheduling 或真实设备利用率。租户配额限制已获分配的卡数，节点容量约束放置位置。一个任务即使未超配额，也可能因为没有连续可满足的节点资源而 Pending。
+
+```bash
+python run_chapter.py --case baseline --out evidence-baseline
+python run_chapter.py --case fault --out evidence-fault
+python run_chapter.py --case transfer --out evidence-transfer
+```
+
+基线两台两卡节点分配两个两卡任务，剩余 `[0,0]`；故障案例让 A 再申请一张卡，A 已达配额所以拒绝，而 B 后续单卡任务可能因容量不足等待；迁移案例节点改为 `[1,1]`，两卡任务都等待。输出中的 quota-rejected 与 pending 是不同原因，不得合并成“资源不够”。
+
+### 将数字落回工程操作
+
+真实集群还需核对 CPU、内存、拓扑、亲和性、污点、设备健康、资源请求和 LimitRange。每个调度失败保存完整 Pod spec、事件、节点 allocatable 和配额状态。使用配额不证明数据隔离，使用 namespace 也不自动完成全部网络、存储与凭据隔离。
+
+参考答案：给未超配额但放不下的任务增加租户配额没有作用；增加总量但把新增设备分散在无法满足同节点需求的位置，也可能没有作用。先修改任务并行/放置需求或提供满足需求的节点，再验证吞吐和延迟是否值得资源成本。
+
+独立任务：增加一个 3 卡任务并比较 `[2,2]` 与 `[3,1]` 两种相同总量布局。预先写出哪个能放置以及对已有任务的影响，再运行验证。将单节点教学假设写入报告，迁移到昇腾时替换设备资源键与拓扑描述，不改写配额、公平性与容量三种概念的边界。
+
+参考：[Kubernetes Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/)。
+<!-- commercial-depth:end -->

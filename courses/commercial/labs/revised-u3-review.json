@@ -1,0 +1,964 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u3-review",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-u3-step-01",
+          "revised-u3-step-02",
+          "revised-u3-step-03",
+          "revised-u3-step-04",
+          "revised-u3-step-05",
+          "revised-u3-step-06",
+          "revised-u3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u3-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-02",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-04",
+            "operation": "quantize",
+            "input": {
+              "values": [
+                -1,
+                -0.2,
+                0,
+                0.2,
+                1
+              ],
+              "bits": 4
+            },
+            "rules": [
+              {
+                "path": "integers",
+                "equals": [
+                  -7,
+                  -1,
+                  0,
+                  1,
+                  7
+                ]
+              },
+              {
+                "path": "logical_payload_bits",
+                "equals": 20
+              },
+              {
+                "path": "model_quality_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-05",
+            "operation": "speculate",
+            "input": {
+              "acceptance": 0.9,
+              "draft_tokens": 4,
+              "verify_cost": 1.0,
+              "draft_cost": 0.1,
+              "target_token_cost": 1.0
+            },
+            "rules": [
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "expected_speedup",
+                "min": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-06",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-07",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "allocated_device_seconds",
+                "equals": 50
+              },
+              {
+                "path": "resource_time_complete",
+                "equals": true
+              },
+              {
+                "path": "price",
+                "equals": null
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-u3-step-01",
+          "revised-u3-step-02",
+          "revised-u3-step-03",
+          "revised-u3-step-04",
+          "revised-u3-step-05",
+          "revised-u3-step-06",
+          "revised-u3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u3-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-02",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-04",
+            "operation": "quantize",
+            "input": {
+              "values": [
+                -1,
+                -0.2,
+                0,
+                0.2,
+                1
+              ],
+              "bits": 4
+            },
+            "rules": [
+              {
+                "path": "integers",
+                "equals": [
+                  -7,
+                  -1,
+                  0,
+                  1,
+                  7
+                ]
+              },
+              {
+                "path": "logical_payload_bits",
+                "equals": 20
+              },
+              {
+                "path": "model_quality_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-05",
+            "operation": "speculate",
+            "input": {
+              "acceptance": 0.9,
+              "draft_tokens": 4,
+              "verify_cost": 1.0,
+              "draft_cost": 0.1,
+              "target_token_cost": 1.0
+            },
+            "rules": [
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "expected_speedup",
+                "min": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-06",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-07",
+            "operation": "resources",
+            "input": {
+              "nodes": [
+                2,
+                2
+              ],
+              "quotas": {
+                "a": 2,
+                "b": 3
+              },
+              "jobs": [
+                {
+                  "id": "a1",
+                  "tenant": "a",
+                  "devices": 1,
+                  "duration_s": 10
+                },
+                {
+                  "id": "b1",
+                  "tenant": "b",
+                  "devices": 2,
+                  "duration_s": 20
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "allocated_device_seconds",
+                "equals": 50
+              },
+              {
+                "path": "resource_time_complete",
+                "equals": true
+              },
+              {
+                "path": "price",
+                "equals": null
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-u3-step-01",
+          "revised-u3-step-02",
+          "revised-u3-step-03",
+          "revised-u3-step-04",
+          "revised-u3-step-05",
+          "revised-u3-step-06",
+          "revised-u3-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u3-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-02",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-04",
+            "operation": "quantize",
+            "input": {
+              "values": [
+                -1,
+                -0.2,
+                0,
+                0.2,
+                1
+              ],
+              "bits": 4
+            },
+            "rules": [
+              {
+                "path": "integers",
+                "equals": [
+                  -7,
+                  -1,
+                  0,
+                  1,
+                  7
+                ]
+              },
+              {
+                "path": "logical_payload_bits",
+                "equals": 20
+              },
+              {
+                "path": "model_quality_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-05",
+            "operation": "speculate",
+            "input": {
+              "acceptance": 0.9,
+              "draft_tokens": 4,
+              "verify_cost": 1.0,
+              "draft_cost": 0.1,
+              "target_token_cost": 1.0
+            },
+            "rules": [
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "expected_speedup",
+                "min": 2
+              }
+            ]
+          },
+          {
+            "id": "revised-u3-step-06",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-u3-step-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

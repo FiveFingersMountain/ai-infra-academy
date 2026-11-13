@@ -1,0 +1,578 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "source-u4-handbook",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-u4-step-01",
+          "revised-u4-step-02",
+          "revised-u4-step-03",
+          "revised-u4-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-u4-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "sources",
+                  "hours": 2
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "sources"
+                  ]
+                },
+                {
+                  "id": "controlled-change",
+                  "hours": 4,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 2,
+                  "depends": [
+                    "controlled-change"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-02",
+            "operation": "research",
+            "input": {
+              "baseline": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "candidate": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "tuning_ids": [
+                "a",
+                "b"
+              ],
+              "holdout_ids": [
+                "c",
+                "d"
+              ],
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "paired_count",
+                "equals": 4
+              },
+              {
+                "path": "mean_difference",
+                "equals": 1
+              },
+              {
+                "path": "interval_95_percentile",
+                "equals": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "path": "leakage_detected",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "environment",
+                  "hours": 3
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "environment"
+                  ]
+                },
+                {
+                  "id": "quality",
+                  "hours": 3,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "report",
+                  "hours": 2,
+                  "depends": [
+                    "quality"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-04",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "README.md": "reproduction",
+                "raw.json": "all paired rows",
+                "environment.json": "declared scope",
+                "review.md": "counterexamples and limits"
+              },
+              "required": [
+                "README.md",
+                "raw.json",
+                "environment.json",
+                "review.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-u4-step-01",
+          "revised-u4-step-02",
+          "revised-u4-step-03",
+          "revised-u4-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-u4-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "sources",
+                  "hours": 2
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "sources"
+                  ]
+                },
+                {
+                  "id": "controlled-change",
+                  "hours": 4,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 2,
+                  "depends": [
+                    "controlled-change",
+                    "undefined-safety-test"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-02",
+            "operation": "research",
+            "input": {
+              "baseline": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "candidate": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "tuning_ids": [
+                "a",
+                "b"
+              ],
+              "holdout_ids": [
+                "c",
+                "d"
+              ],
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "paired_count",
+                "equals": 4
+              },
+              {
+                "path": "mean_difference",
+                "equals": 1
+              },
+              {
+                "path": "interval_95_percentile",
+                "equals": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "path": "leakage_detected",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "environment",
+                  "hours": 3
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "environment"
+                  ]
+                },
+                {
+                  "id": "quality",
+                  "hours": 3,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "report",
+                  "hours": 2,
+                  "depends": [
+                    "quality"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-04",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "README.md": "reproduction",
+                "raw.json": "all paired rows",
+                "environment.json": "declared scope",
+                "review.md": "counterexamples and limits"
+              },
+              "required": [
+                "README.md",
+                "raw.json",
+                "environment.json",
+                "review.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-u4-step-01",
+          "revised-u4-step-02",
+          "revised-u4-step-03",
+          "revised-u4-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-u4-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "sources",
+                  "hours": 2
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "sources"
+                  ]
+                },
+                {
+                  "id": "controlled-change",
+                  "hours": 4,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 2,
+                  "depends": [
+                    "controlled-change"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-02",
+            "operation": "research",
+            "input": {
+              "baseline": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "candidate": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "tuning_ids": [
+                "a",
+                "b"
+              ],
+              "holdout_ids": [
+                "c",
+                "d"
+              ],
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "paired_count",
+                "equals": 4
+              },
+              {
+                "path": "mean_difference",
+                "equals": 1
+              },
+              {
+                "path": "interval_95_percentile",
+                "equals": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "path": "leakage_detected",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u4-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "environment",
+                  "hours": 3
+                },
+                {
+                  "id": "baseline",
+                  "hours": 4,
+                  "depends": [
+                    "environment"
+                  ]
+                },
+                {
+                  "id": "quality",
+                  "hours": 3,
+                  "depends": [
+                    "baseline"
+                  ]
+                },
+                {
+                  "id": "report",
+                  "hours": 2,
+                  "depends": [
+                    "quality"
+                  ]
+                }
+              ],
+              "budget_hours": 16
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 12
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-u4-step-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "standard-u4-project",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

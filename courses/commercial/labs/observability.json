@@ -1,0 +1,180 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "observability",
+  "operation": "trace",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "requests": [
+          {
+            "request_id": "r1"
+          },
+          {
+            "request_id": "r2"
+          }
+        ],
+        "logs": [
+          {
+            "request_id": "r1",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r1",
+            "stage": "retrieval"
+          },
+          {
+            "request_id": "r1",
+            "stage": "generation"
+          },
+          {
+            "request_id": "r2",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r2",
+            "stage": "retrieval"
+          },
+          {
+            "request_id": "r2",
+            "stage": "generation"
+          }
+        ],
+        "required_stages": [
+          "gateway",
+          "retrieval",
+          "generation"
+        ]
+      },
+      "checks": [
+        {
+          "path": "incomplete",
+          "equals": 0
+        },
+        {
+          "path": "orphan_ids",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "requests": [
+          {
+            "request_id": "r1"
+          },
+          {
+            "request_id": "r2"
+          }
+        ],
+        "logs": [
+          {
+            "request_id": "r1",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r1",
+            "stage": "retrieval"
+          },
+          {
+            "request_id": "r1",
+            "stage": "generation"
+          },
+          {
+            "request_id": "r2",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r2",
+            "stage": "retrieval"
+          }
+        ],
+        "required_stages": [
+          "gateway",
+          "retrieval",
+          "generation"
+        ]
+      },
+      "checks": [
+        {
+          "path": "incomplete",
+          "equals": 1
+        },
+        {
+          "path": "requests.1.missing",
+          "equals": [
+            "generation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "requests": [
+          {
+            "request_id": "r1"
+          },
+          {
+            "request_id": "r2"
+          }
+        ],
+        "logs": [
+          {
+            "request_id": "r1",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r1",
+            "stage": "retrieval"
+          },
+          {
+            "request_id": "r1",
+            "stage": "generation"
+          },
+          {
+            "request_id": "r2",
+            "stage": "gateway"
+          },
+          {
+            "request_id": "r2",
+            "stage": "retrieval"
+          },
+          {
+            "request_id": "r2",
+            "stage": "generation"
+          },
+          {
+            "request_id": "r3",
+            "stage": "gateway"
+          }
+        ],
+        "required_stages": [
+          "gateway",
+          "retrieval",
+          "generation"
+        ]
+      },
+      "checks": [
+        {
+          "path": "incomplete",
+          "equals": 0
+        },
+        {
+          "path": "orphan_ids",
+          "equals": [
+            "r3"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u2-step-06",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

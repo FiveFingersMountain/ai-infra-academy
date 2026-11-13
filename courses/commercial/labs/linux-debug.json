@@ -1,0 +1,100 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "linux-debug",
+  "operation": "http",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "events": [
+          {
+            "path": "/healthz"
+          },
+          {
+            "path": "/missing"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            404
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        },
+        {
+          "path": "trace_complete",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "events": [
+          {
+            "path": "/healthz",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "ready": false
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            503
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "events": [
+          {
+            "path": "/work",
+            "status": 429
+          },
+          {
+            "path": "/work",
+            "status": 200
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            429,
+            200
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u2-step-02",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

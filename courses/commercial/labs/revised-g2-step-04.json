@@ -1,0 +1,97 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-g2-step-04",
+  "operation": "evidence",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "files": {
+          "README.md": "commands and declared scope",
+          "input.json": "fixed question",
+          "output.json": "cited response",
+          "explanation.md": "success failure and limits"
+        },
+        "required": [
+          "README.md",
+          "input.json",
+          "output.json",
+          "explanation.md"
+        ]
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": true
+        },
+        {
+          "path": "authenticity_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "files": {
+          "README.md": "commands and declared scope",
+          "input.json": "fixed question",
+          "output.json": "cited response",
+          "explanation.md": "success failure and limits"
+        },
+        "required": [
+          "README.md",
+          "input.json",
+          "output.json",
+          "explanation.md"
+        ],
+        "remove": "input.json"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "input.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "files": {
+          "README.md": "commands and declared scope",
+          "input.json": "fixed question",
+          "output.json": "cited response",
+          "explanation.md": "success failure and limits"
+        },
+        "required": [
+          "README.md",
+          "input.json",
+          "output.json",
+          "explanation.md"
+        ],
+        "tamper": "input.json"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "mismatched",
+          "equals": [
+            "input.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "inference-lifecycle",
+  "operation": "timeline",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "start": 0,
+        "end": 0.6,
+        "completion_tokens": 4,
+        "events": [
+          {
+            "time": 0.1,
+            "role": "assistant"
+          },
+          {
+            "time": 0.2,
+            "text": "A"
+          },
+          {
+            "time": 0.5,
+            "text": "BCD"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "ttft_s",
+          "equals": 0.2
+        },
+        {
+          "path": "end_to_end_s",
+          "equals": 0.6
+        },
+        {
+          "path": "text_events",
+          "equals": 2
+        },
+        {
+          "path": "per_token_itl_observed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "start": 0,
+        "end": 0.6,
+        "completion_tokens": 4,
+        "events": [
+          {
+            "time": 0.1,
+            "role": "assistant"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "ttft_s",
+          "equals": null
+        },
+        {
+          "path": "empty_output",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "start": 0,
+        "end": 0.6,
+        "completion_tokens": 4,
+        "events": [
+          {
+            "time": 0.1,
+            "role": "assistant"
+          },
+          {
+            "time": 0.3,
+            "text": "A"
+          },
+          {
+            "time": 0.5,
+            "text": "BCD"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "ttft_s",
+          "equals": 0.3
+        },
+        {
+          "path": "server_prefill_time_proven",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-fieldguide-step-01",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

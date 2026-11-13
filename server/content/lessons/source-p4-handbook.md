@@ -1,793 +1,1057 @@
 # 完整讲义与学习安排 · 分布式训练与 RL Infra
 
-> 本页收录刷新后的课程讲义和学习安排。图文阅读、代码运行与实际 GPU / 多卡实验分别进行；讲义中的班型、算力和人工服务安排以购买订单实际约定为准。
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "source-p4-handbook"}
+```
 
-[打开本课配套代码与下载](/courses/p4-training-rl-infra/code)
+## 完整课程讲义汇编：分布式训练与 RL Infra
 
-# p4 · 训练 / RL Infra 训练营（12 周）
+本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。
 
-> 适用版本：PyTorch 2.8 / CUDA 12.6 / NCCL 2.24 / Megatron-LM 0.12 / DeepSpeed 0.16 / Verl 0.4 / Kubernetes 1.32
-> 课程编号：p4 ｜ 总学时：144h ｜ 班型：训练营 12 周，限 15 人 ｜ 价格带：¥12,800~19,800
-> 前置：PyTorch 训练经验 + 多卡/NCCL 概念 + 能读 C++/Python + 技术面试
-> 上游文档：`CURRICULUM.md` 第 3、4、5、6、7、8、10 节
+### 使用方式
 
----
+先读目标地图，再按主线顺序完成；每章都有独立课包和三组案例。读完回到项目与复盘，提交原始证据、失败、迁移与决定。图片数字若为教学设定，应以对应实验的实际输入和字段定义为准。
 
-## 1. 课程定位
+### 本手册独立实验
 
-**一句话**：把“能跑通单机训练”的资深工程师或研究生，训练成“能在多机多卡上把训练跑稳、跑快、跑完”的人。
-
-p4 不教模型结构，也不教怎么调参炼丹。它解决的是训练系统里最贵的三类事故：
-
-1. 训了三天 loss 不收敛，最后发现是数据并行下的 shuffle 或精度问题；
-2. 加卡后吞吐不涨反降，NCCL 日志看不懂，只能把 TP/PP 挨个试；
-3. 第 9 天节点挂了，checkpoint 不完整，只能从头再来。
-
-这门课的难度和价格都来自同一个事实：**多卡训练的故障又贵又隐蔽**。单卡报错有栈，多卡 hang 可能只有一行 timeout；单卡慢可以慢慢试，多卡慢一次试错就是几小时卡时。
-
-结课时，学员要交付一个可复现的多卡训练或 RL 编排 capstone，附完整复现报告：loss 曲线、吞吐、显存、故障记录，一个都不能少。
-
-**在整棵树里的位置**：L2 方向 B 的最高阶课程，L3 作品层。它接受 p2/p3 结业或等价经验，但必须通过技术面试，不接受跳级直上。
+下载本页课包运行 `python run_chapter.py`。它组合本课主线基线并检查字段门禁；故障改变阶段输入，迁移移除必要阶段。结果仅为方法验证，不能替代学员或真实环境验收。
 
 ---
 
-## 2. 适合与不适合
+## 课程单元 01 · 步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）
 
-### 适合
+## 步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）
 
-- 资深工程师、研究生，写过完整的 PyTorch 训练循环（数据、前向、反向、优化器、保存）；
-- 用过 DDP 或 FSDP，知道 all-reduce 是什么，但没系统排过多机多卡故障；
-- 能读 C++ 与 Python，遇到框架源码不怵，愿意看 profiler 和日志；
-- 有明确的研究或工作题目，需要在 12 周内跑出可复现实验；
-- 能保证每周 12~15 小时（4h 直播 + 8~11h 实验/窗口）。
 
-### 不适合
+```chapter-delivery
+{"uid": "revised-p4-step-01"}
+```
 
-- 只调用过推理 API 或微调脚本，没自己写过训练循环的人 → 先补 PyTorch 基础；
-- 想学 Transformer 理论、Prompt 工程、应用开发的人 → 方向不对；
-- 无法保证固定实验窗口、想绕过技术面试，或指望“交钱就过”的人 → 本课不接受，多卡实验必须到场；
-- 主要诉求是“拿证 / 包就业 / 保薪资”的人 → 本课只交付系统能力与复现报告。
 
-**一句话判断**：如果你能独立解释“为什么 8 卡训练的吞吐不是单卡的 8 倍”，并说得出至少两个验证方法，你已经接近入学水平；如果完全没概念，先去做完一次 DDP 实验再来。
 
----
+```course-standard
+{"sku":"p4","task":"memory"}
+```
 
-## 3. 前置与入学测评
+> 本节目标：比较DDP、分片优化器与全分片的理论字节，补齐未计入的峰值项。
 
-### 3.1 硬性前置
+```mermaid
+flowchart LR
+ N0["参数与精度"]
+ N1["梯度与优化器"]
+ N2["激活缓冲"]
+ N3["设备预算"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
 
-1. PyTorch：能独立写训练循环，理解 autograd、混合精度、DataLoader、checkpoint；
-2. 分布式概念：知道 DP/TP/PP、all-reduce、rank/world size，不要求手写过；
-3. 代码能力：能读 C++/Python，能改框架配置，能用 profiler 与日志定位；
-4. 通过 45 分钟技术面试（不唯学历、不唯论文）。
+**机制与边界**：状态分片估算不包含全部峰值；FSDP每卡除以N不是一定能运行。
 
-### 3.2 技术面试
 
-| 模块 | 形式 | 考察点 | 通过线 |
-|---|---|---|---|
-| PyTorch 训练 | 追问项目 | 显存构成、混合精度、数据加载、恢复训练 | 能说清自己踩过的坑 |
-| 分布式基础 | 口述 | DP/TP/PP 区别、all-reduce、通信量估算 | 概念不混，知道代价 |
-| 排障思路 | 场景题 | loss 不收敛、吞吐骤降、NCCL hang | 有分层假设与验证顺序 |
-| 代码阅读 | 片段题 | 读一段训练/通信代码，指出问题 | 能定位到具体行或配置 |
+> 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
 
-- 面试 45 分钟，允许查文档，不允许代答；两次机会，间隔至少 2 周。
-- 未通过：给出补课清单（通常是 DDP + NCCL + profiler），不建议硬上。
-- 面试不考算法题，不考八股；重点看“是否真的跑过、是否能自己定位”。
+> 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
 
-### 3.3 硬件门槛（报名前必须确认）
+### 3.1 步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）｜技术点 (1)
 
-| 项目 | 规格 | 规则 |
-|---|---|---|
-| 卡型 | 4×A10（24G×4）或 2×A100（80G×2） | 二选一，按 capstone 需求分配 |
-| 使用方式 | 限时窗口，非独占整月 | 窗口内可 SSH / 提交任务 |
-| 配额 | 每人每周 24h | 含调试、训练、复现 |
-| 预约 | 需提前 48h 预约 | 未预约不保证有卡 |
-| 单次时长 | 建议 ≤6h，长任务用 checkpoint 续跑 | 超时任务会被回收 |
+**小王的麻烦**：小王把 7B 模型往 4 张 A10 上一放，心想"一张 24G，四张 96G，模型才 14G，绰绰有余"——结果一开训，第一张卡直接 OOM。他以为 14G 就是全部，完全没算另外三本账。
 
-- 报名时需确认未来 12 周每周能排出至少两个固定窗口；不能保证者建议延期。
-- 课程不提供本地 GPU 方案；本地卡型号不符会导致分布式实验无法对齐。
-- 卡时超出配额的，按云平台市价自付；课程不承诺无限算力。
-
-### 3.4 为什么不建议“自学硬扛”
-
-- **故障太隐蔽**：NCCL hang 往往要十几分钟才报 timeout，自学者一晚可能只复现一次，缺少对照就很难判断是代码、网络还是驱动。
-- **试错成本高、时间不可控**：多卡窗口按小时计费，盲目试 TP/PP 的卡时费用很容易接近甚至超过学费；12 周有节奏地推进，比“有空再搞”更可能跑出完整结果。
-- **不知道“正常”长什么样**：没有基线数据，看到 40% 的 MFU 以为是框架问题，其实是模型或并行配置的常态。
-- **一个人看不到全链路**：hang 需要同时看多个 rank、网卡、交换机与存储，单人很难在窗口内交叉验证；同样的坑，讲师和同学已经踩过。
-
-> 合规说明：以上是学习方式建议，不构成任何效果承诺；是否报名由学员自行判断。
-
----
-
-## 4. 可验证目标
-
-结课时，学员必须能独立完成以下动作：
-
-1. 给出一个训练任务的显存账：参数、梯度、优化器状态、激活、通信缓冲各占多少；
-2. 在 DDP、ZeRO-2/3、FSDP 之间做选择，并用数据解释吞吐与显存 trade-off；
-3. 配出 TP/PP/DP 的一种组合，估算通信量，解释为什么吞吐没有线性扩展；
-4. 设计 checkpoint 策略，完成一次“杀掉进程后从断点续训”的演示；
-5. 定位一次数据加载瓶颈，给出存储、num_workers、prefetch 的调整依据；
-6. 复现并定位一次 NCCL hang 或降速，能读懂 NCCL 日志关键行；
-7. 解释混合精度下的 loss spike，给出至少三种稳定化手段及代价；
-8. 搭出最小 RL 编排（PPO/GRPO + rollout），并写出含 loss 曲线、吞吐、显存、故障记录的复现报告，能答辩 15 分钟。
-
-**不包含**：CUDA kernel 编写、模型结构创新、RL 算法理论证明、万卡集群建设。
-
----
-
-## 5. 模块大纲
-
-| 周次 | 主题 | 关键内容 | 实验 | 产出 |
-|---|---|---|---|---|
-| W1 | 训练系统全景与显存账 | 参数/梯度/优化器/激活、MFU、吞吐口径、单卡基线 | Lab1：给 7B 模型算显存账并验证 | 显存预算表 |
-| W2 | 数据并行、ZeRO、FSDP | DDP、ZeRO-1/2/3、FSDP 分片、通信量、offload | Lab2：DDP vs ZeRO vs FSDP 对照 | 并行方案对比 |
-| W3 | Megatron 3D 并行 | TP/PP/DP 切分、流水气泡、微批、重计算、拓扑 | Lab3：跑通 TP=2、PP=2 的小模型训练 | 3D 并行配置 |
-| W4 | Checkpoint、容错与恢复 | 分片保存、异步 checkpoint、一致性、断点续训、故障注入 | Lab4：训练中杀进程并恢复 | 容错演练记录 |
-| W5 | 数据加载与 IO 瓶颈 | Dataset/DataLoader、num_workers、prefetch、对象存储、缓存 | Lab5：三种存储与参数组合的吞吐对比 | IO 基准报告 |
-| W6 | NCCL/通信排障 | 拓扑、NCCL 日志、hang 与降速、IB/RoCE、超时参数 | Lab6：复现一次 hang 并定位 | 通信排障报告 |
-| W7 | 混合精度与稳定性 | BF16/FP16、loss scale、grad clip、spike 定位、数值断言 | Lab7：制造并修复一次 loss spike | 稳定性报告 |
-| W8 | RL Infra 基础 | PPO/GRPO、actor/reference/reward、Verl 架构、资源模型 | Lab8：跑通最小 GRPO 流程 | RL 架构图 |
-| W9 | Rollout 编排与采样效率 | 生成引擎、采样并发、长短序列、reward 服务、背压 | Lab9：调 rollout 并发与 batch 配比 | 采样效率报告 |
-| W10 | 大规模调度与容错 | K8s/ Slurm、 gang scheduling、弹性训练、故障恢复 | Lab10：模拟节点故障与任务重调度 | 调度与容错记录 |
-| W11 | 性能剖析与调优 | profiler、trace、通信/计算重叠、MFU 提升、回归基线 | Lab11：把 MFU 提升一个可解释的幅度 | 调优报告 |
-| W12 | Capstone 答辩 | 结果复核、复现步骤、故障复盘、答辩与互评 | Capstone 终审 | 代码 + 复现报告 + 答辩 |
-
-**每周节奏**：1 次直播（4h，原理 + 源码/日志拆解 + 演示）+ 1 次 1v1 或小组评审（30~45 分钟）+ 实验窗口（8~11h）。里程碑每两周一次，未过里程碑不得进入下一阶段。
-
-### 5.1 系统架构：训练系统分层视图
-
-一次训练 step 的链路可以拆成五层，排障时按层定位，不要一上来就怀疑框架：
+**图解：一个参数，要背 16 个字节的债**
 
 ```text
-数据层     Dataset / DataLoader / 对象存储 / 缓存
-  ↓
-计算层     forward → backward → optimizer（算子 + 显存）
-  ↓
-并行层     DP / TP / PP / EP 的切分与集合通信
-  ↓
-存储层     checkpoint 写入（本地 NVMe / 并行文件系统 / 对象存储）
-  ↓
-调度层     Slurm / K8s（gang scheduling、抢占、故障重调度）
+7B 参数 × 每参数 16 字节 = 112 GB（还没算激活）
+
+┌────────────────────────────────────────────────┐
+│ 参数（FP16）        7B × 2B =  14 GB   前向要用 │
+│ 梯度（FP16）        7B × 2B =  14 GB   反向产生 │
+│ FP32 master 权重    7B × 4B =  28 GB   更新要用 │
+│ Adam 一阶动量 m     7B × 4B =  28 GB   历史积累 │
+│ Adam 二阶动量 v     7B × 4B =  28 GB   历史积累 │
+├────────────────────────────────────────────────┤
+│ 小计：状态四件套                  112 GB        │
+│ 激活（batch4 × seq2048 × 系数10）≈ 21.5 GB      │
+├────────────────────────────────────────────────┤
+│ 合计                            ≈ 133.5 GB      │
+└────────────────────────────────────────────────┘
+             对比：一张 A10 24G 可用 ≈ 22 GB
 ```
 
-三条独立瓶颈，必须分开测：
+**图解：显存峰值出现在哪一步（报告必填）**
 
-- **显存**：参数、梯度、优化器状态、激活、通信缓冲五本账；
-- **通信**：DP 的 AllReduce、TP 的 AllReduce、PP 的 P2P、EP 的 All-to-All；
-- **数据**：IO 带宽、`num_workers`、prefetch、缓存命中。
+```text
+前向              反向                    优化器 step
+参数 + 激活   →   参数 + 梯度 + 激活峰值  →  +master + Adam 更新
+  ~35G             ~50G                    ≈112G+     ← 峰值在这里
 
-**口径先统一**：吞吐用 tokens/s 或 samples/s；效率用 MFU（实际 FLOPs ÷ 峰值 FLOPs）；显存看峰值而不是稳态。不同口径的“快”没有可比性。
-
-### 5.2 关键技术微观拆解
-
-#### (1) 显存账：为什么 7B 也放不进 24G
-
-以 7B 参数、FP16 混合精度、Adam 为例，单卡驻留的粗账：
-
-| 组成 | 估算 | 说明 |
-|---|---|---|
-| 参数（FP16） | 7B × 2B = **14GB** | 前向要用 |
-| 梯度（FP16） | 7B × 2B = **14GB** | 反向产生 |
-| FP32 master 权重 | 7B × 4B = **28GB** | 优化器更新 |
-| Adam 一阶/二阶动量 | 7B × 8B = **56GB** | 各 4B/参数 |
-| 激活 | 与 batch×seq×hidden×层数 成正比 | 重计算可换显存 |
-
-- 光“参数 + 梯度 + 优化器状态”就已经 **112GB**，还没算激活和通信缓冲；
-- 24G 卡放不下 → 必须用 ZeRO/FSDP 把状态分片，或用 LoRA 只训练少量参数；
-- **激活显存**是第二个大头：`activation ∝ batch × seq_len × hidden × layers`，这就是为什么要 gradient checkpointing（用一次额外前向换显存）；
-- 报告里必须写清“峰值显存出现在哪一步”，否则等于没测。
-
-#### (2) DDP / ZeRO / FSDP：分的是什么
-
-- **DDP**：每张卡保留完整模型与梯度，反向做梯度 AllReduce；显存不省，通信量 = 梯度大小；
-- **ZeRO-1**：只分片优化器状态；**ZeRO-2**：再分片梯度；**ZeRO-3**：连参数也分片，用时 all-gather；
-- **FSDP**：参数分片 + 前向/反向按层 all-gather，算完释放；本质是“PyTorch 原生的 ZeRO-3”；
-- **trade-off**：分片越彻底，单卡显存越省，但 all-gather 通信越多、实现越复杂；
-- 选择次序：单卡能放下 → DDP；放不下 → ZeRO-2/FSDP；再大 → 上 TP/PP。
-
-#### (3) 3D 并行与通信量估算
-
-- **DP**：每步一次梯度 AllReduce，通信量 ≈ 参数量 × 2B（FP16）；
-- **TP**：每层前后各一次 AllReduce，通信量 ∝ `hidden × batch`，TP 越大通信占比越高；
-- **PP**：段间 P2P 传激活，气泡比 ≈ `(p−1)/(m+p−1)`（p 段数，m 微批数）；
-- **扩展效率** = 计算时间 ÷（计算时间 + 通信时间）；通信占比上升，加卡收益就下降；
-- 直觉：TP 适合机内 NVLink，PP 适合跨机，DP 最通用；**没有一种并行能免疫通信**。
-
-#### (4) Checkpoint 一致性：缺一样就白存
-
-一个可恢复的 checkpoint 至少包含：模型权重、优化器状态、学习率调度器、当前 step、RNG 状态、数据加载位置（或确定性采样种子）。
-
-- **原子写**：先写临时目录 → `fsync` → `rename`，避免“写一半断电”；
-- **分片保存**：每个 rank 只写自己的分片，元数据记录分片布局；
-- **异步 checkpoint**：先把状态拷到 CPU/暂存区，再后台写存储，训练不阻塞；
-- **验证**：恢复后 loss 必须连续、step 不重不漏；只存权重不存优化器 = 从零热身。
-
-#### (5) NCCL 排障：hang 先看日志与拓扑
-
-- `NCCL_DEBUG=INFO`（排查时 `NCCL_DEBUG_SUBSYS=ALL`）看 ring/tree 算法、网卡、路径；
-- `NCCL_TIMEOUT` 决定多久报超时；hang 常见于：某 rank 掉队、网卡降速、交换机丢包、GPU 直连拓扑不一致；
-- 降速定位顺序：`nvidia-smi topo -m` 看拓扑 → 网卡速率/误码 → 交换机端口 → NCCL 日志；
-- **不要一 hang 就重启节点**：重启会抹掉证据，先保存 `nvidia-smi`、dmesg、NCCL 日志。
-
-#### (6) 混合精度稳定性：loss spike 怎么来的
-
-- BF16 动态范围大、一般不需要 loss scale；FP16 需要动态 loss scale，溢出会 skip step；
-- spike 常见原因：脏数据、学习率过大、梯度爆炸、数值溢出、batch 内极端样本；
-- 稳定化手段及代价：grad clip（可能抑制有效更新）、lr warmup（前期慢）、BF16（显存略高）、数据过滤（可能丢样本）；
-- **报告要求**：给出 spike 前后的 loss/grad norm 曲线，证明修复有效，而不是“调小了就好了”。
-
-#### (7) RL Infra：rollout 与 training 是两套资源模型
-
-- PPO/GRPO 的一步：actor 生成（rollout）→ reward 打分 → 计算优势 → 更新 actor（可选 critic）；
-- **GRPO 去掉 critic**，用组内相对优势，显存更省，但依赖足够采样；
-- rollout 用推理引擎（vLLM/SGLang），training 用训练引擎，两者显存与并行方式不同；
-- **采样效率**决定 RL 的实际吞吐：生成长度分布、并发、reward 服务延迟、背压缺一不可；
-- 常见误区：把 rollout 当训练算显存、只看生成速度不看端到端 step 时间。
-
-### 5.3 代码样例（可运行 / 可套用，中文注释）
-
-#### 样例 1：训练显存估算（CPU 可跑）
-
-```python
-# train_mem.py —— 粗算 7B 级模型在 Adam + FP16 下的单卡驻留
-# 用法：python train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32
-import argparse
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--params", type=float, default=7, help="参数量（十亿）")
-    ap.add_argument("--seq", type=int, default=2048)
-    ap.add_argument("--batch", type=int, default=4)
-    ap.add_argument("--hidden", type=int, default=4096)
-    ap.add_argument("--layers", type=int, default=32)
-    ap.add_argument("--act_bytes", type=int, default=2, help="激活精度字节（BF16=2）")
-    a = ap.parse_args()
-    P = a.params * 1e9
-    param = P * 2 / 1e9          # FP16 参数 GB
-    grad = P * 2 / 1e9           # FP16 梯度 GB
-    master = P * 4 / 1e9         # FP32 master 权重 GB
-    adam = P * 8 / 1e9           # 一阶+二阶动量 GB
-    # 粗略：每层每 token 激活约 hidden × 若干中间张量；这里用系数 10 做量级估算
-    act = a.batch * a.seq * a.hidden * a.layers * 10 * a.act_bytes / 1e9
-    total = param + grad + master + adam + act
-    print(f"参数 {param:.1f}G | 梯度 {grad:.1f}G | master {master:.1f}G | Adam {adam:.1f}G | 激活≈{act:.1f}G")
-    print(f"→ 单卡粗算合计 ≈ {total:.1f} GB（未含通信缓冲与碎片）")
-    print("结论：>24G 就必须分片（ZeRO/FSDP）或 LoRA；激活可用重计算压缩")
-
-if __name__ == "__main__":
-    main()
+激活随 batch × seq 线性涨：
+batch1 × seq1024 → ≈2.7G      batch4 × seq2048 → ≈21.5G
 ```
 
-#### 样例 2：DDP 最小骨架（单机多卡可跑）
+**三步推导**：
+1. **为什么一个参数要背 16 字节**：前向反向用 FP16（2B）；更新要用 FP32 精度避免累积误差（master 4B）；Adam 还要一阶、二阶两个动量（各 4B）→ 2+2+4+4+4 = **16B/参数**（含梯度，不含梯度是 14B）；
+2. **为什么梯度也占一份**：反向要为每个参数算梯度，AllReduce 之前每张卡都有一整套完整的梯度——省它是 ZeRO 的事，不是自动发生的；
+3. **为什么激活不能忽略**：激活 ∝ `batch × seq × hidden × layers`，7B（hidden 4096、32 层）在 batch4×seq2048 时就到 **21.5GB**，和权重一个量级；想省就用重计算（多算一次前向换显存）。
 
-```python
-# ddp_min.py —— 单机多卡 DDP 训练骨架
-# 启动：torchrun --nproc_per_node=2 ddp_min.py
-import os
-import torch
-import torch.distributed as dist
-from torch.nn.parallel import DistributedDataParallel as DDP
+**代入小王场景**：
 
-def main():
-    dist.init_process_group("nccl")
-    rank = dist.get_rank()
-    torch.cuda.set_device(rank)
-    model = torch.nn.Linear(1024, 1024).cuda()
-    ddp = DDP(model, device_ids=[local_rank])
-    opt = torch.optim.AdamW(ddp.parameters(), lr=1e-4)
-    for step in range(5):
-        x = torch.randn(32, 1024, device="cuda")
-        loss = ddp(x).pow(2).mean()
-        opt.zero_grad(); loss.backward(); opt.step()
-        if rank == 0:
-            print(f"step {step} loss {loss.item():.4f}")
-    dist.destroy_process_group()
-
-if __name__ == "__main__":
-    main()
+```text
+状态四件套：7B × 16B = 112 GB —— 4 张 A10 全加起来 96G 也不够
+FSDP 分片后：每卡 112/4 = 28 GB > 22 GB 可用 → 4 卡全参仍放不下
+LoRA 路线：base 14G（冻结，不算梯度/master/Adam）+ 激活 5.4G ≈ 19.4G ✅
+8 卡全参（FSDP）：每卡 112/8 = 14G + 激活 5.4G ≈ 19.4G ✅
 ```
 
-#### 样例 3：FSDP 分片配置片段
+**代码解读：`train_mem.py` 逐段拆**（先算后跑，别拿线上 OOM 当实验）
 
 ```python
-# fsdp_shard.py —— FSDP 包装 + 混合精度（片段，接入训练循环即可）
-import torch
-from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
-from torch.distributed.fsdp import MixedPrecision, ShardingStrategy
+## ① 参数设计：把模型结构、batch、精度全做成入参——换模型只改参数，不改代码
+ap.add_argument("--params", type=float, default=7, help="参数量（十亿）")
+ap.add_argument("--seq", type=int, default=2048)
+ap.add_argument("--batch", type=int, default=4)
+ap.add_argument("--hidden", type=int, default=4096)
+ap.add_argument("--layers", type=int, default=32)
+ap.add_argument("--act_bytes", type=int, default=2, help="激活精度字节（BF16=2）")
 
-mp = MixedPrecision(param_dtype=torch.bfloat16, reduce_dtype=torch.bfloat16, buffer_dtype=torch.bfloat16)
-model = FSDP(
-    model,
-    sharding_strategy=ShardingStrategy.FULL_SHARD,  # ZeRO-3 等价
-    mixed_precision=mp,
-    device_id=torch.cuda.current_device(),
-)
-# 注意：FSDP 需要在 init_process_group 之后、且每个 rank 都构造模型再包装
+## ② 核心逻辑：五行乘法，把 16B/参数和激活公式变成可复现的数字
+P = a.params * 1e9
+param = P * 2 / 1e9          # FP16 参数
+grad = P * 2 / 1e9           # FP16 梯度
+master = P * 4 / 1e9         # FP32 master
+adam = P * 8 / 1e9           # Adam 一阶+二阶
+act = a.batch * a.seq * a.hidden * a.layers * 10 * a.act_bytes / 1e9   # 系数 10 是量级估算
+total = param + grad + master + adam + act
+
+## ③ 输出判断：给出路不替人决定——分片、LoRA、重计算，三选一
+print("结论：>24G 就必须分片（ZeRO/FSDP）或 LoRA；激活可用重计算压缩")
 ```
 
-#### 样例 4：可恢复 checkpoint（权重 + 优化器 + 调度器 + step）
+**真实样例输出**（真实运行：仓库 `train_mem.py` 原样执行，本机 uv+CPython 3.12 实跑）：
+
+```bash
+$ python train_mem.py --params 7 --seq 2048 --batch 4 --hidden 4096 --layers 32
+参数 14.0G | 梯度 14.0G | master 28.0G | Adam 56.0G | 激活≈21.5G
+→ 单卡粗算合计 ≈ 133.5 GB（未含通信缓冲与碎片）
+结论：>24G 就必须分片（ZeRO/FSDP）或 LoRA；激活可用重计算压缩
+
+$ python train_mem.py --params 7 --seq 2048 --batch 1 --hidden 4096 --layers 32
+参数 14.0G | 梯度 14.0G | master 28.0G | Adam 56.0G | 激活≈5.4G
+→ 单卡粗算合计 ≈ 117.4 GB（未含通信缓冲与碎片）
+结论：>24G 就必须分片（ZeRO/FSDP）或 LoRA；激活可用重计算压缩
+```
+
+**调优注意事项（实战踩坑）**：
+
+- ⚠️ **只算参数 = 少算 8 倍**：14G 是参数一本账；状态四件套是 112G。任何"7B 才 14G"的说法，面试直接扣分；
+- ⚠️ **激活系数 10 是量级估算，不是精确值**：不同实现中间张量数不同，误差可能到 2 倍；Lab1 验收要求理论值与实测误差 **< 15%**，所以报告里要写清口径，并补上通信缓冲与碎片；
+- ⚠️ **峰值出现在 optimizer step，不是前向**：`nvidia-smi -l 1` 每秒采一次很可能漏掉峰值——要看峰值就用 profiler 或看 step 内各阶段显存；
+- ✅ **先算后跑**：算完 133.5G 再决定 4 卡走 LoRA、8 卡走 FSDP，而不是上线撞 OOM；每次改 batch/精度都重跑一次脚本（激活 2.7G→21.5G 就是 batch/seq 变的）。
+
+---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task memory
+```
+
+比较DDP、分片优化器与全分片的理论字节，补齐未计入的峰值项。
+
+应留证据：参数量、状态类型、分片数、余量。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+先说明参数、梯度和优化器各自字节假设，再换算GB/GiB。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+更换优化器或混合精度策略后重新核算与实测。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p4-training-rl-infra?unit=standard-p4-project)；[查看实训与环境要求](/courses/p4-training-rl-infra/practice)。
+
+
+## 本章实战：模型状态、激活与瞬时完整参数分开记账
+
+同一个模型能推理却不能训练，因为训练还需要梯度、优化器状态、可能存在的主权重，以及反向所需激活。分片降低某些常驻状态，不会让所有开销都自动除以卡数。本章先建立显式假设的状态表，再解释它为什么只是峰值预算的一部分。
+
+实验实际计算字节，不分配加速卡内存。先修是参数量、dtype字节、优化器与数据并行。不要把“Adam训练固定16字节/参数”当成普遍事实：参数、梯度、master及动量状态的存储取决于具体实现和精度策略。
+
+教学模型只有10个参数，权重2B、梯度2B、master4B、两份动量合计8B。每rank完整状态160B。两rank仅分优化器时，每rank保留40B权重/梯度，加120/2=60B优化器，共100B；全部状态理想均分则80B。四rank时相应为70B与40B。
+
+```bash
+python run_chapter.py --case baseline --out training-memory-baseline
+python run_chapter.py --case fault --out training-memory-fault
+python run_chapter.py --case transfer --out training-memory-transfer
+```
+
+基线检查160/100/80三个值；故障组只有一个rank，分片没有这项容量收益；迁移组四rank，理想状态进一步降低。measured_peak=null 与 activation_bytes_included=false 是公式边界，不是应删掉的缺陷。
+
+图中激活、通信缓冲、临时完整参数和优化器更新不应都被画进同一个“参数/卡数”盒子。FSDP等机制可能在计算时materialize完整参数，并产生通信与预取峰值；activation checkpointing又在存储与重算间取舍。
+
+```answer
+分片表能比较声明状态的下界，不能证明实际峰值能放下。四rank全分片40B没有包含激活、缓冲和瞬时聚合。一个反证是峰值出现在参数聚合或优化器更新阶段，需按真实阶段测量，不能因为静态表更小就认定一定部署成功。
+```
+
+独立任务：分别改变梯度精度、是否存在master、优化器状态大小，预测哪些项改变；再写出真实训练要采集的forward、backward、通信和update峰值。昇腾环境到位后按档案核对框架/分片策略，使用真实内存证据补齐预算，避免套用另一设备的容量。
+
+来源：[ZeRO 论文](https://arxiv.org/abs/1910.02054)、[PyTorch FSDP](https://docs.pytorch.org/docs/stable/fsdp.html)。
+
+---
+
+## 课程单元 02 · 步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）
+
+## 步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）
+
+
+```chapter-delivery
+{"uid": "revised-p4-step-02"}
+```
+
+
+
+```course-standard
+{"sku":"p4","task":"gradient"}
+```
+
+> 本节目标：运行不等量分片反例，将正确加权梯度与直接平均比较。
+
+```mermaid
+flowchart LR
+ N0["数据分片"]
+ N1["局部梯度"]
+ N2["按样本聚合"]
+ N3["更新"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：分片样本数不等时，rank均值的均值不同于全体样本均值。
+
+
+> 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
+
+> 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
+
+### 3.2 步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）｜技术点 (2)
+
+**小王的麻烦**：算完账，小王喊同事帮忙。同事说"上 DDP 就行"——上了，显存一点没降，4 张卡照样 OOM。又有人喊"用 FSDP"，一开吞吐掉一截。他完全不知道这三个东西各在分什么。
+
+**图解：三种切法，切的东西不一样**
+
+```text
+DDP：每张卡都是完整一份，只把梯度做 AllReduce
+卡0 [参数|梯度|master|Adam] ──┐
+卡1 [参数|梯度|master|Adam] ──┤→ 反向结束 → 梯度 AllReduce
+卡2 [参数|梯度|master|Adam] ──┤   （通信量 = 一整套梯度）
+卡3 [参数|梯度|master|Adam] ──┘
+
+ZeRO-1：只把优化器状态（master+Adam）切开分到各卡
+ZeRO-2：再把梯度切开（反向的 reduce-scatter）
+ZeRO-3 / FSDP：连参数也切开，用到哪层，哪层临时 all-gather
+
+FSDP 的时序（参数随用随取、算完释放）：
+前向：Layer1 all-gather → 算 → 释放 → Layer2 all-gather → 算 → 释放 ...
+反向：LayerN all-gather → 算梯度 → reduce-scatter → 释放 ...
+      ↑ 通信与计算重叠做得好才快；做得不好就是在等
+```
+
+**三步推导**：
+1. **按"每卡留多少"算账**：设每参数 16B（含梯度）。DDP 全留 = 16；ZeRO-1 = 4 + 12/N；ZeRO-2 = 2 + 14/N；FSDP = 16/N；
+2. **代入 7B**（状态四件套 112GB）：
+
+| 方案 | 每卡状态（7B） | N=4 | N=8 | 结论 |
+|---|---|---|---|---|
+| DDP | 16B/参数 | 112 GB | 112 GB | 完整保留模型状态，峰值另测 |
+| ZeRO-1 | 4 + 12/N | 49 GB | 38.5 GB | ❌ 只省优化器 |
+| ZeRO-2 | 2 + 14/N | 38.5 GB | 26.3 GB | ❌ 4 卡仍超 |
+| ZeRO-3 / FSDP | 16/N | 28 GB | 14 GB | 4 卡理想状态28 GB；8卡14 GB，仍须加激活/缓冲并实测 |
+
+3. **为什么分片有代价**：参数被切开后，前向要 all-gather 回来、反向要 reduce-scatter 梯度——**分得越碎，通信越多**；这是 FSDP 与 DDP 吞吐需要结合通信和容量实测的原因，不是玄学。
+
+**代入小王场景（当场算给你看）**：
+
+```text
+4 张 A10：FSDP 每卡也要 28GB > 22GB 可用 → 全参 4 卡训不了 7B
+正确选择：4 卡走 LoRA（只训 adapter，base 冻结 14G + 激活 5.4G ≈ 19.4G ✅），
+         梯度同步量从 14GB 变成 adapter 的几 MB → DDP 就够
+8 卡全参：FSDP FULL_SHARD，每卡 14G + 激活 5.4G ≈ 19.4G ✅，通信 28GB/步
+```
+
+**代码解读：`ddp_min.py` 与 `fsdp_shard.py` 逐段拆**
 
 ```python
-# ckpt.py —— 保存/恢复训练状态（含 RNG 与 step）
-import os, random
-import numpy as np, torch
+## ddp_min.py —— DDP 骨架：先 init，再按 rank 选卡，再包 DDP
+dist.init_process_group("nccl")          # ① 分布式上下文必须在最前面
+local_rank = int(__import__("os").environ["LOCAL_RANK"]); torch.cuda.set_device(local_rank)
+model = torch.nn.Linear(1024, 1024).cuda()
+ddp = DDP(model, device_ids=[local_rank])      # ② 包一层，梯度 AllReduce 由框架接管
+opt = torch.optim.AdamW(ddp.parameters(), lr=1e-4)  # 注意：优化器包在 DDP 外面
+## ③ 训练循环和单卡几乎一样 → DDP 解决"同步"，不解决"显存"
 
+## fsdp_shard.py —— FSDP 三行配置，注意三处 dtype + 一个策略
+mp = MixedPrecision(param_dtype=torch.bfloat16,
+                    reduce_dtype=torch.bfloat16,
+                    buffer_dtype=torch.bfloat16)     # ① 混合精度是"三处"，不是一处
+model = FSDP(model,
+             sharding_strategy=ShardingStrategy.FULL_SHARD,  # ② FULL_SHARD = ZeRO-3 等价
+             mixed_precision=mp, device_id=torch.cuda.current_device())
+## ③ 注意：FSDP 必须在 init_process_group 之后、每个 rank 各自构造模型再包装
+```
+
+**真实样例输出**（示意，标注口径：`ddp_min.py` 需要 2 张 GPU，本机无 GPU 未实跑；日志形状如下）：
+
+```bash
+$ torchrun --nproc_per_node=2 ddp_min.py
+step 0 loss 1.0437
+step 1 loss 0.9812
+step 2 loss 0.9254
+step 3 loss 0.8731
+step 4 loss 0.8240
+## 关键不是 loss，是日志只在 rank 0 打印——多卡排查时每个 rank 都要打 step 号（见 3.5）
+```
+
+**调优注意事项**：
+
+- ⚠️ **"上了 DDP 显存没降"不是 bug**：DDP 的设计就是每卡全量 + 梯度同步；要省显存必须换 ZeRO/FSDP 或 LoRA——选型错了调什么都没用；
+- ⚠️ **FSDP 不是免费午餐**：all-gather/reduce-scatter 的通信量 ≈ 2×参数量/步，PCIe 拓扑上尤其贵；**先量带宽（3.3）再决定分多细**；
+- ⚠️ **优化器要包在 DDP 外面**：把优化器包进 DDP 里会导致每卡重复建优化器状态、显存和语义都错；
+- ✅ **选择次序背下来**：单卡能放下 → DDP；放不下 → ZeRO-2/FSDP；再大 → TP/PP；LoRA 是"不想分片又想训大模型"的第四条路，4 卡场景默认先考虑它。
+
+---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task gradient
+```
+
+运行不等量分片反例，将正确加权梯度与直接平均比较。
+
+应留证据：每片样本数、局部和、全局梯度、更新。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+默认DDP与损失缩放需要匹配批次语义；教学验证不能代替分布式通信实测。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+用真实DDP/HCCL比较单进程参考，检查采样与同步。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p4-training-rl-infra?unit=standard-p4-project)；[查看实训与环境要求](/courses/p4-training-rl-infra/practice)。
+
+
+## 本章实战：两个rank的平均梯度，不总是全局平均梯度
+
+一个rank处理1个样本，另一个处理2个，训练代码各自对本地loss取均值后直接平均两rank。它看起来像正常DDP，却与全局三个样本的平均不一致。本章把数据分片、loss归一化与状态分片放回各自的位置。
+
+CPU实验对明确的样本梯度贡献执行归约算术，不运行HCCL。等量样本时，平均局部均值可以等于全局均值；不等量时必须按样本数或实际损失归一化口径处理。若损失还按token/权重归一化，分母也要相应变化。
+
+| 概念 | 分的是什么 | 不能直接推断什么 |
+| --- | --- | --- |
+| DDP | 各rank数据与同步梯度 | 单卡模型状态一定减少 |
+| ZeRO/FSDP | 某些参数/梯度/优化器状态 | 数据归一化自动正确或通信更少 |
+| 梯度累积 | 多次microbatch的本地贡献 | 每次本地均值直接相加就等于目标大批次 |
+
+教学不等量分片为 [1] 与 [3,5]：局部均值1和4，直接平均得2.5；全局和9除以3得3。若后端平均各rank梯度，要让局部均值按 `world_size×local_count/global_count` 缩放，这里是2/3与4/3。具体框架和loss归约需实际核对，不能不看语义地照抄系数。
+
+```bash
+python run_chapter.py --case baseline --out gradient-baseline
+python run_chapter.py --case fault --out gradient-fault
+python run_chapter.py --case transfer --out gradient-transfer
+```
+
+基线等量分片时两种方法一致；故障组不等量时unweighted_rank_mean=2.5、weighted_mean=3；迁移组 [2,4,6] 与 [8] 的全局平均为5，直接平均rank均值却为6。核对sample_counts、ddp_loss_scales和full_batch_mean。
+
+图中的数据分片与状态分片使用不同支撑关系；梯度聚合后才执行对应优化器更新。不要把“参数已经分片”当成loss分母正确的证据，也不要因为loss下降就跳过数值参照。
+
+```answer
+等量场景的正确结果不能外推到不等量、变长token或梯度累积。样本数是本例的正确权重，真实loss可能需要token数等分母。反证之一是padding被计入loss，表面的batch计数相同，实际有效贡献仍然不同。应与单进程全量参照比较，而不是只核对两个分布式实现彼此一致。
+```
+
+独立任务：增加第三个不等量分片，再构造“样本相等但有效token不等”的情况，写出正确分母。真实PyTorch/torch_npu实验先验证单进程参照，再执行分布式；保留输入、loss归约、梯度与更新差异，不宣称CPU算术已经验证HCCL。
+
+来源：[PyTorch DDP 设计](https://docs.pytorch.org/docs/stable/notes/ddp.html)、[DDP API](https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html)。
+
+---
+
+## 课程单元 03 · 步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）
+
+## 步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）
+
+
+```chapter-delivery
+{"uid": "revised-p4-step-03"}
+```
+
+
+
+```course-standard
+{"sku":"p4","task":"communication"}
+```
+
+> 本节目标：改变world size与假设带宽，记录估算，再列出重叠与尾部等待。
+
+```mermaid
+flowchart LR
+ N0["状态字节"]
+ N1["集体通信"]
+ N2["拓扑"]
+ N3["时间下界"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：字节/带宽给理想下界，不能承诺真实all-reduce或多卡加速。
+
+
+> 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
+
+> 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
+
+### 3.3 步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）｜技术点 (3)
+
+**小王的麻烦**：小王借到 8 卡窗口，终于全参训 7B 了。8 张卡跑起来，吞吐只有单卡的 6 倍。他以为"卡越多越快"，结果越加越不划算——到底是通信在拖，还是别的原因？
+
+**图解：DP / TP / PP 三种通信，长得很不一样**
+
+```text
+DP：每步一次，大消息（一整份梯度）
+[梯度 14GB] ──────AllReduce──────▶  8 卡 = 一次搬 ~24.5GB（ring 算法 2(N-1)/N 倍）
+
+TP：每层两次，小消息但次数多（延迟敏感）
+Layer1: [16MB] AllReduce ×2（前后各一次）
+Layer2: [16MB] AllReduce ×2
+... 32 层 × 前后向 ≈ 128 次/步 —— 每次都在等，矩阵还被切小，MFU 掉
+
+PP：段间传激活，前段算完等后段 → 空泡
+卡0 [微批1][微批2][ 空 ][ 空 ]
+卡1 [ 空 ][微批1][微批2][ 空 ]
+卡2 [ 空 ][ 空 ][微批1][微批2]
+       ↑ 气泡 = (p-1)/(m+p-1)
+```
+
+**图解：加卡为什么不线性**
+
+```text
+1 卡：[============计算============]
+8 卡：[===计算===][通信+等待][空泡]
+      ↑ 扩展效率 = 计算时间 ÷（计算 + 通信 + 空泡）
+        p=2,m=4 空泡 20% ｜ p=4,m=4 空泡 43% ｜ p=4,m=8 空泡 27%
+```
+
+**三步推导**：
+1. **DP 通信量 = 参数量 × 2B**（FP16 梯度）：7B → **14GB/步**；ring all-reduce 实际搬 `2(N-1)/N × 14GB`（8 卡 ≈ 24.5GB）；
+2. **TP 通信量 ∝ hidden × batch**：每层前后各一次 AllReduce，消息大小 ≈ `hidden × seq × 2B`（7B：4096×2048×2 ≈ 16.8MB），**量不大但次数多、消息小，延迟占比高**，所以 TP 只适合 NVLink，PCIe 上被延迟打死；
+3. **PP 是空泡不是带宽**：气泡比 = `(p−1)/(m+p−1)`，微批 m 越多气泡越小，但微批受显存上限约束——显存账（3.1）和气泡是同一笔钱的两面。
+
+**代入小王场景**：
+
+```text
+8×A10（PCIe，无 NVSwitch）：
+FSDP 每步通信 ≈ 2 × 14GB = 28GB
+有效带宽 15.6 GB/s（nccl_bw 256MB 档实测量级，见 3.5）→ 通信 ≈ 1.8s
+8 卡计算：7B × 16384 tokens/步 × 6 FLOPs = 6.88e14 FLOPs
+          ÷（8 × 31.2 TFLOPS × MFU 35%）≈ 7.9s
+扩展效率 ≈ 7.9 / (7.9 + 1.8) ≈ 81%（示意：假设通信未完全重叠）
+→ 8 卡 ≈ 单卡 6.5 倍，这就是"加卡不线性"的账
+```
+
+**代码解读：`mfu.py` 把吞吐翻译成利用率**（效率用数字说话，不靠感觉）
+
+```python
+## ① 参数设计：tokens_per_s / params / peak_tflops 三个入参——先查卡型峰值，再填自己的吞吐
+ap.add_argument("--tokens_per_s", type=float, required=True)
+ap.add_argument("--params", type=float, required=True, help="参数量（十亿）")
+ap.add_argument("--peak_tflops", type=float, default=312, help="单卡峰值 TFLOPS（按卡型查）")
+
+## ② 核心逻辑：训练每 token 约 6×参数量 FLOPs（前向 2 + 反向 4）
+achieved = 6 * a.params * 1e9 * a.tokens_per_s   # 实际算力
+mfu = achieved / (a.peak_tflops * 1e12)          # 利用率 = 实际 ÷ 峰值
+
+## ③ 输出判断：MFU 低先查数据 IO、通信与 batch，不要先怪框架（四看顺序，见 3.5）
+print("提示：MFU 低先查数据 IO、通信与 batch，不要先怪框架")
+```
+
+**真实样例输出**（真实运行脚本；其中 tok/s 为小王 4 卡观测值，属场景输入，标注示意）：
+
+```bash
+$ python mfu.py --tokens_per_s 600 --params 7 --peak_tflops 124.8   # 4×A10，起步阶段
+实际算力 ≈ 25.2 TFLOPS，MFU ≈ 20.2%
+提示：MFU 低先查数据 IO、通信与 batch，不要先怪框架
+
+$ python mfu.py --tokens_per_s 900 --params 7 --peak_tflops 124.8   # 调完数据加载与 batch
+实际算力 ≈ 37.8 TFLOPS，MFU ≈ 30.3%
+提示：MFU 低先查数据 IO、通信与 batch，不要先怪框架
+
+## 课程基线参考（A100 口径，讲义 5.4 一致）：
+$ python mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312
+实际算力 ≈ 108.0 TFLOPS，MFU ≈ 34.6%
+```
+
+**调优注意事项**：
+
+- ⚠️ **加卡不涨，不一定是通信**：先量带宽（`nccl_bw.py`）再算通信占比；如果通信只占几个百分点，瓶颈多半在数据 IO 或 batch 太小——**别在通信上瞎调，先按四看顺序排除**；
+- ⚠️ **TP 在 PCIe 上是延迟杀手**：小消息多、每次都在等，且矩阵被切小、单卡利用率下降；TP=2 机内可以，TP=4 跨卡在 PCIe 上基本不值；
+- ⚠️ **微批太小的 PP 等于白做**：p=4、m=4 时空泡 43%，比不切还差；加微批要显存，先回去看 3.1 的账；
+- ✅ **每个数字都要能复现**：MFU 用稳态吞吐算，报告写清峰值 TFLOPS 口径（是否含重计算、是否含 attention），不同口径的 MFU 不可比。
+
+---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task communication
+```
+
+改变world size与假设带宽，记录估算，再列出重叠与尾部等待。
+
+应留证据：原始字节、带宽假设、下界与未覆盖项。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+需要实际拓扑和有效带宽；小模型也可能由通信或CPU主导。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+多节点时分别测单链路、集体通信和端到端。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p4-training-rl-infra?unit=standard-p4-project)；[查看实训与环境要求](/courses/p4-training-rl-infra/practice)。
+
+
+## 本章实战：用通信下界筛查假设，用真实时间轴决定瓶颈
+
+八卡训练比两卡慢，团队准备继续增加卡数。你要先核对数据并行组、梯度payload、通信算法假设与有效链路，再说明计算/通信重叠和等待为什么需要单独观察。
+
+本章算术使用理想ring AllReduce：每rank的传输量为 `2×(n-1)/n×payload`。它不是所有HCCL/NCCL算法的统一流量公式；实际实现可能选择不同拓扑、分桶、协议与算法。本章不执行集合通信。
+
+```bash
+python run_chapter.py --case baseline --out communication-baseline
+python run_chapter.py --case fault --out communication-fault
+python run_chapter.py --case transfer --out communication-transfer
+```
+
+两rank、1GiB payload、假设8GiB/s时，理想传输下界0.125秒。故障组八rank且链路假设只有1GiB/s，下界1.75秒，相对声明的0.5秒计算时间为3.5倍。迁移组提高假设带宽到16GiB/s，下界降为0.109375秒；改变的是模型输入，不是已完成硬件升级。
+
+| 必须分开的时间 | 需要的证据 |
+| --- | --- |
+| 等待其他rank | 各rank进入通信前的阶段进度 |
+| 实际通信 | 具体算法、payload、拓扑、开始/结束与状态 |
+| 可重叠部分 | 计算/通信时间轴，不能简单相加 |
+| 关键路径尾部 | 分桶、straggler、同步及最后完成的依赖 |
+| 数据加载/存储 | 通信前是否已经被输入瓶颈拖慢 |
+
+图中DP梯度聚合、TP层内交换、PP阶段传输与EP路由交换分别标注；它们的payload和参与组不同。不能把一个ring算例推广成整个3D并行训练的通信账。
+
+```answer
+下界超过计算时间提示应优先核对通信假设，但不能独立证明当前瓶颈。若实际存在充分重叠，直接将两段时间相加会高估步时；若某rank数据加载晚到，等待可能被错误记作通信慢。反证来自同一任务的真实阶段时间轴，必要时重建模型。
+```
+
+独立交付：固定payload只改变rank数，再固定rank数改变有效带宽，保留全部假设；为真实昇腾训练列出并行组、HCCL、拓扑、分桶、阶段与失败记录。环境到位后与单机参照和实际时间轴核对，不把标称带宽直接当有效链路。
+
+来源：[PyTorch Distributed](https://docs.pytorch.org/docs/stable/distributed.html)、[Megatron-LM](https://arxiv.org/abs/1909.08053)、[Ascend PyTorch](https://github.com/Ascend/pytorch)。
+
+---
+
+## 课程单元 04 · 步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）
+
+## 步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）
+
+
+```chapter-delivery
+{"uid": "revised-p4-step-04"}
+```
+
+
+
+```course-standard
+{"sku":"p4","task":"checkpoint"}
+```
+
+> 本节目标：在标准库训练中中断并恢复，对比连续运行的参数与步数。
+
+```mermaid
+flowchart LR
+ N0["参数与优化器"]
+ N1["数据位置与随机状态"]
+ N2["保存"]
+ N3["恢复对照"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：只存权重不足以恢复训练过程；分布式各rank状态还需一致。
+
+
+> 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
+
+> 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
+
+### 3.4 步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）｜技术点 (4)
+
+**小王的麻烦**：第 8 天夜间窗口，节点被调度器回收。小王很淡定——他有 checkpoint。结果恢复完一跑，loss 从 1.8 直接跳到 3.2，前几天的训练全白费。他明明存了 model.pt，为什么？
+
+**图解：checkpoint 六件套，缺一样就白存**
+
+```text
+① 模型权重        → 不存：模型回到初始化，直接报废
+② 优化器状态      → 不存：Adam 的 m/v 是历史积累，丢了 = 重新热身 → loss 跳变
+③ 学习率调度器    → 不存：lr 跳回初值 → 曲线断层
+④ 当前 step       → 不存：恢复后要么重跑要么漏跑
+⑤ RNG 状态        → 不存：dropout/shuffle 变了 → 同一 step 输入不同
+⑥ 数据位置/种子   → 不存：数据顺序变了 → loss 曲线不连续（模型没坏，是输入变了）
+```
+
+**图解：原子写 vs 写一半**
+
+```text
+错误写法：直接写 ckpt/ 目录
+model.pt 写完 → 断电 → opt.pt 还是旧的
+恢复 = 新模型 + 旧优化器 = 半新半旧 ❌ 比没有更危险
+
+正确写法：写 ckpt.tmp/ → fsync → rename 成 ckpt/
+断电只会留下 tmp；旧的完整 ckpt 还在 ✅
+```
+
+**三步推导**：
+1. **为什么只存权重不够**：优化器状态占大头——7B 的 checkpoint ≈ 14G（FP16 参数）+ 28G（master）+ 56G（Adam m/v）≈ **98GB**；丢了它，Adam 动量归零，等于从零开始热身，loss 必然跳变；
+2. **为什么 RNG 和数据位置也重要**：dropout、shuffle、数据增强都吃随机状态；不存它们，同一个 step 喂进去的样本不同，loss 曲线不连续——这不是模型坏了，是**输入变了**；
+3. **为什么必须原子写**：checkpoint 是"一组文件必须同版本"，写一半断电会留下新旧混搭，加载出来比没有更危险。
+
+**代入小王场景**：
+
+```text
+7B 全量 checkpoint ≈ 98GB；8 卡 FSDP 分片 → 每卡 ≈ 12.3GB
+本地 NVMe 2GB/s → 每卡 ~6s ✅ 每 30 分钟一次，写入占比 0.3%
+对象存储 300MB/s → 每卡 ~41s ⚠️ 占比 2.3%，开始拖训练 → 上异步 checkpoint
+夜间窗口 8h：每 30 分钟存一次 = 16 次 × 98GB ≈ 1.6TB —— 存之前先算盘，别把盘写满
+```
+
+**代码解读：`ckpt.py` 逐段拆**（真实脚本原样，下面输出即用它实跑）
+
+```python
+## ① 参数设计：save 显式收 (model, opt, sched, step) —— 少传一个就少存一样，类型提示天然防漏
 def save(ckpt_dir, model, opt, sched, step):
     os.makedirs(ckpt_dir, exist_ok=True)
-    tmp = ckpt_dir + ".tmp"
+    tmp = ckpt_dir + ".tmp"              # ② 核心逻辑：先写 tmp 目录
     os.makedirs(tmp, exist_ok=True)
     torch.save(model.state_dict(), f"{tmp}/model.pt")
-    torch.save(opt.state_dict(), f"{tmp}/opt.pt")
+    torch.save(opt.state_dict(),  f"{tmp}/opt.pt")
     torch.save(sched.state_dict(), f"{tmp}/sched.pt")
     torch.save({"step": step, "rng": random.getstate(),
                 "np": np.random.get_state(), "torch": torch.get_rng_state()}, f"{tmp}/meta.pt")
-    os.replace(tmp, ckpt_dir)          # 原子替换：写一半不会污染旧 checkpoint
-
+    os.replace(tmp, ckpt_dir)            #    再原子替换：写一半不会污染旧 checkpoint
+                                         # ③ load 返回 step，调用方显式决定从哪继续，不给默认值
 def load(ckpt_dir, model, opt, sched):
-    model.load_state_dict(torch.load(f"{ckpt_dir}/model.pt"))
-    opt.load_state_dict(torch.load(f"{ckpt_dir}/opt.pt"))
-    sched.load_state_dict(torch.load(f"{ckpt_dir}/sched.pt"))
-    meta = torch.load(f"{ckpt_dir}/meta.pt")
-    random.setstate(meta["rng"]); np.random.set_state(meta["np"]); torch.set_rng_state(meta["torch"])
-    return meta["step"]
+    ...  # 读回四样 + meta["step"]，不静默"从头开始"
 ```
 
-#### 样例 5：NCCL 带宽自测（多卡可跑）
-
-```python
-# nccl_bw.py —— 测 all_reduce 的有效带宽，判断通信是否是瓶颈
-# 启动：torchrun --nproc_per_node=2 nccl_bw.py
-import time
-import torch
-import torch.distributed as dist
-
-def main():
-    dist.init_process_group("nccl")
-    local_rank = int(__import__("os").environ["LOCAL_RANK"]); torch.cuda.set_device(local_rank)
-    for mb in (16, 64, 256):
-        t = torch.ones(mb * 1024 * 1024 // 4, device="cuda")
-        for _ in range(3): dist.all_reduce(t)   # warmup
-        torch.cuda.synchronize(); t0 = time.perf_counter()
-        for _ in range(10): dist.all_reduce(t)
-        torch.cuda.synchronize(); dt = (time.perf_counter() - t0) / 10
-        if rank == 0:
-            print(f"{mb:4d}MB all_reduce {dt*1000:7.2f}ms  有效带宽≈{mb/1024/dt:6.1f} GB/s")
-    dist.destroy_process_group()
-
-if __name__ == "__main__":
-    main()
-```
-
-#### 样例 6：MFU 计算（报告必填）
-
-```python
-# mfu.py —— 用 tokens/s 与模型参数量估算 MFU（训练）
-# 用法：python mfu.py --tokens_per_s 12000 --params 1.5 --peak_tflops 312
-import argparse
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tokens_per_s", type=float, required=True)
-    ap.add_argument("--params", type=float, required=True, help="参数量（十亿）")
-    ap.add_argument("--peak_tflops", type=float, default=312, help="单卡峰值 TFLOPS（按卡型查）")
-    a = ap.parse_args()
-    # 训练每 token 约 6×参数量 FLOPs（前向 2 + 反向 4）
-    achieved = 6 * a.params * 1e9 * a.tokens_per_s
-    mfu = achieved / (a.peak_tflops * 1e12)
-    print(f"实际算力 ≈ {achieved/1e12:.1f} TFLOPS，MFU ≈ {mfu*100:.1f}%")
-    print("提示：MFU 低先查数据 IO、通信与 batch，不要先怪框架")
-
-if __name__ == "__main__":
-    main()
-```
-
-#### 样例 7：RL rollout 资源模拟（CPU 可跑）
-
-```python
-# rl_budget.py —— 粗算 RL 一步里 rollout 与训练的时间占比
-# 用法：python rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8
-import argparse
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--prompts", type=int, default=256)
-    ap.add_argument("--gen_tokens", type=int, default=512)
-    ap.add_argument("--gen_tps", type=float, default=2000, help="rollout 引擎总输出 token/s")
-    ap.add_argument("--train_step_s", type=float, default=8)
-    a = ap.parse_args()
-    gen_s = a.prompts * a.gen_tokens / a.gen_tps
-    total = gen_s + a.train_step_s
-    print(f"rollout ≈ {gen_s:.1f}s，训练 ≈ {a.train_step_s:.1f}s，一步合计 ≈ {total:.1f}s")
-    print(f"rollout 占比 {gen_s/total*100:.0f}% —— 占比高就先优化采样并发/长度，而不是调训练超参")
-    print("若要提速：缩短生成长度、提高并发、把 reward 服务与生成流水线化")
-
-if __name__ == "__main__":
-    main()
-```
-
-### 5.4 业界实践（真实可查，注明口径）
-
-- **ZeRO**：DeepSpeed 的 ZeRO-1/2/3 把优化器状态、梯度、参数依次分片（论文 [arXiv:1910.02054](https://arxiv.org/abs/1910.02054)）；公开报告显示可显著降低单卡显存，代价是更多通信——**收益随规模与并行度变化，以自己环境为准**。
-- **Megatron-LM**：NVIDIA 的 TP/PP/DP 3D 并行实现（[arXiv:1909.08053](https://arxiv.org/abs/1909.08053)），是理解张量并行切分与流水气泡的必读材料。
-- **FSDP**：[PyTorch 官方文档](https://pytorch.org/docs/stable/fsdp.html)给出 FULL_SHARD / SHARD_GRAD_OP / HYBRID_SHARD 三档策略；本质是把 ZeRO-3 做进框架，支持 CPU offload。
-- **Verl**：面向 RLHF/GRPO 的开源编排框架（[github.com/volcengine/verl](https://github.com/volcengine/verl)），把 actor/rollout/reward 拆成可独立伸缩的服务；公开示例覆盖 PPO/GRPO 流程。
-- **GRPO**：DeepSeekMath（[arXiv:2402.03300](https://arxiv.org/abs/2402.03300)）提出组内相对优势、去掉 critic；是否适合你的任务，要用采样效率与稳定性数据判断。
-- **MFU 口径**：不同论文对 FLOPs 计数（是否含重计算、是否含 attention）不同，引用时必须写明口径，否则数字不可比。
-
-**使用原则**：论文数字只做“方法依据”，课程报告里必须写自己环境测到的吞吐、显存与 MFU。
-
-### 5.5 测试与验收（命令 + 检查清单）
+**真实样例输出**（真实运行：仓库 `ckpt.py` 原样导入，驱动演示"训练 3 步 → 保存 → 假装进程被杀 → 全新进程恢复 → 续跑 3 步 → 与从头连跑的参照逐位对比"；本机为 CPU torch 2.15）：
 
 ```bash
-# 1) 环境与拓扑
-nvidia-smi
-nvidia-smi topo -m
-python -c "import torch; print(torch.__version__, torch.cuda.device_count())"
-
-# 2) NCCL 自测（多卡）
-torchrun --nproc_per_node=2 nccl_bw.py
-
-# 3) 显存与吞吐
-nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv -l 1
-
-# 4) profiler（PyTorch）
-python -m torch.utils.bottleneck train.py
+== 训练段：step 0~2，第 3 步后保存 ==
+[train] step 0 loss 0.3377 lr 0.00091
+[train] step 1 loss 0.3084 lr 0.00083
+[train] step 2 loss 0.3375 lr 0.00077
+== 模拟进程被杀后重启：new model / new opt / new sched，一切归零 ==
+== 恢复成功：读回 step = 3（接下来从 step 3 续跑，不重不漏）==
+[resume] step 3 loss 0.3123 lr 0.00071
+[resume] step 4 loss 0.3327 lr 0.00067
+[resume] step 5 loss 0.3393 lr 0.00063
+== 验证：从头连跑一遍 step 0~5 作为参照 ==
+[ref] step 0 loss 0.3377 ... [ref] step 5 loss 0.3393 lr 0.00063
+== 一致性校验：恢复段(step3~5) vs 参照(step3~5) 逐位一致 → PASS ✅ ==
+== step 不重不漏：存于 step 3 → 续跑从 step 3 开始，共 3 个前序步骤未重跑 ==
 ```
 
-验收清单：
+> 注：以上是真实运行输出。写这本书时我们在本机实跑同一份 `ckpt.py`，还撞到两个真坑，见下方 ⚠️ ——这正是"恢复路径必须完整测一遍"的现身说法。
 
-- [ ] 显存账理论值与实测误差 < 15%，且能指出峰值出现在哪一步；
-- [ ] 并行方案有对照数据（DDP vs ZeRO/FSDP），batch 与数据一致；
-- [ ] checkpoint 恢复后 loss 连续、step 不重不漏；
-- [ ] NCCL 排障有日志、有拓扑、有修复动作与验证；
-- [ ] MFU 计算写清口径，报告里有基线、变量、结论与边界。
+**调优注意事项（实战踩坑）**：
 
-### 5.6 常见坑与排障清单（照着查，不用猜）
-
-| 现象 | 最可能原因 | 排查动作 | 处理 |
-|---|---|---|---|
-| 加卡后吞吐不涨 | batch 没随卡数放大；通信占比高 | 看 step time 与 NCCL 带宽 | 同步放大 global batch；改 TP/PP 组合 |
-| 启动即 OOM | 激活/优化器状态超限 | 看峰值显存出现在前向还是反向 | 开重计算、ZeRO/FSDP、降 batch |
-| 训练 hang | 某 rank 掉队、网卡降速、超时 | `NCCL_DEBUG=INFO`、看各 rank 进度 | 修链路；设合理 timeout；不要直接重启 |
-| loss 突然 spike | 脏数据、lr 过大、数值溢出 | 看 grad norm 与异常样本 | grad clip、warmup、BF16、过滤数据 |
-| 恢复后 loss 跳变 | 只存了权重，没存优化器/RNG | 对照 checkpoint 内容 | 存全量状态；恢复后先跑几步验证 |
-| 数据加载慢 | num_workers 不足、存储带宽低 | `iostat`、CPU 利用率、缓存命中 | 调 workers/prefetch、换缓存层 |
-| RL 吞吐低 | rollout 占比高、reward 服务慢 | 用 `rl_budget.py` 拆时间 | 提并发、缩短长度、流水线化 |
-| MFU 偏低 | 数据/通信/小 batch | 先排除 IO 与通信 | 再谈 kernel 与算子 |
-
-**排障顺序（四看）**：先看**显存峰值出现在哪一步** → 再看**通信带宽与拓扑** → 再看**数据 IO** → 最后才怀疑算子与框架。**先排除前三层，再动模型代码。**
-
-### 5.7 扩展阅读与工具链
-
-- **论文**：ZeRO（[arXiv:1910.02054](https://arxiv.org/abs/1910.02054)）、Megatron-LM（[arXiv:1909.08053](https://arxiv.org/abs/1909.08053)）、PPO（[arXiv:1707.06347](https://arxiv.org/abs/1707.06347)）、GRPO/DeepSeekMath（[arXiv:2402.03300](https://arxiv.org/abs/2402.03300)）、FlashAttention（[arXiv:2205.14135](https://arxiv.org/abs/2205.14135)）；
-- **官方文档**：[PyTorch FSDP](https://pytorch.org/docs/stable/fsdp.html) / [DDP](https://pytorch.org/docs/stable/notes/ddp.html) 文档、[DeepSpeed ZeRO 文档](https://www.deepspeed.ai/docs/config_init/)、[Megatron-LM README](https://github.com/NVIDIA/Megatron-LM)、[Verl 文档](https://verl.readthedocs.io/)、[NCCL User Guide](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/)；
-- **工具**：`torchrun`、PyTorch Profiler、`nvidia-smi topo -m`、`NCCL_DEBUG=INFO`、`nsys`/`ncu`（有权限时）、W&B/TensorBoard；
-- **可核查案例**：各框架的 examples 目录与 release note 是“能跑通”的最短路径；引用 benchmark 时写明模型、卡型与口径。
+- ⚠️ **PyTorch 2.6+ 的 `torch.load` 默认 `weights_only=True`**：包含 numpy RNG 状态的 `meta.pt` 直接抛错（我们实跑当场复现）。恢复路径必须单独测一次，别等到真断电才第一次跑 load；
+- ⚠️ **跨平台目录语义差异**：Windows 上 `os.replace` 对目录的行为与 Linux 不同（Linux rename 可覆盖空目录）。在本地"验证过"不代表在集群能跑——**恢复演练必须在目标环境做**；
+- ⚠️ **只存权重不存优化器 = 从零热身**：loss 跳变先对照六件套，缺哪样补哪样，别去"调小 lr"掩盖；
+- ⚠️ **同步 checkpoint 会 stall 训练**：98GB 写盘几十秒到几分钟，8 小时窗口经不起几次；分片保存 + 异步 checkpoint（先拷 CPU 再后台写）是标配；
+- ✅ **恢复后先跑 10 步对 loss 再放长跑**；报告写"step 不重不漏、loss 连续"两个证据，缺一个按未完成处理。
 
 ---
 
-## 6. 实验与项目
+## 动手验证与原始证据
 
-### 6.1 十一个实验（必做，按窗口预约）
+先预测，再运行本课实训包：
 
-| 实验 | 任务 | 验收标准 | 常见坑 |
-|---|---|---|---|
-| Lab1 | 显存账 | 理论值与实测误差 < 15%；能解释差异 | 漏算激活与通信缓冲 |
-| Lab2 | 并行对照 | DDP/ZeRO/FSDP 三组数据；吞吐与显存齐全 | batch 不一致，结论不可比 |
-| Lab3 | 3D 并行 | TP=2、PP=2 可跑；能解释气泡与通信 | 微批太小，气泡吞掉收益 |
-| Lab4 | 断点续训 | 杀进程后恢复；loss 连续；步数不重不漏 | 只存权重不存优化器/调度器 |
-| Lab5 | 数据 IO | 三种存储对比；定位瓶颈在 CPU/存储/网络 | 用 page cache 冒充存储吞吐 |
-| Lab6 | NCCL 排障 | 复现 hang；日志定位到超时/链路；有修复 | 直接杀进程，没留 NCCL 日志 |
-| Lab7 | 混合精度 | 复现 spike；三种手段对比；有数值证据 | 只降 lr，不查梯度与数据 |
-| Lab8 | RL 基础 | 最小 GRPO 跑通；资源占用清楚 | 把 rollout 当训练，显存算错 |
-| Lab9 | Rollout 编排 | 并发/长度/batch 三组对照；有吞吐结论 | 只看生成速度，不看端到端 |
-| Lab10 | 调度容错 | 节点故障后任务恢复；RTO 可量化 | 没配 gang scheduling，任务半活 |
-| Lab11 | 性能调优 | MFU 提升可解释；有基线、有回归 | 只报峰值，不看稳定吞吐 |
+```bash
+python run_course.py --task checkpoint
+```
 
-### 6.2 结业项目（Capstone）
+在标准库训练中中断并恢复，对比连续运行的参数与步数。
 
-**题目（二选一）**
+应留证据：checkpoint、步数、数据位置、连续/恢复差异。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
 
-- A. 多卡训练：在 4×A10 或 2×A100 上完成一个 1B~3B 模型的继续预训练或指令微调，跑出稳定吞吐与可恢复训练；
-- B. RL 编排：在同等硬件上完成一个最小 RLHF/GRPO 流程，覆盖 rollout、reward、训练三段，报告采样效率与资源瓶颈。
+```answer
+该确定性CPU对照不证明GPU逐bit一致；真实环境需说明容差与非确定性。
 
-**必须包含**
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
 
-1. 代码仓库：环境锁、启动脚本、配置、数据准备说明；
-2. 复现报告：loss 曲线（含异常点解释）、吞吐（tokens/s、MFU）、显存（峰值与分解）；
-3. 故障记录：至少 3 次真实故障，含现象、定位、修复、防复发；
-4. 并行/编排说明：为什么选这套 TP/PP/DP 或 rollout 配比，代价是什么；
-5. 成本与局限：卡时、折算金额、与基线方案的对比，以及结论成立的模型/数据/卡型边界。
+## 独立迁移与本节交付
 
-**提交形式**：Git 仓库 + 12 页以内报告 + 15 分钟答辩 + 5 分钟提问。
+接框架时补优化器、调度器、随机数与分片元数据。
 
-### 6.3 硬件窗口使用规则
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p4-training-rl-infra?unit=standard-p4-project)；[查看实训与环境要求](/courses/p4-training-rl-infra/practice)。
 
-- 预约：提前 48h 在课程系统选窗口，先到先得；每人每周上限 24h；
-- 取消：开始前 6h 可免费取消，爽约 2 次当周配额减半；
-- 长任务：必须用 checkpoint + 续跑脚本，禁止“挂着跑一夜”；
-- 共享与故障：同节点分时使用，开始前确认无他人进程；卡/节点异常先保存 `nvidia-smi`、dmesg、NCCL 日志，再报助教，不要自行重启节点；
-- 安全：禁止在共享节点存公司数据、密钥、未脱敏语料。
 
----
+## 本章实战：让恢复后的下一步与连续运行对得上
 
-## 7. 考核与结业
+保存了权重，恢复后loss却走向另一条轨迹。训练不只由当前权重决定，还依赖优化器动量、学习率/调度、数据位置、随机状态和分布式布局。本章让你实际中断、写文件、读取和恢复，先在可复查的CPU模型上验证状态契约。
 
-| 项目 | 权重 | 评分要点 |
-|---|---|---|
-| 作业/实验（11 次） | 20% | 是否跑通、数据是否真实、日志是否完整 |
-| 结业项目 | 60% | 按 CURRICULUM 6.3 五项 rubric，各 12 分 |
-| 答辩与报告 | 20% | 复现性、故障复盘、取舍、表达、问答 |
+实验使用Python浮点线性模型、带动量SGD与随机抽样，真正执行更新和JSON checkpoint文件读写；不证明设备上的逐bit确定性。先修是梯度更新、优化器状态和数据身份。
 
-- 及格线：75 分；缺勤超过总直播次数的 1/3 不予结业；未过两次里程碑直接延期。
-- 未通过：结业后 6 个月内可免费重读一次（仅一次），硬件配额按当期规则重新申请。
-- 证书：结业证书，注明“非学历教育、非职业资格证书、不构成就业或薪资承诺”。
+| 必须与实现对应的状态 | 缺失会影响什么 |
+| --- | --- |
+| 参数与优化器 | 下一步梯度对应的更新、动量与步数 |
+| 学习率/调度 | 更新尺度与训练阶段 |
+| 数据身份/位置 | 继续使用哪些样本，是否漏读或重复 |
+| 随机状态 | 抽样、dropout及其他随机计算 |
+| 分片/世界大小 | 每rank拥有的状态与恢复策略 |
+| 版本和完整清单 | 文件来自哪次运行，是否齐全与一致 |
 
-**答辩必问三题**：你的吞吐为什么不是线性扩展；这套 checkpoint 策略能承受几次连续故障；如果卡数减半，你先砍哪一部分。
+```bash
+python run_chapter.py --case baseline --out resume-baseline
+python run_chapter.py --case fault --out resume-fault
+python run_chapter.py --case transfer --out resume-transfer
+```
 
----
+基线比较连续16步，与先8步、保存并读取、再8步。核对weight、bias、动量、step、data_position与RNG，exact_match应为真。故障组删除velocity_w，恢复契约应拒绝，而不是悄悄补零；迁移组改变实际待恢复数据的一个目标值，哈希与checkpoint不一致，也应停止。
 
-## 8. 交付物清单
+比较不仅看最终loss；不同参数可能偶然产生接近的loss。加速卡上还要事先定义比较容差，说明非确定性来源，不能将CPU完全相等写成所有设备的保证。
 
-**给学员**
+### 完整训练环境怎样扩展
 
-- 12 周讲义（Markdown + PDF）+ 源码阅读笔记
-- 12 周学习地图 / 每周任务卡（`p4-weekly-map.md`，每周目标/必做/产出/验收）
-- 11 个实验手册、起始代码、参考实现（结课后开放）
-- 分布式训练 checklist、NCCL 排障手册、checkpoint 模板
-- RL 编排最小示例（Verl 配置、rollout 脚本）
-- 复现报告模板 + 故障记录模板 + profiler 采集脚本
-- 硬件窗口预约规则与超时处理说明
-- 回放（12 个月）
+分片状态需要按框架约定保存与恢复，不能仅由rank0写一份局部状态后假定其他rank齐全。考虑写入中断、提交清单、文件完整性、模型/优化器配套和世界大小变化。不要把文件存在、哈希一致与训练可恢复混成一个检查。
 
-**给讲师/助教**
+```answer
+基线证明本模型的状态契约足以恢复相同后续步骤；故障组和迁移组证明不能只加载权重或忽略数据身份。反证是恢复过程在加载状态后又重新初始化RNG或优化器，可能破坏契约，即使checkpoint文件本身完好也需要重新核对执行顺序。
+```
 
-- 讲师版讲义（原理、源码片段、演示 checkpoint）
-- 实验评分 rubric + 参考答案 + 典型故障库
-- 集群镜像 tag、配额脚本、窗口排期表
-- 每期 capstone 的复现复核记录（脱敏）
+独立任务：只看任务说明重新实现一次恢复对照，主动删除另一项必要状态，保留拒绝或差异。真实PyTorch/torch_npu环境使用匹配版本与分片接口，提交每rank状态清单、恢复命令、比较容差与原始结果；昇腾现场结果待环境提供后补验。
+
+来源：[PyTorch 通用Checkpoint](https://docs.pytorch.org/tutorials/recipes/recipes/saving_and_loading_a_general_checkpoint.html)、[PyTorch Distributed Checkpoint](https://docs.pytorch.org/docs/stable/distributed.checkpoint.html)。
 
 ---
 
-## 9. 首课 90 分钟逐段脚本
+## 课程单元 05 · 步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）
 
-> 目标：让学员第一天就看到“多卡不是把单卡复制八份”，并明确 12 周后的交付标准。
+## 步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）
 
-| 时间 | 环节 | 内容 | 讲师动作 |
-|---|---|---|---|
-| 0~5 | 开场 | 真实履历、课程规则、窗口与配额说明 | 不吹头衔，只讲跑过什么 |
-| 5~15 | 三次事故 | loss 不收敛、扩卡不涨、checkpoint 损坏 | 让学员投票“最怕哪一个” |
-| 15~30 | 地图 | 12 周路线、里程碑、Capstone 二选一；明确不教什么 | 把“不教算法理论”说清 |
-| 30~50 | 演示 | 单卡基线 → DDP 双卡 → 看吞吐与显存 → 指出通信开销 | 提前录屏，防集群故障 |
-| 50~65 | 拆解 | 一张图讲清显存账、并行切分与通信量 | 现场算一遍 7B 的显存 |
-| 65~78 | 算账 | 24h/周配额怎么花；一次失败实验的成本 | 让学员排自己的窗口计划 |
-| 78~86 | 动手 | 环境自检、NCCL 自测、提交第一个 job | 助教处理驱动与权限问题 |
-| 86~90 | 作业 | 布置 Lab1 显存账；说明里程碑标准 | 展示及格版与优秀版 |
 
-**首课成功标准**：≥80% 学员完成环境与 NCCL 自检；≥60% 学员能复述“显存、通信、数据”是三条独立瓶颈。
+```chapter-delivery
+{"uid": "revised-p4-step-05"}
+```
 
----
+## 本章实战：报错的rank不是自动找到的根因
 
-## 10. 讲师提示
+rank0报告通信超时，其他rank还在等待。直接重启可以清空现场，却不能解释是数据加载落后、某rank先异常退出，还是集合通信的组、顺序、形状或dtype不一致。本章先检查可观察的匹配条件，再设计区分根因的下一项检查。
 
-- **先讲成本，再讲技术**。多卡课最容易变成“炫技”，学员要先知道每一次试错多少钱。
-- **每周一个必须记住的结论**。W3 是“并行度不是越高越好”，W6 是“hang 先看日志与拓扑，不要先重启”。
-- **实验必须留日志**。没有 NCCL 日志、没有 profiler 数据的“我觉得”，一律不接受。
-- **不要替学员跑通**。窗口很贵，但替跑一次，学员下次还是不会；宁可现场带排障。
-- **控制模型规模**。统一 1B~3B + 量化/小数据，禁止在课堂窗口跑 70B 全量。
-- **故障演练要提前设计**。杀进程、断网、占满显存都要有脚本，不能临场发挥。
-- **答辩严一点**。让学员习惯被追问“这个结论在什么条件下不成立”。
-- **合规**：不承诺就业、薪资、论文录用；不虚构学员成果；企业数据一律脱敏。
+A档真实分析明确构造的rank记录，不执行NCCL/HCCL。集合通信有参与与匹配要求，但不能把所有调用都理解成同一个全局barrier；异步返回、设备stream、Work完成与错误传播按具体后端/版本核对。
 
----
+### 一份够用的日志契约
 
-## 学习安排与任务卡
+| 字段 | 为什么需要 |
+| --- | --- |
+| 运行/进程组/成员 | 同一序号不一定属于同一通信组 |
+| rank/local_rank | 逻辑身份与本机设备选择不同 |
+| step与操作序号 | 跨rank对齐进度，而不是比较最后一行 |
+| collective类型/shape/dtype | 调用顺序相同仍可能数据契约不同 |
+| 进入、完成、最早异常 | 区分没到达、未完成和先发生的错误 |
+| 时间与时钟条件 | 不把未对齐主机时钟直接相减 |
 
-# p4 · 分布式训练与 RL Infra —— 12 周学习地图 / 每周任务卡
+图中先找缺失或不一致的参与，再关联计算、数据与网络证据。GPU利用率高不能单独证明正在有效训练，也不能单独证明处于通信自旋。
 
-> 用途：打印出来贴屏幕边。每周只看「目标 / 必做 / 产出 / 验收」四行，其余细节回到讲义对应章节。
-> 周主题与课程大纲（`/courses/p4-training-rl-infra`）逐周一致；讲义第 5 节是同一内容的教学展开。
-> 价格带 ¥12,800~19,800（课程卡为准）；需通过先修技术面试；云硬件 4×A10（24G×4）或 2×A100（80G×2），**每人每周 24h**，提前 48h 预约窗口、单次建议 ≤6h。
-> 全部实验均为“对照优先”：先基线、再单变量、后结论，数据写自己测到的数。
+```bash
+python run_chapter.py --case baseline --out collective-baseline
+python run_chapter.py --case fault --out collective-fault
+python run_chapter.py --case transfer --out collective-transfer
+```
 
-## 十二周一览
+基线两rank先all-reduce再broadcast，没有记录到的顺序分歧。故障组把rank1第二项改成all-gather，应定位sequence=1；迁移组缺少rank1的第二项，应指出缺失成员。root_cause_proven=false：找到最早记录分歧，是诊断线索，不是已经证明物理网络或某段代码是唯一根因。
 
-| 周 | 主题 | 必做实验 | 当周产出 | 验收一句话 |
-|---|---|---|---|---|
-| W1 | 目标与先修 | Lab0 环境自检 + 训练验收单 | 验收单 + 自检记录 | 能复述“显存、通信、数据”三条独立瓶颈 |
-| W2 | 显存状态 | Lab1 显存账 | 显存预算表 | 账本与实测误差 < 15%，能指出峰值在哪一步 |
-| W3 | 数据供给 | Lab5 数据 IO | IO 基准报告 | 能定位瓶颈在 CPU/存储/网络，而不是猜 |
-| W4 | 分布式分片 | Lab2 并行对照 | DDP/ZeRO/FSDP 对照 | batch 与数据一致，吞吐与显存齐全 |
-| W5 | 多维并行 | Lab3 3D 并行 | TP/PP 配置与气泡分析 | TP=2、PP=2 可跑，能解释为什么不再加卡 |
-| W6 | Collective | Lab6 NCCL 排障 | 通信排障报告 | 复现 hang、留日志、有修复与验证 |
-| W7 | 性能剖析 | Lab11 性能调优 | 关键路径 + 调优报告 | MFU 提升可解释，有基线、有回归 |
-| W8 | Checkpoint | Lab4 断点续训 | 容错演练记录 | 杀进程后 loss 连续、step 不重不漏 |
-| W9 | 作业调度 | Lab10 调度容错 | 调度与容错记录 | 节点故障后任务恢复，RTO 可量化 |
-| W10 | RL 流水线 | Lab8 + Lab9 | RL 架构图 + 采样效率报告 | rollout 与训练时间占比拆得清 |
-| W11 | 监控与故障 | Lab7 混合精度 + 故障演练 | 稳定性报告 + Runbook | spike 有三手段对比，故障有防复发 |
-| W12 | 结业答辩 | Capstone 终审 | 代码 + 复现报告 + 答辩 | 被追问 15 分钟不崩，数字来源说得清 |
+### 保留现场后的排查顺序
+
+先确认运行身份、所有rank是否仍存活及最早异常，再对齐数据/计算/通信阶段；检查组成员、调用签名和设备映射；最后根据证据进入拓扑、链路或后端诊断。CUDA/NCCL与Ascend/HCCL的日志变量和工具按各自版本使用，不能机械改一个后端名就称为迁移完成。
+
+```answer
+故障组说明两个rank没有在同一序号调用匹配操作；迁移组说明证据不完整或某参与者未到达，不能自动选rank0为根因。若日志只记录了操作名，就不能证明shape/dtype匹配。反证来自更早的OOM、数据错误或进程退出，需要回溯而非只读最后的超时报错。
+```
+
+独立任务：增加一个同操作不同shape的反例，以及一个不同进程组恰好同序号的情况，说明日志还缺哪些字段。提交时间轴、至少两个候选原因、区分检查和恢复后的同任务验证。真实集群上的故障注入只在授权测试环境进行，不在生产作业上随意杀rank。
+
+来源：[PyTorch Distributed](https://docs.pytorch.org/docs/stable/distributed.html)、[PyTorch DDP设计](https://docs.pytorch.org/docs/stable/notes/ddp.html)、[Ascend PyTorch](https://github.com/Ascend/pytorch)。
 
 ---
 
-## W1 · 目标与先修
+## 课程单元 06 · 步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 对齐课程边界、硬件窗口与交付标准；确认自己已具备 PyTorch 训练与分布式基础 |
-| 必做 | ① 过一遍讲义第 2、3 节（适合/前置/硬件门槛）；② 通过 45 分钟技术面试；③ 完成环境自检（`nvidia-smi`、`torch.__version__`、`nvidia-smi topo -m`）；④ 写出训练验收单（4 个可验证目标） |
-| 产出 | 训练验收单 + 环境与拓扑自检记录 |
-| 验收 | 能复述“显存、通信、数据”是三条独立瓶颈；窗口时间已排进未来 12 周 |
-| 工时 | 8h（面试 1h + 讲义 3h + 自检与排期 4h） |
-| GPU 配额 | 24h/周，提前 48h 预约；自检不计入实验窗口 |
-| 常见坑 | 前置不齐硬上；不排窗口导致后续实验积压；自检只看单卡不看拓扑 |
-| 记忆点 | 先证明“知道正常长什么样”，才谈得上优化 |
-| 关联实验 | Lab0（讲义 5.5） |
+## 步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）
 
-## W2 · 显存状态
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 建立参数、梯度、优化器状态、激活、通信缓冲的独立预算，并能在卡上验证 |
-| 必做 | ① 读完讲义 5.1（系统分层）与 5.2(1)~(2)（显存构成）；② 用 `train_mem.py` 粗算 7B 账；③ 跑 5 步真实训练，用 `nvidia-smi` 记录峰值出现在前向还是反向 |
-| 产出 | 显存预算表（含公式与推导）+ 峰值记录 |
-| 验收 | 理论值与实测误差 < 15%；能指出峰值出现在哪一步；结论能回答“为什么能推理却不能训练” |
-| 工时 | 10~12h（讲义 3h + 实验 5~6h + 报告 2h） |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 漏乘 2（K/V 或梯度）；把框架预分配当模型权重；只记占用不记峰值步骤 |
-| 记忆点 | 显存是分层的：参数、梯度、master、Adam 各占一份，激活是变量不是常量 |
-| 关联实验 | Lab1（讲义 6.1） |
+```chapter-delivery
+{"uid": "revised-p4-step-06"}
+```
 
-## W3 · 数据供给
+## 本章实战：先理解表示范围，再解释loss spike
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 用分层测量区分数据加载、存储、网络与计算瓶颈，而不是直接怀疑框架 |
-| 必做 | ① 读完讲义 5.2(3)（数据链路）与 5.6（数据加载慢）；② 三种存储/参数组合（workers、prefetch、缓存命中）各跑 3 分钟吞吐；③ 记录 CPU 利用率与 `iostat` |
-| 产出 | IO 基准报告（CPU / 存储 / 网络三段归因） |
-| 验收 | 能指出瓶颈在哪一层；给出调 workers / prefetch / 换缓存层的依据；不用 page cache 冒充存储吞吐 |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 用 page cache 冒充足量；只调 `num_workers` 不看存储带宽；把 GPU 等待当计算慢 |
-| 记忆点 | GPU 空闲时先查数据，数据是“时间黑洞”的第一候选 |
-| 关联实验 | Lab5（讲义 6.1） |
+原稿把FP16最小正规数以下的值都写成零，并把其动态范围称为“约三个数量级”，这两点不准确。本章用实际编码与反编码验证正常值、非正规值、舍入与溢出，再把它们和训练中的梯度/损失问题分开。
 
-## W4 · 分布式分片
+FP16有5位指数、10位小数，最大有限值65504，最小正正规数约6.10e-5；格式还可表示更小的非正规值，最小正非正规值约5.96e-8。因此1e-7在格式上可以非零，1e-8经本章舍入会变成零。具体设备/算子的flush-to-zero行为需要另验。
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 在 DDP、ZeRO-1/2/3、FSDP 之间做有证据的选择，看懂通信账单 |
-| 必做 | ① 读完讲义 5.2(4)（DDP/FSDP 与通信量）；② 用 `ddp_min.py` 跑通双卡基线；③ 对照 ZeRO/FSDP 分片，保持 batch 与数据一致；④ 记录吞吐、显存与通信占比 |
-| 产出 | 并行方案对比（DDP vs ZeRO vs FSDP，含 offload 取舍） |
-| 验收 | 三组数据齐全；能解释分片省显存换通信的 trade-off；结论带适用边界（多少参数、多少卡） |
-| 工时 | 10~12h（多卡窗口需预约） |
-| GPU 配额 | 24h/周；多卡窗口单独预约 |
-| 常见坑 | batch 不一致导致结论不可比；只报显存下降不报吞吐代价；offload 拖垮 step time |
-| 记忆点 | 分片不是免费的：省下来的显存是用通信买的，先算通信账单 |
-| 关联实验 | Lab2（讲义 6.1） |
+BF16有8位指数、7位小数，正规动态范围接近FP32，精度较粗。它不是“从1e-8开始”的格式，也不意味着任何数值问题都消失。表示范围、相对精度和算法稳定性是三个相关但不同的维度。
 
-## W5 · 多维并行
+```bash
+python run_chapter.py --case baseline --out format-baseline
+python run_chapter.py --case fault --out format-fault
+python run_chapter.py --case transfer --out format-transfer
+```
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 配出 TP/PP/DP 的一种可行组合，理解流水气泡与通信代价 |
-| 必做 | ① 读完讲义 5.2(5)（Megatron 3D 并行）；② 跑通 TP=2、PP=2 小模型训练；③ 改变微批大小看气泡变化；④ 估算一次 step 的通信量 |
-| 产出 | 3D 并行配置表 + 气泡分析 |
-| 验收 | TP=2、PP=2 可跑；能解释吞吐没有线性扩展的原因；知道为什么不再加卡 |
-| 工时 | 10~12h（多卡窗口需预约） |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 微批太小气泡吞掉收益；跨节点跑 TP 用了慢链路；把“卡数翻倍吞吐不翻倍”当失败而不是常态 |
-| 记忆点 | 并行维度越多，调度与通信约束越多；气泡是 PP 的学费 |
-| 关联实验 | Lab3（讲义 6.1） |
+本章使用CPU的FP16编码和明确的BF16舍入方法。基线检查1e-7仍非零、1e-8舍入为零；故障组70000超出FP16有限范围，但BF16可表示一个附近值；迁移组1.001与1.002在FP16中可区分，在本章BF16舍入后相同。检查rows、half_error与pair_equal字段，不把CPU格式验证写成NPU算子实测。
 
-## W6 · Collective
+### 数值稳定性不能靠换一个dtype包治
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 从 rank 日志与拓扑定位一次分布式卡顿，能读懂 NCCL 关键日志行 |
-| 必做 | ① 读完讲义 5.2(6)（collective 与拓扑）与 5.6（hang 排障）；② 用 `nccl_bw.py` 测 all_reduce 有效带宽；③ 复现一次 hang（超时 / 掉队），保留 `NCCL_DEBUG=INFO` 日志与 `nvidia-smi topo -m` |
-| 产出 | 通信排障报告（现象 / 日志 / 定位 / 修复 / 验证） |
-| 验收 | 复现 hang 且不直接杀进程；日志定位到超时或链路；修复后有带宽复测数据 |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周；多卡窗口需预约 |
-| 常见坑 | 直接杀进程没留日志；用网卡速度当有效带宽；跨交换机链路没看 |
-| 记忆点 | hang 是“多个 rank 互相等”的结果，先看拓扑再改超时参数 |
-| 关联实验 | Lab6（讲义 6.1） |
+| 现象 | 候选解释 | 应补证据 |
+| --- | --- | --- |
+| 非有限loss/梯度 | 输入尺度、运算溢出、数据问题 | 异常batch、首个非有限算子与精度配置 |
+| 很小梯度消失 | 表示范围、舍入、算子行为 | 梯度分布、缩放、实际dtype与设备行为 |
+| grad norm尖峰 | 数据、优化器、归一化或超参数 | 重放、参数更新量和单变量对照 |
+| 更换BF16后变化 | 范围与精度同时改变 | 固定输入、质量、收敛与失败统计 |
 
-## W7 · 性能剖析
+Loss scaling可帮助某些小梯度范围问题，不修复任意不稳定公式或脏数据。减去最大logit再做softmax属于算法稳定化，和存储成几位是不同检查。梯度裁剪限制的是梯度范数，也不保证Adam等优化器的实际参数位移按同一比例缩小。
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 用时间分解与 Amdahl 定律找到关键路径，做一次可解释的 MFU 提升 |
-| 必做 | ① 读完讲义 5.2(7) 与 5.5（profiler 用法）；② 用 profiler 采集 20 步 trace；③ 先排除数据 IO 与通信，再谈算子；④ 用 `mfu.py` 写清 MFU 口径 |
-| 产出 | 关键路径报告 + 调优前后 MFU 对照 |
-| 验收 | MFU 提升可解释；有基线、有回归；口径写清（是否含 attention / 重计算） |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 只报峰值不看稳定吞吐；MFU 口径没写清；跳过 IO/通信直接改 kernel |
-| 记忆点 | 先找关键路径再做优化——Amdahl 说收益取决于被优化部分的占比 |
-| 关联实验 | Lab11（讲义 6.1） |
+```answer
+基线推翻“所有小于6e-5的FP16值都是零”；故障组展示范围差异；迁移组展示精度损失。它们不证明某种训练dtype一定更好。反证可能来自真实设备对非正规数的处理、融合算子的累加精度或数据异常，必须用目标环境证据核对。
+```
 
-## W8 · Checkpoint
+独立交付：分别给表示范围、舍入精度、算法稳定性设计一个例子，保存原始数值与解释。真实torch_npu训练时记录参数/归约/缓冲/优化器状态精度、loss scale与非有限检查；先重放异常batch，再改变一个条件，不从单次loss下降宣布训练质量通过。
 
-| 项 | 内容 |
-|---|---|
-| 目标 | 让“保存文件”变成“可恢复训练”，完成一次杀进程续训演示 |
-| 必做 | ① 读完讲义 5.2(8)（checkpoint 语义）与 5.3 的 `ckpt.py`；② 存全量状态（权重 / 优化器 / 调度器 / RNG / step）；③ 训练到 step 50 杀进程，恢复后对比 loss 与步数 |
-| 产出 | 容错演练记录（保存内容 / 恢复步骤 / 验证结果） |
-| 验收 | 恢复后 loss 连续、step 不重不漏；能回答“这套策略能承受几次连续故障”；不把 checkpoint 文件当恢复能力 |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周；长任务用 checkpoint 续跑，禁止挂夜 |
-| 常见坑 | 只存权重不存优化器/RNG；恢复后不验证 loss 连续性；原子写没做，崩溃污染旧检查点 |
-| 记忆点 | 检查点是“训练语义”的恢复，不是文件的搬运 |
-| 关联实验 | Lab4（讲义 6.1） |
-
-## W9 · 作业调度
-
-| 项 | 内容 |
-|---|---|
-| 目标 | 理解在线与批作业的调度差异，能设计可恢复的抢占与排队规则 |
-| 必做 | ① 读完讲义 5.2(9)（调度语义：gang / 弹性 / 抢占）；② 模拟一次节点故障，观察任务排队、重调度与恢复；③ 量化 RTO 与恢复后的收敛损失 |
-| 产出 | 调度与容错记录（排队 / 抢占 / 恢复时序） |
-| 验收 | 节点故障后任务恢复；RTO 可量化；抢占前能保存状态而不是直接杀任务 |
-| 工时 | 8~10h |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 没配 gang scheduling 任务半活；恢复策略没算收敛损失；把调度器日志当排障全部 |
-| 记忆点 | 调度是资源分配 + 恢复策略的组合，弹性不等于能无限缩 |
-| 关联实验 | Lab10（讲义 6.1） |
-
-## W10 · RL 流水线
-
-| 项 | 内容 |
-|---|---|
-| 目标 | 画出 rollout / reward / learner 的最小数据流，算清各段资源占比 |
-| 必做 | ① 读完讲义 5.2(10)（RL 编排与背压）与 5.3 的 `rl_budget.py`；② 跑通最小 PPO/GRPO 流程（Verl 示例）；③ 用 `rl_budget.py` 拆 rollout 与训练时间占比；④ 记录版本、数据流与背压点 |
-| 产出 | RL 架构图 + 采样效率报告（含资源账） |
-| 验收 | rollout 占比拆得清；能指出背压点与版本边界；显存账按 rollout/训练分开算 |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周；多角色（actor/rollout/reward）窗口需预约 |
-| 常见坑 | 把 rollout 当训练，显存算错；只看生成速度不看端到端；版本没锁导致复现失败 |
-| 记忆点 | RL 是数据流工程：版本 + 背压 + 角色伸缩，缺一个都会在放大时爆 |
-| 关联实验 | Lab8 + Lab9（讲义 6.1） |
-
-## W11 · 监控与故障
-
-| 项 | 内容 |
-|---|---|
-| 目标 | 建立训练与推理共用的故障演练：制造一次 loss spike 并系统修复，沉淀为 Runbook |
-| 必做 | ① 读完讲义 5.5 与 5.6（排障清单）；② 制造一次 spike（脏数据 / lr 过大 / 数值溢出三选一）；③ 用 grad norm、异常样本、grad clip / warmup / BF16 三种手段对比；④ 写 Runbook（现象—定位—修复—防复发） |
-| 产出 | 稳定性报告 + 训练 Runbook 初稿 |
-| 验收 | spike 有三种手段的对照数据与数值证据；Runbook 不写“重启解决”；监控指标（吞吐 / 显存 / 故障）口径一致 |
-| 工时 | 10~12h |
-| GPU 配额 | 24h/周 |
-| 常见坑 | 只降 lr 不查梯度与数据；Runbook 没防复发；只看 GPU 利用率不看业务吞吐 |
-| 记忆点 | 稳定训练 = 可观测 + 数值断言 + 回退路径，三件套缺一不可 |
-| 关联实验 | Lab7 + 故障演练（讲义 6.1 / 5.6） |
-
-## W12 · 结业答辩
-
-| 项 | 内容 |
-|---|---|
-| 目标 | 交付 Capstone（多卡训练或 RL 编排二选一），完成 15 分钟答辩 |
-| 必做 | ① 汇总五件套（代码仓库 / 复现报告 / 故障记录 / 并行或编排说明 / 成本与局限）；② 提前演练被追问三题（吞吐为什么不线性、checkpoint 能承受几次故障、卡数减半先砍哪部分）；③ 互评与复核 |
-| 产出 | Git 仓库 + 12 页以内报告 + 15 分钟答辩 |
-| 验收 | 每一个结论都有数据，每一个取舍都有说明；数字来源说得清；被追问不崩 |
-| 工时 | 10~12h（以整理与答辩为主） |
-| GPU 配额 | 24h/周；答辩演示提前彩排 |
-| 常见坑 | 数字来源说不清；没写局限与边界；只讲成功不讲没解决的坑 |
-| 记忆点 | 复现性 + 取舍 + 边界，比结论本身更重要 |
-| 关联实验 | Capstone 终审（讲义 6.2 / 7） |
+来源：[PyTorch dtype信息](https://docs.pytorch.org/docs/stable/type_info.html)、[PyTorch AMP](https://docs.pytorch.org/docs/stable/amp.html)。
 
 ---
 
-## 结业你会带走
+## 课程单元 07 · 步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）
 
-1. 训练显存账 + 分布式分片选择（DDP / ZeRO / FSDP 对照数据）；
-2. 3D 并行与 NCCL 排障记录（拓扑、日志、修复、复测）；
-3. 可恢复的训练流水线（checkpoint + 续跑脚本 + 故障 Runbook）；
-4. 最小 RL/GRPO 编排与采样效率报告；
-5. 一套“先基线、再变量、后结论”的可复查实验习惯。
+## 步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）
 
-## 合规说明
 
-本课程不承诺就业、不承诺薪资、不承诺面试通过；交付物是代码仓库 + 实验数据 + 复现报告，能否转化看学员投入。价格、权重与 GPU 配额以课程订单说明为准；硬件超出配额部分按云平台市价自付，课程不承诺无限算力。
+```chapter-delivery
+{"uid": "revised-p4-step-07"}
+```
+
+
+
+```course-standard
+{"sku":"p4","task":"rollout"}
+```
+
+> 本节目标：检查教学样本中的版本、奖励和零方差组，决定哪些能进入更新。
+
+```mermaid
+flowchart LR
+ N0["策略版本"]
+ N1["rollout"]
+ N2["奖励与样本"]
+ N3["训练更新"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：rollout与训练的资源、批次和策略时效不同，不能把总token直接当有效训练产出。
+
+
+> 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
+
+> 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
+
+### 3.7 步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）｜技术点 (7)
+
+**小王的麻烦**：SFT 跑完了，小王上 RL。一开 rollout，GPU 全被生成任务占满，训练进程排队等卡；好不容易轮到训练，又报显存不够。他把 rollout 的显存按训练的四件套算了，所以永远对不上账。
+
+**图解：RL 一步的四段流水线，段段资源类型不同**
+
+```text
+PPO / GRPO 一步：
+[rollout 生成] → [reward 打分] → [算优势] → [训练更新 actor]
+   推理引擎         规则/模型      CPU/GPU       训练引擎
+  权重+KV cache     无梯度          很轻       四件套+激活
+  （并发/长尾是命门）                      （显存四件套是命门）
+
+GRPO 比 PPO 省在哪：去掉 critic（value 模型），
+用组内相对优势 → 少一套模型状态；代价是要多采样几条才能估准
+```
+
+**图解：两套显存账 + 时间轴，分开算**
+
+```text
+时间轴（256 prompts × 512 tokens，引擎 2000 tok/s）：
+rollout ████████████████████████████████████████ 65.5s (89%)
+train   ████ 8s (11%)
+
+提速后（并发加倍/引擎 6000 tok/s）：
+rollout ██████████████ 21.8s (73%)
+train   ████ 8s (27%)
+
+显存轴：分开算
+rollout：14GB 权重 + KV cache（推理账，没有梯度/优化器）
+training：112GB 状态四件套 + 激活（训练账）——混算 = 差近 10 倍
+```
+
+**三步推导**：
+1. **为什么 rollout 是大头**：生成是自回归的，512 个 token 要 512 次前向；训练一次前反向能处理整个 batch——同一批数据，生成耗时远大于更新耗时；
+2. **为什么两套显存不能混算**：rollout 的显存 = 权重（可量化省）+ KV cache（随长度/并发涨）；training 的显存 = 四件套 + 激活；用训练公式算 rollout = 把 14GB 的账算成 112GB；
+3. **为什么 GRPO 省显存**：没有 critic/value 模型，少一套模型状态，但要求组内采样足够多——省显存换采样量，适合显存紧的场景。
+
+**代入小王场景**：
+
+```text
+4 卡拆分方案（示意）：
+  2 卡 rollout（7B 权重 14G + KV 8G ≈ 22G/卡）
+  2 卡 training（LoRA：base 14G + 激活 5.4G ≈ 19.4G/卡）
+每 20 分钟换一次角色（或按时间分片）——先拆时间，再定怎么分卡
+```
+
+**代码解读：`rl_budget.py` 逐段拆**（先拆时间，再谈优化哪一段）
+
+```python
+## ① 参数设计：四个入参 = 采样量 / 生成长度 / 引擎速度 / 训练步时
+ap.add_argument("--prompts", type=int, default=256)
+ap.add_argument("--gen_tokens", type=int, default=512)
+ap.add_argument("--gen_tps", type=float, default=2000, help="rollout 引擎总输出 token/s")
+ap.add_argument("--train_step_s", type=float, default=8)
+
+## ② 核心逻辑：生成耗时 = 总 token ÷ 引擎速度；占比 = 生成 ÷（生成 + 训练）
+gen_s = a.prompts * a.gen_tokens / a.gen_tps
+total = gen_s + a.train_step_s
+print(f"rollout ≈ {gen_s:.1f}s，训练 ≈ {a.train_step_s:.1f}s，一步合计 ≈ {total:.1f}s")
+print(f"rollout 占比 {gen_s/total*100:.0f}% —— 占比高就先优化采样并发/长度，而不是调训练超参")
+
+## ③ 输出判断：给三条出路——缩短生成长度 / 提高并发 / 把 reward 服务与生成流水线化
+print("若要提速：缩短生成长度、提高并发、把 reward 服务与生成流水线化")
+```
+
+**真实样例输出**（真实运行：仓库 `rl_budget.py` 原样执行；优化前后各一组）：
+
+```bash
+$ python rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 2000 --train_step_s 8
+rollout ≈ 65.5s，训练 ≈ 8.0s，一步合计 ≈ 73.5s
+rollout 占比 89% —— 占比高就先优化采样并发/长度，而不是调训练超参
+若要提速：缩短生成长度、提高并发、把 reward 服务与生成流水线化
+
+$ python rl_budget.py --prompts 256 --gen_tokens 512 --gen_tps 6000 --train_step_s 8
+rollout ≈ 21.8s，训练 ≈ 8.0s，一步合计 ≈ 29.8s
+rollout 占比 73% —— 占比高就先优化采样并发/长度，而不是调训练超参
+若要提速：缩短生成长度、提高并发、把 reward 服务与生成流水线化
+```
+
+**调优注意事项（实战踩坑）**：
+
+- ⚠️ **把 rollout 当训练算显存 = 预算错近 10 倍**：rollout 是推理账（权重 + KV），training 才是四件套账；两本账分开算、分开写报告；
+- ⚠️ **只看生成速度，不看端到端 step 时间**：`rl_budget.py` 拆完才知道瓶颈在生成还是 reward 服务；生成快了 2 倍，如果 reward 串行 50ms×256 = 12.8s，端到端只快一点点；
+- ⚠️ **reward 服务同步调用是隐藏的串行点**：一个请求一个请求等，就是白让 GPU 闲着——批量化、与生成流水线化是标配动作；
+- ⚠️ **版本边界要对得上**：rollout 用的策略版本与 training 更新后的版本差太多 = off-policy 漂移，loss 曲线会出现"看似在学其实在晃"；采样与更新要能互相校准；
+- ✅ **优化顺序固定**：先 `rl_budget.py` 拆时间 → 占比高先动采样并发/长度 → 再谈训练侧超参；报告写 rollout/training 两段的时间与显存，缺一段按未完成处理。
+
+---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task rollout
+```
+
+检查教学样本中的版本、奖励和零方差组，决定哪些能进入更新。
+
+应留证据：policy_version、奖励、有效样本、拒绝原因。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+保留被拒绝与过期样本；零方差奖励不能被随意除零归一。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+接真实RL框架后核对权重同步、质量与成本窗口。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p4-training-rl-infra?unit=standard-p4-project)；[查看实训与环境要求](/courses/p4-training-rl-infra/practice)。
+
+
+## 本章实战：一条样本从哪个策略来，决定它能怎样进入更新
+
+Rollout生成速度提高，Learner却在处理旧策略样本；另一个奖励组所有分数相同，归一化时出现除零。本章让你实际检查策略身份、奖励组与更新入口，同时保留吞吐、有效样本和训练质量之间的边界。
+
+CPU代码执行版本门禁和组内归一化，不运行语言模型采样、奖励模型或RL策略训练。先修是模型版本、流水线阶段与基本均值/方差。具体on-policy/off-policy方法有各自的校正假设，不能把本章保守拒绝策略宣称为所有RL算法的规定。
+
+### 六个对象沿业务流连接
+
+图中Rollout使用一个明确策略版本生成轨迹，Reward记录评分规则/版本，样本缓冲保留输入与来源，Learner按所选方法更新，发布过程形成新策略身份，再进入下一轮。调度、资源与观测是支持链，不替代样本正确性。
+
+| 样本字段 | 能帮助核对什么 |
+| --- | --- |
+| policy_version | 生成样本使用的模型与当前更新策略关系 |
+| 输入/轨迹身份 | 是否重复、遗漏或被后处理替换 |
+| reward及规则版本 | 奖励含义是否一致，是否有异常/退化 |
+| group/有效长度 | 归一化、比较与损失分母 |
+| 时间与处理状态 | 堆积、陈旧、失败和丢弃原因 |
+
+```bash
+python run_chapter.py --case baseline --out rollout-baseline
+python run_chapter.py --case fault --out rollout-fault
+python run_chapter.py --case transfer --out rollout-transfer
+```
+
+基线同版本奖励[1,2]，人口标准差0.5，标准化优势[-1,1]。故障组奖励[2,2]没有组内差异，本章拒绝归一化，不能除零；迁移组混入旧版本，按声明门禁拒绝整组。检查accepted_groups、reason与advantages，policy_updated始终为假。
+
+真实方法也可能把零方差优势设为零或使用其他稳定化处理，关键是明确算法契约与有效样本计数。拒绝样本需要记录原因和资源代价，不能只汇总保留下来的“有效吞吐”。
+
+```answer
+生成更多token不等于产生更多有用训练信号；版本混用和奖励退化会改变可采用样本。基线只是样本规则通过，没有发生策略更新。反证可能来自具体算法允许带校正地使用旧策略数据，此时需要按该算法重写门禁和验证，而不是直接取消所有版本检查。
+```
+
+独立任务：加入重复样本、单元素奖励组和奖励版本变化，定义接受/拒绝规则及分母，再提交一次未见输入。实际昇腾RL环境到位后，核对Rollout、Reward、Learner、参数同步与状态恢复的每段证据；本章不会为未运行的策略训练预填通过。
+
+来源：[DeepSeekMath / GRPO](https://arxiv.org/abs/2402.03300)、[verl 项目](https://github.com/volcengine/verl)、[PyTorch Distributed Checkpoint](https://docs.pytorch.org/docs/stable/distributed.checkpoint.html)。
+
+---
+
+## 汇编后的最终验收
+
+重画完整系统与业务流，选择一个未见输入，再现一个故障并给出决定。对每个关键结论引用原始字段、命令与版本；哈希核对一致性，不证明真实性。没有设备时明确列出待验项。专家审查、学员试学与真实昇腾结果不预填通过。
+
+[回到本课项目](/learn/p4-training-rl-infra?unit=standard-p4-project) · [回到复盘](/learn/p4-training-rl-infra?unit=revised-p4-review)
+<!-- commercial-depth:end -->

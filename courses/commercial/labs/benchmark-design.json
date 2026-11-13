@@ -1,0 +1,383 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "benchmark-design",
+  "operation": "slo",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 3,
+            "quality": true
+          }
+        ],
+        "latency_limit": 0.5,
+        "window_s": 10
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 20
+        },
+        {
+          "path": "p95_completed",
+          "equals": 1
+        },
+        {
+          "path": "quality_and_latency_passed",
+          "equals": 18
+        },
+        {
+          "path": "goodput_requests_s",
+          "equals": 1.8
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "timeout",
+            "latency": 1,
+            "quality": true
+          },
+          {
+            "status": "timeout",
+            "latency": 3,
+            "quality": true
+          }
+        ],
+        "latency_limit": 0.5,
+        "window_s": 10
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 20
+        },
+        {
+          "path": "failures",
+          "equals": 2
+        },
+        {
+          "path": "p95_completed",
+          "equals": 0.1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": false
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 1,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 3,
+            "quality": true
+          }
+        ],
+        "latency_limit": 0.5,
+        "window_s": 10
+      },
+      "checks": [
+        {
+          "path": "quality_and_latency_passed",
+          "equals": 17
+        },
+        {
+          "path": "goodput_requests_s",
+          "equals": 1.7
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p2-step-01",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

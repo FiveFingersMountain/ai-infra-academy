@@ -1,0 +1,97 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u1-step-01",
+  "operation": "contract",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "task",
+          "input",
+          "output",
+          "quality",
+          "time",
+          "owner"
+        ],
+        "contract": {
+          "task": "fixed-workload comparison",
+          "input": "frozen question set",
+          "output": "raw records and decision",
+          "quality": "no unauthorized evidence",
+          "time": "12 hours",
+          "owner": "learner"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": []
+        },
+        {
+          "path": "production_approved",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "task",
+          "input",
+          "output",
+          "quality",
+          "time",
+          "owner"
+        ],
+        "contract": {
+          "task": "fixed-workload comparison",
+          "input": "frozen question set",
+          "output": "raw records and decision",
+          "owner": "learner"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "quality",
+            "time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "task",
+          "input",
+          "output",
+          "quality",
+          "time",
+          "owner"
+        ],
+        "contract": {
+          "task": "fixed-workload comparison",
+          "input": "frozen question set",
+          "quality": "no unauthorized evidence",
+          "time": "12 hours",
+          "owner": "learner"
+        }
+      },
+      "checks": [
+        {
+          "path": "missing",
+          "equals": [
+            "output"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

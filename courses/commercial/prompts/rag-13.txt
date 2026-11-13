@@ -1,0 +1,90 @@
+Use case: scientific-educational / infographic-diagram.
+用途：付费中文AI工程课程的章节核心技术架构图，必须有信息量、可用于教学。横向16:9，高分辨率。白底、深蓝标题、蓝色主流程、青绿虚线支撑；精致但克制的3D设备/软件部件图标，清楚的部件边界、中文短标签与编号箭头。参考专业医疗多模型架构信息图的密度与可读性；禁止装饰宇宙、科幻塔、无含义线路和只堆名词。
+独立章节：rag-13。标题：11 延伸学习地图：课程 / 频道 / 论文。所属课程：RAG 从入门到生产。
+严格根据下方本章原文设计，先识别业务输入、4–7个实际技术部件或决策步骤、数据/控制流、产物和验收。用清晰实线表示本章主链，虚线表示观测/配置/证据支持；失败或拒绝是分支而非成功链的一环。每个部件只写1–2条具体作用，保留真实技术名称、文件或参数。至少呈现一个本章关键机制或小算例，以及一个失败检查点；算例标“教学算例”。对于规划或评审章，画真实决策步骤、输入证据、责任与反馈，不画无关GPU。
+参考汇编章：用课程工作流+各模块产物+查阅/运行/验收关系组织；复盘章：将关键机制、常见误判与验收证据连成一张复盘地图；项目章：画交付文件、执行链、质量门禁和复现路线；技术章：画具体部件与业务/数据流。不要把文档标题排成没有关系的目录。
+严禁编造硬件型号、厂商资源键、框架版本、性能数字、客户事实、认证或“实测通过”。CUDA/NCCL与Ascend NPU/HCCL如果出现，必须分开标注适用路径，不能混成同一设备栈。时延区分客户端与服务端，事件块不是token。图只解释本章机制，未知环境不填通过。底部小字：“教学架构与方法；实际环境及结果按证据验收”。中文字体清晰，少量英文保留，避免微小密集段落。
+本章原文（内容依据，不要全量照抄）：
+> 复用已有 RAG 教材 · 建议先复现代码，再记录检索、引用和拒答的失败样本。
+
+# 11 · 延伸学习地图:课程之后去哪儿继续进化
+
+>
+> 本地图由课程编写时(2026-11)检索整理,精选**免费为主**的优质资源。原则:**宁缺毋滥**,每一条都值得你花时间。
+
+---
+
+## 11.1 系统化课程(学完本课后的进阶)
+
+| 课程 | 形式/时长 | 亮点 | 链接 |
+|---|---|---|---|
+| **Stanford CS329Z: Engineering AI Agents** | 大学课程(2026 秋) | RAG 列为核心模块,从零手搓 RAG→工具→Agent,配套 DSPy;阅读清单即论文路线图 | [cs329z.stanford.edu](https://cs329z.stanford.edu/) |
+| Stanford CS329T: Building and evaluating agentic systems | 项目制课程 | 评估主题延伸学习资料 | [课程页](https://explorecourses.stanford.edu/search?academicYear=20252026&q=CS%20329T) |
+| **DeepLearning.AI: Retrieval Augmented Generation** | 26 小时 / 49 讲 | 系统全面,含生产部署与评估,2026-07 更新 | [deeplearning.ai/courses/retrieval-augmented-generation](https://www.deeplearning.ai/courses/retrieval-augmented-generation) |
+| IBM RAG and Agentic AI(Professional Certificate) | Coursera 10 门课 | 要证书、要体系化的选它,含 LangGraph/MCP | [Coursera 搜索](https://www.coursera.org/courses?query=rag) |
+| Hugging Face Agents Course | 免费 | 从零到 Agent 的免费实战课,含 Agentic RAG 用例 | [huggingface.co/agents-course](https://huggingface.co/agents-course) |
+| LangChain Academy: LangGraph Essentials | 免费 | LangGraph 官方,学编排必修 | [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/) |
+
+> 💡 **推荐路线**:本课 → Stanford CS329Z 大纲对照自学(论文按其 Reading List 读)→ DeepLearning.AI 补齐评估与生产细节。
+
+## 11.2 YouTube 精选(碎片时间看)
+
+| 频道/视频 | 内容 | 规模 |
+|---|---|---|
+| **KodeKloud《RAG Crash Course for Beginners》** | 58 分钟零基础通讲,入门第一站 | 34 万+播放 |
+| **Krish Naik《Complete Agentic AI Course》(LangChain/LangGraph/RAG/Guardrails/Evals)** | 10 小时全家桶,印度头部 AI 教育频道 | 130 万+播放 |
+| **Cole Medin《Every RAG Strategy Explained in 13 Minutes》** | 13 分钟速览所有 RAG 策略,查漏补缺首选 | 7.9 万播放 |
+| **Harish Neel《RAG Tutorial 2025》(17 集全套)** | 从数据摄入到多模态,配套 GitHub 代码 | 系列课 |
+| **Sunny Savita《Advanced RAG: All Retrieval & Reranking Techniques》** | 44 分钟覆盖所有检索器/重排器,与本课第 6 章互为印证 | 4.4 万播放 |
+| **Alejandro AO《Advanced RAG with LlamaIndex》《Multimodal RAG》** | 元数据抽取、多模态 PDF 问答实战 | 3.6 万+播放 |
+| **Tech With Tim《Production-Ready RAG AI Agent》** | 生产级链路+部署视角 | 18 万播放 |
+| **IBM Technology《What is a Vector Database?》** | 概念动画讲解,给非算法同学看 | 74.6 万播放 |
+| **Computerphile《Retrieval Augmented Generation》** | 经典概念科普(英国计算机科普名频道) | 长青 |
+
+B 站同款内容:直接搜"RAG 实战""Agentic RAG""RAG 评估",头部 UP(Krish Naik 中文字幕组、跟李沐学 AI 等)搬运/翻译较全。
+
+## 11.3 必读论文(按优先级)
+
+| # | 论文 | 一句话 | 对应章节 |
+|---|---|---|---|
+| 1 | Lewis et al., *RAG*(NeurIPS 2020) | 开山之作,读摘要+架构图即可 | 第 1 章 |
+| 2 | Anthropic, *Introducing Contextual Retrieval*(2024) | 上下文化检索,-67% 检索失败率,**必读博客** | 第 4 章 |
+| 3 | Jina, *Late Chunking*(2024) | 长上下文先编码再切块 | 第 4 章 |
+| 4 | *Self-RAG* / *CRAG*(2023-24) | 自反思与纠错式 RAG | 第 9 章 |
+| 5 | *ColBERT* / *ColPali* | 晚交互重排/视觉文档检索 | 第 6/9 章 |
+| 6 | *RAPTOR* / *HyDE* / *Adaptive Chunking*(LREC 2026) | 树状检索/假设文档/自适应分块前沿 | 第 4/9 章 |
+| 7 | *Search-R1*(Stanford CS329Z 阅读) | 检索与推理交织的 Agentic 检索 | 第 9 章 |
+
+## 11.4 工程博客与文档(持续追踪)
+
+- [llmbestpractices.com](https://llmbestpractices.com/ai-agents/rag) — 观点鲜明的 LLM 工程规范合集(含 RAG 专章,2026 更新)
+- [Unstructured: RAG Systems Best Practices](https://www.unstructured.io/insights/rag-systems-best-practices-unstructured-data-pipeline) — 生产链路全景(2026)
+- [KGA Tech Blog: Raising RAG Retrieval Quality in 2026](https://kga-it.com/en/blog/vector-db-rag-quality-retrieval-strategies) — 五层检索优化实测数据
+- [RAGAS 文档](https://docs.ragas.io/) · [LlamaIndex 文档](https://docs.llamaindex.ai/) · [LangChain 文档](https://python.langchain.com/)
+- [Anthropic Engineering Blog](https://www.anthropic.com/engineering) · [OpenAI Cookbook](https://cookbook.openai.com/)
+
+## 11.5 中文社区
+
+- **DataWhale**(开源课程社区,LLM 系列课程质量高,免费)
+- **阿里云/火山引擎技术博客**(国产模型+RAG 落地实践一手资料)
+- 微信公众号:机器之心、量子位(跟踪前沿);各向量库官方公众号(Qdrant/Milvus/智谱)
+- 知乎专栏搜"RAG 实战",筛选**带真实评测数据**的回答,警惕纯概念搬运
+
+## 11.6 追踪前沿的三个习惯
+
+1. **每月扫一次 arXiv cs.IR + cs.CL 精读标题**(工具:alphaXiv、Semantic Scholar 邮件推送)
+2. **关注框架的 Release Notes 而不是概念文**:LangChain/LlamaIndex/Qdrant 的 changelog 比 90% 的"趋势文"信息密度高
+3. **拿本课的评测集当"前沿技术试金石"**:任何新分块/新检索方法,先在你的 20 条 qrel 上跑分——**有数据,才信**
+
+---
+
+> 🎓 毕业寄语:RAG 这个领域的特点是"**入门一天,精通一年**"——因为评估和迭代没有终点。但方向已经给你了:混合检索、重排、评估驱动、引用溯源。剩下的,在你的项目里见真章。
+
+
+---
+
+## 本章实验的证据边界
+
+示例数字、推荐搜索起点和外部论文结果不等于本课程实测。请记录数据、硬件、版本、命令、失败与统计窗口；未执行的部分标为推演。引用与权限应由系统校验，不能只靠提示词。
+
+内部章节ID不要印在图面；原文中示例输出只能标教学算例，不能写真实运行截图。

@@ -1,0 +1,167 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-b1-step-02",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3
+          },
+          {
+            "id": "baseline",
+            "hours": 5,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "pilot",
+            "hours": 6,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "rollback",
+            "hours": 3,
+            "depends": [
+              "pilot"
+            ]
+          },
+          {
+            "id": "handover",
+            "hours": 3,
+            "depends": [
+              "rollback"
+            ]
+          }
+        ],
+        "budget_hours": 24
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 20
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3
+          },
+          {
+            "id": "baseline",
+            "hours": 5,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "pilot",
+            "hours": 6,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "rollback",
+            "hours": 3,
+            "depends": [
+              "pilot"
+            ]
+          },
+          {
+            "id": "handover",
+            "hours": 3,
+            "depends": [
+              "rollback",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 24
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3
+          },
+          {
+            "id": "baseline",
+            "hours": 5,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "pilot",
+            "hours": 6,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "rollback",
+            "hours": 3,
+            "depends": [
+              "pilot"
+            ]
+          },
+          {
+            "id": "handover",
+            "hours": 3,
+            "depends": [
+              "rollback"
+            ]
+          }
+        ],
+        "budget_hours": 19
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

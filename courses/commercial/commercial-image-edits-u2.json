@@ -1,0 +1,18 @@
+[
+  {
+    "uid": "revised-u2-step-01",
+    "prompt": "精确修正此章图，保留布局、软件部件、主流程、支撑虚线与信息密度。把“可复现（任何机器成立）”改成“可复现（声明环境与输入下可重做）”。所有命令输出面板中的“真实实测”改成“教学命令示例：需在当前主机执行”；删除预填Python/uv/docker的具体版本数字，写“保存实际版本输出”。底部命令改为本章实际提供的 `python run_chapter.py --case baseline`，输出字段 changed、single_variable、versions_complete、before_sha256/after_sha256，注明不是硬件验收。原pyproject/uv.lock可保留为依赖冻结方法，但不要暗示本章标准库实训必须安装uv。删除内部UID。其他内容不改。"
+  },
+  {
+    "uid": "revised-u2-step-02",
+    "prompt": "修正此Linux排障图中的因果过度断言，保留5阶段链路与主要图标。把“本机curl通外部不通=安全组问题，与代码无关”改为“候选包括监听地址、命名空间、路由、代理、防火墙与授权规则；需要补证，不能直接断根因”。把“放行→故障定位完成”改为“确认授权网络路径→重验用户访问”，不建议盲目开放端口。Connection refused只列候选，不直接证明进程不存在。所有命令/日志面板均标教学示例，删除声称真实实测的口径。实际独立实验命令为 python run_chapter.py --case baseline；真实Linux命令按目标主机另执行。删除内部UID，其他布局与箭头保留。"
+  },
+  {
+    "uid": "revised-u2-step-03",
+    "prompt": "精确修订Docker图，保留分层、多阶段、构建与运行边界。删除“镜像小于500MB作为课程验收线”“2.3GB/push20分钟→更小更快”的未执行结论，替换为“记录实际体积、构建/拉取时间与依赖；不承诺多阶段必然更小”。将500MB勾选项改为“体积与依赖有实际记录，目标按场景约定”。清楚区分本章A档Dockerfile静态检查与B档实际构建：A档命令 python run_chapter.py --case baseline；image_built=false。构建示例可保留通用标签，digest从实际构建获得，不预填。多阶段职责隔离不保证安全或业务健康。删除内部UID。其他组件、布局和中文细节保持。"
+  },
+  {
+    "uid": "revised-u2-step-04",
+    "prompt": "修正此Kubernetes探针图，保留架构、三类探针和失败分支。最关键：全新Pod初始尚未Ready，本来就不应接常规Service流量，不能画成等连续3次readiness失败才摘除。时间轴改为“新Pod从启动到就绪：初始未就绪→503持续未就绪→200并满足条件后加入端点”；另用小注“已就绪实例转为失败的判定取决于探针配置，实际路由还有传播与连接影响”。所有readiness路径改/readyz，liveness用/healthz，startup说明按应用设计，不机械共用同一语义。删掉“滚动更新必然不断”承诺，改“按探针与发布策略核对连续请求，不能保证零失败”。startupProbe12x5s只标声明检查窗口示例，不叫精确最长时限。实际CPU HTTP实验不代表K8s部署已通过。删除内部UID，其他布局保持。"
+  }
+]

@@ -1,0 +1,746 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "source-p4-handbook",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-p4-step-01",
+          "revised-p4-step-02",
+          "revised-p4-step-03",
+          "revised-p4-step-04",
+          "revised-p4-step-05",
+          "revised-p4-step-06",
+          "revised-p4-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p4-step-01",
+            "operation": "memory_states",
+            "input": {
+              "parameters": 10,
+              "weight_bytes": 2,
+              "gradient_bytes": 2,
+              "master_bytes": 4,
+              "moment_bytes": 8,
+              "ranks": 2
+            },
+            "rules": [
+              {
+                "path": "ddp_per_rank",
+                "equals": 160
+              },
+              {
+                "path": "optimizer_shard_per_rank",
+                "equals": 100
+              },
+              {
+                "path": "full_shard_per_rank",
+                "equals": 80
+              },
+              {
+                "path": "measured_peak",
+                "equals": null
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-02",
+            "operation": "gradient",
+            "input": {
+              "shards": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  7
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "weighted_mean",
+                "equals": 4
+              },
+              {
+                "path": "unweighted_is_correct",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-03",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "gradient_bytes": 1073741824,
+              "assumed_link_bytes_s": 8589934592,
+              "compute_seconds": 0.5
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 1073741824
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-04",
+            "operation": "checkpoint",
+            "input": {
+              "data": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.25,
+                  1.5
+                ],
+                [
+                  0.5,
+                  2.0
+                ],
+                [
+                  0.75,
+                  2.5
+                ]
+              ],
+              "lr": 0.01,
+              "momentum": 0.9,
+              "steps": 8,
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "compared"
+              },
+              {
+                "path": "exact_match",
+                "equals": true
+              },
+              {
+                "path": "resumed.step",
+                "equals": 16
+              },
+              {
+                "path": "accelerator_determinism_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-05",
+            "operation": "collectives",
+            "input": {
+              "ranks": [
+                0,
+                1
+              ],
+              "rows": [
+                {
+                  "rank": 0,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 0,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "first_divergence",
+                "equals": null
+              },
+              {
+                "path": "root_cause_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-06",
+            "operation": "formats",
+            "input": {
+              "values": [
+                1e-07,
+                1e-08
+              ]
+            },
+            "rules": [
+              {
+                "path": "rows.0.half_is_zero",
+                "equals": false
+              },
+              {
+                "path": "rows.1.half_is_zero",
+                "equals": true
+              },
+              {
+                "path": "device_flush_behavior_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-07",
+            "operation": "rollout",
+            "input": {
+              "samples": [
+                {
+                  "group": "g1",
+                  "version": "v2",
+                  "reward": 1
+                },
+                {
+                  "group": "g1",
+                  "version": "v2",
+                  "reward": 2
+                }
+              ],
+              "current_version": "v2"
+            },
+            "rules": [
+              {
+                "path": "accepted_groups",
+                "equals": 1
+              },
+              {
+                "path": "groups.0.advantages",
+                "equals": [
+                  -1,
+                  1
+                ]
+              },
+              {
+                "path": "policy_updated",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-p4-step-01",
+          "revised-p4-step-02",
+          "revised-p4-step-03",
+          "revised-p4-step-04",
+          "revised-p4-step-05",
+          "revised-p4-step-06",
+          "revised-p4-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p4-step-01",
+            "operation": "memory_states",
+            "input": {
+              "parameters": 10,
+              "weight_bytes": 2,
+              "gradient_bytes": 2,
+              "master_bytes": 4,
+              "moment_bytes": 8,
+              "ranks": 1
+            },
+            "rules": [
+              {
+                "path": "ddp_per_rank",
+                "equals": 160
+              },
+              {
+                "path": "optimizer_shard_per_rank",
+                "equals": 100
+              },
+              {
+                "path": "full_shard_per_rank",
+                "equals": 80
+              },
+              {
+                "path": "measured_peak",
+                "equals": null
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-02",
+            "operation": "gradient",
+            "input": {
+              "shards": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  7
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "weighted_mean",
+                "equals": 4
+              },
+              {
+                "path": "unweighted_is_correct",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-03",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "gradient_bytes": 1073741824,
+              "assumed_link_bytes_s": 8589934592,
+              "compute_seconds": 0.5
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 1073741824
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-04",
+            "operation": "checkpoint",
+            "input": {
+              "data": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.25,
+                  1.5
+                ],
+                [
+                  0.5,
+                  2.0
+                ],
+                [
+                  0.75,
+                  2.5
+                ]
+              ],
+              "lr": 0.01,
+              "momentum": 0.9,
+              "steps": 8,
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "compared"
+              },
+              {
+                "path": "exact_match",
+                "equals": true
+              },
+              {
+                "path": "resumed.step",
+                "equals": 16
+              },
+              {
+                "path": "accelerator_determinism_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-05",
+            "operation": "collectives",
+            "input": {
+              "ranks": [
+                0,
+                1
+              ],
+              "rows": [
+                {
+                  "rank": 0,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 0,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "first_divergence",
+                "equals": null
+              },
+              {
+                "path": "root_cause_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-06",
+            "operation": "formats",
+            "input": {
+              "values": [
+                1e-07,
+                1e-08
+              ]
+            },
+            "rules": [
+              {
+                "path": "rows.0.half_is_zero",
+                "equals": false
+              },
+              {
+                "path": "rows.1.half_is_zero",
+                "equals": true
+              },
+              {
+                "path": "device_flush_behavior_tested",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-07",
+            "operation": "rollout",
+            "input": {
+              "samples": [
+                {
+                  "group": "g1",
+                  "version": "v2",
+                  "reward": 1
+                },
+                {
+                  "group": "g1",
+                  "version": "v2",
+                  "reward": 2
+                }
+              ],
+              "current_version": "v2"
+            },
+            "rules": [
+              {
+                "path": "accepted_groups",
+                "equals": 1
+              },
+              {
+                "path": "groups.0.advantages",
+                "equals": [
+                  -1,
+                  1
+                ]
+              },
+              {
+                "path": "policy_updated",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-p4-step-01",
+          "revised-p4-step-02",
+          "revised-p4-step-03",
+          "revised-p4-step-04",
+          "revised-p4-step-05",
+          "revised-p4-step-06",
+          "revised-p4-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p4-step-01",
+            "operation": "memory_states",
+            "input": {
+              "parameters": 10,
+              "weight_bytes": 2,
+              "gradient_bytes": 2,
+              "master_bytes": 4,
+              "moment_bytes": 8,
+              "ranks": 2
+            },
+            "rules": [
+              {
+                "path": "ddp_per_rank",
+                "equals": 160
+              },
+              {
+                "path": "optimizer_shard_per_rank",
+                "equals": 100
+              },
+              {
+                "path": "full_shard_per_rank",
+                "equals": 80
+              },
+              {
+                "path": "measured_peak",
+                "equals": null
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-02",
+            "operation": "gradient",
+            "input": {
+              "shards": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  5,
+                  7
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "weighted_mean",
+                "equals": 4
+              },
+              {
+                "path": "unweighted_is_correct",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-03",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "gradient_bytes": 1073741824,
+              "assumed_link_bytes_s": 8589934592,
+              "compute_seconds": 0.5
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 1073741824
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-04",
+            "operation": "checkpoint",
+            "input": {
+              "data": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.25,
+                  1.5
+                ],
+                [
+                  0.5,
+                  2.0
+                ],
+                [
+                  0.75,
+                  2.5
+                ]
+              ],
+              "lr": 0.01,
+              "momentum": 0.9,
+              "steps": 8,
+              "seed": 42
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "compared"
+              },
+              {
+                "path": "exact_match",
+                "equals": true
+              },
+              {
+                "path": "resumed.step",
+                "equals": 16
+              },
+              {
+                "path": "accelerator_determinism_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-05",
+            "operation": "collectives",
+            "input": {
+              "ranks": [
+                0,
+                1
+              ],
+              "rows": [
+                {
+                  "rank": 0,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 0,
+                  "operation": "all-reduce"
+                },
+                {
+                  "rank": 0,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                },
+                {
+                  "rank": 1,
+                  "sequence": 1,
+                  "operation": "broadcast"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "first_divergence",
+                "equals": null
+              },
+              {
+                "path": "root_cause_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p4-step-06",
+            "operation": "formats",
+            "input": {
+              "values": [
+                1e-07,
+                1e-08
+              ]
+            },
+            "rules": [
+              {
+                "path": "rows.0.half_is_zero",
+                "equals": false
+              },
+              {
+                "path": "rows.1.half_is_zero",
+                "equals": true
+              },
+              {
+                "path": "device_flush_behavior_tested",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-p4-step-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "standard-p4-project",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

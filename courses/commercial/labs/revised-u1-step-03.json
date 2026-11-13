@@ -1,0 +1,139 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u1-step-03",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "terminal",
+            "hours": 2
+          },
+          {
+            "id": "files",
+            "hours": 3,
+            "depends": [
+              "terminal"
+            ]
+          },
+          {
+            "id": "question-answer",
+            "hours": 4,
+            "depends": [
+              "files"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 1,
+            "depends": [
+              "question-answer"
+            ]
+          }
+        ],
+        "budget_hours": 12
+      },
+      "checks": [
+        {
+          "path": "serial_hours",
+          "equals": 10
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "foundation",
+            "hours": 4
+          },
+          {
+            "id": "implementation",
+            "hours": 4,
+            "depends": [
+              "foundation"
+            ]
+          },
+          {
+            "id": "experiment",
+            "hours": 4,
+            "depends": [
+              "implementation"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 2,
+            "depends": [
+              "experiment"
+            ]
+          }
+        ],
+        "budget_hours": 12
+      },
+      "checks": [
+        {
+          "path": "serial_hours",
+          "equals": 14
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "foundation",
+            "hours": 4
+          },
+          {
+            "id": "implementation",
+            "hours": 4,
+            "depends": [
+              "foundation"
+            ]
+          },
+          {
+            "id": "experiment",
+            "hours": 4,
+            "depends": [
+              "implementation"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 2,
+            "depends": [
+              "experiment"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "serial_hours",
+          "equals": 14
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "gpu-sharing",
+  "operation": "resources",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          2
+        ],
+        "quotas": {
+          "a": 1,
+          "b": 1
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 1
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 1,
+            "duration_s": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "remaining",
+          "equals": [
+            0
+          ]
+        },
+        {
+          "path": "data_isolation_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          2
+        ],
+        "quotas": {
+          "a": 1,
+          "b": 1
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 1
+          },
+          {
+            "id": "a2",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 1
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 1,
+            "duration_s": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "jobs.1.status",
+          "equals": "quota-rejected"
+        },
+        {
+          "path": "jobs.2.status",
+          "equals": "allocated"
+        },
+        {
+          "path": "data_isolation_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 2
+        },
+        "priority_order": true,
+        "jobs": [
+          {
+            "id": "a2",
+            "tenant": "a",
+            "devices": 2,
+            "priority": 1
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 1,
+            "priority": 10
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "jobs.0.id",
+          "equals": "b1"
+        },
+        {
+          "path": "jobs.0.status",
+          "equals": "allocated"
+        },
+        {
+          "path": "jobs.1.status",
+          "equals": "pending"
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p3-step-06",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

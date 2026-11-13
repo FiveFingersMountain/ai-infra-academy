@@ -1,5 +1,12 @@
 # 步骤② 量基线：PagedAttention 与"显存不足的三种死法"（墙 2：人少反而挤）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p1-step-02"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p1","task":"pages"}
 ```
@@ -109,3 +116,36 @@ python run_course.py --task pages
 换引擎后核对块管理语义，不复用假定成本。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p1-inference-specialty?unit=standard-p1-project)；[查看实训与环境要求](/courses/p1-inference-specialty/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：原始 KV 能放下，为什么块分配仍然可能紧张？
+
+你算出了三条请求总共只需要 51 个 token 的 KV，却发现按 16-token 块分配要占 96 个 token 的空间。本章把逻辑长度、物理块、尾块浪费和块表开销分开解释；CPU 代码执行块分配算术，不执行设备上的 PagedAttention kernel。
+
+先修是上一章的每 token 字节预算和向上取整。图中的页/块是分配单位，块表支持逻辑位置到物理块的映射；它不是把模型权重也按同样规则自动分页。
+
+| 对象 | 本章怎样计算 | 真实环境还需核对 |
+| --- | --- | --- |
+| 逻辑占用 | 各请求实际长度之和 | 输入/输出和共享前缀的实际状态 |
+| 分配占用 | 各请求 ceil(length/block) × block | 引擎池、共享块、释放与重用策略 |
+| 尾块浪费 | 分配占用减逻辑占用 | 负载长度分布与块大小 |
+| 其他代价 | 本例不模拟 | 块表、分配器、调度与 kernel 开销 |
+
+长度 [17,33,1]、块大小 16 时，需要 [2,3,1] 个块，分配 [32,48,16]，浪费 45。块变成 64 时，每条仍至少一块，分配 192、浪费 141。块变小到 8 时，分配 72、浪费 21；不能因此断言最小块一定最快，因为管理和 kernel 代价尚未测量。
+
+```bash
+python run_chapter.py --case baseline --out pages-baseline
+python run_chapter.py --case fault --out pages-fault
+python run_chapter.py --case transfer --out pages-transfer
+```
+
+按每条请求核对 pages、allocated、waste，最后再核对汇总。故障组的浪费扩大来自明确的分配粒度，并不需要假设发生了显存泄漏。若真实服务在请求结束后池的预留量不下降，也不一定是泄漏，要区分 reserved、active 和可复用缓存。
+
+```answer
+分页改善可变长请求的管理，但不消除尾块浪费，更不直接证明吞吐提高。基线 51 个逻辑 token 对应 96 个已分配 token，故障组扩大块后浪费更大。反证可以来自真实池实现：多个请求共享前缀块时，本章“各请求独占”的算式可能高估物理占用，需要按引用关系重新核算。
+```
+
+独立任务：构造一组“长度总和相同，但尾块浪费不同”的请求集合。解释为什么平均长度不足以描述分配压力，再提交真实引擎需要核对的块大小、池容量、释放和共享状态。用现有 P1 样板在相同环境与负载下采证，不把本章块算术表当成引擎显存实测。
+
+来源：[PagedAttention 论文](https://arxiv.org/abs/2309.06180)、[vLLM 设计文档](https://docs.vllm.ai/en/latest/design/)。
+<!-- commercial-depth:end -->

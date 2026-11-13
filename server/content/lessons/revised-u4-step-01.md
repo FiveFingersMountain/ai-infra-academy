@@ -1,5 +1,12 @@
 # 第一段 · 项目目标：做成什么样算完成 / 第二段 · 里程碑图：顺序为什么不能乱
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-u4-step-01"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"u4","task":"hypothesis"}
 ```
@@ -72,3 +79,35 @@ python run_course.py --task hypothesis
 换硬件或数据时说明可比性与外推限制。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/u4-advanced-track?unit=standard-u4-project)；[查看实训与环境要求](/courses/u4-advanced-track/practice)。
+
+<!-- commercial-depth:start -->
+## 独立交付实训：把项目目标变成可追踪的工程合同
+
+一个求职作品最常见的缺陷，是展示了聊天窗口，却说不清服务对象、数据边界与验收方式。本节使用“校内规章问答”作为可复核案例：用户为本校学生，资料为公开教务文件；回答须引用文件版本和条款；未检索到依据则拒答；不得接入个人成绩。目标不是训练一个百科模型，而是交付一个边界明确的服务。
+
+### 从需求追到证据
+
+建立四列追踪表：需求编号、可观察行为、验收输入、产物位置。例如 R01“答案能追溯”对应一条含条款的测试问题、返回的 document_id/version/span 和保存的检索记录；R02“不越权”对应其他租户的唯一标记，结果不得包含该标记。引用文本存在只说明出处可定位，还需核对该出处是否支持答案。
+
+先写失败标准，再写实现。文档不可用、问题超出范围、身份缺失、服务超时都应有确定行为。SLO 的分母包含所有已接收的请求；超时不能从延迟统计中悄悄消失。可用性、答案质量、隐私隔离必须分别评价，不能用一个综合分掩盖严重缺陷。
+
+### 可独立运行的实验
+
+下载本节课包，在解压目录执行：
+
+```bash
+python run_chapter.py --case baseline --out evidence-baseline
+python run_chapter.py --case fault --out evidence-fault
+python run_chapter.py --case transfer --out evidence-transfer
+```
+
+基线检查需求依赖能否从资料、索引、服务一路排到验收。故障案例加入“验收依赖尚未定义的权限测试”，应报告缺失节点，而不是直接判定项目成功。迁移案例新增“个人成绩”需求，必须增加隐私审批、数据最小化和访问测试，不能仅把资料目录换一个路径。
+
+### 答案与工程判断
+
+依赖图无环只证明工作顺序可安排，不证明需求完整。测试通过只覆盖已列出的输入，不证明整个产品可用。答辩时给出一个成功请求和一个失败请求，沿同一需求编号展示输入、调用链、输出和判定。没有机器记录的“支持高并发”应改为待测假设，并写明并发、输入长度、模型版本、超时及硬件配置。
+
+独立作业：增加“政策更新后旧答案应失效”需求，为它补齐数据版本、索引切换、缓存键和回归集四项证据。验收要求另一位同学只阅读 README 就能指出应修改的模块、运行命令与通过条件。硬件迁移时保留需求合同，只替换推理适配层与环境清单。
+
+参考：[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/)，用于需求追踪与验证的原则。
+<!-- commercial-depth:end -->

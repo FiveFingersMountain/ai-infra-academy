@@ -1,5 +1,12 @@
 # 行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-g1-step-04"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"g1","task":"plan"}
 ```
@@ -76,3 +83,23 @@ python run_course.py --task plan
 用真实课程开设时间与学业要求替换教学输入。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/g1-major-map?unit=standard-g1-project)；[查看实训与环境要求](/courses/g1-major-map/practice)。
+
+<!-- commercial-depth:start -->
+## 独立交付实训：用一周行为校准四周与八周路线
+
+把计划写成触发场景、具体行动、可见产物和复盘时间。例如周二晚在固定目录运行一次终端任务，产物是一份命令与错误解释；周六给同学演示检索问答，产物是成功与拒答记录。原子习惯式的小步与环境提示有助于持续，但连续打卡天数不能代替技术能力验证。
+
+第一周测起点，第四周交一个可运行闭环，第八周在新输入上复验并决定方向。每周保留一次解释与一次未见输入测试。刻意练习应针对具体弱项、提供及时反馈与下一次改进，不是单纯延长学习时长；费曼讲解后仍要检查技术正确性。
+
+```bash
+python run_chapter.py --case baseline --out evidence-baseline
+python run_chapter.py --case fault --out evidence-fault
+python run_chapter.py --case transfer --out evidence-transfer
+```
+
+依赖计划基线可执行；故障把“复盘”设为“作品”的前置又让作品依赖复盘，形成环；迁移减少可用预算，程序提示需要改范围。不要把自动排出顺序等同于未来一定坚持。
+
+独立作业：完成一周后用实际小时与错误记录替换估计，写一次“保留、减少、补基础”的决定。验收看产物、解释、失败与迁移四项，不奖励把所有内容标成完成。真实环境后续加入时，新设设备里程碑与资源约束，原来的基础能力证据继续可用。
+
+参考：[CMU：目标、活动与评价对齐](https://www.cmu.edu/teaching/assessment/basics/alignment.html)。学习方法在本课用于活动设计，不构成个人学习效果保证。
+<!-- commercial-depth:end -->

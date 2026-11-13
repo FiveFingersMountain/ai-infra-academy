@@ -1,0 +1,2958 @@
+{
+  "schema": "academy.commercial.chapters.v1",
+  "baseline_commit": "43a9231",
+  "previous_structure_commit": "52caf5e",
+  "completion_rule": "Every non-baseline chapter individually authored, illustrated, runnable or evidence-driven, verified and reviewed. Pending means pending.",
+  "chapters": [
+    {
+      "uid": "engineering-contract",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "第一课：把一个模糊需求变成工程验收单",
+      "courses": [
+        "u2",
+        "u3",
+        "u4",
+        "p4",
+        "g2",
+        "b1"
+      ],
+      "role": "topic",
+      "baseline_sha256": "f95ceb87ef89e435cdb44d81372bc7812fc7cdb57661ce861371d04c07f89025",
+      "figure": "/images/chapters/engineering-contract-v1.png"
+    },
+    {
+      "uid": "linux-debug",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "Linux 排障：从现象到最小证据链",
+      "courses": [
+        "u2",
+        "u3",
+        "g2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "f9d35c62a4a799398b8595eac8c62a87f49c69ed4ce9783acc7a70fec034f480",
+      "figure": "/images/chapters/linux-debug-v1.png"
+    },
+    {
+      "uid": "python-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "Python 工程化：配置、依赖和可复现运行",
+      "courses": [
+        "u2",
+        "u3",
+        "g2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "eb562d2cc28c850d6d2769c811405255eacf241cd481b658cace28f423a2b01c",
+      "figure": "/images/chapters/python-project-v1.png"
+    },
+    {
+      "uid": "container-delivery",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "容器交付：镜像、配置和健康状态",
+      "courses": [
+        "u2",
+        "u3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "ba0581878e076983864a915cf0d86dec9c18c7b5c32cd7b6005cd3be94e1e863",
+      "figure": "/images/chapters/container-delivery-v1.png"
+    },
+    {
+      "uid": "k8s-service",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "Kubernetes：让流量只到达可用副本",
+      "courses": [
+        "u2",
+        "p3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "71fcef95bb9b6ff69853cda20631b39c4693602cc8ef341062e66c3c7ed03883",
+      "figure": "/images/chapters/k8s-service-v1.png"
+    },
+    {
+      "uid": "cicd-rollback",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "CI/CD：一次发布必须带一条回退路径",
+      "courses": [
+        "u2",
+        "p3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "6e27f51b81725df2dc15b114ec7d72f2ed17f50b374f2aba99141da96f0fb577",
+      "figure": "/images/chapters/cicd-rollback-v1.png"
+    },
+    {
+      "uid": "observability",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "可观测性：从四个黄金信号到模型链路",
+      "courses": [
+        "u2",
+        "p3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "3f7003a0d66be67b48ecbd0066a388302d3f11256b808d87d656ccecd9846136",
+      "figure": "/images/chapters/observability-v1.png"
+    },
+    {
+      "uid": "rag-evaluation",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "RAG 验收：把‘感觉回答得不错’变成证据",
+      "courses": [
+        "u2",
+        "g2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "79daaf7902fef1ad54251dd3cd8d0f4b0cc776caf0e57648b0e1fe37e9b32d23",
+      "figure": "/images/chapters/rag-evaluation-v1.png"
+    },
+    {
+      "uid": "service-reliability",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "服务可靠性：超时、重试、限流与幂等",
+      "courses": [
+        "u2",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "38a514a6542c0ae28cdd44f7a165896ddb53cd9e346737fd009d2c82f72f752f",
+      "figure": "/images/chapters/service-reliability-v1.png"
+    },
+    {
+      "uid": "inference-lifecycle",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "一次推理请求：排队、Prefill 与 Decode",
+      "courses": [
+        "p1",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "53cae14fbbfbc561e1a7e8e5f837bacdad546110b71d7f846c988eb6d657fb56",
+      "figure": "/images/chapters/inference-lifecycle-v1.png"
+    },
+    {
+      "uid": "memory-budget",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "显存预算：权重、KV Cache 与并发上限",
+      "courses": [
+        "p1",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "f32acb9783305d9af90b733f9768df328dea1fd6d5fa74097fad0e6ba85cd85d",
+      "figure": "/images/chapters/memory-budget-v1.png"
+    },
+    {
+      "uid": "benchmark-design",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "可信压测：负载、暖机、失败与 Goodput",
+      "courses": [
+        "p1",
+        "u3",
+        "p2",
+        "u4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "c6a5504c91b38cbaf3ddcdc433792291370e4bb4875b13258211f346f155fb41",
+      "figure": "/images/chapters/benchmark-design-v1.png"
+    },
+    {
+      "uid": "batch-scheduling",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "批处理与调度：吞吐和尾延迟如何互相牵制",
+      "courses": [
+        "p1",
+        "u3",
+        "p2",
+        "u4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "2ad331add12e6f45e73ec72bc9fb0904ac60d903862335ae6090d25771f64d8f",
+      "figure": "/images/chapters/batch-scheduling-v1.png"
+    },
+    {
+      "uid": "prefix-cache",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "前缀缓存：收益来自命中，不来自开关",
+      "courses": [
+        "p1",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "ab298f7c48731561f89ce86c9912716854b13920cbc7ba478d441203ebe47049",
+      "figure": "/images/chapters/prefix-cache-v1.png"
+    },
+    {
+      "uid": "quantization",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "量化：显存节省必须与质量一起验收",
+      "courses": [
+        "p1",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "d35fe9961940e406bdab767061895d5973bfed813163546914c0df12601041fe",
+      "figure": "/images/chapters/quantization-v1.png"
+    },
+    {
+      "uid": "speculation",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "投机解码：为什么有时加速，有时变慢",
+      "courses": [
+        "p1",
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "e8dcaba43f5c95ede7d3d24be66f6abcfbda5c1d4726a1ee399746d4f7e1bb66",
+      "figure": "/images/chapters/speculation-v1.png"
+    },
+    {
+      "uid": "cost-capacity",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "容量与成本：把实验结果变成采购建议",
+      "courses": [
+        "p1",
+        "p3",
+        "p2",
+        "u4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "600eee20cc464d85f0f88dc8b76314b58e22fb25a2e07970ca6a4b44efc7ac7f",
+      "figure": "/images/chapters/cost-capacity-v1.png"
+    },
+    {
+      "uid": "parallelism",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "多卡并行：模型能装下与服务更划算是两件事",
+      "courses": [
+        "p2",
+        "u4",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "d0b7b0c241c1b0a712544776a47aace682d3203393bfe2c0b0092c08c11fb5d0",
+      "figure": "/images/chapters/parallelism-v1.png"
+    },
+    {
+      "uid": "gateway-routing",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "推理网关：路由、配额与公平排队",
+      "courses": [
+        "u3",
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "5cb43e1ecd97c0abfd89e9d2619221db4a7aeafdd78f0b30ea31ad14514de398",
+      "figure": "/images/chapters/gateway-routing-v1.png"
+    },
+    {
+      "uid": "slo-rollout",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "生产发布：影子流量、灰度与回滚门槛",
+      "courses": [
+        "p2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "8cccbf730e7f886903997ad155fa4a6c3ce8cf99d76204693e68c67189b48c66",
+      "figure": "/images/chapters/slo-rollout-v1.png"
+    },
+    {
+      "uid": "gpu-resource",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "GPU 资源：从设备发现到可调度资源",
+      "courses": [
+        "p3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "e9b14dcbec9212a93505bc375c3194144e6a6cdbcb2ad421ffe0fe1c9ea4fcea",
+      "figure": "/images/chapters/gpu-resource-v1.png"
+    },
+    {
+      "uid": "tenancy-quota",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "多租户：Namespace 不是完整安全边界",
+      "courses": [
+        "p3",
+        "u4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "6021a52c69532f5e913fc56ead9cb5b6105fcc18727d84788741058f6b970792",
+      "figure": "/images/chapters/tenancy-quota-v1.png"
+    },
+    {
+      "uid": "gpu-sharing",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "GPU 共享：整卡、MIG 与时间片的选择",
+      "courses": [
+        "p3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "8a4a12fb27a5f8c2b5a7d9e9bc47688b61561dae0dd39975379f603db070cd7f",
+      "figure": "/images/chapters/gpu-sharing-v1.png"
+    },
+    {
+      "uid": "scheduling",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "调度与抢占：公平、优先级和排队等待",
+      "courses": [
+        "p3",
+        "u4",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "b25a9e841b24cbe3bc8f94da2b943d9a14059d68a168c4acc2819552d77751a1",
+      "figure": "/images/chapters/scheduling-v1.png"
+    },
+    {
+      "uid": "storage-network",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "数据与网络：GPU 空闲时该查哪里",
+      "courses": [
+        "p3",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "bf28d20fc4b69f3facba700e835f46cf74acb6772dc3e237de765404276244f3",
+      "figure": "/images/chapters/storage-network-v1.png"
+    },
+    {
+      "uid": "gpu-observe",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "GPU 可观测：利用率、显存与业务吞吐",
+      "courses": [
+        "p3",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "daea8969db1687bcca332bc8a435c0b4752c4674bf6e174c214a98da279ed48e",
+      "figure": "/images/chapters/gpu-observe-v1.png"
+    },
+    {
+      "uid": "incident-drill",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "故障演练：把一次救火沉淀为 Runbook",
+      "courses": [
+        "p3",
+        "u3",
+        "p2",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "7380617999b621ee5fe71a11ca87118b7788c8bb34660e59b7dc6219d81f13c6",
+      "figure": "/images/chapters/incident-drill-v1.png"
+    },
+    {
+      "uid": "training-memory",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "训练显存：为什么能推理却不能训练",
+      "courses": [
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "2f7d41543bb6677da988e9cd0e79353f79921f8bebed82da67f7d9272d5d37fe",
+      "figure": "/images/chapters/training-memory-v1.png"
+    },
+    {
+      "uid": "distributed-training",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "分布式训练：DDP、FSDP 与通信账单",
+      "courses": [
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "92af4dc9dc4bc5d13b9634ea8232440c4ebe6101cc2a599de63e3430df60280b",
+      "figure": "/images/chapters/distributed-training-v1.png"
+    },
+    {
+      "uid": "collectives",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "通信排障：从 Rank 卡住到 Collective 一致性",
+      "courses": [
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "402bcd47ba06802756f06ad14e077dfca795924190f2f658868e8c0667950210",
+      "figure": "/images/chapters/collectives-v1.png"
+    },
+    {
+      "uid": "checkpoint",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "Checkpoint：保存文件不等于可恢复训练",
+      "courses": [
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "6392c7ca300c435030a100b24a09d6e8efb91ef956c2465632ca472b25b47c01",
+      "figure": "/images/chapters/checkpoint-v1.png"
+    },
+    {
+      "uid": "profiling",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "性能剖析：先找关键路径，再做优化",
+      "courses": [
+        "u4",
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "dac6ff3b41dfefaae91bd34525934e7e4737114c5a51f8b77d2d3ab0bde8ab18",
+      "figure": "/images/chapters/profiling-v1.png"
+    },
+    {
+      "uid": "rl-pipeline",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "RL Infra：Rollout、Reward 与 Learner 的流水线",
+      "courses": [
+        "p4"
+      ],
+      "role": "topic",
+      "baseline_sha256": "6b4c69a4bf80aa2fb0ba184a33a563a2433eab1999ca1146c0f987df94f01254",
+      "figure": "/images/chapters/rl-pipeline-v1.png"
+    },
+    {
+      "uid": "agent-boundary",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "Agent 工程：工具契约、预算与可回放轨迹",
+      "courses": [
+        "u2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "0af2402b3de2d20996ea4b39b9fdcdf7290bc356bc64ff37bf6a30ce0f1fd2c6",
+      "figure": "/images/chapters/agent-boundary-v1.png"
+    },
+    {
+      "uid": "capstone",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "毕业设计：提交一个可复查的工程决策包",
+      "courses": [
+        "u2",
+        "p1",
+        "p3",
+        "u3",
+        "p2",
+        "u4",
+        "p4",
+        "b1"
+      ],
+      "role": "topic",
+      "baseline_sha256": "8aaed0ccf30cc1b522765986447a4f6c56e9f4545e8bfb3fcf209ad694335622",
+      "figure": "/images/chapters/capstone-v1.png"
+    },
+    {
+      "uid": "architecture-defense",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "架构表达：十分钟讲清问题、证据与取舍",
+      "courses": [
+        "u2",
+        "u3",
+        "p2",
+        "u4",
+        "p4",
+        "g2"
+      ],
+      "role": "topic",
+      "baseline_sha256": "2ab6f346089de6fc2b1de859c7c034485329866b88a6fe17c5a9c9827be8944d",
+      "figure": "/images/chapters/architecture-defense-v1.png"
+    },
+    {
+      "uid": "direction-map",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "方向地图：应用、推理、平台与训练如何衔接",
+      "courses": [
+        "g1",
+        "u1"
+      ],
+      "role": "topic",
+      "baseline_sha256": "25bb94b347e9672900c57fd30a5c79162fa8e2c11000f16409fa751701ca9e21",
+      "figure": "/images/chapters/direction-map-v1.png"
+    },
+    {
+      "uid": "learning-plan",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "学习计划：让每周投入换成一份作品增量",
+      "courses": [
+        "g1",
+        "g2",
+        "u1"
+      ],
+      "role": "topic",
+      "baseline_sha256": "5891d956aefc282ad849fb670debb4fd8e4c67d0c38c2e220774ca3c878151b4",
+      "figure": "/images/chapters/learning-plan-v1.png"
+    },
+    {
+      "uid": "enterprise-discovery",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "企业需求诊断：把培训转成可验收试点",
+      "courses": [
+        "b1"
+      ],
+      "role": "topic",
+      "baseline_sha256": "b006585e706207ed15642d3cbd07c2bc45ff621880418c7b3d09a532fa7148de",
+      "figure": "/images/chapters/enterprise-discovery-v1.png"
+    },
+    {
+      "uid": "heterogeneous-deployment",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "异构算力迁移：从 CUDA 假设到昇腾适配清单",
+      "courses": [
+        "p3"
+      ],
+      "role": "topic",
+      "baseline_sha256": "983b4e15f513a66edd21634254cb78779ad6adf2aafbc9e40e32d99e5e6489a6",
+      "figure": "/images/chapters/heterogeneous-deployment-v1.png"
+    },
+    {
+      "uid": "rag-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "环境准备：20 分钟跑通全部代码",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "e0734407317c05a2dadeeca839ae77b3af3a37869f1b51a594291ad0599db336",
+      "figure": "/images/chapters/rag-01-v1.png"
+    },
+    {
+      "uid": "rag-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "学习路线：4 周从入门到作品集",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "ca3e8ab5b1022e9a36301584c7402341d03e5e562da6bb644f1163596f9a470e",
+      "figure": "/images/chapters/rag-02-v1.png"
+    },
+    {
+      "uid": "rag-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "01 背景介绍：为什么 2026 年的工程师绕不开 RAG",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "6b2831d6ad6cb1e81719f7b935170a8429abde51cc9d902e07af33a923ae316e",
+      "figure": "/images/chapters/rag-03-v1.png"
+    },
+    {
+      "uid": "rag-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "02 架构介绍：离线索引 + 在线问答两大阶段",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "7d7e2bebbaba50ccba7d2b9aca019a78ca05255488ac7a5b87840e61b5ad5541",
+      "figure": "/images/chapters/rag-04-v1.png"
+    },
+    {
+      "uid": "rag-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "03 关键技术地图：全景图与选型速查",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "e1ff4c842b467ad0b634c476f40587707dd077d12682ea87443124ec9af4bfc1",
+      "figure": "/images/chapters/rag-05-v1.png"
+    },
+    {
+      "uid": "rag-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "04 深度解读：文档分块（Contextual Retrieval / Late Chunking）",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "a7546971011f4ab14dbf7c587c2d1d87d7134c9afb65223cfc168c138c73e94f",
+      "figure": "/images/chapters/rag-06-v1.png"
+    },
+    {
+      "uid": "rag-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "05 深度解读：Embedding 与向量检索",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "22ffb088405851593f797c1ab71f8f7edebc25472b3e7a3a42649d6f767e40e3",
+      "figure": "/images/chapters/rag-07-v1.png"
+    },
+    {
+      "uid": "rag-08",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "06 深度解读：混合检索与重排",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "7150b7a3cba94bc926e70b2b25fef8e90712f5e1c217cfcefeb6adceb810e3f3",
+      "figure": "/images/chapters/rag-08-v1.png"
+    },
+    {
+      "uid": "rag-09",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "07 深度解读：Prompt 生成与引用",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "7422227b5d11118ed26365e8c38886f9cd0c0a34d4c3c8824905fb4dda13fa8e",
+      "figure": "/images/chapters/rag-09-v1.png"
+    },
+    {
+      "uid": "rag-10",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "08 深度解读：评估与优化（Bad Case 分类树）",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "07bd4c11df9c5d162c9bd869cb172c97ca819323010e75ea02188320af38572d",
+      "figure": "/images/chapters/rag-10-v1.png"
+    },
+    {
+      "uid": "rag-11",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "09 进阶专题：GraphRAG / Agentic RAG / 多模态",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "9d045c4a6cb922f7867bc210787735995a9cb3674efb0e89fda334060b7c2e4c",
+      "figure": "/images/chapters/rag-11-v1.png"
+    },
+    {
+      "uid": "rag-12",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "10 练习题与答案（每章 3 题）",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "b86f1185f344adc9b4ef43cc2cd7458502c564da1a51501fe51cad720fd810c9",
+      "figure": "/images/chapters/rag-12-v1.png"
+    },
+    {
+      "uid": "rag-13",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "11 延伸学习地图：课程 / 频道 / 论文",
+      "courses": [
+        "rag"
+      ],
+      "role": "topic",
+      "baseline_sha256": "4860aaab77071a5da266c34a5ac301b0afa97a7a111c8d824860afe9937cbaff",
+      "figure": "/images/chapters/rag-13-v1.png"
+    },
+    {
+      "uid": "fieldguide-reading-map",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "图解手册导读：先建立系统地图，再查参数",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "topic",
+      "baseline_sha256": "5614f66ee39a1d477a31d3cf831f48af1951d8394c8d86c2b0657e1580ab8115",
+      "figure": "/images/chapters/fieldguide-reading-map-v1.png"
+    },
+    {
+      "uid": "source-u2-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜AI 工程底座：从代码到上线",
+      "courses": [
+        "u2"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "adda572406c548e755d89d025dcf627fa12fdcabaae2b6a90349f4bde83d0fec",
+      "figure": "/images/chapters/source-u2-handbook-v1.png"
+    },
+    {
+      "uid": "source-p1-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜vLLM / SGLang 推理优化",
+      "courses": [
+        "p1"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "a9a909b5c496977e1e04ac3bbbaf084bb6530f594d7ddae7eb656e755f3ab7b1",
+      "figure": "/images/chapters/source-p1-handbook-v1.png"
+    },
+    {
+      "uid": "source-p3-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜GPU 算力平台与调度",
+      "courses": [
+        "p3"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "8b65a60b4b739ae9818519bd5b5766fb0dfdf5e6e44a71754a738bd672efb262",
+      "figure": "/images/chapters/source-p3-handbook-v1.png"
+    },
+    {
+      "uid": "source-u3-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜AI Infra 作品集实战营",
+      "courses": [
+        "u3"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "9ac173cc83c0b9ac3714191dfe00ac223b2e0d7124b945c36ecec327cb22edf5",
+      "figure": "/images/chapters/source-u3-handbook-v1.png"
+    },
+    {
+      "uid": "source-p2-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜生产级推理系统设计",
+      "courses": [
+        "p2"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "266c4427d89ca093408d721964636ccfba493e6886577a5d82e241a274b26605",
+      "figure": "/images/chapters/source-p2-handbook-v1.png"
+    },
+    {
+      "uid": "source-u4-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜高阶方向：工程研究项目",
+      "courses": [
+        "u4"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "203e7320b4e11697a1741893f51e298def8cfbb226a0307623f6a4e9d606423c",
+      "figure": "/images/chapters/source-u4-handbook-v1.png"
+    },
+    {
+      "uid": "source-p4-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜分布式训练与 RL Infra",
+      "courses": [
+        "p4"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "fa6e036ac8d14726b11b5d197b8966f4f2b6cff5d7dfe3c217789215b99f4e36",
+      "figure": "/images/chapters/source-p4-handbook-v1.png"
+    },
+    {
+      "uid": "source-g1-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜AI Infra 专业与方向地图",
+      "courses": [
+        "g1"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "97035f1d1fc33c2aeb163c14fb25830ea20bfcd30c9334c98ac5a8c5bdf2ca6c",
+      "figure": "/images/chapters/source-g1-handbook-v1.png"
+    },
+    {
+      "uid": "source-g2-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜大学先修：第一个 AI 工程作品",
+      "courses": [
+        "g2"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "5bbb727d471ac1f0e7a0a40f115425e3c3b006e3d2555a5c13f9c1c42082debb",
+      "figure": "/images/chapters/source-g2-handbook-v1.png"
+    },
+    {
+      "uid": "source-u1-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜岗位地图与学习诊断",
+      "courses": [
+        "u1"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "7c8eb0ec51b12c55353c155def59405aec56bfba9b89106c04d7168a676187e1",
+      "figure": "/images/chapters/source-u1-handbook-v1.png"
+    },
+    {
+      "uid": "source-b1-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜企业内训与工程方案评审",
+      "courses": [
+        "b1"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "7adc240a784b73325382bc8f6448efd61436dd227e5b5d4a53bcb08a71b884d0",
+      "figure": "/images/chapters/source-b1-handbook-v1.png"
+    },
+    {
+      "uid": "source-rag-handbook",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "完整讲义与学习安排｜RAG 从入门到生产",
+      "courses": [
+        "rag"
+      ],
+      "role": "handbook",
+      "baseline_sha256": "ff76707e604277bf9d5dde6c6c9da75632bef32e8321c65761a11f868a287e81",
+      "figure": "/images/chapters/source-rag-handbook-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "使用场景与决策地图",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "overview",
+      "baseline_sha256": "60fbab53a7f725610a0be0d2345e97b632f97624d5531703bbce558cd13779ee",
+      "figure": "/images/course-standard/fieldguide-standard-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 1 · 请求生命周期：一个请求从进来到结束的七个位置",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "93b8f2e457e55654c54602079cc044575d847911f956725881c90ce53e3c3836",
+      "figure": "/images/chapters/revised-fieldguide-step-01-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 2 · max-num-seqs：管\"并发序列数量\"的上限",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "5c293758d31a1506173ee9599a7145136a80f15014323c208fbbddcbed8536d4",
+      "figure": "/images/chapters/revised-fieldguide-step-02-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 3 · max-num-batched-tokens：管\"每轮调度搬多少 token 活\"的上限",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "b59c76b6e7085e10784eb1671a06cd8655ec1df98c31b26eb29ab6338b3fbf26",
+      "figure": "/images/chapters/revised-fieldguide-step-03-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 4 · TTFT：首 token 时间",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "4d869a4d292dbd7d801fc746e48ce58a162b278b867564d16486140e03cf4758",
+      "figure": "/images/chapters/revised-fieldguide-step-04-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 5 · ITL / TPOT：后续 token 速度",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "d9b72196f23e5292883c7e62e22a08b4c68eeb8edd1023db1a1537ec3ae52f78",
+      "figure": "/images/chapters/revised-fieldguide-step-05-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 6 · 显存账：显存花在哪四本账",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "abb38d4f55aa518a95c64b61bddfca5d4f39eae666313fb922c7ee2d58c9316b",
+      "figure": "/images/chapters/revised-fieldguide-step-06-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 7 · 现象拆解：并发变大后首 token 变慢",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "114a239c569a44dcebfa12f233f738c5ecd705b681285132c6275845f9f58de5",
+      "figure": "/images/chapters/revised-fieldguide-step-07-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-08",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 8 · 调度轮次与排队：每轮把哪些请求放进批里",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "b4355296f0a5c525ff6e69bb536a16734fb48f22ffc61f2958a01f8382a2002a",
+      "figure": "/images/chapters/revised-fieldguide-step-08-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-09",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "16a787a33c602f4857708cf368fce5ed2bafcabe497add918f6f942d4575ed5b",
+      "figure": "/images/chapters/revised-fieldguide-step-09-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-step-10",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "卡 10 · 参数放回链路：改参数 → 改哪个环节 → 瓶颈转移到哪",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "main",
+      "baseline_sha256": "28382b3124592c650ab65f642ccd22f07e10dcdc5081a57303eb46c4560ed441",
+      "figure": "/images/chapters/revised-fieldguide-step-10-v1.png"
+    },
+    {
+      "uid": "revised-fieldguide-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "review",
+      "baseline_sha256": "8c4ec29cb793dd514fc7e9575181fdce84dbce991a592417622ea74a05aae187",
+      "figure": "/images/chapters/revised-fieldguide-review-v1.png"
+    },
+    {
+      "uid": "revised-rag-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "rag"
+      ],
+      "role": "overview",
+      "baseline_sha256": "2c5a75d77abf4d0c0d5aeb976b5f317a24bd0038343d5416d4c4f14dcf8989c7",
+      "figure": "/images/course-standard/rag-standard-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 选方案：两阶段架构（墙 1：答得顺但不准）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "4bed96b7f1210a17fde6752cb04f51488c2ba813ee28b79b8b464ebab2eda3eb",
+      "figure": "/images/chapters/revised-rag-step-01-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 建索引：文档分块（墙 2：找不到料）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "2c03fd1b381831483cd68b0bf8c8dce99ef1e6b0e80bcec4900d504621c9e58d",
+      "figure": "/images/chapters/revised-rag-step-02-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 做向量：Embedding 与相似度（墙 2 的下一层：关键词匹配吃不懂口语）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "5fcdaf96852ca65a9755587de6e803ae4aa20b940ed9f2aa84eb2572b9cc9dca",
+      "figure": "/images/chapters/revised-rag-step-03-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 选检索：向量检索与 ANN + 元数据过滤与权限（墙：库大了慢 / 越权泄漏）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "cf77337d51d825ad0fd4337cbb6fada652d98c54446deb8b4714e6ceb98fa7d7",
+      "figure": "/images/chapters/revised-rag-step-04-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 做增量：增量索引（墙：答案永远过期）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "d85912ee91d167b3fc102986faf599d6f7958d49431648c1aeaf83100c6dc34b",
+      "figure": "/images/chapters/revised-rag-step-05-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 混合+重排：BM25 + RRF + Cross-Encoder 重排（墙：型号/口语两路死穴）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "57ddd3cba016fbf1ce0a5f61eff4446f149a2cbbad0d3f9fea34a3b1e8ec9244",
+      "figure": "/images/chapters/revised-rag-step-06-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 收口生成：Prompt 四件套与引用 + 拒答三层 + 多轮改写与防注入（墙 3：硬编答案 / 怕泄漏）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "ac41c9b437951722dc4f59d09befd9cbf0bef2bf7245c387f9c1f65983b59598",
+      "figure": "/images/chapters/revised-rag-step-07-v1.png"
+    },
+    {
+      "uid": "revised-rag-step-08",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑧ 评估验收：评测体系与 Bad Case 分类树（墙 4：讲不清为什么好/坏 + 怕泄漏）",
+      "courses": [
+        "rag"
+      ],
+      "role": "main",
+      "baseline_sha256": "5518f8310d73d358b08975e1072cd767cb8c1ce31466daea400135f3de2a6dda",
+      "figure": "/images/chapters/revised-rag-step-08-v1.png"
+    },
+    {
+      "uid": "revised-rag-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "rag"
+      ],
+      "role": "review",
+      "baseline_sha256": "fe56a826be559370b0a247cf7e2ba900e7f3c80037b390b413683edeaa7724ec",
+      "figure": "/images/chapters/revised-rag-review-v1.png"
+    },
+    {
+      "uid": "revised-u2-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "u2"
+      ],
+      "role": "overview",
+      "baseline_sha256": "5864a92b29bedb53e119ae60bdaa9e25845e776f7e3e2057339b909e8fccb7db",
+      "figure": "/images/course-standard/u2-standard-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 建可复现：为什么「能跑」不等于「可复现」（墙 1）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "fc2bb487d9b689702af778b43384a3329fe62912348b00394bf1e69cce357222",
+      "figure": "/images/chapters/revised-u2-step-01-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 会排障：Linux 排障最小链（墙 2：排障靠猜）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "81a8e6088e2e89d111689c8c99f7d0ef00ad9ec7a448887dc0401aca6b04e56a",
+      "figure": "/images/chapters/revised-u2-step-02-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 打镜像：镜像分层与多阶段构建（墙 1：换机器就崩）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "c2e492853647bc7d33b60cfa0f13db2ce20e41fa48177aeb234cea1d64bd849d",
+      "figure": "/images/chapters/revised-u2-step-03-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 上 K8s：调度与探针，为什么 readiness 比 liveness 更常用（墙 3）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "778708a89eedf1604c6d0da9878a4fae175c92a3191a951ed8b03bcbba16b4bb",
+      "figure": "/images/chapters/revised-u2-step-04-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 走流水线：CI/CD 与回滚，镜像 tag 就是发布凭证（墙 3）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "374262072b1ec8b8be3dcb9c4d4ee3a73ad25b39fea43dcb940df167c09cba96",
+      "figure": "/images/chapters/revised-u2-step-05-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 看得见：可观测三件套（墙 4：坏了不知道）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "4830a472aa66057a9b265a9bf4391df2c63e6217b4f505891a21e5d0f1a7a325",
+      "figure": "/images/chapters/revised-u2-step-06-v1.png"
+    },
+    {
+      "uid": "revised-u2-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 验质量 + 稳服务：RAG 评测口径与服务可靠性（墙 4）",
+      "courses": [
+        "u2"
+      ],
+      "role": "main",
+      "baseline_sha256": "8c2107077b799ab49e9f65247416eb5cb89fb571e06390a38aa925c5a755c0bd",
+      "figure": "/images/chapters/revised-u2-step-07-v1.png"
+    },
+    {
+      "uid": "revised-u2-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "u2"
+      ],
+      "role": "review",
+      "baseline_sha256": "c8d05a6607236f5ecfad1076fcf00b58d5a3fa25f1ae9c4b2da791b1c517fece",
+      "figure": "/images/chapters/revised-u2-review-v1.png"
+    },
+    {
+      "uid": "revised-p1-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "p1"
+      ],
+      "role": "overview",
+      "baseline_sha256": "cf75fdce651370f43644fef71df70a9d048e2c2e85476e945b4c7c36245ff9f6",
+      "figure": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png"
+    },
+    {
+      "uid": "revised-p1-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 先算账：KV Cache 显存账（墙 1：一涌就 OOM）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "944f5712a78a4860cfec9c13c7ce76dc67bb589367c034d82b77bbd5df83221d",
+      "figure": "/images/chapters/revised-p1-step-01-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 量基线：PagedAttention 与\"显存不足的三种死法\"（墙 2：人少反而挤）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "aa2658069144f2a2dde4ebca02aab5965cad2562bb5af1630b56347b6cd28269",
+      "figure": "/images/chapters/revised-p1-step-02-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 扫拐点：Continuous Batching + Chunked Prefill（墙 3：短问题被堵）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "5299b8b789913851e91d872df75217965f8f98dbc2dafd60d386fa29fda57130",
+      "figure": "/images/chapters/revised-p1-step-03-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 提命中：Prefix Caching / RadixAttention（重复前缀直接命中）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "2e984a2041528e6c2e9c19ab97fa7431325fe09144bde352a0f2af1967eeb11c",
+      "figure": "/images/chapters/revised-p1-step-04-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "78231e46c584cb08944ca928b2e3985f53cce2101e4c9dfb1a441cc40c9afd63",
+      "figure": "/images/chapters/revised-p1-step-05-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 验决策：投机解码（墙 4：想快反而慢）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "a78380ea0605f1b3a5779a07fd97844f330428dbd923406fef14b50d412828c3",
+      "figure": "/images/chapters/revised-p1-step-06-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 查细节：采样参数与多轮对话（输出长度 = 最大杠杆）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "8768c2d70744448e5d1b43a6113995e05ea450c5acc08c672767eeeda95b6dbc",
+      "figure": "/images/chapters/revised-p1-step-07-v1.png"
+    },
+    {
+      "uid": "revised-p1-step-08",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑧ 写报告：为什么框架快 + 一页公式链（把 12 个点连成一条线）",
+      "courses": [
+        "p1"
+      ],
+      "role": "main",
+      "baseline_sha256": "2551704658387440609c0bf1633ecfecb1fb03707506a129bb18eca90bc9a954",
+      "figure": "/images/chapters/revised-p1-step-08-v1.png"
+    },
+    {
+      "uid": "revised-p1-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "p1"
+      ],
+      "role": "review",
+      "baseline_sha256": "c8ddcd0cb318273b1e6a63c990f9b21c4d29be3d3138f0e943dfc097bfea41a3",
+      "figure": "/images/chapters/revised-p1-review-v1.png"
+    },
+    {
+      "uid": "revised-p3-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "p3"
+      ],
+      "role": "overview",
+      "baseline_sha256": "edc2dc89823f4848cc2e68922fd4e04854002b6fbe81f86db8ee86c257816a44",
+      "figure": "/images/course-standard/p3-standard-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 装底盘（墙 1：装不上）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "21337e27afc35d1dbf0554192b26a287f66b69b956af27e445e629267856beac",
+      "figure": "/images/chapters/revised-p3-step-01-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 分资源（墙 2：抢卡）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "211bdeceffcb6831c4efe4e67c0e97d044e3d665111c17049a61e62ae62055b5",
+      "figure": "/images/chapters/revised-p3-step-02-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 看健康（墙 3：看不见）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "bf98ad7e464092cb79329a8555b00c2162eb2471f831b6e5280c20903accc41f",
+      "figure": "/images/chapters/revised-p3-step-03-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 拉高速（墙 3 的延伸：看不见的网络）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "efd5537f0bc95163ea65340ccb5f1431eb2ac9aa69c0790a500ade39abb061d0",
+      "figure": "/images/chapters/revised-p3-step-04-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 管数据（墙 3 的延伸：看不见的存储）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "e0d8cbe356c316ce950540b074dfd373dd8793409ac958fc972bbb41be2ae4aa",
+      "figure": "/images/chapters/revised-p3-step-05-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 切共享（墙 2 的延伸：卡不够分）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "bfece3e643c1827d4571323aa653a2107524b06a8bdb020de5327c714f7f08bd",
+      "figure": "/images/chapters/revised-p3-step-06-v1.png"
+    },
+    {
+      "uid": "revised-p3-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 定口径（墙 4：算不清）",
+      "courses": [
+        "p3"
+      ],
+      "role": "main",
+      "baseline_sha256": "733e2f6c25a0531f1fac00edde829fc2469bcb11f647bd11bbfb095eb61327d1",
+      "figure": "/images/chapters/revised-p3-step-07-v1.png"
+    },
+    {
+      "uid": "revised-p3-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "p3"
+      ],
+      "role": "review",
+      "baseline_sha256": "20adc040fe3a3e3df3dda8e6e1fc527de7ce296cbd8ef2794ade6e716e0cc0d1",
+      "figure": "/images/chapters/revised-p3-review-v1.png"
+    },
+    {
+      "uid": "revised-u3-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "u3"
+      ],
+      "role": "overview",
+      "baseline_sha256": "bf6b2e68a36d16c76ff136cab5478425811f1e0428dd52de47344700f6c8b1e2",
+      "figure": "/images/course-standard/u3-standard-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 建基线：可信基线（墙 1：讲不出数字）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "8e6a3665f8e959ed116bfeb15eb1bcaa04e7f88a05bb58ddc6dccb61ec4f6379",
+      "figure": "/images/chapters/revised-u3-step-01-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 算上限：KV Cache 显存账（墙 2：算不出上限）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "af3a249174f8ad4ec858a93edbd2a340c632dff23dec3e0dc970951429948a4a",
+      "figure": "/images/chapters/revised-u3-step-02-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 提吞吐：连续批处理与调度（墙 3：说不清瓶颈）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "23d88e91995f52217e3fb29eaacaa953bcd8c0fd5f8f70619bdfd70720e24144",
+      "figure": "/images/chapters/revised-u3-step-03-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 省显存：量化（墙 4：只报显存不报质量）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "5fafc07772a3837148a5c0696fe0eb0371bf5f42ea46d07b925792c87d0d4228",
+      "figure": "/images/chapters/revised-u3-step-04-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 压延迟：投机解码（墙 5：报不出投机依据）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "6d103dac0f2e1fae06c7756608e54ffe22f0c0946b7e76105b47dd82354d1de5",
+      "figure": "/images/chapters/revised-u3-step-05-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 上多卡：TP/PP（墙 6：被问\"加卡不提速\"只会背名词）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "4c9e26eb0d8ec8bcee7e4d1bb8e0d589113b3465170f65275d6b93d4cd142229",
+      "figure": "/images/chapters/revised-u3-step-06-v1.png"
+    },
+    {
+      "uid": "revised-u3-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 上平台 + 看成本：K8s GPU 调度 + 监控、容量与成本（墙 7：平台追问全崩、成本口径乱）",
+      "courses": [
+        "u3"
+      ],
+      "role": "main",
+      "baseline_sha256": "b9836f92acb55956660bb46e9aee4ce4bc2fd4738553689360f7a4378d4700c1",
+      "figure": "/images/chapters/revised-u3-step-07-v1.png"
+    },
+    {
+      "uid": "revised-u3-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "u3"
+      ],
+      "role": "review",
+      "baseline_sha256": "221dc53b7153195ed03a17b9983d18b51276b1c7f0a10ef3ecba761e3a0172de",
+      "figure": "/images/chapters/revised-u3-review-v1.png"
+    },
+    {
+      "uid": "revised-p2-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "p2"
+      ],
+      "role": "overview",
+      "baseline_sha256": "2b0d42ccca81a3dc3ab125bb59100474983c8e2288158e702f264a3ec3e1845d",
+      "figure": "/images/course-standard/p2-standard-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 定 SLO：为什么用 P95/P99，不用均值（墙 1 的第一块砖）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "19334d6cc1dc9f6f9e70a06b1b505247acdd51cd343cc5c7f07306b563293cb9",
+      "figure": "/images/chapters/revised-p2-step-01-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 看队列：排队就是延迟，Little 定律算并发（墙 1：单副本排队）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "83c90a1e8728bd701a0ddcebcc1b17589564193ab613d1b6b1c2f09c18f9e2d9",
+      "figure": "/images/chapters/revised-p2-step-02-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 管显存：四本账分列 + KV Cache 治理与抢占（墙 1/2 的地基）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "e582b5cab4a1212dda8b2a6f6949e1ca104efe2a1abf5ac56131e7fa7a2d6757",
+      "figure": "/images/chapters/revised-p2-step-03-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 选并行：TP / PP / EP 总览与三个深入（墙 2：多卡反而慢）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "6cbec568d78ab0ba8a470f8411861860cf1ae201193e2c1d74322de9792dd844",
+      "figure": "/images/chapters/revised-p2-step-04-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 选量化：量化选型的系统视角（墙 2/3：卡不够）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "3207b0222eb830026b5d7def9d062de884328b341f05b4131d083d82cc050f7a",
+      "figure": "/images/chapters/revised-p2-step-05-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 上网关：多模型混部 + 限流熔断（墙 3：一个模型拖垮全部）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "04780b912e994d33881289ba8f908c587d1f71eb105fc49263d233dc88e0563f",
+      "figure": "/images/chapters/revised-p2-step-06-v1.png"
+    },
+    {
+      "uid": "revised-p2-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 做扩缩容：指标选对 + 缩容慢半拍（墙 4：扩了反而更慢）",
+      "courses": [
+        "p2"
+      ],
+      "role": "main",
+      "baseline_sha256": "ee406eb6020552d0929552807eff05230cf3f7171ccca85c013eda9d2b4e3599",
+      "figure": "/images/chapters/revised-p2-step-07-v1.png"
+    },
+    {
+      "uid": "revised-p2-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "p2"
+      ],
+      "role": "review",
+      "baseline_sha256": "c486148ac176551b8bc1720a1bf7abdcfe35b65b07ef08fb377d18ba58dfcc85",
+      "figure": "/images/chapters/revised-p2-review-v1.png"
+    },
+    {
+      "uid": "revised-u4-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "使用场景与决策地图",
+      "courses": [
+        "u4"
+      ],
+      "role": "overview",
+      "baseline_sha256": "0007e640d0737a23c63bda9582bf0db1b3cde5b7373ac05642cdc54d736768f7",
+      "figure": "/images/course-standard/u4-standard-v1.png"
+    },
+    {
+      "uid": "revised-u4-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "第一段 · 项目目标：做成什么样算完成 / 第二段 · 里程碑图：顺序为什么不能乱",
+      "courses": [
+        "u4"
+      ],
+      "role": "main",
+      "baseline_sha256": "96c2afcc29d6da3ad1f106a73d1dc44844552a009b8f6dfec8f8227384e91169",
+      "figure": "/images/chapters/revised-u4-step-01-v1.png"
+    },
+    {
+      "uid": "revised-u4-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "第三段 · 每个里程碑的产出物与验收标准（对照表）",
+      "courses": [
+        "u4"
+      ],
+      "role": "main",
+      "baseline_sha256": "346469a60836b90595882c249162cecc85789a8e9b6c03e0d6679e8d8889cc88",
+      "figure": "/images/chapters/revised-u4-step-02-v1.png"
+    },
+    {
+      "uid": "revised-u4-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "第四段 · 风险与兜底（3 个最可能卡住的点 + Plan B） / 第五段 · 常见翻车（⚠️ 3 条）",
+      "courses": [
+        "u4"
+      ],
+      "role": "main",
+      "baseline_sha256": "a9d0319de249117e26bedfe292b30b0f83aaa2b8d4fef44bea69c9c6f7fda8d1",
+      "figure": "/images/chapters/revised-u4-step-03-v1.png"
+    },
+    {
+      "uid": "revised-u4-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "第六段 · 评审话术（3 分钟怎么讲 + 5 个必答追问）",
+      "courses": [
+        "u4"
+      ],
+      "role": "main",
+      "baseline_sha256": "3028594f3809e7cf5fa6f38a4098515ea91f749097b2fc360bdf099601c61d4e",
+      "figure": "/images/chapters/revised-u4-step-04-v1.png"
+    },
+    {
+      "uid": "revised-u4-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "u4"
+      ],
+      "role": "review",
+      "baseline_sha256": "7de98634cf70bee1c5ca0afbd1486386c154e1e3fe963343a8c96e400b5e3e37",
+      "figure": "/images/chapters/revised-u4-review-v1.png"
+    },
+    {
+      "uid": "revised-p4-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "p4"
+      ],
+      "role": "overview",
+      "baseline_sha256": "d13fa7e7c0476e613a9bd1b2b080009bb9b9d819d50e8ee5900e850b067d5abc",
+      "figure": "/images/course-standard/p4-standard-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "7a2cce2c9e541ce06beff3a7a20189513278f24eeae114bfd38c49c8df51baaa",
+      "figure": "/images/chapters/revised-p4-step-01-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "2779802c98371a3fcc1742d232f1581328d63c23b5ad58327cbba11838a61b56",
+      "figure": "/images/chapters/revised-p4-step-02-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "b7030472c16173e29fd9285ad99139267a77c8fca58a883ed7bd489ed7638b88",
+      "figure": "/images/chapters/revised-p4-step-03-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "cf4abb2d208ceb26cf55f13c01fc860779e8e14ad0325b76d8731235da40721a",
+      "figure": "/images/chapters/revised-p4-step-04-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-05",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "9d4efc2a817ac01bdb75b3f2eba6ab4d1e7b43fb59570df1c60f61279844617a",
+      "figure": "/images/chapters/revised-p4-step-05-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-06",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "4f8874935fe64e5cdc583887b1537d29e0fbb2907f21cbd3eeb3396c26291448",
+      "figure": "/images/chapters/revised-p4-step-06-v1.png"
+    },
+    {
+      "uid": "revised-p4-step-07",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）",
+      "courses": [
+        "p4"
+      ],
+      "role": "main",
+      "baseline_sha256": "7cf97945984ee241985696ff54950f3f2b268aa9882763155661b999b7997b87",
+      "figure": "/images/chapters/revised-p4-step-07-v1.png"
+    },
+    {
+      "uid": "revised-p4-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "p4"
+      ],
+      "role": "review",
+      "baseline_sha256": "8b0ce6e56c749d19ebee58e18394731a9b85706a883644a551be91858e7b4948",
+      "figure": "/images/chapters/revised-p4-review-v1.png"
+    },
+    {
+      "uid": "revised-g1-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "使用场景与决策地图",
+      "courses": [
+        "g1"
+      ],
+      "role": "overview",
+      "baseline_sha256": "6756769a217ac2f61c6371e9deb42a1eca2f1f11d6864adab46dc660895aee06",
+      "figure": "/images/course-standard/g1-standard-v1.png"
+    },
+    {
+      "uid": "revised-g1-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）",
+      "courses": [
+        "g1"
+      ],
+      "role": "main",
+      "baseline_sha256": "f18ce32e7c7b4cdb91f401afe859d64fb0869db0dc073280416092c1d54004b9",
+      "figure": "/images/chapters/revised-g1-step-01-v1.png"
+    },
+    {
+      "uid": "revised-g1-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "三条判断依据（每条可核对，不是感觉）",
+      "courses": [
+        "g1"
+      ],
+      "role": "main",
+      "baseline_sha256": "1e9cf527c701842fc56260e489d26dd4ca3b264d4700f7b508f716536499c999",
+      "figure": "/images/chapters/revised-g1-step-02-v1.png"
+    },
+    {
+      "uid": "revised-g1-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "两条路的结果（摆事实，不喊口号）",
+      "courses": [
+        "g1"
+      ],
+      "role": "main",
+      "baseline_sha256": "2b399012493eadfe7bfad85985162688a9e1b6a99d7d3b1d825ebe03368e91c1",
+      "figure": "/images/chapters/revised-g1-step-03-v1.png"
+    },
+    {
+      "uid": "revised-g1-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）",
+      "courses": [
+        "g1"
+      ],
+      "role": "main",
+      "baseline_sha256": "c093a1842c71c993a968e2804dc518e09e68f5401412502e3ee2acd599940158",
+      "figure": "/images/chapters/revised-g1-step-04-v1.png"
+    },
+    {
+      "uid": "revised-g1-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "g1"
+      ],
+      "role": "review",
+      "baseline_sha256": "bd466bff9e521ec9e2d68ad722722ec6c17bff26819e36f9662f7979bc598d4f",
+      "figure": "/images/chapters/revised-g1-review-v1.png"
+    },
+    {
+      "uid": "revised-g2-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "目标与工作流地图",
+      "courses": [
+        "g2"
+      ],
+      "role": "overview",
+      "baseline_sha256": "a45fb1d762a706e7090aa951cea5eb9b09815be9547479da2133e2dae1689975",
+      "figure": "/images/course-standard/g2-standard-v1.png"
+    },
+    {
+      "uid": "revised-g2-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤① 玩终端：命令 = 动词 + 参数 + 上下文（墙 1：不会终端）",
+      "courses": [
+        "g2"
+      ],
+      "role": "main",
+      "baseline_sha256": "98b3969ecf0f7b388d254b6c15433d978c11e99ca78b2545a1c7b47e5f56d523",
+      "figure": "/images/chapters/revised-g2-step-01-v1.png"
+    },
+    {
+      "uid": "revised-g2-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤② 管版本：改了、暂存了、提交了是三个动作（墙 2：代码一改就乱）",
+      "courses": [
+        "g2"
+      ],
+      "role": "main",
+      "baseline_sha256": "380fe161dcb89b80e0e347f1aa78506a23f2bbe599672453fde718627e32fdee",
+      "figure": "/images/chapters/revised-g2-step-02-v1.png"
+    },
+    {
+      "uid": "revised-g2-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤③ 做 RAG：分块 → 检索 → 引用 → 拒答（墙 3：RAG 答不对）",
+      "courses": [
+        "g2"
+      ],
+      "role": "main",
+      "baseline_sha256": "10e85b76dca98adfa7825c32402b2aeb35ca403c6203425ea1a6315e698a1b64",
+      "figure": "/images/chapters/revised-g2-step-03-v1.png"
+    },
+    {
+      "uid": "revised-g2-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "步骤④ 讲得清：为什么「能跑」不等于「能讲清」（墙 4：讲不清自己做了什么）",
+      "courses": [
+        "g2"
+      ],
+      "role": "main",
+      "baseline_sha256": "4375ad89c1ff62c31de8575e0dae0ac6a51a716da7430c45915690f384bd6d84",
+      "figure": "/images/chapters/revised-g2-step-04-v1.png"
+    },
+    {
+      "uid": "revised-g2-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "g2"
+      ],
+      "role": "review",
+      "baseline_sha256": "176aac9889cfa0b80f66b88399d756ed1d7b765d3eccb0ffe246e881334e672e",
+      "figure": "/images/chapters/revised-g2-review-v1.png"
+    },
+    {
+      "uid": "revised-u1-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "使用场景与决策地图",
+      "courses": [
+        "u1"
+      ],
+      "role": "overview",
+      "baseline_sha256": "78959dd96148b526e6fb6a7b3c6d886bace93e0c55ecbb0153a8a444f4d4719b",
+      "figure": "/images/course-standard/u1-standard-v1.png"
+    },
+    {
+      "uid": "revised-u1-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）",
+      "courses": [
+        "u1"
+      ],
+      "role": "main",
+      "baseline_sha256": "372462d8e9d1e334bb86566cba367b769b0737de642552883265c4f347ccec4f",
+      "figure": "/images/chapters/revised-u1-step-01-v1.png"
+    },
+    {
+      "uid": "revised-u1-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "三条判断依据（每条可核对，不是感觉）",
+      "courses": [
+        "u1"
+      ],
+      "role": "main",
+      "baseline_sha256": "d17b771414bbb302bd2a56f6efbfed642ebfd15b2dfa4474219c69e147793cc9",
+      "figure": "/images/chapters/revised-u1-step-02-v1.png"
+    },
+    {
+      "uid": "revised-u1-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "两条路的结果（摆事实，不喊口号）",
+      "courses": [
+        "u1"
+      ],
+      "role": "main",
+      "baseline_sha256": "18e6ec953dbe4972cc6fac79e0ba65fec0851f7cd6e8c441292e45bbeb23054f",
+      "figure": "/images/chapters/revised-u1-step-03-v1.png"
+    },
+    {
+      "uid": "revised-u1-step-04",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）",
+      "courses": [
+        "u1"
+      ],
+      "role": "main",
+      "baseline_sha256": "ba253b235c05633832d5ee00b027bfcd549eae13fb9019b7d74a44718b33d15d",
+      "figure": "/images/chapters/revised-u1-step-04-v1.png"
+    },
+    {
+      "uid": "revised-u1-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "u1"
+      ],
+      "role": "review",
+      "baseline_sha256": "9f3e75c761ceaa2ba8cc11998341f6dcaaa67e59de955eff719f8910e58ecd63",
+      "figure": "/images/chapters/revised-u1-review-v1.png"
+    },
+    {
+      "uid": "revised-b1-overview",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "existing-course-overview",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "使用场景与决策地图",
+      "courses": [
+        "b1"
+      ],
+      "role": "overview",
+      "baseline_sha256": "ebf24e0083b5d92e4a9ea59b7166bbc281ebd5f47a73f6ce2cae7da4103211b0",
+      "figure": "/images/course-standard/b1-standard-v1.png"
+    },
+    {
+      "uid": "revised-b1-step-01",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "客户痛点：可观察的证据 vs 空话 / 方案结构：三条 track + 定制规则（哪条解决哪个痛点）",
+      "courses": [
+        "b1"
+      ],
+      "role": "main",
+      "baseline_sha256": "335621b63fca45aa639b9a5c3ded1a76e04c5888e1459a288182ef46dba2d8f0",
+      "figure": "/images/chapters/revised-b1-step-01-v1.png"
+    },
+    {
+      "uid": "revised-b1-step-02",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "交付节奏：2 / 4 / 6 周，每周交付什么",
+      "courses": [
+        "b1"
+      ],
+      "role": "main",
+      "baseline_sha256": "70c149c0c89f424fd217132f08e1daacea2463138785670d12f3d854be6d09d2",
+      "figure": "/images/chapters/revised-b1-step-02-v1.png"
+    },
+    {
+      "uid": "revised-b1-step-03",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "验收口径：先测后写，怎么算达标 / 风险边界：不承诺什么 / 决策自检：给客户的三个问题",
+      "courses": [
+        "b1"
+      ],
+      "role": "main",
+      "baseline_sha256": "cc758781a4f979eaaa5dedb3cf581711df1c65569eac947a0d874d2ad55e9814",
+      "figure": "/images/chapters/revised-b1-step-03-v1.png"
+    },
+    {
+      "uid": "revised-b1-review",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "总结、速查与五题自测",
+      "courses": [
+        "b1"
+      ],
+      "role": "review",
+      "baseline_sha256": "9ae325685135fb173d78d82d716004f4d8a096b9f9eb8230e9497a402206f7fd",
+      "figure": "/images/chapters/revised-b1-review-v1.png"
+    },
+    {
+      "uid": "p1-lab-01",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 01 · 先看全局：我们到底在优化什么？",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "c46a47ec11f6c94e7b6bec494e7e36e1eb789ba502e9d89bd311fbd8ca3d29e4"
+    },
+    {
+      "uid": "p1-lab-02",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 02 · 先验尺子：SSE 数据块为什么不能当 token？",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "fa1741a55a120b7ca62e035f81a2ca2e71df3fd13dc80e9ee1972669e7ef0c27"
+    },
+    {
+      "uid": "p1-lab-03",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 03 · 把时间画对：TTFT、平均 TPOT 与 E2E",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "b9fe59d064c2d2dfcf7a2199594d789be9f54185b7fbeaf74ae40fda928833e2"
+    },
+    {
+      "uid": "p1-lab-04",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 04 · 实验契约：固定环境、模型、负载和判定规则",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "65aedc6c5e185dc80e089fbf9f5e0438023385debd688abe29a6e15ad75b7f3d"
+    },
+    {
+      "uid": "p1-lab-05",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 05 · 建立基线：并发、到达率与原始请求记录",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "6b3d46595120dd49c0c20ca28731cfa44a058c038f7eea7e6715dd168539ce57"
+    },
+    {
+      "uid": "p1-lab-06",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 06 · 做一次真正的取舍：吞吐、Goodput 与质量门槛",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "8316c5a0bbec9dcf7d2c6e2bad4499163edac545b131117add26464009767b2b"
+    },
+    {
+      "uid": "p1-lab-07",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 07 · 算清一笔账：费用与有效产出同一窗口",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "8e14cee27aa321fd32892fbced5da6b82aa679550bd2be2d379b3c2854c26a1f"
+    },
+    {
+      "uid": "p1-lab-08",
+      "content_status": "accepted-baseline",
+      "lab_status": "accepted-baseline",
+      "figure_status": "accepted-baseline",
+      "browser_status": "accepted-baseline",
+      "editorial_status": "accepted-baseline",
+      "title": "可信实训 08 · 交付与答辩：把结论连回原始证据",
+      "courses": [
+        "p1"
+      ],
+      "role": "accepted-sample",
+      "baseline_sha256": "b95b9e0b9421625a3f60cf8f487069c3927779a60dcf47281cba52777e892051"
+    },
+    {
+      "uid": "standard-fieldguide-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜AI Infra 图解手册资料包",
+      "courses": [
+        "fieldguide"
+      ],
+      "role": "project",
+      "baseline_sha256": "c58a07c124bcdcddbec3f4eb8b35dc8f846cc68facfa87af45bedba2a074badd",
+      "figure": "/images/chapters/standard-fieldguide-project-v1.png"
+    },
+    {
+      "uid": "standard-rag-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜RAG 从入门到生产",
+      "courses": [
+        "rag"
+      ],
+      "role": "project",
+      "baseline_sha256": "302e42c087525771de8f39640359d7ce1f265b0002c8cb60d26ab244c8880042",
+      "figure": "/images/chapters/standard-rag-project-v1.png"
+    },
+    {
+      "uid": "standard-u2-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜AI 工程底座：从代码到上线",
+      "courses": [
+        "u2"
+      ],
+      "role": "project",
+      "baseline_sha256": "b9f265216935ed609c1060a6604d71790ff3ca96d2603681feda8ce0b8ed0838",
+      "figure": "/images/chapters/standard-u2-project-v1.png"
+    },
+    {
+      "uid": "standard-p1-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜vLLM / SGLang 推理优化",
+      "courses": [
+        "p1"
+      ],
+      "role": "project",
+      "baseline_sha256": "23c522233509f3f4213c3f645c0d7a7158fbc5ec0ca6dbf17c71e339455161d3",
+      "figure": "/images/chapters/standard-p1-project-v1.png"
+    },
+    {
+      "uid": "standard-p3-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜GPU 算力平台与调度",
+      "courses": [
+        "p3"
+      ],
+      "role": "project",
+      "baseline_sha256": "4a490b82f89d7ed12acd5e73b1f1b51a285289e3bd277f1b4a37aa7b2ce121e9",
+      "figure": "/images/chapters/standard-p3-project-v1.png"
+    },
+    {
+      "uid": "standard-u3-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜AI Infra 作品集实战营",
+      "courses": [
+        "u3"
+      ],
+      "role": "project",
+      "baseline_sha256": "46c558a8f47ca42b4e1223b0e580adaa48863b246e6cdbf73ceb7e7577c1a616",
+      "figure": "/images/chapters/standard-u3-project-v1.png"
+    },
+    {
+      "uid": "standard-p2-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜生产级推理系统设计",
+      "courses": [
+        "p2"
+      ],
+      "role": "project",
+      "baseline_sha256": "58a43cfbc38d895d96653f247b9f191b58c216af1abb5d00db845363b72102c7",
+      "figure": "/images/chapters/standard-p2-project-v1.png"
+    },
+    {
+      "uid": "standard-u4-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜高阶方向：工程研究项目",
+      "courses": [
+        "u4"
+      ],
+      "role": "project",
+      "baseline_sha256": "63b2be2287d59a8cb119914fcfb00647de3c2dd02046c0805383632d65f0528f",
+      "figure": "/images/chapters/standard-u4-project-v1.png"
+    },
+    {
+      "uid": "standard-p4-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜分布式训练与 RL Infra",
+      "courses": [
+        "p4"
+      ],
+      "role": "project",
+      "baseline_sha256": "ab58c494ce4b241c3871a6e9661e2463e30972b40412fc9a254b15ccf8f89b53",
+      "figure": "/images/chapters/standard-p4-project-v1.png"
+    },
+    {
+      "uid": "standard-g1-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜AI Infra 专业与方向地图",
+      "courses": [
+        "g1"
+      ],
+      "role": "project",
+      "baseline_sha256": "265beaa4f3e6ebef0be2f84766add89b6a3bea9699953e2f60c3461965e276bb",
+      "figure": "/images/chapters/standard-g1-project-v1.png"
+    },
+    {
+      "uid": "standard-g2-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜大学先修：第一个 AI 工程作品",
+      "courses": [
+        "g2"
+      ],
+      "role": "project",
+      "baseline_sha256": "a1e12cae0fd2db240e5b6697aa0da45644ba0d578acee4896babc7b4e97f8a9e",
+      "figure": "/images/chapters/standard-g2-project-v1.png"
+    },
+    {
+      "uid": "standard-u1-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜岗位地图与学习诊断",
+      "courses": [
+        "u1"
+      ],
+      "role": "project",
+      "baseline_sha256": "633af49e7aa0d25643e8b591d8baffd02fbc53da6c06745e892dfd7877bb2a28",
+      "figure": "/images/chapters/standard-u1-project-v1.png"
+    },
+    {
+      "uid": "standard-b1-project",
+      "content_status": "pending",
+      "lab_status": "pending",
+      "figure_status": "pending",
+      "browser_status": "pending",
+      "editorial_status": "pending",
+      "title": "项目任务书与验收｜企业内训与工程方案评审",
+      "courses": [
+        "b1"
+      ],
+      "role": "project",
+      "baseline_sha256": "4ec09e0669f3c1f7544863a5187f0c979ed69242004fe4752a856c7f7810262a",
+      "figure": "/images/chapters/standard-b1-project-v1.png"
+    }
+  ]
+}

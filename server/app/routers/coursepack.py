@@ -37,9 +37,12 @@ def authorized_course(db,user,slug):
 
 
 @router.post("/{slug}/download-link")
-def create_download_link(slug:str,user:User=Depends(get_current_user),db:Session=Depends(get_db),edition:Literal['coursepack','standard']=Query('coursepack')):
+def create_download_link(slug:str,user:User=Depends(get_current_user),db:Session=Depends(get_db),edition:Literal['coursepack','standard','chapter']=Query('coursepack'),unit:str|None=Query(None,max_length=160)):
     authorized_course(db,user,slug)
+    if edition=='chapter':
+        chapter_path(slug,unit)
     ticket=jwt.encode({"sub":str(user.id),"slug":slug,"edition":edition,"aud":"coursepack-download",
+                       "unit":unit if edition=='chapter' else None,
                        "exp":datetime.now(timezone.utc)+timedelta(seconds=60)},DOWNLOAD_KEY,algorithm="HS256")
     from fastapi.responses import JSONResponse
     return JSONResponse({"url":f"/learning/coursepack/{quote(slug,safe='')}/file?ticket={ticket}","expires_in":60},
@@ -56,10 +59,13 @@ def download_with_ticket(slug:str,ticket:str=Query(min_length=1,max_length=2048)
     except (JWTError,ValueError,KeyError,TypeError):
         raise HTTPException(401,"下载链接已失效，请在学习页重新点击下载。") from None
     # Every request rechecks current entitlements, including revoked access.
-    if claims.get('edition','coursepack') not in {'coursepack','standard'}:raise HTTPException(401,'invalid download edition')
+    if claims.get('edition','coursepack') not in {'coursepack','standard','chapter'}:raise HTTPException(401,'invalid download edition')
     if claims.get('edition')=='standard':
         authorized_course(db,user,slug)
         response=standard_workbook(slug)
+    elif claims.get('edition')=='chapter':
+        authorized_course(db,user,slug)
+        response=chapter_download(slug,claims.get('unit'))
     else:response=download_coursepack(slug,user,db)
     response.headers["Referrer-Policy"]="no-referrer"
     return response
@@ -70,6 +76,20 @@ def standard_directory(slug):
     pack=json.loads((CONTENT/'academy.json').read_text(encoding='utf-8'))
     if not any(c['slug']==slug for c in pack['courses']):return None
     return CONTENT/'materials/standard-courses'/slug
+
+
+def chapter_path(slug,unit):
+    if not isinstance(unit,str) or not re.fullmatch(r'[a-z0-9-]+',unit):raise HTTPException(404,'chapter not found')
+    pack=json.loads((CONTENT/'academy.json').read_text(encoding='utf-8'))
+    course=next((c for c in pack['courses'] if c['slug']==slug),None)
+    if course is None or not any(unit in m['units'] for m in course['modules']):raise HTTPException(404,'chapter not in this course')
+    path=PRODUCTS/'chapters'/(unit+'-full.zip')
+    if not path.is_file():raise HTTPException(503,'本章完整交付包暂不可用，请联系课程管理员。')
+    return path
+
+
+def chapter_download(slug,unit):
+    return FileResponse(chapter_path(slug,unit),media_type='application/zip',filename=unit+'-full.zip',headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'})
 
 
 def standard_workbook(slug):

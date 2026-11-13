@@ -1,0 +1,71 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-g2-step-02",
+  "operation": "git",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {},
+      "checks": [
+        {
+          "path": "staged_matches_worktree",
+          "equals": true
+        },
+        {
+          "path": "committed_matches_stage",
+          "equals": true
+        },
+        {
+          "path": "dirty",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "edit_after_stage": true
+      },
+      "checks": [
+        {
+          "path": "staged_matches_worktree",
+          "equals": false
+        },
+        {
+          "path": "committed_matches_stage",
+          "equals": true
+        },
+        {
+          "path": "dirty",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "second_file": true
+      },
+      "checks": [
+        {
+          "path": "tracked_files",
+          "equals": [
+            "answer.txt",
+            "notes.txt"
+          ]
+        },
+        {
+          "path": "global_config_modified",
+          "equals": false
+        },
+        {
+          "path": "remote_contacted",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

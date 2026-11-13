@@ -1,0 +1,105 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rl-pipeline",
+  "operation": "rollout",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "samples": [
+          {
+            "group": "g1",
+            "version": "v2",
+            "reward": 1
+          },
+          {
+            "group": "g1",
+            "version": "v2",
+            "reward": 2
+          }
+        ],
+        "current_version": "v2"
+      },
+      "checks": [
+        {
+          "path": "accepted_groups",
+          "equals": 1
+        },
+        {
+          "path": "groups.0.advantages",
+          "equals": [
+            -1,
+            1
+          ]
+        },
+        {
+          "path": "policy_updated",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "samples": [
+          {
+            "group": "g1",
+            "version": "v2",
+            "reward": 2
+          },
+          {
+            "group": "g1",
+            "version": "v2",
+            "reward": 2
+          }
+        ],
+        "current_version": "v2"
+      },
+      "checks": [
+        {
+          "path": "accepted_groups",
+          "equals": 0
+        },
+        {
+          "path": "groups.0.reason",
+          "equals": "zero-variance"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "samples": [
+          {
+            "group": "g1",
+            "version": "v1",
+            "reward": 1
+          },
+          {
+            "group": "g1",
+            "version": "v2",
+            "reward": 2
+          }
+        ],
+        "current_version": "v2"
+      },
+      "checks": [
+        {
+          "path": "accepted_groups",
+          "equals": 0
+        },
+        {
+          "path": "groups.0.reason",
+          "equals": "stale-policy"
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p4-step-07",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

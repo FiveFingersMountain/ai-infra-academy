@@ -1,0 +1,76 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u3-step-06",
+  "operation": "parallel",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "ranks": 2,
+        "collective_payload_bytes": 134217728,
+        "assumed_link_bytes_s": 17179869184,
+        "compute_seconds": 0.01
+      },
+      "checks": [
+        {
+          "path": "bytes_per_rank",
+          "equals": 134217728
+        },
+        {
+          "path": "ideal_communication_seconds",
+          "equals": 0.0078125
+        },
+        {
+          "path": "collective_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "stages": 4,
+        "microbatches": 1
+      },
+      "checks": [
+        {
+          "path": "ideal_utilization",
+          "equals": 0.25
+        },
+        {
+          "path": "bubble_fraction",
+          "equals": 0.75
+        }
+      ],
+      "operation": "pipeline"
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "tokens": 1024,
+        "hidden": 4096,
+        "dtype_bytes": 2,
+        "remote_fraction": 0.75,
+        "assumed_link_bytes_s": 1073741824
+      },
+      "checks": [
+        {
+          "path": "traffic_bytes",
+          "equals": 12582912
+        },
+        {
+          "path": "ideal_seconds",
+          "equals": 0.01171875
+        }
+      ],
+      "operation": "experts"
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p2-step-04",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

@@ -1,0 +1,1177 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "standard-p2-project",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-p2-step-01",
+          "revised-p2-step-02",
+          "revised-p2-step-03",
+          "revised-p2-step-04",
+          "revised-p2-step-05",
+          "revised-p2-step-06",
+          "revised-p2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p2-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-03",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-04",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-05",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-06",
+            "operation": "gateway",
+            "input": {
+              "quotas": {
+                "a": 100
+              },
+              "requests": [
+                {
+                  "id": "r1",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 60,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r3",
+                  "tenant": "unknown",
+                  "tokens": 1,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                }
+              ],
+              "max_attempts": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 1
+              },
+              {
+                "path": "rejected",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.attempt_count",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.reason",
+                "equals": "deadline"
+              },
+              {
+                "path": "network_calls_made",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-07",
+            "operation": "autoscale",
+            "input": {
+              "initial": 1,
+              "minimum": 1,
+              "maximum": 3,
+              "queue_per_replica": 4,
+              "startup_ticks": 2,
+              "down_hold": 3,
+              "queues": [
+                0,
+                0,
+                0
+              ]
+            },
+            "rules": [
+              {
+                "path": "action_count",
+                "equals": 0
+              },
+              {
+                "path": "final_replicas",
+                "equals": 1
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-p2-step-01",
+          "revised-p2-step-02",
+          "revised-p2-step-03",
+          "revised-p2-step-04",
+          "revised-p2-step-05",
+          "revised-p2-step-06",
+          "revised-p2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p2-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-03",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-04",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-05",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-06",
+            "operation": "gateway",
+            "input": {
+              "quotas": {
+                "a": 100
+              },
+              "requests": [
+                {
+                  "id": "r1",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 60,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r3",
+                  "tenant": "unknown",
+                  "tokens": 1,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                }
+              ],
+              "max_attempts": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 1
+              },
+              {
+                "path": "rejected",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.attempt_count",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.reason",
+                "equals": "deadline"
+              },
+              {
+                "path": "network_calls_made",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-07",
+            "operation": "autoscale",
+            "input": {
+              "initial": 1,
+              "minimum": 1,
+              "maximum": 3,
+              "queue_per_replica": 4,
+              "startup_ticks": 2,
+              "down_hold": 3,
+              "queues": [
+                0,
+                0,
+                0
+              ]
+            },
+            "rules": [
+              {
+                "path": "action_count",
+                "equals": 0
+              },
+              {
+                "path": "final_replicas",
+                "equals": 1
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-p2-step-01",
+          "revised-p2-step-02",
+          "revised-p2-step-03",
+          "revised-p2-step-04",
+          "revised-p2-step-05",
+          "revised-p2-step-06",
+          "revised-p2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-p2-step-01",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 1,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 3,
+                  "quality": true
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 10
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 20
+              },
+              {
+                "path": "p95_completed",
+                "equals": 1
+              },
+              {
+                "path": "quality_and_latency_passed",
+                "equals": 18
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.8
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-03",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 1024,
+              "inflight": 16,
+              "device_gib": 24,
+              "weight_bytes": 12884901888,
+              "other_bytes": 4294967296
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 64
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-04",
+            "operation": "parallel",
+            "input": {
+              "ranks": 2,
+              "collective_payload_bytes": 134217728,
+              "assumed_link_bytes_s": 17179869184,
+              "compute_seconds": 0.01
+            },
+            "rules": [
+              {
+                "path": "bytes_per_rank",
+                "equals": 134217728
+              },
+              {
+                "path": "ideal_communication_seconds",
+                "equals": 0.0078125
+              },
+              {
+                "path": "collective_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-05",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-p2-step-06",
+            "operation": "gateway",
+            "input": {
+              "quotas": {
+                "a": 100
+              },
+              "requests": [
+                {
+                  "id": "r1",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "tenant": "a",
+                  "tokens": 20,
+                  "deadline_ms": 60,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                },
+                {
+                  "id": "r3",
+                  "tenant": "unknown",
+                  "tokens": 1,
+                  "deadline_ms": 100,
+                  "backends": [
+                    {
+                      "name": "primary",
+                      "status": "error",
+                      "cost_ms": 40
+                    },
+                    {
+                      "name": "fallback",
+                      "status": "ok",
+                      "quality": true,
+                      "cost_ms": 40
+                    }
+                  ]
+                }
+              ],
+              "max_attempts": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 1
+              },
+              {
+                "path": "rejected",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.attempt_count",
+                "equals": 1
+              },
+              {
+                "path": "requests.1.reason",
+                "equals": "deadline"
+              },
+              {
+                "path": "network_calls_made",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-p2-step-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

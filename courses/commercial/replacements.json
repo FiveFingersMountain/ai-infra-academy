@@ -1,0 +1,172 @@
+{
+  "revised-p4-step-05": {
+    "mode": "replace-theory",
+    "reason": "Collective matching and async semantics are not a universal barrier; a timeout rank is not automatically the root cause.",
+    "original": "courses/p4-5.2-full.md",
+    "primary": "https://docs.pytorch.org/docs/stable/distributed.html"
+  },
+  "revised-p4-step-06": {
+    "mode": "replace-theory",
+    "reason": "Correct FP16 subnormal representation and dynamic range, BF16 precision, loss scaling and clipping/update distinctions.",
+    "original": "courses/p4-5.2-full.md",
+    "primary": "https://docs.pytorch.org/docs/stable/type_info.html"
+  },
+  "revised-p3-step-03": {
+    "mode": "replace-theory",
+    "reason": "Correct GPU utilization measurement-window semantics, unsupported instantaneous-SM interpretation, sparse polling extrapolation and invented exporter output names.",
+    "original": "courses/p3-5.2-full.md",
+    "primary": "https://docs.nvidia.com/deploy/nvml-api/620/api/structnvmlUtilization__t.html"
+  },
+  "revised-fieldguide-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-fieldguide-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-rag-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-rag-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u2-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u2-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p1-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p1-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p3-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p3-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u3-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u3-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p2-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p2-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u4-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u4-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p4-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-p4-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-g1-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-g1-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-g2-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-g2-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u1-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-u1-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-b1-overview": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "revised-b1-review": {
+    "mode": "replace-theory",
+    "reason": "Course-specific synthesis replaces disconnected legacy story/summary; original author sources retained in courses/."
+  },
+  "source-u2-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-p1-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-p3-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-u3-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-p2-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-u4-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-p4-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-g1-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-g2-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-u1-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-b1-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  },
+  "source-rag-handbook": {
+    "mode": "replace-theory",
+    "reason": "Complete current lectures replace disconnected raw handbook; historical author files remain in courses/."
+  }
+}

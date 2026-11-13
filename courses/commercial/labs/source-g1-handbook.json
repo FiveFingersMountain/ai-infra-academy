@@ -1,0 +1,540 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "source-g1-handbook",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-g1-step-01",
+          "revised-g1-step-02",
+          "revised-g1-step-03",
+          "revised-g1-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g1-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-02",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "syllabus.md": "dated course requirements",
+                "task.md": "actual trial record",
+                "resources.md": "time and prerequisites"
+              },
+              "required": [
+                "syllabus.md",
+                "task.md",
+                "resources.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-04",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-g1-step-01",
+          "revised-g1-step-02",
+          "revised-g1-step-03",
+          "revised-g1-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g1-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer",
+                    "undefined-safety-test"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-02",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "syllabus.md": "dated course requirements",
+                "task.md": "actual trial record",
+                "resources.md": "time and prerequisites"
+              },
+              "required": [
+                "syllabus.md",
+                "task.md",
+                "resources.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-04",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-g1-step-01",
+          "revised-g1-step-02",
+          "revised-g1-step-03",
+          "revised-g1-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g1-step-01",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "schedulable",
+                "equals": true
+              },
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-02",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "syllabus.md": "dated course requirements",
+                "task.md": "actual trial record",
+                "resources.md": "time and prerequisites"
+              },
+              "required": [
+                "syllabus.md",
+                "task.md",
+                "resources.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g1-step-03",
+            "operation": "plan",
+            "input": {
+              "nodes": [
+                {
+                  "id": "terminal",
+                  "hours": 2
+                },
+                {
+                  "id": "files",
+                  "hours": 3,
+                  "depends": [
+                    "terminal"
+                  ]
+                },
+                {
+                  "id": "question-answer",
+                  "hours": 4,
+                  "depends": [
+                    "files"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "hours": 1,
+                  "depends": [
+                    "question-answer"
+                  ]
+                }
+              ],
+              "budget_hours": 12
+            },
+            "rules": [
+              {
+                "path": "serial_hours",
+                "equals": 10
+              },
+              {
+                "path": "fits_budget",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-g1-step-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "standard-g1-project",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

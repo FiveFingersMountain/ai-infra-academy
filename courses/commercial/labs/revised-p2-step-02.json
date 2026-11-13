@@ -1,0 +1,127 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p2-step-02",
+  "operation": "queue",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "jobs": [
+          {
+            "id": "0",
+            "arrival": 0.0,
+            "duration": 1
+          },
+          {
+            "id": "1",
+            "arrival": 1.1,
+            "duration": 1
+          },
+          {
+            "id": "2",
+            "arrival": 2.2,
+            "duration": 1
+          }
+        ],
+        "max_inflight": 2
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 3
+        },
+        {
+          "path": "rejected",
+          "equals": 0
+        },
+        {
+          "path": "max_wait",
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "jobs": [
+          {
+            "id": "0",
+            "arrival": 0.0,
+            "duration": 1
+          },
+          {
+            "id": "1",
+            "arrival": 0.1,
+            "duration": 1
+          },
+          {
+            "id": "2",
+            "arrival": 0.2,
+            "duration": 1
+          },
+          {
+            "id": "3",
+            "arrival": 0.30000000000000004,
+            "duration": 1
+          }
+        ],
+        "max_inflight": 2
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 2
+        },
+        {
+          "path": "rejected",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "jobs": [
+          {
+            "id": "0",
+            "arrival": 0.0,
+            "duration": 1
+          },
+          {
+            "id": "1",
+            "arrival": 0.1,
+            "duration": 1
+          },
+          {
+            "id": "2",
+            "arrival": 0.2,
+            "duration": 1
+          },
+          {
+            "id": "3",
+            "arrival": 0.30000000000000004,
+            "duration": 1
+          }
+        ],
+        "max_inflight": 4
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 4
+        },
+        {
+          "path": "rejected",
+          "equals": 0
+        },
+        {
+          "path": "max_wait",
+          "equals": 2.7
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

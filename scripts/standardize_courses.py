@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from commercial_curriculum import enhance_lesson
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'courses/standard'
@@ -32,7 +33,7 @@ def environment_text(course):
     return 'B 档用你自己的任务、作品、实际时间和授权材料替换教学输入，并请同伴或团队核对。C 档换一个未见场景重新完成。规则程序只检查依赖、字段和预算，不自动认定能力、研究结论或企业方案通过。'
 
 
-def project_body(course,program,steps):
+def _project_body(course,program,steps):
     technical=course['kind']=='technical'
     tiers='A 本机方法与构造案例 → B 真实服务/设备 → C 独立迁移' if technical else 'A 教学案例 → B 个人/团队实际证据 → C 新场景独立复核'
     tasks='\n'.join(f'| {i+1:02} | {step["title"]} | {step["evidence"]} |' for i,step in enumerate(steps))
@@ -134,6 +135,10 @@ report.md 写问题、方法、证据、失败、决定和未验证项；每个�
 '''
 
 
+def project_body(course,program,steps):
+    return enhance_lesson('standard-'+course['sku']+'-project',_project_body(course,program,steps))
+
+
 def decorate_lesson(pack,sku,uid,body):
     catalog=json.loads((SOURCE/'catalog.json').read_text(encoding='utf-8'))
     spec=next(c for c in catalog['courses'] if c['sku']==sku)
@@ -173,7 +178,7 @@ python run_course.py --task {step['task']}
         intro+=diagram(spec['flow'])+'\n本课贯穿场景：'+spec['scenario']+'\n\n'
         after='\n## 把理解连接到交付\n\n'+spec['delivery']+'。请按项目任务书完成原始记录、失败分析和迁移；五题自测不替代独立项目。\n\n'+f'[打开实践主线与验收](/learn/{course["slug"]}?unit=standard-{sku}-project) · [下载实训包与环境要求](/courses/{course["slug"]}/practice)\n'
     first,rest=body.split('\n',1);new=first+'\n'+intro+rest+after
-    return new
+    return enhance_lesson(uid,new)
 
 
 def apply_standard(pack,check=False):

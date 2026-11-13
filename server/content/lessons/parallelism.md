@@ -1,5 +1,12 @@
 # 多卡并行：模型能装下与服务更划算是两件事
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "parallelism"}
+```
+
+<!-- commercial-depth:end -->
+
 > 学习目标：对 TP、PP、DP 写出适用条件与通信代价。
 > 建议阅读与推演：35 分钟；实验时间另计。课程版本：2026.11。
 
@@ -55,3 +62,60 @@ DP 让更多请求并行执行，主要改善容量和排队；单请求的计�
 
 - [官方文档或原始资料](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/)
 - 框架命令和指标名以上课验证的镜像与官方对应版本文档为准。课堂数字均明确区分教学算例和本人实测，不构成性能保证。
+
+<!-- commercial-depth:start -->
+## 专题独立任务：多卡并行：模型能装下与服务更划算是两件事
+
+模型需要更多卡才能装下，但通信可能让单请求更慢。先明确切分对象与拓扑。
+
+### 本专题的交付目标
+
+原始字节与假设带宽、未计入项；可装下与更快分别验证。
+
+### 机制与完整实验说明
+
+本专题与主线课程复用同一机制实验，下面嵌入完整说明供独立学习，不把重复机制计为新增原创实验。专题图、场景、迁移追问与验收目的另行设计。
+
+### 复用机制：步骤④ 选并行：TP / PP / EP 总览与三个深入（墙 2：多卡反而慢）
+
+## 本章实战：把 TP、PP、EP 的代价分别算一遍
+
+“八张卡比两张卡快”不是架构结论。TP 拆张量并引入层内通信，PP 拆阶段并出现流水气泡，EP 按专家路由产生不同的数据交换与负载不均。你需要先指出模型如何分、数据在哪里流，再选择最小验证。
+
+本章执行三种明确假设下的算术模型，不执行多卡或 HCCL。图上的层内集合通信、阶段间激活传输、专家 dispatch/combine 必须分开，不能用一条“多卡通信”箭头代替。
+
+| 路径 | 本章可算的部分 | 未覆盖的关键因素 |
+| --- | --- | --- |
+| TP 的集合通信 | 声明 payload 的理想 ring AllReduce 字节下界 | 实际算子、拓扑、重叠、链路竞争 |
+| PP 的填充/排空 | 等时阶段、简单流水的利用率 m/(m+n-1) | 阶段不均、具体训练/推理调度、激活内存 |
+| EP 的路由交换 | 声明 remote fraction 下 dispatch+combine 总量 | 热专家、每链路拥塞、路由分布与容量限制 |
+
+```bash
+python run_chapter.py --case baseline --out parallel-baseline
+python run_chapter.py --case fault --out parallel-fault
+python run_chapter.py --case transfer --out parallel-transfer
+```
+
+基线两 rank、集合通信 payload=128MiB，理想链路 16GiB/s，本例 AllReduce 下界为 0.0078125 秒，不是实际端到端耗时。故障组四阶段却只有一个 microbatch，理想利用率 1/4，气泡 3/4。迁移组 1024 token、hidden=4096、每值2字节、75%远端路由，dispatch+combine 声明总量为12MiB。
+
+三组数字属于不同模型，不能放在同一坐标轴上宣布谁最快。先用它们识别缺口：容量不足、通信主导、气泡严重还是路由不均，再安排真实实验。
+
+```answer
+加卡改变容量、计算切分与通信，不保证线性提速。PP 小 microbatch 数会让阶段闲置，EP 总字节少也可能因热点链路而慢。反证可以来自 profiler：实际关键路径在 CPU/存储，而不是图中假设的通信，此时应回到证据重新排序优化优先级。
+```
+
+独立任务：固定模型与业务目标，分别写一个选择 TP、PP、EP 的必要条件和拒绝条件；为真实昇腾环境列卡间拓扑、HCCL、并行组、峰值内存与质量核对项。提交算式、单位、三组原始结果和一个未被本章模型覆盖的瓶颈。
+
+来源：[Megatron-LM 论文](https://arxiv.org/abs/1909.08053)、[GPipe 论文](https://arxiv.org/abs/1811.06965)、[PyTorch 分布式概览](https://docs.pytorch.org/tutorials/beginner/dist_overview.html)。
+
+
+### 本专题迁移题
+
+在同一模型预算下比较TP、PP和多副本，列出容量、气泡与通信各自的证据。
+
+先独立预测，再运行本专题课包的baseline、fault与transfer。复用机制的参考答案只覆盖教学输入；新场景须提交自己的证据和决定。
+
+### 专题验收
+
+原始字节与假设带宽、未计入项；可装下与更快分别验证。 以原始结果为依据，补齐环境、命令、失败、反证、结论和局限；没有执行的设备项继续待验。
+<!-- commercial-depth:end -->

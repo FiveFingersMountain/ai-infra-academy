@@ -1,0 +1,100 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p3-step-01",
+  "operation": "capability",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "name": "declared-full-chain",
+        "required": [
+          "host-device",
+          "runtime",
+          "plugin-registration",
+          "allocatable",
+          "business-probe"
+        ],
+        "available": [
+          "host-device",
+          "runtime",
+          "plugin-registration",
+          "allocatable",
+          "business-probe"
+        ]
+      },
+      "checks": [
+        {
+          "path": "ready_for_probe",
+          "equals": true
+        },
+        {
+          "path": "actual_engine_verified",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "host-device",
+          "runtime",
+          "plugin-registration",
+          "allocatable",
+          "business-probe"
+        ],
+        "available": [
+          "host-device"
+        ]
+      },
+      "checks": [
+        {
+          "path": "ready_for_probe",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "allocatable",
+            "business-probe",
+            "plugin-registration",
+            "runtime"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "host-device",
+          "runtime",
+          "plugin-registration",
+          "allocatable",
+          "business-probe"
+        ],
+        "available": [
+          "host-device",
+          "runtime",
+          "plugin-registration",
+          "allocatable"
+        ]
+      },
+      "checks": [
+        {
+          "path": "ready_for_probe",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "business-probe"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

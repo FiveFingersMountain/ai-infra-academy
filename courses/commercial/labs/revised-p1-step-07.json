@@ -1,0 +1,84 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p1-step-07",
+  "operation": "sampling",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "logits": [
+          0,
+          1,
+          2
+        ],
+        "temperature": 0,
+        "samples": 1000
+      },
+      "checks": [
+        {
+          "path": "probabilities",
+          "equals": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "path": "counts",
+          "equals": [
+            0,
+            0,
+            1000
+          ]
+        },
+        {
+          "path": "model_quality_tested",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "logits": [
+          0,
+          1,
+          2
+        ],
+        "temperature": -1
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "invalid-temperature"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "logits": [
+          0,
+          0,
+          0
+        ],
+        "temperature": 1,
+        "seed": 42,
+        "samples": 1200
+      },
+      "checks": [
+        {
+          "path": "sampled_tokens",
+          "equals": 1200
+        },
+        {
+          "path": "model_quality_tested",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

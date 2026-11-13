@@ -1,0 +1,63 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p3-step-04",
+  "operation": "network",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "bytes": 8192
+      },
+      "checks": [
+        {
+          "path": "received_bytes",
+          "equals": 8192
+        },
+        {
+          "path": "matches",
+          "equals": true
+        },
+        {
+          "path": "rdma_tested",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "bytes": 8192,
+        "send_bytes": 4096
+      },
+      "checks": [
+        {
+          "path": "received_bytes",
+          "equals": 4096
+        },
+        {
+          "path": "matches",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "bytes": 32768
+      },
+      "checks": [
+        {
+          "path": "received_bytes",
+          "equals": 32768
+        },
+        {
+          "path": "matches",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

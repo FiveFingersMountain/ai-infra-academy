@@ -1,5 +1,12 @@
 # 步骤⑥ 验决策：投机解码（墙 4：想快反而慢）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p1-step-06"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p1","task":"speculate"}
 ```
@@ -110,3 +117,39 @@ python run_course.py --task speculate
 真实测试固定主模型、质量和请求集，记录实际拒绝。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p1-inference-specialty?unit=standard-p1-project)；[查看实训与环境要求](/courses/p1-inference-specialty/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：接受率很高，投机解码仍然可能不划算
+
+小草稿模型一次提出多个 token，目标模型批量验证。听起来少跑目标模型就会更快，但草稿计算、验证和额外调度都要付成本。本章用公开假设建立一个可被推翻的采用条件，不把简单收益模型当成完整的无损采样算法。
+
+先修是 Decode、自回归依赖和成本归一化。A 档执行期望值算术；B 档需要真实引擎、目标/草稿模型、匹配规则与同一质量契约。模型的分布等价性和加速效果是两个独立问题。
+
+### 明确公式的假设
+
+本章简化为每个草稿位置独立以概率 a 接受，一轮提出 K 个 token，额外进展包含一个目标 token。期望进展写成 `1 + a + a² + … + a^K`，成本为 `verify_cost + K × draft_cost`。它忽略实际验证批次效率、条件接受相关性、内存与通信，只用于说明成本敏感性。
+
+K=4、a=0.9 时，期望进展为 4.0951；假设验证成本为 1、每个草稿成本 0.1，一轮成本 1.4，理论速度比约 2.93。a 降到 0.1 时，进展只有 1.1111，速度比小于 1；即使 a=0.9，若每个草稿成本变为 1，一轮成本 5，仍然可能变慢。
+
+```bash
+python run_chapter.py --case baseline --out speculative-baseline
+python run_chapter.py --case fault --out speculative-fault
+python run_chapter.py --case transfer --out speculative-transfer
+```
+
+检查 expected_progress、round_cost 与 expected_speedup。故障组不是“低接受率导致输出错误”的证明，而是成本假设下不划算；迁移组说明高接受率不能单独决定采用。quality_equivalence_proven 始终为假，本工具没有执行完整的校正采样算法。
+
+### 真实系统怎样验证
+
+图中草稿生成与目标验证是不同计算路径，拒绝后的修正分支不能省略。目标/草稿 tokenizer、词表、采样规则和引擎支持需要按实现核对；并不是随便选一个小模型就能挂到大模型前面。
+
+固定目标质量规则、输入/输出长度类别与负载，分别记录接受行为、总时延、失败、资源占用和 Goodput。短输出场景中固定开销可能占比更高；高并发下额外模型还可能争抢容量。不要只展示一条长文本的最好结果。
+
+```answer
+三组结果支持“收益取决于接受与成本”，不支持某个真实模型的速度承诺。若实测与模型预测相反，应检查验证并行效率、工作量、额外内存与负载变化，而不是删掉不利请求。正确的独立决定可以是拒绝采用，或只在明确的请求类别上继续验证。
+```
+
+独立任务：只改变 K，画出期望进展与成本，找出“更长草稿并不更优”的区间；再列出一个会破坏独立接受假设的情况。真实昇腾实验以所选引擎实际支持为前提，未支持时保留方法分析，不伪造配置运行。
+
+来源：[Speculative Decoding 论文](https://arxiv.org/abs/2211.17192)、[Speculative Sampling 论文](https://arxiv.org/abs/2302.01318)。
+<!-- commercial-depth:end -->

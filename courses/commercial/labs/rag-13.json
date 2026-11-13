@@ -1,0 +1,167 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-13",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "question",
+            "hours": 1
+          },
+          {
+            "id": "read-source",
+            "hours": 2,
+            "depends": [
+              "question"
+            ]
+          },
+          {
+            "id": "baseline",
+            "hours": 2,
+            "depends": [
+              "read-source"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 1,
+            "depends": [
+              "controlled-change"
+            ]
+          }
+        ],
+        "budget_hours": 12
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 9
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "question",
+            "hours": 1
+          },
+          {
+            "id": "read-source",
+            "hours": 2,
+            "depends": [
+              "question"
+            ]
+          },
+          {
+            "id": "baseline",
+            "hours": 2,
+            "depends": [
+              "read-source"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 1,
+            "depends": [
+              "controlled-change",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 12
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "question",
+            "hours": 1
+          },
+          {
+            "id": "read-source",
+            "hours": 2,
+            "depends": [
+              "question"
+            ]
+          },
+          {
+            "id": "baseline",
+            "hours": 2,
+            "depends": [
+              "read-source"
+            ]
+          },
+          {
+            "id": "controlled-change",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "review",
+            "hours": 1,
+            "depends": [
+              "controlled-change"
+            ]
+          }
+        ],
+        "budget_hours": 8
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

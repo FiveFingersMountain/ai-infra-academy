@@ -1,0 +1,93 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-06",
+  "operation": "chunk",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "text": "ABCDE leave=10 FGH",
+        "size": 10,
+        "overlap": 4,
+        "doc_id": "policy-a",
+        "version": 1,
+        "fact": "leave=10"
+      },
+      "checks": [
+        {
+          "path": "coverage",
+          "equals": 18
+        },
+        {
+          "path": "boundary_failure",
+          "equals": false
+        },
+        {
+          "path": "fact_contained_in",
+          "equals": [
+            "policy-a:v1:6:16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "text": "ABCDE leave=10 FGH",
+        "size": 6,
+        "overlap": 0,
+        "doc_id": "policy-a",
+        "version": 1,
+        "fact": "leave=10"
+      },
+      "checks": [
+        {
+          "path": "coverage",
+          "equals": 18
+        },
+        {
+          "path": "boundary_failure",
+          "equals": true
+        },
+        {
+          "path": "fact_contained_in",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "text": "ABCDE leave=10 FGH",
+        "size": 18,
+        "overlap": 0,
+        "doc_id": "policy-a",
+        "version": 2,
+        "fact": "leave=10"
+      },
+      "checks": [
+        {
+          "path": "coverage",
+          "equals": 18
+        },
+        {
+          "path": "boundary_failure",
+          "equals": false
+        },
+        {
+          "path": "fact_contained_in",
+          "equals": [
+            "policy-a:v2:0:18"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-rag-step-02",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

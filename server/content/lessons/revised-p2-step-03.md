@@ -1,5 +1,12 @@
 # 步骤③ 管显存：四本账分列 + KV Cache 治理与抢占（墙 1/2 的地基）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p2-step-03"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p2","task":"memory"}
 ```
@@ -133,3 +140,41 @@ python run_course.py --task memory
 换模型或缓存实现后重新做容量实验。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p2-inference-system?unit=standard-p2-project)；[查看实训与环境要求](/courses/p2-inference-system/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：同样十六条请求，短问答能跑，长材料为什么越界？
+
+网关只按请求个数限流，没有区分上下文长度。十六条短问答稳定，十六条长材料却让服务内存紧张。本章将资源约束映射回请求工作量，并说明 KV 治理、抢占和重算需要额外测量。
+
+教学设备预算 24GiB，权重 12GiB，其他预留 4GiB，可用于本例 KV 的预算为 8GiB。形状为 32 层、8 个 KV 头、头维 128、每值 2 字节。每条 1024-token 序列约 0.125GiB，十六条为 2GiB；长度变成 8192 后，每条 1GiB，十六条需要 16GiB。
+
+```bash
+python run_chapter.py --case baseline --out admission-baseline
+python run_chapter.py --case fault --out admission-fault
+python run_chapter.py --case transfer --out admission-transfer
+```
+
+基线 fits 为真；长输入故障组为假；迁移组把长输入并发降到八，原始 KV 恰好等于 8GiB。这个相等只是理想边界，真实部署还应留适当余量并核对峰值，不能把“恰好放下”当作稳定容量。
+
+图中的准入需要读取请求的长度/输出预算与当前资源状态，不能只数连接。分配、释放、共享和驱逐属于 KV 管理链；质量与时延验收是最后采用门禁，不能画成释放资源的替代品。
+
+### 治理策略的代价不能省略
+
+| 策略 | 解决什么 | 可能付出什么 |
+| --- | --- | --- |
+| 限制上下文/输出预算 | 控制最坏工作量 | 资料截断、质量退化或拒绝 |
+| 按类别准入 | 不同请求消耗不同额度 | 规则、排队与公平性复杂度 |
+| 抢占/重算 | 在资源压力下调整活跃集合 | 已做计算浪费与尾部等待 |
+| 共享前缀 | 降低满足条件的重复 Prefill/KV | 命中、隔离与驱逐管理 |
+| 改模型/量化/并行 | 改变容量边界 | 支持矩阵、质量、通信与新峰值 |
+
+本章只计算声明形状，不模拟实际抢占或驱逐。真实引擎应按所选版本核对策略、指标和事件，特别保存重算/抢占与请求完成的关联。
+
+```answer
+相同请求数不等于相同资源占用；长材料的长度变化直接放大 KV。本例八条长请求只是未经峰值验证的算术上限。若真实服务仍然 OOM，应核对长度是否包含历史、KV 精度、池预留、激活/工作区和并行复制，不能只说“公式失效”。
+```
+
+独立任务：为短问答与长材料分别写准入预算、拒绝或排队规则，再构造一条输出实际超过预期的反例。提交输入形状、单位、原始结果和最小真实补测。更新昇腾环境时集中改档案，重新确认可用预算，不把另一卡型的并发数字直接迁移。
+
+来源：[PagedAttention](https://arxiv.org/abs/2309.06180)、[vLLM 优化说明](https://docs.vllm.ai/en/latest/configuration/optimization/)。
+<!-- commercial-depth:end -->

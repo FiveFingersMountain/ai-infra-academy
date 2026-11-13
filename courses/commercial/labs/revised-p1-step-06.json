@@ -1,0 +1,70 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p1-step-06",
+  "operation": "speculate",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "acceptance": 0.9,
+        "draft_tokens": 4,
+        "verify_cost": 1.0,
+        "draft_cost": 0.1,
+        "target_token_cost": 1.0
+      },
+      "checks": [
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "expected_speedup",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "acceptance": 0.1,
+        "draft_tokens": 4,
+        "verify_cost": 1.0,
+        "draft_cost": 0.1,
+        "target_token_cost": 1.0
+      },
+      "checks": [
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "expected_speedup",
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "acceptance": 0.9,
+        "draft_tokens": 4,
+        "verify_cost": 1.0,
+        "draft_cost": 1.0,
+        "target_token_cost": 1.0
+      },
+      "checks": [
+        {
+          "path": "engine_executed",
+          "equals": false
+        },
+        {
+          "path": "expected_speedup",
+          "max": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

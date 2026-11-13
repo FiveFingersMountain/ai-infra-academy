@@ -1,0 +1,94 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p1-step-01",
+  "operation": "kv",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype_bytes": 2,
+        "length": 2048,
+        "inflight": 8,
+        "device_gib": 16,
+        "weight_bytes": 8589934592,
+        "other_bytes": 2147483648
+      },
+      "checks": [
+        {
+          "path": "raw_kv_gib",
+          "equals": 2
+        },
+        {
+          "path": "theoretical_max_sequences",
+          "equals": 24
+        },
+        {
+          "path": "fits",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "layers": 32,
+        "kv_heads": 8,
+        "head_dim": 128,
+        "dtype_bytes": 2,
+        "length": 8192,
+        "inflight": 8,
+        "device_gib": 16,
+        "weight_bytes": 8589934592,
+        "other_bytes": 2147483648
+      },
+      "checks": [
+        {
+          "path": "raw_kv_gib",
+          "equals": 8
+        },
+        {
+          "path": "theoretical_max_sequences",
+          "equals": 6
+        },
+        {
+          "path": "fits",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "layers": 32,
+        "kv_heads": 4,
+        "head_dim": 128,
+        "dtype_bytes": 2,
+        "length": 8192,
+        "inflight": 8,
+        "device_gib": 16,
+        "weight_bytes": 8589934592,
+        "other_bytes": 2147483648
+      },
+      "checks": [
+        {
+          "path": "raw_kv_gib",
+          "equals": 4
+        },
+        {
+          "path": "theoretical_max_sequences",
+          "equals": 12
+        },
+        {
+          "path": "fits",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

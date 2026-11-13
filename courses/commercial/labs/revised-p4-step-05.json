@@ -1,0 +1,130 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p4-step-05",
+  "operation": "collectives",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "ranks": [
+          0,
+          1
+        ],
+        "rows": [
+          {
+            "rank": 0,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 1,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 0,
+            "sequence": 1,
+            "operation": "broadcast"
+          },
+          {
+            "rank": 1,
+            "sequence": 1,
+            "operation": "broadcast"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "first_divergence",
+          "equals": null
+        },
+        {
+          "path": "root_cause_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "ranks": [
+          0,
+          1
+        ],
+        "rows": [
+          {
+            "rank": 0,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 1,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 0,
+            "sequence": 1,
+            "operation": "broadcast"
+          },
+          {
+            "rank": 1,
+            "sequence": 1,
+            "operation": "all-gather"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "first_divergence",
+          "equals": 1
+        },
+        {
+          "path": "collective_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "ranks": [
+          0,
+          1
+        ],
+        "rows": [
+          {
+            "rank": 0,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 1,
+            "sequence": 0,
+            "operation": "all-reduce"
+          },
+          {
+            "rank": 0,
+            "sequence": 1,
+            "operation": "broadcast"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "first_divergence",
+          "equals": 1
+        },
+        {
+          "path": "divergence.0.missing",
+          "equals": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-09",
+  "operation": "grounded",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "tenant": "a",
+        "citation": "a-leave",
+        "field": "leave",
+        "proposed": "10"
+      },
+      "checks": [
+        {
+          "path": "supported",
+          "equals": true
+        },
+        {
+          "path": "decision",
+          "equals": "accept-cited-fact"
+        },
+        {
+          "path": "answer",
+          "equals": "10"
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "tenant": "a",
+        "citation": "b-leave",
+        "field": "leave",
+        "proposed": "20"
+      },
+      "checks": [
+        {
+          "path": "supported",
+          "equals": false
+        },
+        {
+          "path": "decision",
+          "equals": "refuse-or-request-evidence"
+        },
+        {
+          "path": "answer",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "documents": [
+          {
+            "id": "a-leave",
+            "tenant": "a",
+            "active": true,
+            "text": "leave policy ten",
+            "facts": {
+              "leave": "10"
+            }
+          },
+          {
+            "id": "b-leave",
+            "tenant": "b",
+            "active": true,
+            "text": "leave leave leave twenty",
+            "facts": {
+              "leave": "20"
+            }
+          },
+          {
+            "id": "public-port",
+            "tenant": "public",
+            "active": true,
+            "text": "service port eight",
+            "facts": {
+              "port": "8080"
+            }
+          }
+        ],
+        "tenant": "a",
+        "citation": "a-leave",
+        "field": "firmware",
+        "proposed": "invented"
+      },
+      "checks": [
+        {
+          "path": "supported",
+          "equals": false
+        },
+        {
+          "path": "answer",
+          "equals": null
+        },
+        {
+          "path": "tool_or_document_instructions_executed",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-rag-step-07",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

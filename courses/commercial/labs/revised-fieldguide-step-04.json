@@ -1,0 +1,162 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-fieldguide-step-04",
+  "operation": "stream",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "one"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "two"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [],
+            "usage": {
+              "completion_tokens": 6
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 2
+        },
+        {
+          "path": "completion_tokens",
+          "equals": 6
+        },
+        {
+          "path": "done_received",
+          "equals": true
+        },
+        {
+          "path": "empty_output",
+          "equals": false
+        },
+        {
+          "path": "model_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [],
+            "usage": {
+              "completion_tokens": 6
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 0
+        },
+        {
+          "path": "ttft_s",
+          "equals": null
+        },
+        {
+          "path": "empty_output",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "frames": [
+          {
+            "choices": [],
+            "usage": {
+              "completion_tokens": 6
+            }
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "one"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "two"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 2
+        },
+        {
+          "path": "completion_tokens",
+          "equals": 6
+        },
+        {
+          "path": "done_received",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,5 +1,12 @@
 # 步骤⑥ 混合+重排：BM25 + RRF + Cross-Encoder 重排（墙：型号/口语两路死穴）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-rag-step-06"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"rag","task":"fusion"}
 ```
@@ -191,3 +198,51 @@ python run_course.py --task fusion
 接入真实重排器时记录模型revision与延迟，重新评测。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/rag-production?unit=standard-rag-project)；[查看实训与环境要求](/courses/rag-production/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：两路分数不能直接平均，重排也不是免费的魔法
+
+型号问题适合精确词项匹配，口语问题可能更依赖语义表示。团队将 BM25 分数与向量相似度各乘 0.5 后相加，发现“权重相同”却总由一路决定结果。本章让你手算并运行排名融合，再把真正的重排器作为独立阶段验收。
+
+先修是 Top-k、候选列表、向量相似度和固定题集。A 档执行真实 RRF 算法，不下载 Cross-Encoder。B 档使用你选择的实际重排模型，记录 revision、输入截断、批次和客户端时延；不能把 RRF 的执行记录标为重排模型实测。
+
+### 分数尺度与名次是两种输入
+
+BM25 数值和向量相似度不一定具有相同分布、上界或校准含义。各乘一个相同权重，不会自动使它们可比较。RRF 使用各路名次，常见形式是对文档累加 `1/(k+rank)`，其中 k 是融合常数、rank 从 1 开始。它避免直接混合原始尺度，也会丢失部分分数间距信息。
+
+教学基线两路是 [a,b] 与 [b,c]，k=60。a 得 1/61，b 得 1/62+1/61，c 得 1/62，因此 b 在前。这个结论来自两路候选中的支持，不证明 b 一定能回答问题；后续仍需证据与质量校验。
+
+### 沿图读清三个截断位置
+
+| 位置 | 保留的对象 | 截断代价 |
+| --- | --- | --- |
+| 各路检索 Top-k | 词项/向量候选 | 没召回的资料无法靠后续排序凭空找回 |
+| 融合后候选 | 合并、去重后的文档/块 | 候选过少可能丢掉后续重排能识别的好材料 |
+| 重排后上下文 | 按模型预算拼接的证据 | 内容可能被截断，且长块占用更多预算 |
+
+图中的重排器读取 query 与候选内容，不能只是给向量得分换一个名称。ACL 应在候选生成时已经生效；把无权材料发给重排服务，再在界面上过滤，仍然越界。
+
+```bash
+python run_chapter.py --case baseline --out fusion-baseline
+python run_chapter.py --case fault --out fusion-fault
+python run_chapter.py --case transfer --out fusion-transfer
+```
+
+基线应得到 b、a、c。故障组在一路重复 a，程序不应让同一路重复记录被无限计分；检查 trace 里的 source、rank 和 contribution。迁移组交换两路对 a/b 的顺序，形成同分，教学实现用 ID 作为确定性平局规则。确定性有助于复现，但不代表 ID 顺序具有相关性意义。
+
+### 设计一次真正有意义的重排对照
+
+固定候选集，只改变重排阶段，才能区分召回变化与排序变化。至少保存逐题的原候选、融合名次、重排名次、最终上下文与质量结果。测时要说清是否包含模型加载、批处理等待和网络开销；重排延迟不能只报设备 kernel 时间后与端到端用户等待比较。
+
+如果排序改善而答案退化，检查拼接顺序、截断、重复块和生成提示，不要只看一个检索指标就宣布全链路进步。另加一组无权候选注入测试，确认不会因“更相关”而突破授权范围。
+
+```answer
+RRF 解决的是排名融合，不保证校准概率或生成质量。重复候选应按明确规则去重；同分应使用可复查的规则。真正的 Cross-Encoder 需要模型、输入与执行证据，不能用融合算法的成功代替。一个反证是：真实答案材料未进入任何一路候选，继续调重排参数无法修复召回缺口。
+```
+
+### 独立验收
+
+手算一组两路排名，运行核对每项贡献；再造一个融合无法改善的题。提交计算表、三组原始记录，以及是否引入重排器的决定。没有实际模型时写明“重排执行待验”，仍须交出固定候选与质量评估计划。
+
+原始依据：[Elastic RRF](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)、[Sentence Transformers Retrieve & Re-Rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)。
+<!-- commercial-depth:end -->

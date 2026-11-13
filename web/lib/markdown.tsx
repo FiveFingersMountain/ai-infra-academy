@@ -5,6 +5,7 @@ import {LessonFigure} from "@/app/components/lesson-figure";
 import {LabPlayground} from "@/app/components/lab-playground";
 import {AscendLabWorkbench} from "@/app/components/ascend-lab-workbench";
 import {CourseStandardHeader,CourseDiagnostics} from "@/app/components/course-standard";
+import {ChapterDelivery} from "@/app/components/chapter-delivery";
 
 function safeHref(value: string): string | undefined {
   return /^(https?:\/\/|\/(?!\/)|#)/i.test(value.trim()) ? value.trim() : undefined;
@@ -69,6 +70,9 @@ export function Markdown({ source,idPrefix="" }: { source: string;idPrefix?:stri
         i += 1;
       }
       i += 1; // closing fence
+      if(language==="chapter-delivery"){
+        try{const data=JSON.parse(buf.join("\n"));if(typeof data.uid==="string"){blocks.push(<ChapterDelivery key={`chapter-${data.uid}-${key++}`} uid={data.uid}/>);continue;}}catch{}
+      }
       if(language==="lesson-figure"){
         try{const data=JSON.parse(buf.join("\n"));if(typeof data.chapter==="string"){blocks.push(<LessonFigure key={`k${key++}`} chapter={data.chapter}/>);continue;}}catch{}
       }

@@ -1,0 +1,72 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p3-step-05",
+  "operation": "storage",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "bytes": 4096
+      },
+      "checks": [
+        {
+          "path": "written_bytes",
+          "equals": 4096
+        },
+        {
+          "path": "matches",
+          "equals": true
+        },
+        {
+          "path": "os_cache_controlled",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "bytes": 4096,
+        "corrupt": true
+      },
+      "checks": [
+        {
+          "path": "written_bytes",
+          "equals": 4096
+        },
+        {
+          "path": "matches",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "bytes": 8192,
+        "atomic_swap": true
+      },
+      "checks": [
+        {
+          "path": "written_bytes",
+          "equals": 8192
+        },
+        {
+          "path": "matches",
+          "equals": true
+        },
+        {
+          "path": "atomic_replace",
+          "equals": true
+        },
+        {
+          "path": "power_loss_durability_verified",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

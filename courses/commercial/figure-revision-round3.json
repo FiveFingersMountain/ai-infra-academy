@@ -1,0 +1,50 @@
+[
+  {
+    "uid": "revised-rag-step-01",
+    "version": 3,
+    "ref": 2,
+    "prompt": "编辑现有图片，保留专业白蓝密集技术架构，但必须完全纠正以下内容。标题为“RAG两阶段：资料更新与有依据的回答”，删除图面所有内部章节ID。离线链：解析/清洗→按证据边界分块→统一表示与权限元数据→版本化索引；在线链：可信身份与可见集合→查询表示→授权范围内检索/可选重排→带来源上下文→引用支持校验→回答或拒答。两条链在版本化索引相交，更新与删除有虚线控制流。删除“离线决定上限、在线决定下限”这种没有严格依据的上下界说法，改成离线控制覆盖与资料质量，在线控制检索与证据使用。不得把检索命中当生成正确，引用存在与事实支持分两项。删去MIN_SCORE=0.05、TOP_K=3/6之类本章没有实测的固定配置/阈值面板，用六字段合同代替：input/output/quality/deadline/owner/tenant。实际本章程序仅规则检查：baseline六字段齐→ready-for-experiment；fault缺quality和tenant→needs-clarification；transfer按真实chapter.json保持待核对（不要编造transfer输出），不画设备已通过。本图的完整RAG链是教学目标，合同检查不是已执行检索/LLM。右下列资料缺失、越权、引用不支持三种不同失败及证据。唯一实训入口python run_chapter.py --case baseline，输出missing/status/production_approved=false。保留技术部件、主流、失败分支和产物，文字短而准。"
+  },
+  {
+    "uid": "revised-rag-step-02",
+    "version": 3,
+    "ref": 2,
+    "prompt": "编辑现图，保留分块架构和2000字符算例，修正剩余错误。标题“文档分块：证据边界与可定位索引”，删除内部ID。任何重叠重复本身不是失败：故障分支只写非预期遗漏、无法定位原文、关键事实被切断；期望重叠单独记录。固定切分、递归切分、语义等都是待比较策略，删除“递归默认”或“固定切分过时”等普遍断言。2000字符size400 overlap80，共6个400字符块，嵌入总量2400字符，重叠400字符；明确Unicode字符非token。这是独立教学算例，不冒充本章run_chapter.py小输入。实际本章实验使用18字符的小文本、比较完整事实与6字符边界截断（若具体输出未知只写行为，不编造数字）。CLI统一python run_chapter.py --case baseline/fault/transfer。原文映射使用0-based半开[start,end)，不要给start801/end1200却称400字符的错误例子，可改start800,end1200。保留覆盖、标题路径、版本/权限与引用位置。短文可以整体索引，模型窗口依tokenizer与版本确认。右侧为待验规则，不预填硬件通过。"
+  },
+  {
+    "uid": "revised-rag-step-03",
+    "version": 3,
+    "ref": 2,
+    "prompt": "大幅修订现图但保留白蓝架构美感，标题“表示与相似度：词项基线、学习式Embedding与零向量”。删除所有原三维向量0.20/-0.80/0.45等及其算错的余弦，删除MIN_SCORE0.35、固定分数通用阈值，删除本章实际运行了BM25或学习式Embedding的暗示。实际程序只执行TF-IDF+L2+cosine，非BM25非学习式Embedding；BM25、学习式Embedding仅是未来可替换候选，质量需题集实测。主链：身份→可见文档→同一词表与IDF→查询/文档TF-IDF→L2归一化(零向量特殊处理)→点积余弦排序→候选与失败记录。用手工几何教学算例a=[1,0,0]、b=[1,1,0]、c=[0,0,1]，范数1/√2/1，cos(a,b)=1/√2≈0.7071，cos(a,c)=0；明确人为向量只说明几何，不证明任何词语语义。另列真实实验行为：相同词项可命中；未见词query_norm=0且空候选；他租户文档在排名前排除。不要声称语义检索全面优于关键词；不同模型revision/维度/归一化不可随意混用，改模型要重建索引与基线。不要声称点积仅由文本长度决定或所有Embedding都必须相同训练方法。L2和点积关系前提必须是非零单位向量。唯一实训入口python run_chapter.py --case baseline/fault/transfer。边界清楚，不画不存在的模型实测结果。"
+  },
+  {
+    "uid": "revised-rag-step-04",
+    "version": 3,
+    "ref": 2,
+    "prompt": "对现有技术架构图作精确修订，保留身份授权→可见集合→查询向量→授权范围检索→排序/截断→引用审计及失败分支。删内部章节ID。HNSW示意层编号必须正确：顶部最高层L（稀疏、长跳），中间1，底部0（稠密、精搜），不要第0层画在最顶层。删除固定数量阈值与所有普适MIN_SCORE0.35；k、efSearch等只是需校准参数，具体效果由标注题集、时延、内存、更新与隔离验证。候选变少时可以测试候选预算/efSearch或改索引方案，但增加k不保证恢复缺失证据。Flat精确基线与ANN近似误差对照，不能只按库大就自动选择HNSW。图中不把本地TF-IDF权限演示冒充真实ANN库测试。实训入口python run_chapter.py --case baseline/fault/transfer；实际输出visible_ids/ids，教学规则检查不能证明NPU或向量库性能。保留租户、用户组、资料版本与缓存/日志隔离意义，右侧是待验规则。"
+  },
+  {
+    "uid": "revised-u2-step-03",
+    "version": 3,
+    "ref": 2,
+    "prompt": "精确编辑此图并保留专业分层构建架构。删除图中所有“<500MB”“体积符合课程线500MB”等固定体积门槛，包括主流程5和右上产物验收，统一改为“记录实际镜像字节数；按项目预算与基线比较”。单阶段/多阶段都保存构建时长、镜像ID/digest、大小与运行结果，多阶段用于隔离构建/运行产物，不保证必小或业务健康。基础镜像的tag可变，正式复现需绑定实际digest并记录平台。保留非root、.dockerignore不打包凭据、就绪与存活分开、静态检查≠真实构建、真实构建≠K8s部署这几项。CLI本章标准库python run_chapter.py --case baseline只静态分析，另列Docker真实构建与启动为需要执行的实践；不要编造当前通过状态或构建秒数。删除内部课程ID，标题“容器交付：构建产物、分层缓存与运行证据”。"
+  },
+  {
+    "uid": "revised-u4-step-03",
+    "version": 2,
+    "ref": 1,
+    "prompt": "修订这张工程研究风险图。删除所有不存在的check_n.py、|z|>=2或<2、固定P95波动10%等统计或课程合格门槛；本章没有这些程序或通用统计判据。以实际依赖图/工时预算为唯一数值实验：environment3h→baseline4h→quality3h→report2h，串行12h、预算16h可安排；fault环境依赖报告形成环，schedulable=false；transfer预算11h小于12h，fits_budget=false。运行只用python run_chapter.py --case baseline/fault/transfer，输出order/missing_dependencies/blocked_or_cyclic/serial_hours/fits_budget。工时为声明估计，图排得出不保证交付或研究正确。三类风险：设备不可得、基线不可复现、质量退化；每项给触发、负责人、区分补测、Plan B和能声称结论的变化。任何波动阈值需实验前自行声明，不固定10%。设备不可得可以交方法/协议/CPU验证，不能声称昇腾性能。保留高信息量组件、主流程、失败/停止分支和证据支撑，底部标实际硬件待提供。"
+  },
+  {
+    "uid": "revised-u4-review",
+    "version": 2,
+    "ref": 1,
+    "prompt": "编辑这张复盘图，标题改“工程研究复盘：可复验的证据与决定”，删除图面内部revised-u4-review和revised-u4-step-01等章节ID，改成人类可读阶段名称“问题与来源/基线/对照与消融/风险/复核”。保留阶段架构、依赖、研究、复验、风险与决定，保留bootstrap教学数据(2,4,6,8)对(3,5,7,9)差异全1、区间[1,1]和调参a,b留出c,d无重叠。右侧所有具体数字明确标注“仅本教学输入预期；真实数据按预先冻结合同评价”，不能把区间必须=[1,1]作为实际研究质量门槛。区间不证明因果、数据真实性或无波动。实际独立课包执行方法门禁，不是研究结论、学员能力或NPU通过。统一CLI python run_chapter.py --case baseline/fault/transfer；实际硬件、专家评审和真实学员效果待验，不编造通过章。图要保持具体机制、部件、业务/数据流、反例与证据，适合可交付中文教学。"
+  },
+  {
+    "uid": "revised-p4-step-06",
+    "version": 3,
+    "ref": 2,
+    "prompt": "对现有混合精度图作技术精确修订，保持其结构与正确FP16非正规数、BF16精度、因果边界。中央70000教学输入的实际Python struct half编码会抛OverflowError，本课程序记录half_error='OverflowError'、half_overflows=1；不能把本课实际输出写作+Inf。可以在理论括注IEEE舍入转换可能溢出至无穷，但必须与Python接口异常分清。BF16该数仍有限。把产物输出loss/grad_norm曲线标为“接入实际训练后另采集”，本课标准库run_chapter.py只产格式数值与异常记录；不暗示已经有真实训练loss曲线或AMP实验。右侧待验清单分别分“当前CPU格式课包”“目标训练环境追加”。保持减最大值softmax无法修复NaN/全负无穷，梯度裁剪不等于Adam参数更新等比例缩小。唯一当前标准库CLI python run_chapter.py --case baseline/fault/transfer；真实昇腾FTZ/AMP待环境验证。其余正确架构和内容不要删减。"
+  }
+]

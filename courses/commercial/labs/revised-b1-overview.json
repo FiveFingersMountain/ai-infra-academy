@@ -1,0 +1,128 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-b1-overview",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-b1-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-b1-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-01"
+            ]
+          },
+          {
+            "id": "revised-b1-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-02"
+            ]
+          }
+        ],
+        "budget_hours": 8
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 6
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-b1-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-b1-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-01"
+            ]
+          },
+          {
+            "id": "revised-b1-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-02",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 8
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-b1-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-b1-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-01"
+            ]
+          },
+          {
+            "id": "revised-b1-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-b1-step-02"
+            ]
+          }
+        ],
+        "budget_hours": 5
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

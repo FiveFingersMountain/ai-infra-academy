@@ -1,0 +1,1177 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "source-rag-handbook",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-rag-step-01",
+          "revised-rag-step-02",
+          "revised-rag-step-03",
+          "revised-rag-step-04",
+          "revised-rag-step-05",
+          "revised-rag-step-06",
+          "revised-rag-step-07",
+          "revised-rag-step-08"
+        ],
+        "stages": [
+          {
+            "id": "revised-rag-step-01",
+            "operation": "contract",
+            "input": {
+              "contract": {
+                "input": "visible documents and six questions",
+                "output": "answer plus supporting citation or refusal",
+                "quality": "no unauthorized sources; validate support",
+                "deadline": "declared before comparison",
+                "owner": "student reviewer",
+                "tenant_policy": "filter before top-k"
+              },
+              "required": [
+                "input",
+                "output",
+                "quality",
+                "deadline",
+                "owner",
+                "tenant_policy"
+              ]
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "ready-for-experiment"
+              },
+              {
+                "path": "missing",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-02",
+            "operation": "chunk",
+            "input": {
+              "text": "ABCDE leave=10 FGH",
+              "size": 10,
+              "overlap": 4,
+              "doc_id": "policy-a",
+              "version": 1,
+              "fact": "leave=10"
+            },
+            "rules": [
+              {
+                "path": "coverage",
+                "equals": 18
+              },
+              {
+                "path": "boundary_failure",
+                "equals": false
+              },
+              {
+                "path": "fact_contained_in",
+                "equals": [
+                  "policy-a:v1:6:16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-03",
+            "operation": "vector",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave policy ten",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "semantic_model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-04",
+            "operation": "acl",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "visible_ids",
+                "equals": [
+                  "a-leave",
+                  "public-port"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-05",
+            "operation": "incremental",
+            "input": {
+              "documents": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "leave 10"
+                },
+                {
+                  "id": "expense",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "expense 100"
+                },
+                {
+                  "id": "policy",
+                  "tenant": "b",
+                  "version": 1,
+                  "text": "leave 20"
+                }
+              ],
+              "updates": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 2,
+                  "text": "leave 12"
+                }
+              ],
+              "delete": [
+                [
+                  "a",
+                  "expense"
+                ]
+              ],
+              "tenant": "a",
+              "query": "leave",
+              "tokenizer": "words"
+            },
+            "rules": [
+              {
+                "path": "documents.0.version",
+                "equals": 2
+              },
+              {
+                "path": "query.ids",
+                "equals": [
+                  "policy"
+                ]
+              },
+              {
+                "path": "events.0.status",
+                "equals": "replaced"
+              },
+              {
+                "path": "original_unchanged",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-06",
+            "operation": "fusion",
+            "input": {
+              "constant": 60,
+              "rankings": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "path": "reranker_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-07",
+            "operation": "grounded",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "tenant": "a",
+              "citation": "a-leave",
+              "field": "leave",
+              "proposed": "10"
+            },
+            "rules": [
+              {
+                "path": "supported",
+                "equals": true
+              },
+              {
+                "path": "decision",
+                "equals": "accept-cited-fact"
+              },
+              {
+                "path": "answer",
+                "equals": "10"
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-08",
+            "operation": "evaluate",
+            "input": {
+              "questions": [
+                {
+                  "id": "q1",
+                  "relevant": [
+                    "a"
+                  ],
+                  "retrieved": [
+                    "a"
+                  ],
+                  "allowed": [
+                    "a"
+                  ],
+                  "answer": "10",
+                  "expected": "10"
+                },
+                {
+                  "id": "q2",
+                  "relevant": [],
+                  "retrieved": [],
+                  "allowed": [
+                    "a"
+                  ],
+                  "answer": "UNKNOWN",
+                  "expected": "UNKNOWN"
+                },
+                {
+                  "id": "q3",
+                  "relevant": [
+                    "c"
+                  ],
+                  "retrieved": [],
+                  "allowed": [
+                    "c"
+                  ],
+                  "answer": "UNKNOWN",
+                  "expected": "20"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 3
+              },
+              {
+                "path": "positive_denominator",
+                "equals": 2
+              },
+              {
+                "path": "recall",
+                "equals": 0.5
+              },
+              {
+                "path": "mrr",
+                "equals": 0.5
+              },
+              {
+                "path": "quality_passed",
+                "equals": 2
+              },
+              {
+                "path": "unauthorized",
+                "equals": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-rag-step-01",
+          "revised-rag-step-02",
+          "revised-rag-step-03",
+          "revised-rag-step-04",
+          "revised-rag-step-05",
+          "revised-rag-step-06",
+          "revised-rag-step-07",
+          "revised-rag-step-08"
+        ],
+        "stages": [
+          {
+            "id": "revised-rag-step-01",
+            "operation": "contract",
+            "input": {
+              "contract": {
+                "input": "visible documents and six questions",
+                "output": "answer plus supporting citation or refusal",
+                "quality": "",
+                "deadline": "declared before comparison",
+                "owner": "student reviewer",
+                "tenant_policy": ""
+              },
+              "required": [
+                "input",
+                "output",
+                "quality",
+                "deadline",
+                "owner",
+                "tenant_policy"
+              ]
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "ready-for-experiment"
+              },
+              {
+                "path": "missing",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-02",
+            "operation": "chunk",
+            "input": {
+              "text": "ABCDE leave=10 FGH",
+              "size": 10,
+              "overlap": 4,
+              "doc_id": "policy-a",
+              "version": 1,
+              "fact": "leave=10"
+            },
+            "rules": [
+              {
+                "path": "coverage",
+                "equals": 18
+              },
+              {
+                "path": "boundary_failure",
+                "equals": false
+              },
+              {
+                "path": "fact_contained_in",
+                "equals": [
+                  "policy-a:v1:6:16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-03",
+            "operation": "vector",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave policy ten",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "semantic_model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-04",
+            "operation": "acl",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "visible_ids",
+                "equals": [
+                  "a-leave",
+                  "public-port"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-05",
+            "operation": "incremental",
+            "input": {
+              "documents": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "leave 10"
+                },
+                {
+                  "id": "expense",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "expense 100"
+                },
+                {
+                  "id": "policy",
+                  "tenant": "b",
+                  "version": 1,
+                  "text": "leave 20"
+                }
+              ],
+              "updates": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 2,
+                  "text": "leave 12"
+                }
+              ],
+              "delete": [
+                [
+                  "a",
+                  "expense"
+                ]
+              ],
+              "tenant": "a",
+              "query": "leave",
+              "tokenizer": "words"
+            },
+            "rules": [
+              {
+                "path": "documents.0.version",
+                "equals": 2
+              },
+              {
+                "path": "query.ids",
+                "equals": [
+                  "policy"
+                ]
+              },
+              {
+                "path": "events.0.status",
+                "equals": "replaced"
+              },
+              {
+                "path": "original_unchanged",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-06",
+            "operation": "fusion",
+            "input": {
+              "constant": 60,
+              "rankings": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "path": "reranker_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-07",
+            "operation": "grounded",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "tenant": "a",
+              "citation": "a-leave",
+              "field": "leave",
+              "proposed": "10"
+            },
+            "rules": [
+              {
+                "path": "supported",
+                "equals": true
+              },
+              {
+                "path": "decision",
+                "equals": "accept-cited-fact"
+              },
+              {
+                "path": "answer",
+                "equals": "10"
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-08",
+            "operation": "evaluate",
+            "input": {
+              "questions": [
+                {
+                  "id": "q1",
+                  "relevant": [
+                    "a"
+                  ],
+                  "retrieved": [
+                    "a"
+                  ],
+                  "allowed": [
+                    "a"
+                  ],
+                  "answer": "10",
+                  "expected": "10"
+                },
+                {
+                  "id": "q2",
+                  "relevant": [],
+                  "retrieved": [],
+                  "allowed": [
+                    "a"
+                  ],
+                  "answer": "UNKNOWN",
+                  "expected": "UNKNOWN"
+                },
+                {
+                  "id": "q3",
+                  "relevant": [
+                    "c"
+                  ],
+                  "retrieved": [],
+                  "allowed": [
+                    "c"
+                  ],
+                  "answer": "UNKNOWN",
+                  "expected": "20"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 3
+              },
+              {
+                "path": "positive_denominator",
+                "equals": 2
+              },
+              {
+                "path": "recall",
+                "equals": 0.5
+              },
+              {
+                "path": "mrr",
+                "equals": 0.5
+              },
+              {
+                "path": "quality_passed",
+                "equals": 2
+              },
+              {
+                "path": "unauthorized",
+                "equals": 0
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-rag-step-01",
+          "revised-rag-step-02",
+          "revised-rag-step-03",
+          "revised-rag-step-04",
+          "revised-rag-step-05",
+          "revised-rag-step-06",
+          "revised-rag-step-07",
+          "revised-rag-step-08"
+        ],
+        "stages": [
+          {
+            "id": "revised-rag-step-01",
+            "operation": "contract",
+            "input": {
+              "contract": {
+                "input": "visible documents and six questions",
+                "output": "answer plus supporting citation or refusal",
+                "quality": "no unauthorized sources; validate support",
+                "deadline": "declared before comparison",
+                "owner": "student reviewer",
+                "tenant_policy": "filter before top-k"
+              },
+              "required": [
+                "input",
+                "output",
+                "quality",
+                "deadline",
+                "owner",
+                "tenant_policy"
+              ]
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "ready-for-experiment"
+              },
+              {
+                "path": "missing",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-02",
+            "operation": "chunk",
+            "input": {
+              "text": "ABCDE leave=10 FGH",
+              "size": 10,
+              "overlap": 4,
+              "doc_id": "policy-a",
+              "version": 1,
+              "fact": "leave=10"
+            },
+            "rules": [
+              {
+                "path": "coverage",
+                "equals": 18
+              },
+              {
+                "path": "boundary_failure",
+                "equals": false
+              },
+              {
+                "path": "fact_contained_in",
+                "equals": [
+                  "policy-a:v1:6:16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-03",
+            "operation": "vector",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave policy ten",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "semantic_model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-04",
+            "operation": "acl",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "query": "leave",
+              "tenant": "a",
+              "tokenizer": "words",
+              "k": 3
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "a-leave"
+                ]
+              },
+              {
+                "path": "visible_ids",
+                "equals": [
+                  "a-leave",
+                  "public-port"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-05",
+            "operation": "incremental",
+            "input": {
+              "documents": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "leave 10"
+                },
+                {
+                  "id": "expense",
+                  "tenant": "a",
+                  "version": 1,
+                  "text": "expense 100"
+                },
+                {
+                  "id": "policy",
+                  "tenant": "b",
+                  "version": 1,
+                  "text": "leave 20"
+                }
+              ],
+              "updates": [
+                {
+                  "id": "policy",
+                  "tenant": "a",
+                  "version": 2,
+                  "text": "leave 12"
+                }
+              ],
+              "delete": [
+                [
+                  "a",
+                  "expense"
+                ]
+              ],
+              "tenant": "a",
+              "query": "leave",
+              "tokenizer": "words"
+            },
+            "rules": [
+              {
+                "path": "documents.0.version",
+                "equals": 2
+              },
+              {
+                "path": "query.ids",
+                "equals": [
+                  "policy"
+                ]
+              },
+              {
+                "path": "events.0.status",
+                "equals": "replaced"
+              },
+              {
+                "path": "original_unchanged",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-06",
+            "operation": "fusion",
+            "input": {
+              "constant": 60,
+              "rankings": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ]
+              ]
+            },
+            "rules": [
+              {
+                "path": "ids",
+                "equals": [
+                  "b",
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "path": "reranker_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-rag-step-07",
+            "operation": "grounded",
+            "input": {
+              "documents": [
+                {
+                  "id": "a-leave",
+                  "tenant": "a",
+                  "active": true,
+                  "text": "leave policy ten",
+                  "facts": {
+                    "leave": "10"
+                  }
+                },
+                {
+                  "id": "b-leave",
+                  "tenant": "b",
+                  "active": true,
+                  "text": "leave leave leave twenty",
+                  "facts": {
+                    "leave": "20"
+                  }
+                },
+                {
+                  "id": "public-port",
+                  "tenant": "public",
+                  "active": true,
+                  "text": "service port eight",
+                  "facts": {
+                    "port": "8080"
+                  }
+                }
+              ],
+              "tenant": "a",
+              "citation": "a-leave",
+              "field": "leave",
+              "proposed": "10"
+            },
+            "rules": [
+              {
+                "path": "supported",
+                "equals": true
+              },
+              {
+                "path": "decision",
+                "equals": "accept-cited-fact"
+              },
+              {
+                "path": "answer",
+                "equals": "10"
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-rag-step-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "standard-rag-project",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

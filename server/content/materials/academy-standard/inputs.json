@@ -259,5 +259,15 @@
       "threshold": "版本完整",
       "evidence": ""
     }
+  ],
+  "observe_windows": [
+    {
+      "duration_s": 9,
+      "utilization_percent": 10
+    },
+    {
+      "duration_s": 1,
+      "utilization_percent": 90
+    }
   ]
 }

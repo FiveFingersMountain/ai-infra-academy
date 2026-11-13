@@ -1,0 +1,101 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "agent-boundary",
+  "operation": "tools",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "allowed": [
+          "retrieve",
+          "calculate"
+        ],
+        "budget": 2,
+        "calls": [
+          {
+            "tool": "retrieve",
+            "cost": 1
+          },
+          {
+            "tool": "calculate",
+            "cost": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "spent",
+          "equals": 2
+        },
+        {
+          "path": "external_calls_made",
+          "equals": false
+        },
+        {
+          "path": "calls.1.status",
+          "equals": "allowed-not-executed"
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "allowed": [
+          "retrieve",
+          "calculate"
+        ],
+        "budget": 2,
+        "calls": [
+          {
+            "tool": "delete",
+            "cost": 1,
+            "side_effect": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "spent",
+          "equals": 0
+        },
+        {
+          "path": "calls.0.reason",
+          "equals": "tool-not-allowed"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "allowed": [
+          "retrieve",
+          "calculate"
+        ],
+        "budget": 1,
+        "calls": [
+          {
+            "tool": "retrieve",
+            "cost": 1
+          },
+          {
+            "tool": "calculate",
+            "cost": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "spent",
+          "equals": 1
+        },
+        {
+          "path": "calls.1.reason",
+          "equals": "budget-exhausted"
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

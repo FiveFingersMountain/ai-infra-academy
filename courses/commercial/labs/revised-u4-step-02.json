@@ -1,0 +1,131 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u4-step-02",
+  "operation": "research",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "baseline": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "candidate": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tuning_ids": [
+          "a",
+          "b"
+        ],
+        "holdout_ids": [
+          "c",
+          "d"
+        ],
+        "seed": 42
+      },
+      "checks": [
+        {
+          "path": "paired_count",
+          "equals": 4
+        },
+        {
+          "path": "mean_difference",
+          "equals": 1
+        },
+        {
+          "path": "interval_95_percentile",
+          "equals": [
+            1,
+            1
+          ]
+        },
+        {
+          "path": "leakage_detected",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "baseline": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "candidate": [
+          3,
+          5,
+          7,
+          9
+        ],
+        "tuning_ids": [
+          "a",
+          "b"
+        ],
+        "holdout_ids": [
+          "b",
+          "c"
+        ],
+        "seed": 42
+      },
+      "checks": [
+        {
+          "path": "leakage_detected",
+          "equals": true
+        },
+        {
+          "path": "tuning_holdout_overlap",
+          "equals": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "baseline": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "candidate": [
+          0,
+          6,
+          4,
+          10
+        ],
+        "tuning_ids": [
+          "a",
+          "b"
+        ],
+        "holdout_ids": [
+          "c",
+          "d"
+        ],
+        "seed": 42
+      },
+      "checks": [
+        {
+          "path": "mean_difference",
+          "equals": 0
+        },
+        {
+          "path": "causality_proven",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

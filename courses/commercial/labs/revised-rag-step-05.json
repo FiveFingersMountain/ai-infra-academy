@@ -1,0 +1,181 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-rag-step-05",
+  "operation": "incremental",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "documents": [
+          {
+            "id": "policy",
+            "tenant": "a",
+            "version": 1,
+            "text": "leave 10"
+          },
+          {
+            "id": "expense",
+            "tenant": "a",
+            "version": 1,
+            "text": "expense 100"
+          },
+          {
+            "id": "policy",
+            "tenant": "b",
+            "version": 1,
+            "text": "leave 20"
+          }
+        ],
+        "updates": [
+          {
+            "id": "policy",
+            "tenant": "a",
+            "version": 2,
+            "text": "leave 12"
+          }
+        ],
+        "delete": [
+          [
+            "a",
+            "expense"
+          ]
+        ],
+        "tenant": "a",
+        "query": "leave",
+        "tokenizer": "words"
+      },
+      "checks": [
+        {
+          "path": "documents.0.version",
+          "equals": 2
+        },
+        {
+          "path": "query.ids",
+          "equals": [
+            "policy"
+          ]
+        },
+        {
+          "path": "events.0.status",
+          "equals": "replaced"
+        },
+        {
+          "path": "original_unchanged",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "documents": [
+          {
+            "id": "policy",
+            "tenant": "a",
+            "version": 1,
+            "text": "leave 10"
+          },
+          {
+            "id": "expense",
+            "tenant": "a",
+            "version": 1,
+            "text": "expense 100"
+          },
+          {
+            "id": "policy",
+            "tenant": "b",
+            "version": 1,
+            "text": "leave 20"
+          }
+        ],
+        "updates": [
+          {
+            "id": "policy",
+            "tenant": "a",
+            "version": 1,
+            "text": "leave 5"
+          }
+        ],
+        "delete": [
+          [
+            "a",
+            "expense"
+          ]
+        ],
+        "tenant": "a",
+        "query": "leave",
+        "tokenizer": "words"
+      },
+      "checks": [
+        {
+          "path": "documents.0.version",
+          "equals": 1
+        },
+        {
+          "path": "events.0.status",
+          "equals": "rejected-stale-version"
+        },
+        {
+          "path": "original_unchanged",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "documents": [
+          {
+            "id": "policy",
+            "tenant": "a",
+            "version": 1,
+            "text": "leave 10"
+          },
+          {
+            "id": "expense",
+            "tenant": "a",
+            "version": 1,
+            "text": "expense 100"
+          },
+          {
+            "id": "policy",
+            "tenant": "b",
+            "version": 1,
+            "text": "leave 20"
+          }
+        ],
+        "updates": [],
+        "delete": [
+          [
+            "a",
+            "policy"
+          ],
+          [
+            "a",
+            "expense"
+          ]
+        ],
+        "tenant": "a",
+        "query": "leave",
+        "tokenizer": "words"
+      },
+      "checks": [
+        {
+          "path": "query.ids",
+          "equals": []
+        },
+        {
+          "path": "documents.0.tenant",
+          "equals": "b"
+        },
+        {
+          "path": "original_unchanged",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

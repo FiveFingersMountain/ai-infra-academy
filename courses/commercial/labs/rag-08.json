@@ -1,0 +1,98 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-08",
+  "operation": "fusion",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "constant": 60,
+        "rankings": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": [
+            "b",
+            "a",
+            "c"
+          ]
+        },
+        {
+          "path": "reranker_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "constant": 60,
+        "rankings": [
+          [
+            "a",
+            "a"
+          ],
+          [
+            "b",
+            "a"
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "path": "reranker_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "constant": 10,
+        "rankings": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "a"
+          ]
+        ]
+      },
+      "checks": [
+        {
+          "path": "ids",
+          "equals": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-rag-step-06",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

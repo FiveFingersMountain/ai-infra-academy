@@ -1,0 +1,107 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "gpu-observe",
+  "operation": "observe",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "windows": [
+          {
+            "duration": 1,
+            "utilization": 80,
+            "completed": 2
+          },
+          {
+            "duration": 1,
+            "utilization": 20,
+            "completed": 0
+          }
+        ],
+        "counter_before": 10,
+        "counter_after": 12
+      },
+      "checks": [
+        {
+          "path": "weighted_utilization",
+          "equals": 50
+        },
+        {
+          "path": "unweighted_utilization",
+          "equals": 50
+        },
+        {
+          "path": "counter_delta",
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "windows": [
+          {
+            "duration": 9,
+            "utilization": 10,
+            "completed": 0
+          },
+          {
+            "duration": 1,
+            "utilization": 90,
+            "completed": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "weighted_utilization",
+          "equals": 18
+        },
+        {
+          "path": "unweighted_utilization",
+          "equals": 50
+        },
+        {
+          "path": "bottleneck_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "windows": [
+          {
+            "duration": 9,
+            "utilization": 10,
+            "completed": 0
+          },
+          {
+            "duration": 1,
+            "utilization": 90,
+            "completed": 2
+          }
+        ],
+        "counter_before": 100,
+        "counter_after": 5
+      },
+      "checks": [
+        {
+          "path": "counter_reset",
+          "equals": true
+        },
+        {
+          "path": "counter_delta",
+          "equals": null
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p3-step-03",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

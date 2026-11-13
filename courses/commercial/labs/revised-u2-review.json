@@ -1,0 +1,768 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u2-review",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-u2-step-01",
+          "revised-u2-step-02",
+          "revised-u2-step-03",
+          "revised-u2-step-04",
+          "revised-u2-step-05",
+          "revised-u2-step-06",
+          "revised-u2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u2-step-01",
+            "operation": "config",
+            "input": {
+              "before": {
+                "batch": 8,
+                "model_revision": "r1",
+                "template": "t1"
+              },
+              "after": {
+                "batch": 16,
+                "model_revision": "r1",
+                "template": "t1"
+              },
+              "required": [
+                "model_revision",
+                "template"
+              ]
+            },
+            "rules": [
+              {
+                "path": "changed",
+                "equals": [
+                  "batch"
+                ]
+              },
+              {
+                "path": "single_variable",
+                "equals": true
+              },
+              {
+                "path": "versions_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-02",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz"
+                },
+                {
+                  "path": "/missing"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  404
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              },
+              {
+                "path": "trace_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-03",
+            "operation": "image",
+            "input": {
+              "dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nCOPY demo_service.py /app/\nUSER 65532:65532\nCMD [\"python\",\"demo_service.py\"]\n"
+            },
+            "rules": [
+              {
+                "path": "issues",
+                "equals": [
+                  "mutable-base-image"
+                ]
+              },
+              {
+                "path": "image_built",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-04",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  503,
+                  200
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-05",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/readyz",
+                  "version": "v1",
+                  "ready": true
+                },
+                {
+                  "path": "/readyz",
+                  "version": "v2",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  200
+                ]
+              },
+              {
+                "path": "responses.1.body.version",
+                "equals": "v2"
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-06",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-07",
+            "operation": "retry",
+            "input": {
+              "outcomes": [
+                "error",
+                "ok"
+              ],
+              "max_attempts": 2,
+              "attempt_ms": 40,
+              "backoff_ms": 10,
+              "deadline_ms": 100
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "ok"
+              },
+              {
+                "path": "attempt_count",
+                "equals": 2
+              },
+              {
+                "path": "elapsed_ms",
+                "equals": 90
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-u2-step-01",
+          "revised-u2-step-02",
+          "revised-u2-step-03",
+          "revised-u2-step-04",
+          "revised-u2-step-05",
+          "revised-u2-step-06",
+          "revised-u2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u2-step-01",
+            "operation": "config",
+            "input": {
+              "before": {
+                "batch": 8,
+                "model_revision": "r1",
+                "template": "t1"
+              },
+              "after": {
+                "batch": 16,
+                "model_revision": "r2",
+                "template": "t2"
+              },
+              "required": [
+                "model_revision",
+                "template"
+              ]
+            },
+            "rules": [
+              {
+                "path": "changed",
+                "equals": [
+                  "batch"
+                ]
+              },
+              {
+                "path": "single_variable",
+                "equals": true
+              },
+              {
+                "path": "versions_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-02",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz"
+                },
+                {
+                  "path": "/missing"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  404
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              },
+              {
+                "path": "trace_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-03",
+            "operation": "image",
+            "input": {
+              "dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nCOPY demo_service.py /app/\nUSER 65532:65532\nCMD [\"python\",\"demo_service.py\"]\n"
+            },
+            "rules": [
+              {
+                "path": "issues",
+                "equals": [
+                  "mutable-base-image"
+                ]
+              },
+              {
+                "path": "image_built",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-04",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  503,
+                  200
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-05",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/readyz",
+                  "version": "v1",
+                  "ready": true
+                },
+                {
+                  "path": "/readyz",
+                  "version": "v2",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  200
+                ]
+              },
+              {
+                "path": "responses.1.body.version",
+                "equals": "v2"
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-06",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-07",
+            "operation": "retry",
+            "input": {
+              "outcomes": [
+                "error",
+                "ok"
+              ],
+              "max_attempts": 2,
+              "attempt_ms": 40,
+              "backoff_ms": 10,
+              "deadline_ms": 100
+            },
+            "rules": [
+              {
+                "path": "status",
+                "equals": "ok"
+              },
+              {
+                "path": "attempt_count",
+                "equals": 2
+              },
+              {
+                "path": "elapsed_ms",
+                "equals": 90
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-u2-step-01",
+          "revised-u2-step-02",
+          "revised-u2-step-03",
+          "revised-u2-step-04",
+          "revised-u2-step-05",
+          "revised-u2-step-06",
+          "revised-u2-step-07"
+        ],
+        "stages": [
+          {
+            "id": "revised-u2-step-01",
+            "operation": "config",
+            "input": {
+              "before": {
+                "batch": 8,
+                "model_revision": "r1",
+                "template": "t1"
+              },
+              "after": {
+                "batch": 16,
+                "model_revision": "r1",
+                "template": "t1"
+              },
+              "required": [
+                "model_revision",
+                "template"
+              ]
+            },
+            "rules": [
+              {
+                "path": "changed",
+                "equals": [
+                  "batch"
+                ]
+              },
+              {
+                "path": "single_variable",
+                "equals": true
+              },
+              {
+                "path": "versions_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-02",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz"
+                },
+                {
+                  "path": "/missing"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  404
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              },
+              {
+                "path": "trace_complete",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-03",
+            "operation": "image",
+            "input": {
+              "dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nCOPY demo_service.py /app/\nUSER 65532:65532\nCMD [\"python\",\"demo_service.py\"]\n"
+            },
+            "rules": [
+              {
+                "path": "issues",
+                "equals": [
+                  "mutable-base-image"
+                ]
+              },
+              {
+                "path": "image_built",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-04",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/healthz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": false
+                },
+                {
+                  "path": "/readyz",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  503,
+                  200
+                ]
+              },
+              {
+                "path": "failed",
+                "equals": 1
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-05",
+            "operation": "http",
+            "input": {
+              "events": [
+                {
+                  "path": "/readyz",
+                  "version": "v1",
+                  "ready": true
+                },
+                {
+                  "path": "/readyz",
+                  "version": "v2",
+                  "ready": true
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "statuses",
+                "equals": [
+                  200,
+                  200
+                ]
+              },
+              {
+                "path": "responses.1.body.version",
+                "equals": "v2"
+              }
+            ]
+          },
+          {
+            "id": "revised-u2-step-06",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-u2-step-07"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

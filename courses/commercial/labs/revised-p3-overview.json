@@ -1,0 +1,212 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p3-overview",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-p3-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-p3-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-01"
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-02"
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-03"
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-04"
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-05"
+            ]
+          },
+          {
+            "id": "revised-p3-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-06"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 14
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-p3-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-p3-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-01"
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-02"
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-03"
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-04"
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-05"
+            ]
+          },
+          {
+            "id": "revised-p3-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-06",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-p3-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-p3-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-01"
+            ]
+          },
+          {
+            "id": "revised-p3-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-02"
+            ]
+          },
+          {
+            "id": "revised-p3-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-03"
+            ]
+          },
+          {
+            "id": "revised-p3-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-04"
+            ]
+          },
+          {
+            "id": "revised-p3-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-05"
+            ]
+          },
+          {
+            "id": "revised-p3-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-p3-step-06"
+            ]
+          }
+        ],
+        "budget_hours": 13
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

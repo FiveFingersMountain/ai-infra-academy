@@ -1,0 +1,142 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "profiling",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "data",
+            "hours": 2
+          },
+          {
+            "id": "compute",
+            "hours": 6,
+            "depends": [
+              "data"
+            ]
+          },
+          {
+            "id": "communicate",
+            "hours": 2,
+            "depends": [
+              "compute"
+            ]
+          },
+          {
+            "id": "result",
+            "hours": 1,
+            "depends": [
+              "communicate"
+            ]
+          }
+        ],
+        "budget_hours": 15
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 11
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "data",
+            "hours": 2,
+            "depends": [
+              "result"
+            ]
+          },
+          {
+            "id": "compute",
+            "hours": 6,
+            "depends": [
+              "data"
+            ]
+          },
+          {
+            "id": "communicate",
+            "hours": 2,
+            "depends": [
+              "compute"
+            ]
+          },
+          {
+            "id": "result",
+            "hours": 1,
+            "depends": [
+              "communicate"
+            ]
+          }
+        ],
+        "budget_hours": 15
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "data",
+            "hours": 2
+          },
+          {
+            "id": "compute",
+            "hours": 6,
+            "depends": [
+              "data"
+            ]
+          },
+          {
+            "id": "communicate",
+            "hours": 2,
+            "depends": [
+              "compute"
+            ]
+          },
+          {
+            "id": "result",
+            "hours": 1,
+            "depends": [
+              "communicate"
+            ]
+          }
+        ],
+        "budget_hours": 10
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

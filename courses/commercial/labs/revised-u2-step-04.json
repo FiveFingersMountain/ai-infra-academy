@@ -1,0 +1,106 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u2-step-04",
+  "operation": "http",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "events": [
+          {
+            "path": "/healthz",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "ready": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            503,
+            200
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "events": [
+          {
+            "path": "/readyz",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "ready": false
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            503,
+            503,
+            503
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 3
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "events": [
+          {
+            "path": "/readyz",
+            "ready": true,
+            "version": "v2"
+          },
+          {
+            "path": "/healthz",
+            "ready": true,
+            "version": "v2"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            200
+          ]
+        },
+        {
+          "path": "responses.0.body.version",
+          "equals": "v2"
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

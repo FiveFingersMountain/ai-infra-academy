@@ -1,0 +1,1317 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-fieldguide-review",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-fieldguide-step-01",
+          "revised-fieldguide-step-02",
+          "revised-fieldguide-step-03",
+          "revised-fieldguide-step-04",
+          "revised-fieldguide-step-05",
+          "revised-fieldguide-step-06",
+          "revised-fieldguide-step-07",
+          "revised-fieldguide-step-08",
+          "revised-fieldguide-step-09",
+          "revised-fieldguide-step-10"
+        ],
+        "stages": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "operation": "timeline",
+            "input": {
+              "start": 0,
+              "end": 0.6,
+              "completion_tokens": 4,
+              "events": [
+                {
+                  "time": 0.1,
+                  "role": "assistant"
+                },
+                {
+                  "time": 0.2,
+                  "text": "A"
+                },
+                {
+                  "time": 0.5,
+                  "text": "BCD"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "ttft_s",
+                "equals": 0.2
+              },
+              {
+                "path": "end_to_end_s",
+                "equals": 0.6
+              },
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "done_received",
+                "equals": true
+              },
+              {
+                "path": "empty_output",
+                "equals": false
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 2048,
+              "inflight": 8,
+              "device_gib": 16,
+              "weight_bytes": 8589934592,
+              "other_bytes": 2147483648
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 24
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-10",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.2,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.3,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.4,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 2,
+                  "quality": false
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 2
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 4
+              },
+              {
+                "path": "failures",
+                "equals": 1
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-fieldguide-step-01",
+          "revised-fieldguide-step-02",
+          "revised-fieldguide-step-03",
+          "revised-fieldguide-step-04",
+          "revised-fieldguide-step-05",
+          "revised-fieldguide-step-06",
+          "revised-fieldguide-step-07",
+          "revised-fieldguide-step-08",
+          "revised-fieldguide-step-09",
+          "revised-fieldguide-step-10"
+        ],
+        "stages": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "operation": "timeline",
+            "input": {
+              "start": 0,
+              "end": 0.6,
+              "completion_tokens": 4,
+              "events": [
+                {
+                  "time": 0.1,
+                  "role": "assistant"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "ttft_s",
+                "equals": 0.2
+              },
+              {
+                "path": "end_to_end_s",
+                "equals": 0.6
+              },
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "done_received",
+                "equals": true
+              },
+              {
+                "path": "empty_output",
+                "equals": false
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 2048,
+              "inflight": 8,
+              "device_gib": 16,
+              "weight_bytes": 8589934592,
+              "other_bytes": 2147483648
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 24
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-10",
+            "operation": "slo",
+            "input": {
+              "requests": [
+                {
+                  "status": "ok",
+                  "latency": 0.2,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.3,
+                  "quality": true
+                },
+                {
+                  "status": "ok",
+                  "latency": 0.4,
+                  "quality": true
+                },
+                {
+                  "status": "timeout",
+                  "latency": 2,
+                  "quality": false
+                }
+              ],
+              "latency_limit": 0.5,
+              "window_s": 2
+            },
+            "rules": [
+              {
+                "path": "all_attempts",
+                "equals": 4
+              },
+              {
+                "path": "failures",
+                "equals": 1
+              },
+              {
+                "path": "goodput_requests_s",
+                "equals": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-fieldguide-step-01",
+          "revised-fieldguide-step-02",
+          "revised-fieldguide-step-03",
+          "revised-fieldguide-step-04",
+          "revised-fieldguide-step-05",
+          "revised-fieldguide-step-06",
+          "revised-fieldguide-step-07",
+          "revised-fieldguide-step-08",
+          "revised-fieldguide-step-09",
+          "revised-fieldguide-step-10"
+        ],
+        "stages": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "operation": "timeline",
+            "input": {
+              "start": 0,
+              "end": 0.6,
+              "completion_tokens": 4,
+              "events": [
+                {
+                  "time": 0.1,
+                  "role": "assistant"
+                },
+                {
+                  "time": 0.2,
+                  "text": "A"
+                },
+                {
+                  "time": 0.5,
+                  "text": "BCD"
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "ttft_s",
+                "equals": 0.2
+              },
+              {
+                "path": "end_to_end_s",
+                "equals": 0.6
+              },
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "operation": "batch",
+            "input": {
+              "budget": 4,
+              "prefill_units": 64,
+              "short_arrival": 0.1,
+              "decode_units": 3,
+              "unit_seconds": 0.01,
+              "round_overhead": 0.02
+            },
+            "rules": [
+              {
+                "path": "trace.0.prefill",
+                "equals": 4
+              },
+              {
+                "path": "engine_executed",
+                "equals": false
+              },
+              {
+                "path": "short_wait_s",
+                "max": 0.15
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "done_received",
+                "equals": true
+              },
+              {
+                "path": "empty_output",
+                "equals": false
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "operation": "stream",
+            "input": {
+              "frames": [
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "role": "assistant"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "one"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [
+                    {
+                      "delta": {
+                        "content": "two"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "choices": [],
+                  "usage": {
+                    "completion_tokens": 6
+                  }
+                }
+              ]
+            },
+            "rules": [
+              {
+                "path": "text_events",
+                "equals": 2
+              },
+              {
+                "path": "completion_tokens",
+                "equals": 6
+              },
+              {
+                "path": "per_token_itl_observed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "operation": "kv",
+            "input": {
+              "layers": 32,
+              "kv_heads": 8,
+              "head_dim": 128,
+              "dtype_bytes": 2,
+              "length": 2048,
+              "inflight": 8,
+              "device_gib": 16,
+              "weight_bytes": 8589934592,
+              "other_bytes": 2147483648
+            },
+            "rules": [
+              {
+                "path": "raw_kv_gib",
+                "equals": 2
+              },
+              {
+                "path": "theoretical_max_sequences",
+                "equals": 24
+              },
+              {
+                "path": "fits",
+                "equals": true
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "operation": "trace",
+            "input": {
+              "requests": [
+                {
+                  "request_id": "r1"
+                },
+                {
+                  "request_id": "r2"
+                }
+              ],
+              "logs": [
+                {
+                  "request_id": "r1",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r1",
+                  "stage": "generation"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "gateway"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "retrieval"
+                },
+                {
+                  "request_id": "r2",
+                  "stage": "generation"
+                }
+              ],
+              "required_stages": [
+                "gateway",
+                "retrieval",
+                "generation"
+              ]
+            },
+            "rules": [
+              {
+                "path": "incomplete",
+                "equals": 0
+              },
+              {
+                "path": "orphan_ids",
+                "equals": []
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "operation": "queue",
+            "input": {
+              "jobs": [
+                {
+                  "id": "0",
+                  "arrival": 0.0,
+                  "duration": 1
+                },
+                {
+                  "id": "1",
+                  "arrival": 1.1,
+                  "duration": 1
+                },
+                {
+                  "id": "2",
+                  "arrival": 2.2,
+                  "duration": 1
+                }
+              ],
+              "max_inflight": 2
+            },
+            "rules": [
+              {
+                "path": "accepted",
+                "equals": 3
+              },
+              {
+                "path": "rejected",
+                "equals": 0
+              },
+              {
+                "path": "max_wait",
+                "equals": 0
+              }
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "operation": "capability",
+            "input": {
+              "name": "teaching-candidate-A",
+              "available": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ],
+              "required": [
+                "model-format",
+                "stream-usage",
+                "quality-set",
+                "version-reference"
+              ]
+            },
+            "rules": [
+              {
+                "path": "missing",
+                "equals": []
+              },
+              {
+                "path": "ready_for_probe",
+                "equals": true
+              },
+              {
+                "path": "actual_engine_verified",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-fieldguide-step-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

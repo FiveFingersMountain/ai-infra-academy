@@ -1,0 +1,264 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "rag-11",
+  "operation": "advanced_rag",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "graph": {
+          "tenant": "a",
+          "start": "company-a",
+          "max_hops": 2,
+          "nodes": [
+            {
+              "id": "company-a",
+              "tenant": "public"
+            },
+            {
+              "id": "company-b",
+              "tenant": "a"
+            },
+            {
+              "id": "product-x",
+              "tenant": "a"
+            }
+          ],
+          "edges": [
+            {
+              "from": "company-a",
+              "to": "company-b",
+              "source": "ownership:v1:p2"
+            },
+            {
+              "from": "company-b",
+              "to": "product-x",
+              "source": "catalog:v2:p4"
+            }
+          ]
+        },
+        "tools": {
+          "allowed": [
+            "retrieve",
+            "calculate"
+          ],
+          "budget": 2,
+          "calls": [
+            {
+              "tool": "retrieve",
+              "cost": 1
+            },
+            {
+              "tool": "calculate",
+              "cost": 1
+            }
+          ]
+        },
+        "media": {
+          "assets": [
+            {
+              "id": "figure",
+              "kind": "image",
+              "document": "catalog",
+              "version": "v2",
+              "page": 4,
+              "region": [
+                0,
+                0,
+                100,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": "graph.reachable",
+          "equals": [
+            "company-a",
+            "company-b",
+            "product-x"
+          ]
+        },
+        {
+          "path": "tools.spent",
+          "equals": 2
+        },
+        {
+          "path": "media.unlocalizable",
+          "equals": 0
+        },
+        {
+          "path": "models_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "graph": {
+          "tenant": "a",
+          "start": "company-a",
+          "max_hops": 2,
+          "nodes": [
+            {
+              "id": "company-a",
+              "tenant": "public"
+            },
+            {
+              "id": "company-b",
+              "tenant": "a"
+            },
+            {
+              "id": "product-x",
+              "tenant": "a"
+            }
+          ],
+          "edges": [
+            {
+              "from": "company-a",
+              "to": "company-b",
+              "source": "ownership:v1:p2"
+            },
+            {
+              "from": "company-b",
+              "to": "product-x"
+            }
+          ]
+        },
+        "tools": {
+          "allowed": [
+            "retrieve",
+            "calculate"
+          ],
+          "budget": 2,
+          "calls": [
+            {
+              "tool": "delete",
+              "cost": 1
+            }
+          ]
+        },
+        "media": {
+          "assets": [
+            {
+              "id": "figure",
+              "kind": "image",
+              "document": "catalog",
+              "version": "v2",
+              "region": [
+                0,
+                0,
+                100,
+                100
+              ]
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": "graph.reachable",
+          "equals": [
+            "company-a",
+            "company-b"
+          ]
+        },
+        {
+          "path": "tools.calls.0.reason",
+          "equals": "tool-not-allowed"
+        },
+        {
+          "path": "media.unlocalizable",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "graph": {
+          "tenant": "b",
+          "start": "company-a",
+          "max_hops": 2,
+          "nodes": [
+            {
+              "id": "company-a",
+              "tenant": "public"
+            },
+            {
+              "id": "company-b",
+              "tenant": "a"
+            },
+            {
+              "id": "product-x",
+              "tenant": "a"
+            }
+          ],
+          "edges": [
+            {
+              "from": "company-a",
+              "to": "company-b",
+              "source": "ownership:v1:p2"
+            },
+            {
+              "from": "company-b",
+              "to": "product-x",
+              "source": "catalog:v2:p4"
+            }
+          ]
+        },
+        "tools": {
+          "allowed": [
+            "retrieve",
+            "calculate"
+          ],
+          "budget": 1,
+          "calls": [
+            {
+              "tool": "retrieve",
+              "cost": 1
+            },
+            {
+              "tool": "calculate",
+              "cost": 1
+            }
+          ]
+        },
+        "media": {
+          "assets": [
+            {
+              "id": "clip",
+              "kind": "video",
+              "document": "demo",
+              "version": "v1",
+              "start_s": 5,
+              "end_s": 3
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "path": "graph.reachable",
+          "equals": [
+            "company-a"
+          ]
+        },
+        {
+          "path": "tools.calls.1.reason",
+          "equals": "budget-exhausted"
+        },
+        {
+          "path": "media.unlocalizable",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

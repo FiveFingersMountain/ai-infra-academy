@@ -1,0 +1,151 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "tenancy-quota",
+  "operation": "resources",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          2,
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 3
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 2,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2,
+            "duration_s": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "jobs.0.status",
+          "equals": "allocated"
+        },
+        {
+          "path": "jobs.1.status",
+          "equals": "allocated"
+        },
+        {
+          "path": "remaining",
+          "equals": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          2,
+          2
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 3
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 2,
+            "duration_s": 10
+          },
+          {
+            "id": "a2",
+            "tenant": "a",
+            "devices": 1,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2,
+            "duration_s": 20
+          },
+          {
+            "id": "b2",
+            "tenant": "b",
+            "devices": 1,
+            "duration_s": 10
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "jobs.1.status",
+          "equals": "quota-rejected"
+        },
+        {
+          "path": "jobs.3.status",
+          "equals": "pending"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          1,
+          1
+        ],
+        "quotas": {
+          "a": 2,
+          "b": 3
+        },
+        "jobs": [
+          {
+            "id": "a1",
+            "tenant": "a",
+            "devices": 2,
+            "duration_s": 10
+          },
+          {
+            "id": "b1",
+            "tenant": "b",
+            "devices": 2,
+            "duration_s": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "jobs.0.status",
+          "equals": "pending"
+        },
+        {
+          "path": "jobs.1.status",
+          "equals": "pending"
+        },
+        {
+          "path": "remaining",
+          "equals": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-p3-step-02",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

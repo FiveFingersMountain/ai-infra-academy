@@ -1,0 +1,153 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-fieldguide-step-05",
+  "operation": "stream",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "one"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "two"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [],
+            "usage": {
+              "completion_tokens": 6
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 2
+        },
+        {
+          "path": "completion_tokens",
+          "equals": 6
+        },
+        {
+          "path": "per_token_itl_observed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "one"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [],
+            "usage": {
+              "completion_tokens": 6
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 1
+        },
+        {
+          "path": "estimated_mean_tpot_s",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "frames": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "role": "assistant"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "one"
+                }
+              }
+            ]
+          },
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "two"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "text_events",
+          "equals": 2
+        },
+        {
+          "path": "completion_tokens",
+          "equals": null
+        },
+        {
+          "path": "estimated_mean_tpot_s",
+          "equals": null
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

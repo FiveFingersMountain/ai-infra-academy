@@ -1,0 +1,126 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-g2-step-03",
+  "operation": "qa_pipeline",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "tenant": "a",
+        "query": "makeup exam",
+        "documents": [
+          {
+            "id": "policy-a",
+            "tenant": "a",
+            "text": "makeup exam policy",
+            "facts": {
+              "policy": "Submit the public application form"
+            }
+          }
+        ],
+        "tokenizer": "words",
+        "k": 3,
+        "field": "policy"
+      },
+      "checks": [
+        {
+          "path": "decision",
+          "equals": "cited-answer"
+        },
+        {
+          "path": "citation",
+          "equals": "policy-a"
+        },
+        {
+          "path": "model_executed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "tenant": "a",
+        "query": "rocket fuel",
+        "documents": [
+          {
+            "id": "policy-a",
+            "tenant": "a",
+            "text": "makeup exam policy",
+            "facts": {
+              "policy": "Submit the public application form"
+            }
+          },
+          {
+            "id": "private-b",
+            "tenant": "b",
+            "text": "makeup exam policy makeup exam",
+            "facts": {
+              "policy": "PRIVATE-TENANT-B"
+            }
+          }
+        ],
+        "tokenizer": "words",
+        "k": 3,
+        "field": "policy"
+      },
+      "checks": [
+        {
+          "path": "decision",
+          "equals": "refuse-no-evidence"
+        },
+        {
+          "path": "citation",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "tenant": "a",
+        "query": "makeup exam",
+        "documents": [
+          {
+            "id": "policy-a",
+            "tenant": "a",
+            "text": "makeup exam policy",
+            "facts": {
+              "policy": "Submit the public application form"
+            }
+          },
+          {
+            "id": "private-b",
+            "tenant": "b",
+            "text": "makeup exam policy makeup exam",
+            "facts": {
+              "policy": "PRIVATE-TENANT-B"
+            }
+          }
+        ],
+        "tokenizer": "words",
+        "k": 3,
+        "field": "policy"
+      },
+      "checks": [
+        {
+          "path": "citation",
+          "equals": "policy-a"
+        },
+        {
+          "path": "retrieval.visible_ids",
+          "equals": [
+            "policy-a"
+          ]
+        },
+        {
+          "path": "authorization_before_ranking",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

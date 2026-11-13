@@ -1,0 +1,7 @@
+# Functional CPU validation only. Freeze the resolved image ID in each receipt.
+FROM python:3.11-slim
+RUN python -m pip install --no-cache-dir torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+ENV PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo
+WORKDIR /lesson
+USER 65532:65532
+ENTRYPOINT ["python", "/lesson/live_training.py"]

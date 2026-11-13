@@ -1,5 +1,12 @@
 # 步骤④ 提命中：Prefix Caching / RadixAttention（重复前缀直接命中）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p1-step-04"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p1","task":"prefix"}
 ```
@@ -95,3 +102,41 @@ python run_course.py --task prefix
 换tokenizer、模板或引擎后清楚界定新基线。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p1-inference-specialty?unit=standard-p1-project)；[查看实训与环境要求](/courses/p1-inference-specialty/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：缓存命中的是 token 前缀，不是“看起来相似的问题”
+
+两个请求显示相同文本，但模板或 tokenizer 不同，得到的 token 前缀并不一致。另两个请求后半句不同，却有一段完全相同的系统前缀。本章把语义接近、文本一致、token 一致和可重用 KV 状态分开解释。
+
+先修是 Prefill、KV 与文档/租户边界。CPU 实验执行前缀身份与隔离规则，不创建真实引擎 KV 块；真实 RadixAttention、块共享、引用计数和驱逐策略另作验证。
+
+### 沿图读缓存的生存期
+
+请求先形成模型输入，再按实际 token 与环境身份查找可重用状态；未命中部分仍需计算，完成后状态可进入缓存，资源压力下需要释放或驱逐。缓存不是对任意问题的答案复用，命中前缀也不保证整条回答能跳过生成。
+
+| 变化 | 为什么需要核对 |
+| --- | --- |
+| 模型权重/revision | 相同 token 对应的中间状态可能变化 |
+| 聊天模板/系统提示 | 可见文字相同，实际 token 前缀仍可能不同 |
+| token 前缀 | 修改早期位置会限制可共享的前缀长度 |
+| 租户/权限策略 | 不应通过共享或答案缓存泄漏私有上下文 |
+| 块粒度与驱逐 | 一段相同前缀未必完整落在可共享块中 |
+
+本章使用显式的模型、模板、租户与 token 字段。先核对键的语义，再谈命中率。即使业务允许共享公开系统前缀，也需要写明共享域和数据隔离假设，而不是自动取消租户约束。
+
+```bash
+python run_chapter.py --case baseline --out prefix-baseline
+python run_chapter.py --case fault --out prefix-fault
+python run_chapter.py --case transfer --out prefix-transfer
+```
+
+逐条检查请求的命中和重用范围，特别比较“共同前缀后的一个 token 改变”与“模型或模板变化”。前者可能仍保留较短的共同前缀，后者不能因 token 数字相同就自动重用状态。教学实现的查找结构和真实 Radix 树不同，不能据此比较引擎查找效率。
+
+```answer
+命中来自满足当前实现契约的相同前缀与兼容状态；相似语义不等于相同 KV。改变后缀不必让所有前缀失效，改变模型则必须核对状态兼容性。若报告显示命中率提高但用户时延没有改善，还要检查命中前缀长度、Decode 占比、额外维护成本与负载变化，不能直接否定或证明缓存有用。
+```
+
+独立任务：设计一个“文本相同但模板不同”的反例，以及一个“问题不同但共享公开前缀”的例子。提交 token 依据、共享策略、驱逐时机与真实计数窗口。接入昇腾服务时先核对所选引擎版本的缓存能力、指标标签与命中定义，再使用相同负载采证。
+
+来源：[vLLM 自动前缀缓存](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)、[SGLang 论文](https://arxiv.org/abs/2312.07104)。
+<!-- commercial-depth:end -->

@@ -1,5 +1,12 @@
 # 步骤⑥ 看得见：可观测三件套（墙 4：坏了不知道）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-u2-step-06"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"u2","task":"observe"}
 ```
@@ -123,3 +130,53 @@ python run_course.py --task observe
 换监控实现，保持字段语义并重验标签。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/u2-foundation-camp?unit=standard-u2-project)；[查看实训与环境要求](/courses/u2-foundation-camp/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：三个监控面板，为什么还找不到失败请求？
+
+用户 r2 说答案一直转圈。网关面板有成功量，检索服务利用率正常，模型服务也有 token 输出，但没人能指出 r2 经过了哪些阶段。本章的目标是把聚合指标、请求日志和链路轨迹重新关联到一个具体问题，并承认缺失的证据。
+
+先修是 HTTP 请求 ID、服务边界与 JSON。实验读取明确标为教学构造的请求/阶段记录，真实执行关联与缺失检查；它没有伪装成生产 tracing 系统。目标环境中应再验证采集配置、采样、跨服务传播和时钟条件。
+
+### 三种观测材料回答不同问题
+
+| 材料 | 适合回答 | 常见误用 |
+| --- | --- | --- |
+| 指标 | 哪类问题在什么窗口变多 | 用聚合成功率证明某个请求成功 |
+| 日志 | 某个阶段记录了什么事件 | 无请求 ID 的散乱文本被当成完整链路 |
+| Trace / Span | 一次请求的阶段、父子关系和时间 | 把采样缺失的阶段解释为没有执行 |
+
+流图的主链是 gateway → retrieval → generation。旁边日志汇聚和指标采集是支撑链，业务请求不应先同步穿过三个观测数据库才能被处理。图中的虚线缺失，意味着你可能无法解释结果，不必然意味着业务阶段没发生。
+
+### 两条请求的完整性算例
+
+教学输入有 r1、r2 两条请求，每条应出现三个阶段，共六条阶段记录。若 r2 的 generation 记录缺失，程序应报告 r2 缺 generation、incomplete=1；它不能自动决定是模型没运行、日志丢失还是采样策略过滤。若再多出 r3 的日志，但请求清单里没有 r3，应单独报告 orphan_ids，而不是把它拼到 r2。
+
+请求 ID 相同只建立关联线索，不证明因果。不同租户、重试尝试与父子任务还要有合适的身份字段；把所有重试都写成同一个 span 会隐藏尝试次数。时间戳来自不同主机时，也不能不校时就直接相减计算单阶段时长。
+
+### 运行与检查
+
+```bash
+python run_chapter.py --case baseline --out trace-baseline
+python run_chapter.py --case fault --out trace-fault
+python run_chapter.py --case transfer --out trace-transfer
+```
+
+先预测每组的 incomplete 与 orphan_ids。运行后，逐条检查 requests 内的 stages 和 missing。故障组不能因为“剩下五条日志都正常”就判为整体正常；迁移组也不能因为有孤立记录就把两条原请求误判为失败。
+
+### 从观察到下一项检查
+
+面对缺失阶段，至少列出两种解释：阶段未执行；阶段已执行但观测丢失。区分它们可以检查上游发出的调用记录、下游接收计数、采样/导出错误和同一时间窗口的服务日志。先确认记录来源和采集范围，再讨论模型或网络瓶颈。
+
+为真实 RAG 服务设计最小字段集：request_id、tenant、attempt、stage、status、开始/结束或持续时间、检索来源 ID、所用模型版本。不要记录真实密钥；用户原文和检索内容需要按实际隐私要求脱敏或摘要化。大量打印全文既可能泄漏资料，也可能制造新的性能负担。
+
+```answer
+缺一条 span 说明证据不完整，不能直接断言模型没有运行。孤立 ID 说明请求清单与日志范围不一致，也可能是采集窗口不同。正确报告保留这些不确定性，并给出能区分假设的下一项检查。只有把来源、窗口、身份和采样边界对齐，才能把“各面板都正常”升级为对这条请求的解释。
+```
+
+### 独立验收
+
+设计一个包含两次重试的请求，分别记录业务请求 ID 与 attempt ID；故意删除一个阶段并加入一条过期窗口的日志。让同伴在不看答案的情况下指出两个缺口，并说明哪些结论暂时不能下。提交原输入、关联结果、字段定义与下一项检查，不以监控截图数量评分。
+
+原始依据：[OpenTelemetry 信号](https://opentelemetry.io/docs/concepts/signals/)、[Trace 上下文传播](https://opentelemetry.io/docs/concepts/context-propagation/)、[Google SRE 黄金信号](https://sre.google/sre-book/monitoring-distributed-systems/)。
+<!-- commercial-depth:end -->

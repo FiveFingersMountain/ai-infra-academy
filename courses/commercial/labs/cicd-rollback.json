@@ -1,0 +1,114 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "cicd-rollback",
+  "operation": "http",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "events": [
+          {
+            "path": "/readyz",
+            "version": "v1",
+            "ready": true
+          },
+          {
+            "path": "/readyz",
+            "version": "v2",
+            "ready": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            200
+          ]
+        },
+        {
+          "path": "responses.1.body.version",
+          "equals": "v2"
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "events": [
+          {
+            "path": "/readyz",
+            "version": "v1",
+            "ready": true
+          },
+          {
+            "path": "/readyz",
+            "version": "v2",
+            "ready": false
+          },
+          {
+            "path": "/readyz",
+            "version": "v1",
+            "ready": true
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            503,
+            200
+          ]
+        },
+        {
+          "path": "responses.2.body.version",
+          "equals": "v1"
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "events": [
+          {
+            "path": "/work",
+            "status": 200,
+            "version": "v1"
+          },
+          {
+            "path": "/work",
+            "status": 500,
+            "version": "v1"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "statuses",
+          "equals": [
+            200,
+            500
+          ]
+        },
+        {
+          "path": "failed",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u2-step-05",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

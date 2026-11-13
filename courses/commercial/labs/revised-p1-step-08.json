@@ -1,0 +1,135 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p1-step-08",
+  "operation": "slo",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 0.2,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.3,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.4,
+            "quality": true
+          },
+          {
+            "status": "timeout",
+            "latency": 2,
+            "quality": false
+          }
+        ],
+        "latency_limit": 0.5,
+        "window_s": 2
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 4
+        },
+        {
+          "path": "failures",
+          "equals": 1
+        },
+        {
+          "path": "goodput_requests_s",
+          "equals": 1.5
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 1.4,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 1.2,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": false
+          },
+          {
+            "status": "ok",
+            "latency": 0.2,
+            "quality": true
+          }
+        ],
+        "latency_limit": 0.5,
+        "window_s": 2
+      },
+      "checks": [
+        {
+          "path": "all_attempts",
+          "equals": 4
+        },
+        {
+          "path": "failures",
+          "equals": 0
+        },
+        {
+          "path": "goodput_requests_s",
+          "equals": 0.5
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "requests": [
+          {
+            "status": "ok",
+            "latency": 1.4,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 1.2,
+            "quality": true
+          },
+          {
+            "status": "ok",
+            "latency": 0.1,
+            "quality": false
+          },
+          {
+            "status": "ok",
+            "latency": 0.2,
+            "quality": true
+          }
+        ],
+        "latency_limit": 1.5,
+        "window_s": 2
+      },
+      "checks": [
+        {
+          "path": "quality_and_latency_passed",
+          "equals": 3
+        },
+        {
+          "path": "goodput_requests_s",
+          "equals": 1.5
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

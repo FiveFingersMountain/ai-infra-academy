@@ -1,0 +1,222 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p2-step-06",
+  "operation": "gateway",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "quotas": {
+          "a": 100
+        },
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "tokens": 20,
+            "deadline_ms": 100,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "error",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "tenant": "a",
+            "tokens": 20,
+            "deadline_ms": 60,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "error",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "tenant": "unknown",
+            "tokens": 1,
+            "deadline_ms": 100,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "error",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          }
+        ],
+        "max_attempts": 2
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 1
+        },
+        {
+          "path": "rejected",
+          "equals": 1
+        },
+        {
+          "path": "requests.1.attempt_count",
+          "equals": 1
+        },
+        {
+          "path": "requests.1.reason",
+          "equals": "deadline"
+        },
+        {
+          "path": "network_calls_made",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "quotas": {
+          "a": 100
+        },
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "tokens": 20,
+            "deadline_ms": 100,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "unauthorized",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "tenant": "a",
+            "tokens": 20,
+            "deadline_ms": 60,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "unauthorized",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "tenant": "unknown",
+            "tokens": 1,
+            "deadline_ms": 100,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "unauthorized",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          }
+        ],
+        "max_attempts": 2
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 0
+        },
+        {
+          "path": "requests.0.reason",
+          "equals": "unauthorized"
+        },
+        {
+          "path": "requests.0.attempt_count",
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "quotas": {
+          "a": 100
+        },
+        "requests": [
+          {
+            "id": "r1",
+            "tenant": "a",
+            "tokens": 20,
+            "deadline_ms": 100,
+            "backends": [
+              {
+                "name": "primary",
+                "status": "error",
+                "cost_ms": 40
+              },
+              {
+                "name": "fallback",
+                "status": "ok",
+                "quality": true,
+                "cost_ms": 40
+              }
+            ]
+          }
+        ],
+        "max_attempts": 1
+      },
+      "checks": [
+        {
+          "path": "accepted",
+          "equals": 0
+        },
+        {
+          "path": "requests.0.attempt_count",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

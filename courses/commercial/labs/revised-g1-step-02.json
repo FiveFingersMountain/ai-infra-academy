@@ -1,0 +1,91 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-g1-step-02",
+  "operation": "evidence",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "files": {
+          "syllabus.md": "dated course requirements",
+          "task.md": "actual trial record",
+          "resources.md": "time and prerequisites"
+        },
+        "required": [
+          "syllabus.md",
+          "task.md",
+          "resources.md"
+        ]
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": true
+        },
+        {
+          "path": "authenticity_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "files": {
+          "syllabus.md": "dated course requirements",
+          "task.md": "actual trial record",
+          "resources.md": "time and prerequisites"
+        },
+        "required": [
+          "syllabus.md",
+          "task.md",
+          "resources.md"
+        ],
+        "remove": "task.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "task.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "files": {
+          "syllabus.md": "dated course requirements",
+          "task.md": "actual trial record",
+          "resources.md": "time and prerequisites"
+        },
+        "required": [
+          "syllabus.md",
+          "task.md",
+          "resources.md"
+        ],
+        "tamper": "task.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "mismatched",
+          "equals": [
+            "task.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

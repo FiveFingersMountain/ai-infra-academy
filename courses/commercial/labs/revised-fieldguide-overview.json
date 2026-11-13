@@ -1,0 +1,275 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-fieldguide-overview",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-01"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-02"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-03"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-04"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-05"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-06"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-07"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-08"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-10",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-09"
+            ]
+          }
+        ],
+        "budget_hours": 22
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 20
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-01"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-02"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-03"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-04"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-05"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-06"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-07"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-08"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-10",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-09",
+              "undefined-safety-test"
+            ]
+          }
+        ],
+        "budget_hours": 22
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        },
+        {
+          "path": "missing_dependencies",
+          "equals": [
+            "undefined-safety-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "revised-fieldguide-step-01",
+            "hours": 2,
+            "depends": []
+          },
+          {
+            "id": "revised-fieldguide-step-02",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-01"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-03",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-02"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-04",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-03"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-05",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-04"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-06",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-05"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-07",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-06"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-08",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-07"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-09",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-08"
+            ]
+          },
+          {
+            "id": "revised-fieldguide-step-10",
+            "hours": 2,
+            "depends": [
+              "revised-fieldguide-step-09"
+            ]
+          }
+        ],
+        "budget_hours": 19
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

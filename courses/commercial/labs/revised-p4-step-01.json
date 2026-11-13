@@ -1,0 +1,81 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p4-step-01",
+  "operation": "memory_states",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "parameters": 10,
+        "weight_bytes": 2,
+        "gradient_bytes": 2,
+        "master_bytes": 4,
+        "moment_bytes": 8,
+        "ranks": 2
+      },
+      "checks": [
+        {
+          "path": "ddp_per_rank",
+          "equals": 160
+        },
+        {
+          "path": "optimizer_shard_per_rank",
+          "equals": 100
+        },
+        {
+          "path": "full_shard_per_rank",
+          "equals": 80
+        },
+        {
+          "path": "measured_peak",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "parameters": 10,
+        "weight_bytes": 2,
+        "gradient_bytes": 2,
+        "master_bytes": 4,
+        "moment_bytes": 8,
+        "ranks": 1
+      },
+      "checks": [
+        {
+          "path": "ddp_per_rank",
+          "equals": 160
+        },
+        {
+          "path": "full_shard_per_rank",
+          "equals": 160
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "parameters": 10,
+        "weight_bytes": 2,
+        "gradient_bytes": 2,
+        "master_bytes": 4,
+        "moment_bytes": 8,
+        "ranks": 4
+      },
+      "checks": [
+        {
+          "path": "optimizer_shard_per_rank",
+          "equals": 70
+        },
+        {
+          "path": "full_shard_per_rank",
+          "equals": 40
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -1,5 +1,12 @@
 # 步骤⑧ 写报告：为什么框架快 + 一页公式链（把 12 个点连成一条线）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p1-step-08"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p1","task":"report"}
 ```
@@ -104,3 +111,46 @@ SHA只核对文件一致；计量、数据来源和实验公平需要独立审�
 换业务目标先另立问题，不事后放宽旧门槛。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p1-inference-specialty?unit=standard-p1-project)；[查看实训与环境要求](/courses/p1-inference-specialty/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：用一页决定，解释为什么拒绝更高的吞吐
+
+负责人只问一句“这个改动要不要保留”。你需要把同一条件、真实口径、质量、失败和成本连回原始请求，而不是把参数名与性能图堆在一起。本章的最终产物是一页采用/拒绝/补测决定，任何关键数字都应能回查。
+
+本章实际汇总显式构造的请求记录，不是 NPU 压测结果。延迟使用教学秒数，质量标签是教学标注。真实服务的数据采集沿用已确认的可信压测样板；换数据来源时必须在报告中重新标明。
+
+### 先约定达标，而不是先挑一个好看的数
+
+基线四次尝试中三条成功且满足 0.5 秒和质量要求，另一条超时；观察窗口 2 秒，Goodput=3/2=1.5 次达标请求/秒。候选四条都返回，但两条超时延、一条质量失败，只有一条达标，Goodput=0.5。HTTP 完成率提高，没有抵消质量与用户等待的退化。
+
+```bash
+python run_chapter.py --case baseline --out decision-baseline
+python run_chapter.py --case fault --out decision-fault
+python run_chapter.py --case transfer --out decision-transfer
+```
+
+迁移组使用相同候选记录，却把允许时延改为 1.5 秒，Goodput 又变成 1.5。它说明阈值会改变判定，不说明候选被优化了。若业务契约确实变化，应建立新方案比较，不能悄悄改门槛后继续沿用原结论。
+
+核对 all_attempts、failures、latency_denominator、quality_and_latency_passed 和 goodput_requests_s。完成请求的 P95 不包括超时的具体时长时，必须同时报告失败；不能删除失败后把剩下的低 P95 当成全体体验。
+
+### 一页决定的证据结构
+
+| 段落 | 必须回答 |
+| --- | --- |
+| 问题与契约 | 谁的什么请求，要解决哪类等待或成本 |
+| 改变与不变 | 只改了什么，哪些条件被实际核对 |
+| 原始证据 | 输入、环境、全部请求与失败在哪里 |
+| 收益与代价 | 分组时延、达标产出、质量及同窗口费用 |
+| 决定与反证 | 采用/拒绝/补测，什么观察会推翻它 |
+| 局限与下一步 | 没测到什么，最优先补哪一项 |
+
+费用使用与产出相同的时间窗口。设备小时单价未知就写未知；真实资源占用、计费起止、闲置和有效任务不能混成一项“成本”。本章不预填厂商价格或客户收益。
+
+```answer
+按原契约应拒绝只改善完成率却降低 Goodput 的候选，或继续查清退化来源。迁移组改变的是验收规则，因此不能作为同门槛优化成功的证据。一个可推翻决定的观察是：重新核对发现质量标签错误，或两组并非同一工作量；应修订证据后重做比较，而不是保住原报告结论。
+```
+
+独立答辩：三分钟内只展示一张图和三个原始文件入口，回答最强证据、最弱假设、一个反证和下一项补测。验收者随机点一个数字，你应能回到输入与原始记录。没有真实设备数据时，报告明确是教学方法验证，不能冒充生产优化项目。
+
+来源：[Google SRE SLO](https://sre.google/sre-book/service-level-objectives/)、[vLLM 指标口径](https://docs.vllm.ai/en/latest/design/metrics/)。
+<!-- commercial-depth:end -->

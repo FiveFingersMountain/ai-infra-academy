@@ -1,0 +1,362 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "standard-g2-project",
+  "operation": "journey",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "required": [
+          "revised-g2-step-01",
+          "revised-g2-step-02",
+          "revised-g2-step-03",
+          "revised-g2-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g2-step-01",
+            "operation": "terminal",
+            "input": {},
+            "rules": [
+              {
+                "path": "exit_code",
+                "equals": 0
+              },
+              {
+                "path": "stdout",
+                "equals": "course-input"
+              },
+              {
+                "path": "missing_file",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-02",
+            "operation": "git",
+            "input": {},
+            "rules": [
+              {
+                "path": "staged_matches_worktree",
+                "equals": true
+              },
+              {
+                "path": "committed_matches_stage",
+                "equals": true
+              },
+              {
+                "path": "dirty",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-03",
+            "operation": "qa_pipeline",
+            "input": {
+              "tenant": "a",
+              "query": "makeup exam",
+              "documents": [
+                {
+                  "id": "policy-a",
+                  "tenant": "a",
+                  "text": "makeup exam policy",
+                  "facts": {
+                    "policy": "Submit the public application form"
+                  }
+                }
+              ],
+              "tokenizer": "words",
+              "k": 3,
+              "field": "policy"
+            },
+            "rules": [
+              {
+                "path": "decision",
+                "equals": "cited-answer"
+              },
+              {
+                "path": "citation",
+                "equals": "policy-a"
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-04",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "README.md": "commands and declared scope",
+                "input.json": "fixed question",
+                "output.json": "cited response",
+                "explanation.md": "success failure and limits"
+              },
+              "required": [
+                "README.md",
+                "input.json",
+                "output.json",
+                "explanation.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": true
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        },
+        {
+          "path": "hardware_acceptance",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "required": [
+          "revised-g2-step-01",
+          "revised-g2-step-02",
+          "revised-g2-step-03",
+          "revised-g2-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g2-step-01",
+            "operation": "terminal",
+            "input": {
+              "other_cwd": true
+            },
+            "rules": [
+              {
+                "path": "exit_code",
+                "equals": 0
+              },
+              {
+                "path": "stdout",
+                "equals": "course-input"
+              },
+              {
+                "path": "missing_file",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-02",
+            "operation": "git",
+            "input": {},
+            "rules": [
+              {
+                "path": "staged_matches_worktree",
+                "equals": true
+              },
+              {
+                "path": "committed_matches_stage",
+                "equals": true
+              },
+              {
+                "path": "dirty",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-03",
+            "operation": "qa_pipeline",
+            "input": {
+              "tenant": "a",
+              "query": "makeup exam",
+              "documents": [
+                {
+                  "id": "policy-a",
+                  "tenant": "a",
+                  "text": "makeup exam policy",
+                  "facts": {
+                    "policy": "Submit the public application form"
+                  }
+                }
+              ],
+              "tokenizer": "words",
+              "k": 3,
+              "field": "policy"
+            },
+            "rules": [
+              {
+                "path": "decision",
+                "equals": "cited-answer"
+              },
+              {
+                "path": "citation",
+                "equals": "policy-a"
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-04",
+            "operation": "evidence",
+            "input": {
+              "files": {
+                "README.md": "commands and declared scope",
+                "input.json": "fixed question",
+                "output.json": "cited response",
+                "explanation.md": "success failure and limits"
+              },
+              "required": [
+                "README.md",
+                "input.json",
+                "output.json",
+                "explanation.md"
+              ]
+            },
+            "rules": [
+              {
+                "path": "integrity_ok",
+                "equals": true
+              },
+              {
+                "path": "authenticity_proven",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": []
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "required": [
+          "revised-g2-step-01",
+          "revised-g2-step-02",
+          "revised-g2-step-03",
+          "revised-g2-step-04"
+        ],
+        "stages": [
+          {
+            "id": "revised-g2-step-01",
+            "operation": "terminal",
+            "input": {},
+            "rules": [
+              {
+                "path": "exit_code",
+                "equals": 0
+              },
+              {
+                "path": "stdout",
+                "equals": "course-input"
+              },
+              {
+                "path": "missing_file",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-02",
+            "operation": "git",
+            "input": {},
+            "rules": [
+              {
+                "path": "staged_matches_worktree",
+                "equals": true
+              },
+              {
+                "path": "committed_matches_stage",
+                "equals": true
+              },
+              {
+                "path": "dirty",
+                "equals": false
+              }
+            ]
+          },
+          {
+            "id": "revised-g2-step-03",
+            "operation": "qa_pipeline",
+            "input": {
+              "tenant": "a",
+              "query": "makeup exam",
+              "documents": [
+                {
+                  "id": "policy-a",
+                  "tenant": "a",
+                  "text": "makeup exam policy",
+                  "facts": {
+                    "policy": "Submit the public application form"
+                  }
+                }
+              ],
+              "tokenizer": "words",
+              "k": 3,
+              "field": "policy"
+            },
+            "rules": [
+              {
+                "path": "decision",
+                "equals": "cited-answer"
+              },
+              {
+                "path": "citation",
+                "equals": "policy-a"
+              },
+              {
+                "path": "model_executed",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "path": "method_gate_passed",
+          "equals": false
+        },
+        {
+          "path": "missing_stages",
+          "equals": [
+            "revised-g2-step-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

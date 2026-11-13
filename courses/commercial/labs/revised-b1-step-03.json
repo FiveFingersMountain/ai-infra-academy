@@ -1,0 +1,97 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-b1-step-03",
+  "operation": "evidence",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "files": {
+          "raw.json": "all attempts",
+          "quality.json": "answer refusal isolation",
+          "rollback.md": "verified recovery steps",
+          "environment.json": "pending Ascend measurements"
+        },
+        "required": [
+          "raw.json",
+          "quality.json",
+          "rollback.md",
+          "environment.json"
+        ]
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": true
+        },
+        {
+          "path": "authenticity_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "files": {
+          "raw.json": "all attempts",
+          "quality.json": "answer refusal isolation",
+          "rollback.md": "verified recovery steps",
+          "environment.json": "pending Ascend measurements"
+        },
+        "required": [
+          "raw.json",
+          "quality.json",
+          "rollback.md",
+          "environment.json"
+        ],
+        "remove": "rollback.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "rollback.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "files": {
+          "raw.json": "all attempts",
+          "quality.json": "answer refusal isolation",
+          "rollback.md": "verified recovery steps",
+          "environment.json": "pending Ascend measurements"
+        },
+        "required": [
+          "raw.json",
+          "quality.json",
+          "rollback.md",
+          "environment.json"
+        ],
+        "tamper": "rollback.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "mismatched",
+          "equals": [
+            "rollback.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

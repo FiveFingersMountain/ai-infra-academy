@@ -1,5 +1,12 @@
 # 步骤① 定 SLO：为什么用 P95/P99，不用均值（墙 1 的第一块砖）
 
+<!-- commercial-depth:start -->
+```chapter-delivery
+{"uid": "revised-p2-step-01"}
+```
+
+<!-- commercial-depth:end -->
+
 ```course-standard
 {"sku":"p2","task":"slo"}
 ```
@@ -140,3 +147,36 @@ python run_course.py --task slo
 换业务类型重新定义合格，而非沿用一个P95。
 
 提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p2-inference-system?unit=standard-p2-project)；[查看实训与环境要求](/courses/p2-inference-system/practice)。
+
+<!-- commercial-depth:start -->
+## 本章实战：均值正常，尾部用户已经不可用
+
+负责人看到平均等待 0.29 秒，认为 0.5 秒的目标已经满足。但二十条教学记录里有十八条 0.1 秒、一条 1 秒、一条 3 秒。平均值掩盖了尾部；直接删除超时再算分位数，又会掩盖失败。本章要交付一份明确分母与计算规则的 SLO 表。
+
+先修是请求记录、质量标签和时间窗口。实验实际汇总教学数据，采用 nearest-rank 分位数：排序后取 ceil(q×n) 对应位置。不同工具可能使用插值规则，比较前要统一；二十个样本不能让你可靠估计长期 P99 风险。
+
+| 本章口径 | 输入与分母 | 不能证明什么 |
+| --- | --- | --- |
+| 成功请求时延 | 已完成且 status=ok 的记录 | 超时用户的完整体验 |
+| P95 | 按声明规则在完成集合内取分位 | 未来所有窗口都满足同样尾部 |
+| 失败数 | 全部尝试中未成功的记录 | 仅凭状态就能知道根因 |
+| Goodput | 同时满足质量与时延的请求/完整窗口 | token 速率或设备利用率 |
+
+```bash
+python run_chapter.py --case baseline --out slo-baseline
+python run_chapter.py --case fault --out slo-fault
+python run_chapter.py --case transfer --out slo-transfer
+```
+
+基线 P95 为 1 秒，0.5 秒门槛下只有十八条达标；10 秒窗口 Goodput=1.8 次/秒。故障组把两条慢请求标成超时，完成集合的 P95 降为 0.1 秒，但 failures=2、all_attempts=20，系统没有因此变好。迁移组让一条快请求质量失败，Goodput 应降为 1.7。
+
+图上的业务目标应先拆到请求类别，再映射到时延、质量、失败与预算。短问答和长材料处理可以有不同契约，但不能把所有类别合并后用大量快请求稀释慢类退化。
+
+```answer
+均值 0.29 秒不能替代“95% 请求在 0.5 秒内”的目标；删除失败会使成功集合分位数看起来更好。业务决定需要同时读取尾部、全部失败、质量与窗口。反证可能来自记录缺失或请求分布变化，应先核对原始数据再判断配置，而不是调整图表轴。
+```
+
+独立任务：构造两组均值接近、尾部不同的记录；再加入超时和无依据回答，写明每项分母与取分位规则。真实昇腾服务使用固定环境和同一请求集重复采集，保留长短请求类别、usage 与失败，不能从本章教学分位数直接生成生产容量承诺。
+
+来源：[Google SRE SLO](https://sre.google/sre-book/service-level-objectives/)、[vLLM 指标](https://docs.vllm.ai/en/latest/design/metrics/)。
+<!-- commercial-depth:end -->

@@ -1,0 +1,1487 @@
+{
+  "chapters": [
+    {
+      "uid": "engineering-contract",
+      "cases": 3,
+      "kit_sha256": "d1422b9dbbcef69d3b8e9f4d374e45b00c10177d5d7bc4d23d42b96658c5f486",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "linux-debug",
+      "cases": 3,
+      "kit_sha256": "99594e7e80aa22824cf475d9b3fa9f784b80dd2ec5533b3d5df4558da7f29a2f",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "python-project",
+      "cases": 3,
+      "kit_sha256": "c5c09aaee93ba039e3e8062aea3f512786e56c20754389589bc505a81822c1b5",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "container-delivery",
+      "cases": 3,
+      "kit_sha256": "57aeedbd0c6fb130f27b88a087a52da423fb350001c33291f516ee918db0b15f",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "k8s-service",
+      "cases": 3,
+      "kit_sha256": "571b5be9e778852bc6fc9dfffc278ccb8ffd281b44cae26ef2dfe87add98d0dc",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "cicd-rollback",
+      "cases": 3,
+      "kit_sha256": "ed0b359f561ec6197564b642dd032237929ca3d6f78f855f5661915d54529105",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "observability",
+      "cases": 3,
+      "kit_sha256": "13f6cd1152783c0451aaaf813b486e28922372299d937c4f20bada646d6722b4",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-evaluation",
+      "cases": 3,
+      "kit_sha256": "3318e214075a4f21af26bde7d6a53fe8ed8d54ec69663524b85b620f9688ef9b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "service-reliability",
+      "cases": 3,
+      "kit_sha256": "3130d20891d85ec145a04e350eae7458e26ec523564904f6fa34d57a9492386a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "inference-lifecycle",
+      "cases": 3,
+      "kit_sha256": "f8bee8bfc97c35619b27fd975082de1e88858326d5d69eed288a130ee3d349d2",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "memory-budget",
+      "cases": 3,
+      "kit_sha256": "da16003e1857c1611ff7e5b332abfedcbf1da3cf5fe5dd179fe33668618275e8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "benchmark-design",
+      "cases": 3,
+      "kit_sha256": "fa77fbbaceed6236fa7b4b1b853026dc7e50d8632440b4e6c98719a82d66e24f",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "batch-scheduling",
+      "cases": 3,
+      "kit_sha256": "451eb912bf995b1e3838d4b684031f8804a0634fdfe44a633afe0776417f1267",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "prefix-cache",
+      "cases": 3,
+      "kit_sha256": "9e8072a4fb17fedd6a865f7ee5a62cbf3aff4ddf8fb93c448a73a047aac6d2e3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "quantization",
+      "cases": 3,
+      "kit_sha256": "2de99f62ec5cc702eeb052848de71b9d8688cea818d04b105172ee50f9e19e40",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "speculation",
+      "cases": 3,
+      "kit_sha256": "1556d24015079d7e90f8c9cd23873c810f4e9227f322505ee651e77b64d83cf0",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "cost-capacity",
+      "cases": 3,
+      "kit_sha256": "cf95820ee4823aa7ae7d73d87b46caee4615af78f97bf23892ff15776230c976",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "parallelism",
+      "cases": 3,
+      "kit_sha256": "c71f57b632c18325bcf4f9a4b5f8cae9262446fb8e95032453f6a644ae91e4bc",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "gateway-routing",
+      "cases": 3,
+      "kit_sha256": "95e62fbc4b5423eab6a81211f88157333e2e54b7dd65e71502432eccf5cd4f56",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "slo-rollout",
+      "cases": 3,
+      "kit_sha256": "b94cfee5a3b96c96b9e1d4ae5c47cbd814c403a9c24caea6f6cedc8202bc29ae",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "gpu-resource",
+      "cases": 3,
+      "kit_sha256": "ffd8af0c93e118f78e2cdb9742d8cf87a7c7b3682c03fffd45af664e0b6f36a8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "tenancy-quota",
+      "cases": 3,
+      "kit_sha256": "11522c92e55c38938672c6cb98866b5205a2b4ce2bacafcf68a7d7249d53da3c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "gpu-sharing",
+      "cases": 3,
+      "kit_sha256": "306f4920f5b64076fb33082761ca8fa44a7beaa1706faf5056eb59d67f13e4d0",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "scheduling",
+      "cases": 3,
+      "kit_sha256": "f9c514dc537b3005ddda370420c933353b38d87960d581b13f42cb5a8af7c38a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "storage-network",
+      "cases": 3,
+      "kit_sha256": "89b65e3bb579a83c77e3223c14e7145e76e98cf87dcf5be52b08749f1171aee3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "gpu-observe",
+      "cases": 3,
+      "kit_sha256": "dbbf61fabc230114d476eda9be76b387d51067b3338c5532342b1e1a481c0432",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "incident-drill",
+      "cases": 3,
+      "kit_sha256": "6a812ae629114b890b66bff01af4e0bfe85a73dde230a3fefa1c8a5f27a0e582",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "training-memory",
+      "cases": 3,
+      "kit_sha256": "8f7875aae25f3eaf58f47f2dfd8ed466fcef0b18c69f0113e045d78944678583",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "distributed-training",
+      "cases": 3,
+      "kit_sha256": "98ef35b18e72fcc6e7a260283d98d15deb46253c73b5c2fedb879779f39e33ff",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "collectives",
+      "cases": 3,
+      "kit_sha256": "b2cdd663345af34486a4b85e5154822810de4d7fc34f2d33dd634e7e9129181d",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "checkpoint",
+      "cases": 3,
+      "kit_sha256": "f8bb73aa0e1d6271b78a3dc294aa2e46552ac60bd3ffe12799f6bf8fd69c4036",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "profiling",
+      "cases": 3,
+      "kit_sha256": "f979c6d5f1a314a38691facc0c0e2f7891c90c450bb70fdeb571615746610186",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rl-pipeline",
+      "cases": 3,
+      "kit_sha256": "e7548c10d58f7227801b5d61380e0ac899f5828f7d59054415f18d700e5a3012",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "agent-boundary",
+      "cases": 3,
+      "kit_sha256": "284b78a117430154854e1e733cadf74c27b40853332fb081681b141006c6f210",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "capstone",
+      "cases": 3,
+      "kit_sha256": "b7de54f3e4b825c1744084fd0d9d789c1795eb50ba59a7aec5ee0e82c3a35d2d",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "architecture-defense",
+      "cases": 3,
+      "kit_sha256": "ac128bdb3bf6c9497553c6c490abd87ed67949bc911a8f3c4b1a635a55e41c29",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "direction-map",
+      "cases": 3,
+      "kit_sha256": "85eba0bb76e8f3cd2589606b346330c967c5d48bad99f311c8d35ea931883810",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "learning-plan",
+      "cases": 3,
+      "kit_sha256": "a56bd94651e62b95f7e2c90d3a629194fa958a5f735f9c0840a956300910b742",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "enterprise-discovery",
+      "cases": 3,
+      "kit_sha256": "59cbb7dd2142a59eaae7829ce562c2af198055d0247d7d70adafc2c439216ead",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "heterogeneous-deployment",
+      "cases": 3,
+      "kit_sha256": "199422b60a11fe54ecea573a8aaca1526251188b012b96f29b95f7a2e0bd35e4",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-01",
+      "cases": 3,
+      "kit_sha256": "c648428dd712c6e1d9d0abc9deecbb27bed7a68e60a9a30f813fb94c883bd004",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-02",
+      "cases": 3,
+      "kit_sha256": "0b76faab2ae55eff69aa4eaaf769c8d660db68dc21a3c42409499cf11310d205",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-03",
+      "cases": 3,
+      "kit_sha256": "7ac271e293f1e00d9a73ef5e529a4d75a1130d64f344c3fd1215d4c4ba43a184",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-04",
+      "cases": 3,
+      "kit_sha256": "fb631802d698a1d620993ed62b7bb27227dc03e3f9f8d9095767d34232d89f44",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-05",
+      "cases": 3,
+      "kit_sha256": "e662563e8caa0fd3a373c1683d9aaa252d374f514f8277935a9260ce9a0d2252",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-06",
+      "cases": 3,
+      "kit_sha256": "3d97efe4200d9a53f7b944e324d8503ff4c01352300909bdd4b239142383fe96",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-07",
+      "cases": 3,
+      "kit_sha256": "5452a08b599a479675ee0ddf17eee40d74694215feb422798f2faa41412bb76e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-08",
+      "cases": 3,
+      "kit_sha256": "cce52190f64bd90e5c0b6a5cccfe571460f0606f43db27426b8fddad8aa8a590",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-09",
+      "cases": 3,
+      "kit_sha256": "5a64c3bcb875f672a0724fd61466b18534887242c8aee6c808bfb30a66233a2c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-10",
+      "cases": 3,
+      "kit_sha256": "be3dfdd4f335af388cc99e6635e799b9817e27aa5c6ea8abf6313d6c0c62b5a3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-11",
+      "cases": 3,
+      "kit_sha256": "35aad60530dc3275a989d06f190c0160b8abd09bf8cac76ec285a4b03544da64",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-12",
+      "cases": 3,
+      "kit_sha256": "9680e1500b18d01c918684162547ceb03609f8ece76471207e8ec34a66595bb2",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "rag-13",
+      "cases": 3,
+      "kit_sha256": "3ba61597e1e5dd0b833dce75b804488a2df2555a656f3fb701df0855a7e18170",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "fieldguide-reading-map",
+      "cases": 3,
+      "kit_sha256": "10b1a09a185e3fadabbadd9259fd13f5d9357ed1ce0f3315d12cd8cee7a15954",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-u2-handbook",
+      "cases": 3,
+      "kit_sha256": "d76f7fecaa31c9422fc4bcf01ea897b6eb179c1a6b8f2cbf3c7b752862f66200",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-p1-handbook",
+      "cases": 3,
+      "kit_sha256": "f61ae387dbacf7cc68bd240b06ecaa56d7589095ed9b5d73442c7c855f2194b1",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-p3-handbook",
+      "cases": 3,
+      "kit_sha256": "ae79db37eee22a76677d2db242bad124c35325d78eee99511dcb5b4939f61f16",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-u3-handbook",
+      "cases": 3,
+      "kit_sha256": "f69b07dbf0271446d6bf8f98302c0bdb356feaf2e46480d87758369eb30725ec",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-p2-handbook",
+      "cases": 3,
+      "kit_sha256": "e24f4fc355c968e42c10c3b682132c4acbd797b5104e513d3b1e9c5aef195c75",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-u4-handbook",
+      "cases": 3,
+      "kit_sha256": "1e47ee8364b33cde6a57d5ed4ab56adb5fa11a3b58eb0e3bba324915c6dd05f4",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-p4-handbook",
+      "cases": 3,
+      "kit_sha256": "24d9495c1641a8ee0842870dbae1e13eb3fda58cad1f6363bf4427ffb50e9cb5",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-g1-handbook",
+      "cases": 3,
+      "kit_sha256": "e75dd417d92f49590ff709b9f0b4b176391cc9f9f3bf86562aa5bbda3c0bbae8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-g2-handbook",
+      "cases": 3,
+      "kit_sha256": "80043c8d5aef39a5c3c9e9bd5b4d1b5f5e91de0eaf2b4bc53f7b7230e092b4c0",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-u1-handbook",
+      "cases": 3,
+      "kit_sha256": "e64fff6e0f8570f77341ae7d5d26a57ecc954bf65a617468c26bc5b73b67fbb6",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-b1-handbook",
+      "cases": 3,
+      "kit_sha256": "15e6654fe35d0f472183ccb1170a9d0daa0ea3735fbbebe0aa5d0f5dca8947a3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "source-rag-handbook",
+      "cases": 3,
+      "kit_sha256": "55e3dcaefd8ebc2f2e34e509fa37a6727334e4e69198bea61c9a4252ef7e264e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-overview",
+      "cases": 3,
+      "kit_sha256": "02b7e2463a14a67477e9bae6d6107ffcbc52f8f33db8b6dad31e5781d28973ad",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-01",
+      "cases": 3,
+      "kit_sha256": "24d08d877d1ecd7c6530e61755c97264a4a40d4e9fec26d1cb69fc23bfe05288",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-02",
+      "cases": 3,
+      "kit_sha256": "48002dd93353a1121cff60a64d96b03b6e19be0f17d462cf10bf4d345aca9091",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-03",
+      "cases": 3,
+      "kit_sha256": "f095eec75fbe336e55027563ecbb1975d3d4c0717df339285506b82c1da88e2f",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-04",
+      "cases": 3,
+      "kit_sha256": "d1b4c1b5e852d51a06e2a92b2e1bd48e6ac8932cca7fe7aca34c638643ca85e8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-05",
+      "cases": 3,
+      "kit_sha256": "e79909888669e6d5a9ece2965427272757a2463655999e43fd78392b142a9df8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-06",
+      "cases": 3,
+      "kit_sha256": "2695bb2f6fa90c4a0dd8c213404962f3cc2d284274bfd546867f831e9227b200",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-07",
+      "cases": 3,
+      "kit_sha256": "cea3e47315162840f09781a587f1685ce6c111459ba3b84b727d2c9b8799d095",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-08",
+      "cases": 3,
+      "kit_sha256": "c4b388fb8c7349e8259d8a93c14acee6b9a36060f47954b764eae905ebf98485",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-09",
+      "cases": 3,
+      "kit_sha256": "9325f7ca60c8ef9373097259d43d9218d0a244299eb440bf86e76185008149c8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-step-10",
+      "cases": 3,
+      "kit_sha256": "5b3d61142dc7938155546b3ce82d6cbbbe3e9459763ad7afa3c1fdd7028a2d6c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-fieldguide-review",
+      "cases": 3,
+      "kit_sha256": "b7780b6b93696ed20f75c2a57f82561e4c0c61a07e363aecfc09575bb2add6e4",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-overview",
+      "cases": 3,
+      "kit_sha256": "bbb38ac469ca24e3e3b17c9362aa37067362dd33de72cea37a651697c3f63a7b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-01",
+      "cases": 3,
+      "kit_sha256": "d1837c140517352e0f98c8101076dc4f07bec7941b8839a7bc43ecc2b11caaec",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-02",
+      "cases": 3,
+      "kit_sha256": "d9965619532fe942bd695226d6638a03e19efe2a136aee10e2bfb4ad21a39d06",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-03",
+      "cases": 3,
+      "kit_sha256": "87430c107c1f5b1588dc8f48fb4f6ebe884451a6933319183da8d04389f2dea3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-04",
+      "cases": 3,
+      "kit_sha256": "4623449e956d7b3482d90291f13275f63464df1cd9b9e279b404785f8d85cf55",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-05",
+      "cases": 3,
+      "kit_sha256": "d59e12483a0ba57e6d94c9f336f5429cf428276e1854c1fb0bb216039c51b32b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-06",
+      "cases": 3,
+      "kit_sha256": "a2f60772b9df1776cd5526de0818516d7003b0d8c95a7df72ec8a7c5aa614571",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-07",
+      "cases": 3,
+      "kit_sha256": "42b20f45778f765d00f72cd13116a2ff925f077bac108003bd7ec736992d3000",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-step-08",
+      "cases": 3,
+      "kit_sha256": "066260d842337da720ce374c7686b35d3cf1c55b296a00a9a3777c9e3cef7273",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-rag-review",
+      "cases": 3,
+      "kit_sha256": "5e7aa8dbd4d7c402cc508f07825ee481508fc03531e95e97a2aa4856758086c6",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-overview",
+      "cases": 3,
+      "kit_sha256": "3e92fc1e55d0c5307465fffa616dfae17d1ed733e33d458935d9f524ba3dd494",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-01",
+      "cases": 3,
+      "kit_sha256": "72f58edcd922ac428d03fd439a00af82ff402ac6fb961b431be9bfb20990b515",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-02",
+      "cases": 3,
+      "kit_sha256": "4dfe64e6e3b4c220e78f27a37275e04d27e74a206405dc68bf952dd35f29657a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-03",
+      "cases": 3,
+      "kit_sha256": "18e8446c65adf7bdea660c81d8176b3bd3ac188aad4a562fbd3540d554af5029",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-04",
+      "cases": 3,
+      "kit_sha256": "bb3220300e649fb1bc1532ca5a466e4f43e0958d6bc628b73b359ea0efee7892",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-05",
+      "cases": 3,
+      "kit_sha256": "1053dfea784df75aac270efc7fef2f0d3c3882e3ebafa15661fbe0d0be9ea2b6",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-06",
+      "cases": 3,
+      "kit_sha256": "8a01f308f7f968077b8559154239571c8faf56da886345d3d14088c560c157af",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-step-07",
+      "cases": 3,
+      "kit_sha256": "c57d2f9cd5da6a5c4f19a7de993eb4e4c78c01cf489cfdf31e783f97ed738aa5",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u2-review",
+      "cases": 3,
+      "kit_sha256": "920e493f406124ba366f23f3c9e8f20819209274bac393f7d6748d6c3c1b74eb",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-overview",
+      "cases": 3,
+      "kit_sha256": "8a31afb1e86b9a79ed6cde8475cf22c070e9862a3354196643edf7d7cf71c2db",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-01",
+      "cases": 3,
+      "kit_sha256": "4d5aee0e3656a4e385069427906cc584bf97b10f09ca5de691061f0ab6ca4c47",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-02",
+      "cases": 3,
+      "kit_sha256": "7e9a808a873a79e6ff2e20f7aa62bbad468de65314b4113df9fe73d910d537bc",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-03",
+      "cases": 3,
+      "kit_sha256": "155695cd7f33e226097e802f3db859e6991d965ce43b33eca6284b4629187e90",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-04",
+      "cases": 3,
+      "kit_sha256": "cfbeeb48f98a472785ea557b0db2d45e81e96fc01fdfe12fdd9aed19f86b69c9",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-05",
+      "cases": 3,
+      "kit_sha256": "5b8f1597f2c3112ec1d677ee28863b455d60eee90dd11655e639a576a4b264c1",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-06",
+      "cases": 3,
+      "kit_sha256": "02b9e020bd4aa7c837892f49eca8882b806994a018e723f7b129ea95fe809942",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-07",
+      "cases": 3,
+      "kit_sha256": "7ee3d86fae2bd944f5d5354a482782171dec0e42ca1ae40bd4fe1ca2f593d033",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-step-08",
+      "cases": 3,
+      "kit_sha256": "35244d37b40235e8a5e1eed6c9b0efac7995f1182003cb140b9b49072658f904",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p1-review",
+      "cases": 3,
+      "kit_sha256": "0a598026925974eace4e2e77ea2acbf2e6b2072509df183b917dcdc175bee1aa",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-overview",
+      "cases": 3,
+      "kit_sha256": "c0e0b520792d0443c44d7f5ad7fe117bac7efc284ff2c7da56e115d5347bf728",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-01",
+      "cases": 3,
+      "kit_sha256": "69def581239aa337f9c008426dec1d19cd36f9a6c695c95b0d458955d7ac3828",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-02",
+      "cases": 3,
+      "kit_sha256": "b7b3f240d9af96546589b11988d8edf63c57746e238d27b46cca552a9ed85009",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-03",
+      "cases": 3,
+      "kit_sha256": "35734e6c9b1cd64f6568590416d4c8d4b81c0a7d5c4346ab22f4d6916e1e3ff9",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-04",
+      "cases": 3,
+      "kit_sha256": "8d6abace1ca3717412bd54045ed8c65690ba6704e5844b46522b538543b532e7",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-05",
+      "cases": 3,
+      "kit_sha256": "582eb85a6951c62d60c3000ee59da74faaaefe12ecdd1573ed27269a5a9e36c1",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-06",
+      "cases": 3,
+      "kit_sha256": "8f11f16727a8aa7483bde7be867e3f90bec2aff067ff3043c4d2559a5ed3bc01",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-step-07",
+      "cases": 3,
+      "kit_sha256": "fee2d153ee1757888031d5fe614c76e201b040fc4008ea6aeca26bb93d563c77",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p3-review",
+      "cases": 3,
+      "kit_sha256": "8f7aa586fdcd60e800e211cf9ede257c624a418cb6834d737463ee614825bc3e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-overview",
+      "cases": 3,
+      "kit_sha256": "20dba484f3a36230913410b53c738431fbbc3a7bbb0c425a060d5953dca18907",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-01",
+      "cases": 3,
+      "kit_sha256": "a727e952a72cfab854d8b3cbc51d7af29bf6c91a206e444b1edc5363e1854984",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-02",
+      "cases": 3,
+      "kit_sha256": "dc5cdc79acb49d478155837d4764e76f5ce21224b273f995c62e3b89c0f62dcd",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-03",
+      "cases": 3,
+      "kit_sha256": "530f7afb1186732515d44c3ea92e9e24cf133e8bb269cada21374ae00230eb3e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-04",
+      "cases": 3,
+      "kit_sha256": "7776044d172e07f6451c4b50e2e9fb8f36d103e43f31507b984d87b8ecb3002b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-05",
+      "cases": 3,
+      "kit_sha256": "0cf68db14e0692db95a9f99f7579b757c3705efbc2e82b71dcdd12a72d17e665",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-06",
+      "cases": 3,
+      "kit_sha256": "bf4b015b750bff6af81a3566f9eeab658971f21892ac64b22d1e80d1bae4a48a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-step-07",
+      "cases": 3,
+      "kit_sha256": "a0b687681892872d15667731dd7e9ec67c122b4465a1d0d105b24531acc73bc0",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u3-review",
+      "cases": 3,
+      "kit_sha256": "d69ffcf24d8e1c8cff906e5bf2391d01eb8ed381eb95d9124fc00a00f061c839",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-overview",
+      "cases": 3,
+      "kit_sha256": "b001f90492ef7dc10431990e496fb5a3768aa5bb3b2b65ed4e4e2f9ad37b2fea",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-01",
+      "cases": 3,
+      "kit_sha256": "d2a20073aea73a83b6e13ee064165e3594dfc38e7af8e0efa88d66a746b31e3a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-02",
+      "cases": 3,
+      "kit_sha256": "b56226abf0c1e964bc9c25b2b5ed54ce8ab58909aea3ed3b331e9bbc8d71211b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-03",
+      "cases": 3,
+      "kit_sha256": "7c99bd28381d8163229cbf760c70b63f9081272fb604af45bb1f2ea93cb26beb",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-04",
+      "cases": 3,
+      "kit_sha256": "04759034ef2755c901751b3bc5a1049aa4fef682cd1879ddb8a2e02fdfbad9d3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-05",
+      "cases": 3,
+      "kit_sha256": "72a3c180a3d9c77a6dd701946c3d510c68526914b46395b5716c26fcaabcb09b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-06",
+      "cases": 3,
+      "kit_sha256": "9d69f344fbabf77da905e31110f16e0fe32e123129a38d9f01f343c8b6178b66",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-step-07",
+      "cases": 3,
+      "kit_sha256": "c86f1501b16ca2084f7550f4a620759fdf0c4156d1933275449a48db51fed9dc",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p2-review",
+      "cases": 3,
+      "kit_sha256": "7061c89aaa7ada643ad512812c10849e57582581dafde00e15dd70cfdc2ae752",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-overview",
+      "cases": 3,
+      "kit_sha256": "fe7f41a2ca2091e762b8124d17b77c025031a0acb35e3f54081bfbc6f1a450bb",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-step-01",
+      "cases": 3,
+      "kit_sha256": "af833aecf4826ae068aa041a5679a430c5cad45239bc662613873bb3ca857864",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-step-02",
+      "cases": 3,
+      "kit_sha256": "de52864c18e9443694b04890a2d4ea9484ba92f265049b54062f7dc640222159",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-step-03",
+      "cases": 3,
+      "kit_sha256": "58667d23ca6ce77f04dcac895cba692b60df3b79a16956c09e219d4f4265797e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-step-04",
+      "cases": 3,
+      "kit_sha256": "c5d873045c9c29b25b9781f58c52ad4b15eaa445901f025ffaa45cf17acd663e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u4-review",
+      "cases": 3,
+      "kit_sha256": "7a47db50f11135f52c52339639bee47087f0b6d69b233236dc4fe1cb44a3039c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-overview",
+      "cases": 3,
+      "kit_sha256": "6c91026773c9b0c0c20407a48aef78e15f41cd637db69346d1adf8f0bc72b28b",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-01",
+      "cases": 3,
+      "kit_sha256": "b10a45efee6a75d9d62c981ebbbb78c389d85f84d3d209d96ff96da158efc94a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-02",
+      "cases": 3,
+      "kit_sha256": "ac0d2799cf9d56a372b47fab8b5cdbdce703459a0a278e13669e27acb40ba1d6",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-03",
+      "cases": 3,
+      "kit_sha256": "f7bf64b892627a48a0461c836e4ec0d9808d2083bf46be782a1f6c95fb244c11",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-04",
+      "cases": 3,
+      "kit_sha256": "cd4c85b766aef41472718ae56c0605102b86d649b672d37b6396bbf938c45529",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-05",
+      "cases": 3,
+      "kit_sha256": "abb2227b35e6e1209fd678e590db0c987541aace8d90b0ac362c9465706851bf",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-06",
+      "cases": 3,
+      "kit_sha256": "cfefd76918a157db443996dd9f779cc7a984b0ea61adfd1c68ebf52a5c56d599",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-step-07",
+      "cases": 3,
+      "kit_sha256": "f9af42c20edd076601171545199ac95ed081cb68cfa973fc085fe58b8171b5ab",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-p4-review",
+      "cases": 3,
+      "kit_sha256": "86bc4e2ba0a28684cbab889cdf05b2b6cd2f897c4f4e4f3ed158ed5e30e08e34",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-overview",
+      "cases": 3,
+      "kit_sha256": "7d482a01b51ab71fb481b84680f9feb998fd82124f11201baa9e5639b7855fd1",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-step-01",
+      "cases": 3,
+      "kit_sha256": "0e53042f26ee9c863c51a2aedbf0ccca6aab96ab4e4a99cff5e9d4ee444c5419",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-step-02",
+      "cases": 3,
+      "kit_sha256": "3c3d3eb66b0ea2540058c1b05dbf392971ffbcd04211f28e6e8c4ce805ccfbf4",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-step-03",
+      "cases": 3,
+      "kit_sha256": "d9816ed47e8c0bd3a501ac33c477722552fcb8eb39f707410a36f58f53fbec0c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-step-04",
+      "cases": 3,
+      "kit_sha256": "8fa5ae0327b5306b2464c570ea58a0159131ee1e56a53655c087b2913f234060",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g1-review",
+      "cases": 3,
+      "kit_sha256": "b3e7beaff0a179a49c222a3195f6b97dffca75c31c2ab0e47892c5ee359b19e0",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-overview",
+      "cases": 3,
+      "kit_sha256": "dcfd2966a283391a1514e13911192c4924d59afd827ab96cd04076e37cdbfa2a",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-step-01",
+      "cases": 3,
+      "kit_sha256": "70733836f41054055166dae1405d0ef07301057dd8c802ef40c258cd8c6de06e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-step-02",
+      "cases": 3,
+      "kit_sha256": "7775013994333346518fb2c866403f941323acf918ad957fac20f4275d91d050",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-step-03",
+      "cases": 3,
+      "kit_sha256": "4f91c34e6ba33615c3af74749caf8c0aff42e59c71fa2fde768f4d430fb0a399",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-step-04",
+      "cases": 3,
+      "kit_sha256": "ed08e429c84a70e464a7e78714d7426ca6e7f606df92c6b75b991ba44efdea6d",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-g2-review",
+      "cases": 3,
+      "kit_sha256": "fb1aa60e7ba78929a6706d9a5aff1342b7ecdcd01dc4aa61679f92f0b16e8021",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-overview",
+      "cases": 3,
+      "kit_sha256": "1770c9bbdff9a89ed50a2e23b786a21ef25e20aa0f3074151345e71a2cdd0fd8",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-step-01",
+      "cases": 3,
+      "kit_sha256": "3ee965ba18a94f269753ab3b3f89e37737f38713d94be6eeb42cb772cfb1fb91",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-step-02",
+      "cases": 3,
+      "kit_sha256": "04bd3653f0f48d4600f43840e4836b0ce40728cee207b8c2269d2e02e5a495ed",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-step-03",
+      "cases": 3,
+      "kit_sha256": "4901aa85102d9733d14cbd6ccb81fbc476a6f86dc6ffbe14b02c2dd010dd99c9",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-step-04",
+      "cases": 3,
+      "kit_sha256": "d2762b1893ed1bb1f1df5703cab5013d2b163c821f27e0b513634123c3db7588",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-u1-review",
+      "cases": 3,
+      "kit_sha256": "439479dfb46de0893f503084f4dd5020298af70ffa3572587717b5256ab07e8d",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-b1-overview",
+      "cases": 3,
+      "kit_sha256": "dc1c5b7efedfe7735b0aa8dfea7158ec820677a907989e57dd6c35b4ac9a3d9f",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-b1-step-01",
+      "cases": 3,
+      "kit_sha256": "c135ad88b6dab6998b15647428188390418e3179291c604204bcf10a23f7ebcf",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-b1-step-02",
+      "cases": 3,
+      "kit_sha256": "eff6bda4b5e0bf0bde301832b11376431afdff8b17cbc5676275267b86918512",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-b1-step-03",
+      "cases": 3,
+      "kit_sha256": "c7f420e57976eb5d9bb8122a370a556330ee00dbcfe898c986c35bdb55839400",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "revised-b1-review",
+      "cases": 3,
+      "kit_sha256": "1d974aec2e458f28a9091cc87dc7b19aa122e442ca3c073094d993a2e239291c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-fieldguide-project",
+      "cases": 3,
+      "kit_sha256": "f2695c11b2bb496e5bbeb2ad29a89672f8e056115a240d8fb74ef896febf9641",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-rag-project",
+      "cases": 3,
+      "kit_sha256": "e671196e561452e10b3916459178ff90c231b2ebd3a2a2b696ee8784e9954a04",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-u2-project",
+      "cases": 3,
+      "kit_sha256": "7bcde5aa5548811ac7e7e3a10e289dedb0a5662cee8bc5550dfb3833df650f70",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-p1-project",
+      "cases": 3,
+      "kit_sha256": "c166ed529de7cd9762e89950317fc3fc2914f58c63316e330c03e01d2f28db80",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-p3-project",
+      "cases": 3,
+      "kit_sha256": "ab924554ff9b950c3121a8eb14153c3e3bb80548639e996e76a9f50f84bf79f5",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-u3-project",
+      "cases": 3,
+      "kit_sha256": "6408860454d2cfe226c3fdd073be0803e32b8cf231c882f3fe8e1caf5f85582e",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-p2-project",
+      "cases": 3,
+      "kit_sha256": "4763406acdd71dedef0731a3f599024b4e5e644a721844e73c8d62a84e5fb684",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-u4-project",
+      "cases": 3,
+      "kit_sha256": "b6f21a5a44f26c7868d78474ae2bf88d8dd14fc65a2664276a30c849b673ac5c",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-p4-project",
+      "cases": 3,
+      "kit_sha256": "de821d103331a2721a8bdcad3e78be3589ece1cdf5060883c70170a8d0aa57c7",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-g1-project",
+      "cases": 3,
+      "kit_sha256": "b21fa3efe9981ef6621a0d56704e89c51a352cdcf69d87d46807d9dcf43c5aef",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-g2-project",
+      "cases": 3,
+      "kit_sha256": "d275027e0ed104c0005e3ad34565bbd567757c3d962c3d7e6ac5e4272b99df12",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-u1-project",
+      "cases": 3,
+      "kit_sha256": "80af088aa2a3d77f2a39ac131d688fc2d8edd279c54c4f0fc391c65d2db048d3",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    },
+    {
+      "uid": "standard-b1-project",
+      "cases": 3,
+      "kit_sha256": "f4fb3469365308a6a2962b0a01182665a1a5b1f94d54323b11e9f6fa21d9a8cc",
+      "status": "verified-extracted",
+      "checks_passed": true,
+      "hardware": "not-executed"
+    }
+  ],
+  "pending": [],
+  "complete": true,
+  "expert_review": "pending"
+}

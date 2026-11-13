@@ -1,0 +1,61 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-g2-step-01",
+  "operation": "terminal",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {},
+      "checks": [
+        {
+          "path": "exit_code",
+          "equals": 0
+        },
+        {
+          "path": "stdout",
+          "equals": "course-input"
+        },
+        {
+          "path": "missing_file",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "other_cwd": true
+      },
+      "checks": [
+        {
+          "path": "missing_file",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "other_cwd": true,
+        "absolute": true
+      },
+      "checks": [
+        {
+          "path": "exit_code",
+          "equals": 0
+        },
+        {
+          "path": "stdout",
+          "equals": "course-input"
+        },
+        {
+          "path": "absolute_argument",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

@@ -248,9 +248,12 @@ def allocate(jobs,capacity,quotas):
 def platform(data):
     jobs=data['jobs'];events=allocate(jobs,2,{'a':1,'b':2})
     seconds=sum(j['devices']*j['duration_s'] for j in events if j['status']=='allocated')
+    windows=data['observe_windows'];duration=sum(w['duration_s'] for w in windows)
+    if duration<=0 or any(w['duration_s']<=0 or not 0<=w['utilization_percent']<=100 for w in windows):raise ValueError('Known positive durations and utilization percentages required')
+    observed={'source':'actual-calculation-over-declared-known-contiguous-windows','weighted_percent':sum(w['duration_s']*w['utilization_percent'] for w in windows)/duration,'sample_mean_percent':sum(w['utilization_percent'] for w in windows)/len(windows),'duration_s':duration,'device_measured':False,'sparse_samples_prove_coverage':False,'bottleneck_proven':False}
     return {'device':{'source':'input manifest, not actual node discovery','declared_capacity':2,'device_family':'Ascend reference; verify actual SKU','resource_key':'replace with actual node allocatable key'},
             'resources':{'source':'integer-resource-rule-execution','events':events},
-            'deploy':{'source':'manifest review only','actual_cluster_applied':False,'readiness_and_liveness_must_be_separate':True},
+            'observe':observed,
             'network':{'source':'lower-bound arithmetic','transfer_bytes':8*2**30,'assumed_effective_bytes_s':2*2**30,'ideal_seconds':4,'topology_verified':False},
             'storage':{'source':'lower-bound arithmetic','weight_bytes':8*2**30,'assumed_bytes_s':2**30,'ideal_read_seconds':8,'actual_cold_start_measured':False},
             'quota':{'events':events,'usage':dict(Counter({t:sum(j['devices'] for j in events if j['status']=='allocated' and j['tenant']==t) for t in ['a','b']})),'security_isolation_tested':False},

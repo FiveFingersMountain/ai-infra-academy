@@ -1,0 +1,142 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u4-step-03",
+  "operation": "plan",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "quality",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "report",
+            "hours": 2,
+            "depends": [
+              "quality"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "serial_hours",
+          "equals": 12
+        },
+        {
+          "path": "fits_budget",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3,
+            "depends": [
+              "report"
+            ]
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "quality",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "report",
+            "hours": 2,
+            "depends": [
+              "quality"
+            ]
+          }
+        ],
+        "budget_hours": 16
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "nodes": [
+          {
+            "id": "environment",
+            "hours": 3
+          },
+          {
+            "id": "baseline",
+            "hours": 4,
+            "depends": [
+              "environment"
+            ]
+          },
+          {
+            "id": "quality",
+            "hours": 3,
+            "depends": [
+              "baseline"
+            ]
+          },
+          {
+            "id": "report",
+            "hours": 2,
+            "depends": [
+              "quality"
+            ]
+          }
+        ],
+        "budget_hours": 11
+      },
+      "checks": [
+        {
+          "path": "schedulable",
+          "equals": true
+        },
+        {
+          "path": "fits_budget",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

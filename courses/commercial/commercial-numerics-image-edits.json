@@ -1,0 +1,10 @@
+[
+  {
+    "uid": "revised-p4-step-06",
+    "prompt": "编辑现有教学图，保留清晰的白蓝色信息架构和多组件业务流，纠正技术与实验事实。标题混合精度与数值稳定性。左下FP16补充最小正规约6.10e-5、最小非正规约5.96e-8，1e-7在CPU half格式中可非零，1e-8舍入为0；不能把低于最小正规说成必为0。BF16最大约3.39e38，7位显式尾数，与FP32指数范围相近但精度不同。把“需要loss scale”改成“FP16 AMP常配动态loss scaling；依算子、框架、设备验证”，BF16改成“通常不需要loss scaling，仍可溢出或训练发散”。 删除不存在的fsdp_shard.py和train_mem.py，改为实际入口python run_chapter.py --case baseline/fault/transfer，实际课包CPU实现是struct半精度与BF16舍入对照，不是已经完成大模型AMP训练。中心示例改为三组真实格式实验输入1e-7/1e-8、70000、1.001/1.002；标明CPU格式实验≠昇腾FTZ/AMP设备实测。原softmax稳定性保留为另一个理论对照，减最大值不能修复含NaN或全为负无穷输入。loss spike表改为“候选原因及需要的证据”，指标相关不能直接证明lr过大/梯度爆炸；梯度裁剪不等于Adam参数更新同比例缩小。右下验收不要画已通过章，均为学员待验收。下方标注实际昇腾环境待提供。图应高信息量、箭头方向清晰、技术专业，不要任何不存在的实测记录或虚构命令。"
+  },
+  {
+    "uid": "revised-p3-step-03",
+    "prompt": "重新设计这张GPU监控课程架构图，保持高信息量白蓝色工程教学风格，标题 GPU监控：从指标定义到有证据的判断。必须纠正原图可能存在的错误：NVML gpu utilization是内部采样窗口内至少一个kernel执行的时间百分比，不是SM occupancy、不是FLOPS百分比，也不是瞬时单点快照。exporter scrape interval和设备内部统计窗口不同，稀疏抓取不自动覆盖相邻间隙；不能无条件将样本简单平均当整分钟/整小时利用率。主流程为设备/API(Ascend插件或NVML分别适用)→exporter带时间戳/指标单位/来源窗口→时序库与重置检测→业务trace与吞吐延迟关联→提出假设→受控实验验证。支撑控制流用虚线，告警失败分支红色。教学CPU案例必须明示为已知连续区间输入，不是NPU测量：9秒10%、1秒90%，按已知持续时间加权18%，简单两点平均50%不同。Counter100变5，识别reset，不能计算-95业务量；没有已知采样覆盖就标记覆盖未知。实训入口仅python run_chapter.py --case baseline/fault/transfer，输出window_weighted_percent、naive_sample_mean_percent、counter_reset、root_cause_proven=false（如果字段名不同用中文概念，不要编造JSON键）。右栏证据清单包括设备型号、驱动/固件/运行时版本、指标定义/单位/窗口、实际工作负载、时序与请求trace。低利用率也可能是队列/CPU/IO/小batch等候选，单项指标不能断言根因。不画任何设备已实测的通过印章；底部写昇腾真实环境待提供。图片要有架构、组件、明确请求与观测流、具体算例和失败检查点，中文清楚。"
+  }
+]

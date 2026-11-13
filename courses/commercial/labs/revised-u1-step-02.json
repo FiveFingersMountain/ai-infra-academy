@@ -1,0 +1,91 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-u1-step-02",
+  "operation": "evidence",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "files": {
+          "portfolio.md": "reproducible task",
+          "incident.md": "failure with trace",
+          "migration.md": "new input contract"
+        },
+        "required": [
+          "portfolio.md",
+          "incident.md",
+          "migration.md"
+        ]
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": true
+        },
+        {
+          "path": "authenticity_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "files": {
+          "portfolio.md": "reproducible task",
+          "incident.md": "failure with trace",
+          "migration.md": "new input contract"
+        },
+        "required": [
+          "portfolio.md",
+          "incident.md",
+          "migration.md"
+        ],
+        "remove": "incident.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "incident.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "files": {
+          "portfolio.md": "reproducible task",
+          "incident.md": "failure with trace",
+          "migration.md": "new input contract"
+        },
+        "required": [
+          "portfolio.md",
+          "incident.md",
+          "migration.md"
+        ],
+        "tamper": "incident.md"
+      },
+      "checks": [
+        {
+          "path": "integrity_ok",
+          "equals": false
+        },
+        {
+          "path": "mismatched",
+          "equals": [
+            "incident.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

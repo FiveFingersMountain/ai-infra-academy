@@ -1,0 +1,71 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "container-delivery",
+  "operation": "image",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "dockerfile": "FROM python:3.11-slim\nWORKDIR /app\nCOPY demo_service.py /app/\nUSER 65532:65532\nCMD [\"python\",\"demo_service.py\"]\n"
+      },
+      "checks": [
+        {
+          "path": "issues",
+          "equals": [
+            "mutable-base-image"
+          ]
+        },
+        {
+          "path": "image_built",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "dockerfile": "FROM python:latest\nCOPY . /\nUSER root\n"
+      },
+      "checks": [
+        {
+          "path": "issues",
+          "equals": [
+            "mutable-base-image",
+            "implicit-working-directory",
+            "runs-as-root",
+            "missing-start-command"
+          ]
+        },
+        {
+          "path": "image_built",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "dockerfile": "FROM python:3.11-slim\nWORKDIR /srv\nUSER 65532:65532\nENTRYPOINT [\"python\",\"/srv/demo_service.py\"]\n"
+      },
+      "checks": [
+        {
+          "path": "issues",
+          "equals": [
+            "mutable-base-image"
+          ]
+        },
+        {
+          "path": "image_built",
+          "equals": false
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required",
+  "reuse": {
+    "source": "revised-u2-step-03",
+    "reason": "Same mechanism deliberately revisited with course-specific interpretation; not claimed as a new engine implementation."
+  }
+}

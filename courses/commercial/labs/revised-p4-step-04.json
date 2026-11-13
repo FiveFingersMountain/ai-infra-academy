@@ -1,0 +1,133 @@
+{
+  "schema": "academy.independent-chapter.v1",
+  "uid": "revised-p4-step-04",
+  "operation": "checkpoint",
+  "cases": [
+    {
+      "id": "baseline",
+      "input": {
+        "data": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            1.5
+          ],
+          [
+            0.5,
+            2.0
+          ],
+          [
+            0.75,
+            2.5
+          ]
+        ],
+        "lr": 0.01,
+        "momentum": 0.9,
+        "steps": 8,
+        "seed": 42
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "compared"
+        },
+        {
+          "path": "exact_match",
+          "equals": true
+        },
+        {
+          "path": "resumed.step",
+          "equals": 16
+        },
+        {
+          "path": "accelerator_determinism_proven",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "id": "fault",
+      "input": {
+        "data": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            1.5
+          ],
+          [
+            0.5,
+            2.0
+          ],
+          [
+            0.75,
+            2.5
+          ]
+        ],
+        "lr": 0.01,
+        "momentum": 0.9,
+        "steps": 8,
+        "seed": 42,
+        "remove_state": "velocity_w"
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "resume-rejected"
+        },
+        {
+          "path": "missing",
+          "equals": [
+            "velocity_w"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "input": {
+        "data": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            1.5
+          ],
+          [
+            0.5,
+            2.0
+          ],
+          [
+            0.75,
+            2.5
+          ]
+        ],
+        "lr": 0.01,
+        "momentum": 0.9,
+        "steps": 8,
+        "seed": 42,
+        "change_data": true
+      },
+      "checks": [
+        {
+          "path": "status",
+          "equals": "resume-rejected"
+        },
+        {
+          "path": "data_mismatch",
+          "equals": true
+        }
+      ]
+    }
+  ],
+  "source": "authored-teaching-input",
+  "hardware_acceptance": "not-executed",
+  "student_decision": "required"
+}

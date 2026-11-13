@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from fastapi import APIRouter,Request,HTTPException
 from fastapi.responses import FileResponse,StreamingResponse
 from app.services.local_preview import enabled,require_local_preview,catalog,CONTENT
-from app.routers.coursepack import PRODUCTS,standard_directory,standard_workbook
+from app.routers.coursepack import PRODUCTS,standard_directory,standard_workbook,chapter_download
 
 router=APIRouter(prefix='/learning/local-preview',tags=['local-preview'])
 
@@ -42,3 +42,9 @@ def download(slug:str,request:Request):
 def workbook(slug:str,request:Request):
     require_local_preview(request)
     return standard_workbook(slug)
+
+
+@router.get('/{slug}/chapter/{unit}')
+def chapter(slug:str,unit:str,request:Request):
+    require_local_preview(request)
+    return chapter_download(slug,unit)
