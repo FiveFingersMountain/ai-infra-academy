@@ -1,0 +1,10 @@
+{
+  "source": "synthetic-diagnostic",
+  "status": "ok",
+  "text_chunks": 3,
+  "output_tokens": null,
+  "metric_complete": false,
+  "issues": [
+    "missing_completion_usage"
+  ]
+}

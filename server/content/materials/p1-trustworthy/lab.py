@@ -48,6 +48,7 @@ def record_stream(events, started, finished, request_id='example', source='proto
     events=list(events)
     first = last = None
     tokens = None
+    input_tokens = None
     chunks = 0
     text = []
     finish_reason = None
@@ -56,6 +57,8 @@ def record_stream(events, started, finished, request_id='example', source='proto
         if not isinstance(event,dict):raise ValueError('SSE data must be a JSON object')
         if event.get('_stream_done'):done=True;continue
         usage = event.get('usage')
+        if isinstance(usage, dict) and type(usage.get('prompt_tokens')) is int:
+            input_tokens = usage['prompt_tokens']
         if isinstance(usage, dict) and type(usage.get('completion_tokens')) is int:
             if usage['completion_tokens'] >= 0:
                 tokens = usage['completion_tokens']
@@ -83,19 +86,22 @@ def record_stream(events, started, finished, request_id='example', source='proto
     return dict(schema=SCHEMA, request_id=request_id, source=source, status='ok',
                 started_s=started, finished_s=finished, e2e_s=finished-started,
                 first_text_s=first, last_text_s=last, ttft_s=ttft,
-                avg_tpot_s=tpot, output_tokens=tokens, text_chunks=chunks,
+                avg_tpot_s=tpot, output_tokens=tokens, input_tokens=input_tokens, text_chunks=chunks,
                 text=''.join(text), finish_reason=finish_reason, quality_pass=None,
                 stream_events=[{'client_elapsed_s':timestamp-started,'event':event} for timestamp,event in events],
                 metric_complete=not problems, issues=problems)
 
 
-def measure(base_url, model, request_id, timeout=10, chunk_group=4, source='live-service', prompt='Explain KV Cache in three sentences.', simulation_mode='ok'):
+def measure(base_url, model, request_id, timeout=10, chunk_group=4, source='live-service', prompt='Explain KV Cache in three sentences.', simulation_mode='ok', max_tokens=128, headers=None, request_options=None):
     url = base_url.rstrip('/') + '/v1/chat/completions'
     payload = dict(model=model, messages=[{'role':'user','content':prompt}], stream=True,
-                   stream_options={'include_usage':True}, temperature=0, max_tokens=128)
+                   stream_options={'include_usage':True}, temperature=0, max_tokens=max_tokens)
+    if request_options:
+        if set(request_options)-{'chat_template_kwargs'}:raise ValueError('Unsupported request option')
+        payload.update(request_options)
     if source == 'protocol-simulation': payload.update(lab_chunk_group=chunk_group,lab_mode=simulation_mode)
     request = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'),
-                                     headers={'Content-Type':'application/json','Accept':'text/event-stream'})
+                                     headers={'Content-Type':'application/json','Accept':'text/event-stream',**(headers or {})})
     started = time.perf_counter()
     events = []
     try:

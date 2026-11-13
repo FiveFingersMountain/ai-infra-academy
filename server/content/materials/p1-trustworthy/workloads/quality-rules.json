@@ -1,0 +1,25 @@
+{
+  "schema": "jinbei.quality-rule.v1",
+  "id": "structured-exact-v1",
+  "scope": "受控材料问答的精确答案与缺失信息处理，不代表开放业务质量",
+  "cases": {
+    "q01": {
+      "answer": "42"
+    },
+    "q02": {
+      "answer": "8088"
+    },
+    "q03": {
+      "answer": "60"
+    },
+    "q04": {
+      "answer": "UNKNOWN"
+    },
+    "q05": {
+      "answer": "120"
+    },
+    "q06": {
+      "answer": "UNKNOWN"
+    }
+  }
+}

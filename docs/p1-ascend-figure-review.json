@@ -1,0 +1,21 @@
+{
+  "mode": "built-in image_gen",
+  "edits": [
+    {
+      "file": "01-system-ascend-v2.png",
+      "prompt": "精确编辑这张课程架构图，保留布局、箭头、图标与所有其他文字，只修正技术标签：右上指标区 TTFT 的括注改为“客户端首文本延迟”；Goodput 的括注改为“质量与时延达标请求吞吐，req/s”。右下 evidence 交付区，将“质量标签”的括注改为“正确性、缺失信息处理”；SHA-256 的括注改为“文件一致性核对，不证明数据真实”，删除“不可篡改摘要”的表述。其他组件和版本独立替换设计不变，中文清晰。"
+    },
+    {
+      "file": "08-evidence-ascend-v2.png",
+      "prompt": "精确编辑这张技术教学流程图，仅修改两处文字，保留所有布局和箭头图标。第2步排除计量错误框的usage说明改成“usage（核对输入与输出token语义）”，不要写usage是请求数。左下客户端逐请求JSONL说明中的“首token”替换为“首文本”，保留发起/完成与时间戳的其他说明。不要改其他内容。中文清楚。"
+    }
+  ],
+  "finalGoodputEdit": "只修正所附图右上“质量与决策”框中的 Goodput 括注，准确写为“达标请求 / 秒”。严格使用这六个汉字及斜杠，不添加其他形容词或乱码。保持标题Goodput、所有其他文字、布局、组件、颜色和箭头完全不变。中文小字清楚。",
+  "finalDirectory": "web/public/images/lessons/p1-trustworthy/",
+  "reviewed": [
+    "01-system-ascend-v2.png",
+    "04-contract-ascend-v2.png",
+    "08-evidence-ascend-v2.png"
+  ],
+  "retained": "Previous generic diagrams are retained; the lesson manifest selects the current eight images."
+}

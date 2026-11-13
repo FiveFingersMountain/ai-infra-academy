@@ -72,6 +72,20 @@ python -m unittest test_lab.HttpTests.test_real_http_chunk_invariance -v
 他需要证明传输分块方式和 usage 语义在比较中都没有改变，而且即便比例稳定，也应清楚把指标叫作事件速率而非 token 吞吐。一个真正正确的计量器不该依赖未声明的“一块等于一个 token”假设。配置、代理、缓冲或服务版本变化后，这个假设可能失效。
 ```
 
+## 在昇腾服务上先验接口，再测性能
+
+设备更换不改变“块数不等于 token”的定义，但服务和网关能提供什么字段可能改变。按环境手册手动启动已配好依赖的服务，再执行：
+
+```bash
+python experiment.py smoke --profile profiles/my-baseline.json
+```
+
+检查非空文本、usage、finish_reason 与完成标记。冒烟通过只说明该次计量路径可用，不说明 NPU 性能或业务质量达标。缺 usage、单 token、单缓冲文本事件仍按本章边界处理。
+
+base_url、served_name、鉴权环境变量名与聊天模板选项集中在 profile。密钥由 MODEL_API_KEY 环境变量提供，不写入档案或提交报告。Qwen3 非思考选项放在 request_options；换模型后重新核对模板、reasoning 与 completion_tokens 语义。
+
+对照练习：相同模型和材料，分别绕过与经过网关采集。若只有经过网关时流被缓冲，优先检查透传与缓冲，再考虑引擎调度。只看 HTTP 200 会遗漏这种体验变化。
+
 ## 验收与下一步
 
 交出两种不同分块的原始记录，指出哪些字段应该相同、哪些允许不同。若缺 usage，解释为什么宁可报告未知，也不伪造精确数字。下一章会继续校准另一把尺子：客户端时间。

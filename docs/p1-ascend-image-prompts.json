@@ -1,0 +1,17 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "file": "01-system-ascend-v2.png",
+      "prompt": "Generate a professional, information-dense Chinese technical architecture teaching infographic, landscape 16:9. White and ice-blue background, navy readable Chinese labels. Blue solid numbered main-flow arrows; teal dashed observation/evidence arrows; tiny realistic 3D icons for labeled technical components. Clear hierarchy, no decoration without meaning. Do not invent performance numbers, validated hardware results, or affiliations. Precise technical wording. Legend 实线：主流程；虚线：观测与证据. 标题：昇腾推理实训：从业务请求到工程决定。副标题：方法保持稳定 · 环境独立替换。上排业务主链五框：1 固定请求集（长短输入、请求ID）；2 服务入口（HTTP承载SSE、超时、鉴权）；3 推理引擎（vLLM＋vLLM Ascend；队列、Prefill、Decode、KV Cache）；4 客户端计量（首末文本、usage、失败）；5 质量与决策（TTFT、平均TPOT、Goodput、成本）。第二排绘制昇腾执行栈从上往下：vLLM Ascend插件 → PyTorch＋torch_npu → CANN运行时与算子 → 驱动与固件 → Ascend NPU。注意该执行栈是组件依赖，不能画成额外串行业务步骤。下排四支撑域：profiles环境档案（硬件、版本、镜像digest）；workloads固定请求（模型与tokenizer revision）；metrics运行观测（队列、KV、抢占）；evidence交付（原始JSONL、质量标签、SHA-256、一页决定）。页脚明确：CPU协议可验证；昇腾实测需真实设备；单卡起步，多卡另验HCCL。"
+    },
+    {
+      "file": "04-contract-ascend-v2.png",
+      "prompt": "Generate a professional, information-dense Chinese technical architecture teaching infographic, landscape 16:9. White and ice-blue background, navy readable Chinese labels. Blue solid numbered main-flow arrows; teal dashed observation/evidence arrows; tiny realistic 3D icons for labeled technical components. Clear hierarchy, no decoration without meaning. Do not invent performance numbers, validated hardware results, or affiliations. Precise technical wording. Legend 实线：主流程；虚线：观测与证据. 标题：环境可替换：把变化装进一份档案。上方三列：稳定课程方法（计量定义、实验契约、质量与时延门槛、证据验收）；可替换profiles（卡型与数量、驱动/CANN、torch/torch_npu、引擎/插件、模型revision、镜像digest、服务参数）；实际运行证据（inventory、启动日志、requests.jsonl、metrics、manifest）。中间主链五步：1 复制环境档案 → 2 按官方兼容矩阵选完整版本组 → 3 核对设备与服务能力 → 4 暖机后运行基线和单变量对照 → 5 重新验收并归档。第二排绘制四道检查门：版本兼容、设备可见、流式usage完整、质量规则有效。底部三个替换分支：更换昇腾卡型、升级引擎版本、迁移其他兼容服务；都先更新profiles，再跑同一套契约。红色说明：没有设备或证据，状态为待验证；不能把配置模板写成实测结果。技术标签：npu-smi、CANN、vLLM Ascend、OpenAI-compatible HTTP、SHA-256。不要在图里固定任何版本号或固定设备容量。"
+    },
+    {
+      "file": "08-evidence-ascend-v2.png",
+      "prompt": "Generate a professional, information-dense Chinese technical architecture teaching infographic, landscape 16:9. White and ice-blue background, navy readable Chinese labels. Blue solid numbered main-flow arrows; teal dashed observation/evidence arrows; tiny realistic 3D icons for labeled technical components. Clear hierarchy, no decoration without meaning. Do not invent performance numbers, validated hardware results, or affiliations. Precise technical wording. Legend 实线：主流程；虚线：观测与证据. 标题：从故障现象到可复查的工程交付。主链六步：1 观察现象（TTFT升高、吞吐下降）→ 2 排除计量错误（usage、客户端CPU、网络）→ 3 对齐运行证据（队列、KV、抢占增量、时间线）→ 4 提出可反证假设（排队、缓存、算子、通信）→ 5 单变量验证与回退 → 6 一页决定（采用、拒绝、补测）。下排证据组件：客户端逐请求JSONL；vLLM /metrics标签与窗口；npu-smi设备观测；Ascend Profiler算子与服务时间线；环境清单与版本；质量规则与人工复核。画出这些组件用虚线支撑不同诊断步骤，不能画成用户请求必经串行层。右侧分三档交付：A 无卡协议与教学诊断；B 真实昇腾实验；C 更换环境后独立迁移。底部验收四框：原始失败保留、比较条件一致、结论可被反证、未验证项明确。页脚：教学故障证据为构造案例；真实NPU结果另行采集。"
+    }
+  ]
+}

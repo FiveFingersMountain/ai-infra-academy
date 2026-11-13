@@ -51,3 +51,21 @@ TTFT 是客户端首个非空文本事件延迟；平均 TPOT 是首末文本事
 复制 report-template.md 和 environment-template.json，填写自己的命令、原始记录、结论与未验证项。不要修改原始记录来获得预设结论。没有 GPU 结果就注明未做 GPU 实测，不影响本课必修的计量与教学数据决策任务，但不能据此声称完成了 GPU 性能优化。
 
 课程对应版本：2026.11。参考协议与参数资料见在线课节；不要把示例模型或包的版本号理解为已验证所有硬件组合。
+
+## 昇腾工程实训与环境更新
+
+版本 2026.11-A 新增 profiles、environment.py、experiment.py 与 ASCEND_RUNBOOK.md。A 档保留无卡工具验证；B 档在真实昇腾服务上采集；C 档更换环境后独立迁移。
+
+```bash
+python environment.py plan --profile profiles/ascend-a2.json
+```
+
+plan 只生成供检查的启动计划，不自动装包或执行模型。复制档案填写实际环境，按手册在服务端 inspect、手动启动并保存生效日志，再在客户端 smoke/run/compare。缺设备、版本不匹配或档案未填会阻止正式采集。完整步骤与命令见 ASCEND_RUNBOOK.md。
+
+- profiles：参考版本组、硬件和模型绑定；换环境先复制新档案。
+- workloads：固定材料问答和独立精确答案规则，不代表开放业务质量。
+- cases：三组明确标为 synthetic-diagnostic 的构造证据与参考推理。
+- review-and-pilot.md：专家签审与学员试学模板，尚未预填通过结果。
+- test_environment.py：环境门禁、证据校验、比较边界与真实本机 HTTP 传输测试；不验证 NPU 硬件。
+
+环境参考来源查询于 2026-11-13。当前参考镜像/依赖组合仍待真实设备验收，旧的 CPU 与合成教学结果不会改名为 NPU 实测。

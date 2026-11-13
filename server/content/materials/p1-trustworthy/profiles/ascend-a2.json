@@ -1,0 +1,74 @@
+{
+  "schema": "jinbei.environment.v1",
+  "id": "ascend-a2-reference",
+  "revision": 1,
+  "validation_status": "template-not-device-validated",
+  "adapter": "ascend-vllm",
+  "environment": {
+    "device_family": "Ascend A2 / 910B — confirm actual SKU",
+    "device_count": 1,
+    "device_memory_gib": null,
+    "driver": "REPLACE_WITH_ACTUAL_DRIVER",
+    "firmware": "REPLACE_WITH_ACTUAL_FIRMWARE",
+    "cann": "9.2.1",
+    "image_tag_reference": "quay.io/ascend/vllm-ascend:v0.30.0",
+    "image_digest": "REPLACE_WITH_IMAGE_DIGEST",
+    "python_range": [
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        13
+      ]
+    ],
+    "packages": {
+      "vllm": "0.30.0",
+      "vllm-ascend": "0.30.0",
+      "torch": "2.10.0",
+      "torch-npu": "2.10.0.post7",
+      "triton-ascend": "3.6.0.post2",
+      "flash-linear-attention-npu-a2": "26.9.1"
+    }
+  },
+  "model": {
+    "repository_reference": "Qwen/Qwen3-0.6B",
+    "local_path": "REPLACE_WITH_LOCAL_MODEL_DIRECTORY",
+    "revision": "REPLACE_WITH_IMMUTABLE_WEIGHT_REVISION",
+    "tokenizer_revision": "REPLACE_WITH_IMMUTABLE_TOKENIZER_REVISION",
+    "served_name": "course-model"
+  },
+  "server": {
+    "parameters": {
+      "dtype": "float16",
+      "max_model_len": 2048,
+      "tensor_parallel_size": 1,
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 2048
+    },
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "protocol": {
+    "base_url": "http://127.0.0.1:8000",
+    "api_key_env": "MODEL_API_KEY",
+    "request_options": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "references": {
+    "checked_at": "2026-11-13",
+    "matrix": "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html",
+    "installation": "https://docs.vllm.ai/projects/ascend/en/main/getting_started/installation.html",
+    "model": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Qwen3-Dense.html",
+    "model_card": "https://huggingface.co/Qwen/Qwen3-0.6B"
+  },
+  "notes": [
+    "Reference compatibility row, not a tested course NPU configuration. Confirm hardware-specific image and Ops packages.",
+    "Weights, tokenizer, driver, firmware and image digest must be filled from the deployed environment.",
+    "This small model is for a smoke experiment, not a claim of production answer quality."
+  ]
+}

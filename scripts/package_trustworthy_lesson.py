@@ -27,6 +27,16 @@ def main():
     expected=json.dumps(export,ensure_ascii=False,indent=2)+'\n'
     if args.check:assert target.read_text(encoding='utf-8')==expected
     else:target.write_text(expected,encoding='utf-8')
+    profile=json.loads((MATERIALS/'profiles/ascend-a2.json').read_text(encoding='utf-8'))
+    diagnostic=json.loads((MATERIALS/'cases/diagnostics.json').read_text(encoding='utf-8'))
+    ascend={'edition':'昇腾工程实训 · 可替换环境版','reference':{'checkedAt':profile['references']['checked_at'],
+            'device':profile['environment']['device_family'],'cann':profile['environment']['cann'],
+            'packages':profile['environment']['packages'],'model':profile['model']['repository_reference'],
+            'matrix':profile['references']['matrix'],'status':'环境模板，待真实 NPU 验收'},
+            'diagnostic':{**diagnostic,'cases':[{k:v for k,v in c.items() if k!='files'} for c in diagnostic['cases']]}}
+    target=ROOT/'web/content/p1-ascend-lab.json';expected=json.dumps(ascend,ensure_ascii=False,indent=2)+'\n'
+    if args.check:assert target.read_text(encoding='utf-8')==expected
+    else:target.write_text(expected,encoding='utf-8')
     files=[p for p in MATERIALS.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and 'outputs' not in p.parts]
     archive=ROOT/'web/public/labs/p1-trustworthy-starter.zip'
     hashes={p.relative_to(MATERIALS).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}

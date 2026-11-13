@@ -1,0 +1,58 @@
+{
+  "schema": "jinbei.environment.v1",
+  "id": "compatible-service-template",
+  "revision": 1,
+  "validation_status": "template-not-device-validated",
+  "adapter": "openai-compatible",
+  "environment": {
+    "device_family": "REPLACE_WITH_TARGET_HARDWARE",
+    "device_count": 1,
+    "device_memory_gib": null,
+    "driver": "REPLACE_WITH_ACTUAL_DRIVER",
+    "firmware": "REPLACE_WITH_ACTUAL_FIRMWARE",
+    "cann": "not-applicable",
+    "image_tag_reference": "REPLACE_WITH_SELECTED_ENGINE_IMAGE",
+    "image_digest": "REPLACE_WITH_IMAGE_DIGEST",
+    "python_range": [
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "packages": {}
+  },
+  "model": {
+    "repository_reference": "Qwen/Qwen3-0.6B",
+    "local_path": "REPLACE_WITH_LOCAL_MODEL_DIRECTORY",
+    "revision": "REPLACE_WITH_IMMUTABLE_WEIGHT_REVISION",
+    "tokenizer_revision": "REPLACE_WITH_IMMUTABLE_TOKENIZER_REVISION",
+    "served_name": "course-model"
+  },
+  "server": {
+    "parameters": {
+      "dtype": "float16",
+      "max_model_len": 2048,
+      "tensor_parallel_size": 1,
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 2048
+    },
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "protocol": {
+    "base_url": "http://127.0.0.1:8000",
+    "api_key_env": "MODEL_API_KEY",
+    "request_options": {}
+  },
+  "references": {
+    "checked_at": "2026-11-13",
+    "documentation": "REPLACE_WITH_TARGET_ENGINE_DOCUMENTATION"
+  },
+  "notes": [
+    "Transport adapter template only; inventory, protocol, metrics mapping and model rules need revalidation for the target engine."
+  ]
+}

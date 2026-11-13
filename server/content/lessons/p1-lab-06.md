@@ -55,6 +55,26 @@ Goodput 必须先说明“好”的条件和单位。本课同时保留时延达
 
 另开一个明确的新实验问题：如果任务是离线批处理，等待门槛不同，原决定是否可能变化？重新声明目标后再分析，不把新目标混进旧报告。比较 balanced 与 baseline，说明即使某配置在课堂数据中占优，你还需要什么真实服务验证。
 
+## 昇腾实测的质量标签不再默认通过
+
+experiment.py 对 workloads/acceptance.jsonl 的已知材料问答执行独立 quality-rules.json。规则要求输出恰好是一个 answer 字符串字段，且与已知答案一致；材料缺失应输出 UNKNOWN。格式错、答案错判失败，缺规则保持未知。这是窄范围检查，不替代真实业务正确性。
+
+复制基线档案为 my-candidate.json，递增 revision，只改一个选定服务参数；手动确认服务采用新配置，重新采集服务端 inventory，再按同一条件采集 candidate。
+
+```bash
+python experiment.py compare outputs/ascend-baseline outputs/ascend-candidate --parameter max_num_batched_tokens
+```
+
+比较器核对数据与规则哈希、采集器版本、模型/环境、客户端条件和阈值，从原始请求重算每轮指标。同时换模型或放宽门槛，会拒绝作为单变量对照。它输出待人工评审，不因某个中位数更高就自动批准上线。
+
+## 故障诊断：选择能区分假设的下一步
+
+```ascend-lab
+{"mode":"diagnostic"}
+```
+
+这些案例是明确标注的构造证据，课包 cases 提供原始片段。练习“观察 → 竞争假设 → 下一项检查 → 反证 → 决定”，不要求看到高数值就猜唯一根因；真实故障还要补实际时间线与复现实验。
+
 ## 本章交付
 
 提交一张四指标对照表、一段决定、一个未验证项。下一章会把费用也放进同一个证据窗口，防止“便宜”来自不同分母。

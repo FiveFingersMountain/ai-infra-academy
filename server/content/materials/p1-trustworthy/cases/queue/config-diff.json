@@ -1,0 +1,7 @@
+{
+  "source": "synthetic-diagnostic",
+  "max_num_batched_tokens": {
+    "before": 1024,
+    "after": 4096
+  }
+}

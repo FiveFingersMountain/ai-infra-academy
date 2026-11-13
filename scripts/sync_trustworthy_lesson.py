@@ -25,7 +25,7 @@ def integrate(pack,check=False):
     expected=ids+[uid for uid in practice['units'] if not uid.startswith('p1-lab-')]
     if check:assert practice['units']==expected,'Reference lesson missing from practice module'
     else:practice['units']=expected
-    exported={**manifest,'courseSlug':course['slug'],'sourceKind':'CPU protocol lab + synthetic teaching records; GPU extension optional'}
+    exported={**manifest,'courseSlug':course['slug'],'sourceKind':'CPU protocol verified; Ascend environment templates and live collection workflow require NPU validation'}
     target=ROOT/'web/content/p1-trustworthy.json'
     text=json.dumps(exported,ensure_ascii=False,indent=2)+'\n'
     if check:assert target.read_text(encoding='utf-8')==text,'Reference lesson metadata is stale'

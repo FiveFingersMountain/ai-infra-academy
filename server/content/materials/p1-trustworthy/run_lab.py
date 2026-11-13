@@ -14,7 +14,7 @@ from mock_server import create_server
 
 def run(out):
     root=Path(__file__).resolve().parent
-    suite=unittest.defaultTestLoader.discover(str(root),pattern='test_lab.py')
+    suite=unittest.defaultTestLoader.discover(str(root),pattern='test_*.py')
     result=unittest.TextTestRunner(verbosity=1).run(suite)
     if not result.wasSuccessful():return 1
     out.mkdir(parents=True,exist_ok=True)

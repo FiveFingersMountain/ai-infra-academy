@@ -68,12 +68,28 @@ python -m unittest test_lab.ProtocolTests.test_counter_history_and_reset -v
 错误率分母包括所有尝试；失败不会伪装成零时延，也不进入成功请求的 TTFT 分位数，但失败仍占据测量窗口并影响错误率。报告必须同时呈现成功请求的时延与全体尝试的失败情况，只给成功者的漂亮曲线是不完整的。
 ```
 
+## 昇腾实测：从环境验收到三轮基线
+
+完整步骤见实训包 ASCEND_RUNBOOK.md。填写并核对档案，手动启动服务，保存实际参数与日志；通过环境检查和接口冒烟后运行：
+
+```bash
+python experiment.py run --profile profiles/my-baseline.json --inventory evidence/inventory.json --out outputs/ascend-baseline --requests 30 --concurrency 2 --repeat 3 --warmup 2 --ttft 1 --tpot-ms 50 --hourly-cost 12
+```
+
+每轮暖机单独保存，随后采集正式请求及窗口前后 /metrics。产物包含 profile、inventory、workload、quality-rules、逐轮 JSONL、汇总、UTC 窗口与哈希清单。缺失指标明确记录不可用，不补零；必须使用新输出目录，避免覆盖原始证据。
+
+30 次、3 轮只是小规模训练起点。检查每轮结果与范围、实际输入/输出长度、失败和质量覆盖；正式容量结论需要更代表性的业务负载、足够样本、更多重复和独立到达模型。循环同一材料可能引入前缀复用，缓存策略必须事先说明。
+
+相同 max_tokens 不保证实际生成长度相同。课包材料问答按独立规则检查答案与格式；开放业务还要独立质量集和人工复核。
+
+进阶任务：采用 ABBA 或交错顺序重复基线/改动组，记录后台任务与温度变化，判断差异是否大于轮次波动。中位数与分位数不自动提供统计显著性，不把三轮小实验包装成生产容量保证。
+
 ## 本章交付
 
 提交原始记录、汇总、哈希清单及两条请求的口径解释。下一章用它们回答开头的问题：为什么总吞吐上升了，改动仍可能应该被拒绝？
 
 ## 原始资料与适用边界
 
-- [vLLM 0.11.0 官方服务压测工具](https://docs.vllm.ai/en/v0.11.0/cli/bench/serve.html)
+- [vLLM 官方服务压测工具：按部署版本核对](https://docs.vllm.ai/en/latest/cli/bench/serve/)
 
 具体版本、计量与实验范围以本课说明为准；教学组织和评分是本课程的应用设计，不代表外部机构审定或合作。

@@ -3,6 +3,7 @@ import { MermaidDiagram } from "@/app/components/mermaid-diagram";
 import {CourseQuiz,type CourseQuestion} from "@/app/components/course-quiz";
 import {LessonFigure} from "@/app/components/lesson-figure";
 import {LabPlayground} from "@/app/components/lab-playground";
+import {AscendLabWorkbench} from "@/app/components/ascend-lab-workbench";
 
 function safeHref(value: string): string | undefined {
   return /^(https?:\/\/|\/(?!\/)|#)/i.test(value.trim()) ? value.trim() : undefined;
@@ -72,6 +73,9 @@ export function Markdown({ source,idPrefix="" }: { source: string;idPrefix?:stri
       }
       if(language==="lab-playground"){
         try{const data=JSON.parse(buf.join("\n"));if(data.mode==="stream"||data.mode==="decision"){blocks.push(<LabPlayground key={`k${key++}`} mode={data.mode}/>);continue;}}catch{}
+      }
+      if(language==="ascend-lab"){
+        try{const data=JSON.parse(buf.join("\n"));if(data.mode==="environment"||data.mode==="diagnostic"){blocks.push(<AscendLabWorkbench key={`k${key++}`} mode={data.mode}/>);continue;}}catch{}
       }
       if(language==="answer"){
         const answerKey=`answer-${key++}`;blocks.push(<details className="tl-answer" key={answerKey}><summary>先完成练习，再展开参考解析</summary><Markdown source={buf.join("\n")} idPrefix={`${idPrefix}${answerKey}-`}/></details>);continue;

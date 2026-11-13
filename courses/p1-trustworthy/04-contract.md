@@ -39,7 +39,7 @@
 
 ## 参数也必须属于你实际使用的版本
 
-以 vLLM 0.11.0 V1 为例，分块 Prefill 默认启用，其调度预算通过 max_num_batched_tokens 等配置组织。应查看该版本对应参数和实际生效配置，不能照抄另一引擎或旧版本的参数名。
+分块 Prefill、调度预算与缓存策略属于具体引擎版本。max_num_batched_tokens 是本课待验证的参数示例；应查看所选版本参数和实际生效配置，不照抄另一引擎或旧版本的默认值。
 
 本课必修的三组合成记录里只用该字段表示课堂单变量，它不模拟 vLLM 调度算法，也不能证明同样预算在真实 GPU 上一定产生同样变化。
 
@@ -55,12 +55,34 @@ C：模型与输入保持不变，但基线采集时客户端 CPU 已满，改�
 A 是可继续检查的对照，还要确认实际执行和质量。B 无法单独归因于某个调度变化，可以作为组合方案比较，但不能叫单变量实验。C 的负载发生能力变了，需排除客户端瓶颈或重新建立相同条件的基线。不是所有变化都无价值，关键是你的结论是否与实际改变相匹配。
 ```
 
+## 把变化集中到 profiles，而不是散在每章命令里
+
+| 稳定契约 | 可替换内容 | 替换后重验什么 |
+| --- | --- | --- |
+| 时间与失败定义 | 硬件、驱动、固件、CANN | 设备可见、健康与运行时版本 |
+| 固定输入、输出限制、质量规则 | 权重、tokenizer、聊天模板 | 实际长度、usage 与答案语义 |
+| 单变量对照与同窗口核算 | 引擎/插件、服务参数、镜像 | 参数生效、指标名称、缓存状态 |
+| 原始证据与交付格式 | 地址、鉴权、观测工具 | 协议、标签、时间关联与完整性 |
+
+当前参考档案选择官方矩阵中的 vLLM/vLLM Ascend 0.30.0 配套组；包版本集中保存在 profiles/ascend-a2.json。这是 2026-11-13 查询的参考组，不是本课 NPU 实测认证。实际卡型、内存、驱动、固件、镜像 digest 和模型 revision 要从部署现场填写。
+
+```bash
+python environment.py plan --profile profiles/ascend-a2.json
+python environment.py inspect --profile profiles/my-baseline.json --out evidence/inventory.json
+```
+
+plan 不安装也不执行模型。inspect 在服务端同一容器/解释器运行：包检查和 NPU 可用性是自动观测；主机驱动/固件、CANN 与镜像 digest 还须对照原始部署记录。Windows 客户端版本不能证明远端服务栈兼容。
+
+换卡型、模型或引擎时，复制新档案、更新依据、重新建立基线。HTTP 接口兼容不代表参数、指标、量化权重和 profiler 兼容。新旧环境可以作方案比较，但不能称为只改一个调度参数。
+
+[官方版本策略与兼容矩阵](https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html)是依赖依据。运行前复查、保存所用链接与日期；后续更新另建档案，不覆盖历史证据。
+
 ## 本章交付
 
 交出契约表、一个唯一改变的条件、两项可能污染比较的因素，以及你的排除方法。下一章将这些条件落实为基线记录。
 
 ## 原始资料与适用边界
 
-- [vLLM 0.11.0 优化、抢占与分块 Prefill](https://docs.vllm.ai/en/v0.11.0/configuration/optimization.html)
+- [vLLM Ascend 优化与调试](https://docs.vllm.ai/projects/ascend/en/latest/developer_guide/performance_and_debug/optimization_and_tuning.html)
 
 具体版本、计量与实验范围以本课说明为准；教学组织和评分是本课程的应用设计，不代表外部机构审定或合作。

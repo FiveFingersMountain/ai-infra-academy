@@ -1,0 +1,11 @@
+{
+  "source": "synthetic-diagnostic",
+  "labels": {
+    "model_name": "course-model",
+    "engine": "0"
+  },
+  "before": 9,
+  "after": 39,
+  "reset": false,
+  "delta": 30
+}

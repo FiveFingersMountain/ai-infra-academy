@@ -1,21 +1,21 @@
 {
   "id": "p1-trustworthy",
   "title": "可信推理压测：为什么吞吐提高了，用户体验却更差？",
-  "subtitle": "从 SSE 计量、实验契约到质量、时延和成本决策，完成一份能被复查的工程报告。",
+  "subtitle": "沿昇腾执行栈理解计量、排队、缓存与质量取舍，用可替换环境档案完成诊断与工程交付。",
   "delivery": "8 章图文实训 · 8 张技术架构图 · 标准库实验包 · 参考解析 · 自测与验收",
-  "duration": "建议 2–3 小时，按基础与练习深度调整",
-  "scope": "必修使用本机协议模拟服务与合成教学记录；真实 GPU 服务迁移为选做，不包含云算力或人工批改。",
+  "duration": "按 A/B/C 档位、基础与设备条件安排",
+  "scope": "A 档在本机验证协议与构造案例；B/C 提供昇腾实测与迁移流程，需实际设备验收，不包含算力与人工评审。",
   "zip": "/labs/p1-trustworthy-starter.zip",
   "chapters": [
     {
       "id": "01",
       "file": "01-system.md",
-      "image": "01-system.png",
+      "image": "01-system-ascend-v2.png",
       "title": "先看全局：我们到底在优化什么？",
-      "minutes": 8,
+      "minutes": 12,
       "free": true,
       "objective": "把业务问题、请求流与证据链连接起来，完成一张实验问题卡。",
-      "figureTitle": "从业务请求到优化决策的系统架构",
+      "figureTitle": "业务请求、昇腾执行栈与环境档案的对应",
       "flow": [
         "负载发生器",
         "兼容服务入口",
@@ -23,14 +23,14 @@
         "SSE 计量器",
         "指标与工程决定"
       ],
-      "support": "配置与版本、Prometheus 观测、质量验收、证据归档分别支撑主链。"
+      "support": "vLLM Ascend、torch_npu、CANN、驱动与NPU组成依赖栈；配置与证据分别归档。"
     },
     {
       "id": "02",
       "file": "02-stream.md",
       "image": "02-stream.png",
       "title": "先验尺子：SSE 数据块为什么不能当 token？",
-      "minutes": 10,
+      "minutes": 12,
       "free": true,
       "objective": "验证不同分块方式下 usage 计数不变，正确处理缺失与终止消息。",
       "figureTitle": "生成层、传输层与 usage 计量的对应",
@@ -48,7 +48,7 @@
       "file": "03-timing.md",
       "image": "03-timing.png",
       "title": "把时间画对：TTFT、平均 TPOT 与 E2E",
-      "minutes": 12,
+      "minutes": 18,
       "free": false,
       "objective": "区分四个客户端时刻、每请求平均量与逐 token 观测，并处理空输出和单 token。",
       "figureTitle": "客户端与服务端的双泳道请求时序",
@@ -63,27 +63,27 @@
     {
       "id": "04",
       "file": "04-contract.md",
-      "image": "04-contract.png",
+      "image": "04-contract-ascend-v2.png",
       "title": "实验契约：固定环境、模型、负载和判定规则",
-      "minutes": 10,
+      "minutes": 18,
       "free": false,
       "objective": "写出可复查的环境、模型、负载和唯一变量，识别不可归因的比较。",
-      "figureTitle": "固定条件与单一变量的实验架构",
+      "figureTitle": "稳定实验方法与可替换环境档案",
       "flow": [
-        "实验计划",
-        "暖机与缓存状态",
-        "基线运行",
-        "单变量改动",
-        "重复与对照"
+        "复制档案",
+        "选配套版本",
+        "核对设备与协议",
+        "基线与单变量对照",
+        "重新验收归档"
       ],
-      "support": "锁定环境、模型与负载，保留环境清单、原始 JSONL 和 SHA-256。"
+      "support": "换设备、模型或引擎先更新profiles；缺证据状态保持待验证。"
     },
     {
       "id": "05",
       "file": "05-baseline.md",
       "image": "05-baseline.png",
       "title": "建立基线：并发、到达率与原始请求记录",
-      "minutes": 10,
+      "minutes": 18,
       "free": false,
       "objective": "运行完整本机实训，区分闭环与开环，正确记录失败、指标标签和窗口。",
       "figureTitle": "固定并发与计划到达的双负载架构",
@@ -101,7 +101,7 @@
       "file": "06-decision.md",
       "image": "06-decision.png",
       "title": "做一次真正的取舍：吞吐、Goodput 与质量门槛",
-      "minutes": 12,
+      "minutes": 20,
       "free": false,
       "objective": "从同一组数据比较总产出、时延与质量，提交采用、拒绝或补测的决定。",
       "figureTitle": "同一口径下的门禁与达标吞吐流程",
@@ -119,7 +119,7 @@
       "file": "07-cost.md",
       "image": "07-cost.png",
       "title": "算清一笔账：费用与有效产出同一窗口",
-      "minutes": 8,
+      "minutes": 12,
       "free": false,
       "objective": "对齐费用窗口与有效产出，处理零分母并避免重复乘利用率折损。",
       "figureTitle": "费用分子与有效产出分母的同窗口架构",
@@ -135,22 +135,24 @@
     {
       "id": "08",
       "file": "08-delivery.md",
-      "image": "08-evidence.png",
+      "image": "08-evidence-ascend-v2.png",
       "title": "交付与答辩：把结论连回原始证据",
-      "minutes": 10,
+      "minutes": 18,
       "free": false,
       "objective": "提交环境、原始记录、汇总和一页决定，完成五题自测与独立迁移。",
-      "figureTitle": "从可复现证据到工程决定的评审流程",
+      "figureTitle": "故障诊断、证据核对与分级工程交付",
       "flow": [
-        "说明问题",
-        "对照基线",
-        "检查证据",
-        "权衡代价",
-        "提交一页决定"
+        "观察现象",
+        "排除计量错误",
+        "对齐运行证据",
+        "提出可反证假设",
+        "单变量验证",
+        "提交决定"
       ],
-      "support": "评审检查计量、对照、失败、边界和迁移，不把自测正确视为项目验收。"
+      "support": "无卡教学、真实昇腾与独立迁移按不同证据验收，不预填实测结果。"
     }
   ],
+  "edition": "昇腾工程实训 · 可替换环境版",
   "courseSlug": "p1-inference-specialty",
-  "sourceKind": "CPU protocol lab + synthetic teaching records; GPU extension optional"
+  "sourceKind": "CPU protocol verified; Ascend environment templates and live collection workflow require NPU validation"
 }

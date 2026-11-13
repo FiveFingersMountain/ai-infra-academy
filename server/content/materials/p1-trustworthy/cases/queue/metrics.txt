@@ -1,0 +1,4 @@
+# synthetic-diagnostic, not measured NPU data
+vllm:num_requests_waiting{model_name="course-model",engine="0"} 18
+vllm:kv_cache_usage_perc{model_name="course-model",engine="0"} 0.44
+vllm:num_preemptions_total{model_name="course-model",engine="0"} 9

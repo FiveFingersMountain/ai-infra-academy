@@ -1,0 +1,154 @@
+{
+  "edition": "昇腾工程实训 · 可替换环境版",
+  "reference": {
+    "checkedAt": "2026-11-13",
+    "device": "Ascend A2 / 910B — confirm actual SKU",
+    "cann": "9.2.1",
+    "packages": {
+      "vllm": "0.30.0",
+      "vllm-ascend": "0.30.0",
+      "torch": "2.10.0",
+      "torch-npu": "2.10.0.post7",
+      "triton-ascend": "3.6.0.post2",
+      "flash-linear-attention-npu-a2": "26.9.1"
+    },
+    "model": "Qwen/Qwen3-0.6B",
+    "matrix": "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html",
+    "status": "环境模板，待真实 NPU 验收"
+  },
+  "diagnostic": {
+    "source": "synthetic-diagnostic",
+    "note": "课程构造的诊断证据；数值不是任何型号NPU实测，也不能凭这些片段确认真实根因。",
+    "cases": [
+      {
+        "id": "queue",
+        "title": "短请求突然变慢，先查什么？",
+        "symptom": "调大调度预算后，短请求 P95 TTFT 从 220ms 变为 1500ms，总输出吞吐提高。",
+        "evidence": [
+          {
+            "label": "比较条件",
+            "detail": "同一教学请求集；预算从1024变为4096；模型、并发和质量规则不变。"
+          },
+          {
+            "label": "入口与客户端",
+            "detail": "探针RTT约8ms；客户端CPU约14%；缺少逐请求入口排队时间，不能完全排除入口影响。"
+          },
+          {
+            "label": "服务窗口",
+            "detail": "等待队列0→18；KV占用约44%；抢占计数9→9，窗口增量0。"
+          },
+          {
+            "label": "分组时延",
+            "detail": "长请求TTFT变化小；短请求等待显著增加。需要对齐调度时间线进一步判断。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "raise",
+            "text": "直接提高并发，把NPU利用率拉满",
+            "feedback": "队列已增长；提高并发可能进一步增加等待，不能验证是哪一段导致短请求变慢。"
+          },
+          {
+            "id": "trace",
+            "text": "对齐短请求等待与Prefill时间线，并回退预算做对照",
+            "feedback": "这是更有区分力的下一步。可检验调度竞争假设，同时保留客户端、网关与质量因素。"
+          },
+          {
+            "id": "buy",
+            "text": "直接换更大显存设备",
+            "feedback": "KV占用与抢占片段目前不支持直接归因于显存容量。"
+          }
+        ],
+        "best": "trace",
+        "answer": "优先假设长Prefill与短请求等待存在调度竞争。构造证据尚不能确认根因：先核对完整窗口和客户端；再采集短时服务时间线，在相同条件下回退预算重复。若等待不随预算变化，继续检查入口排队、线程调度和后台任务。",
+        "counterfactual": "如果服务队列不高，而入口等待增加，应该转向网关或客户端，而不是继续优化Decode。"
+      },
+      {
+        "id": "cache",
+        "title": "缓存接近上限，怎样验证因果？",
+        "symptom": "尾部平均TPOT增大，运行观测出现新的抢占事件。",
+        "evidence": [
+          {
+            "label": "窗口计数",
+            "detail": "同标签抢占计数9→39，未重置，窗口新增30；历史累计9不是本窗口事件。"
+          },
+          {
+            "label": "缓存与设备",
+            "detail": "KV占用94%；设备内存显示高占用。保留空间、权重与运行缓冲区也会使用内存。"
+          },
+          {
+            "label": "请求与长度",
+            "detail": "同一请求集和并发；长输出与异常区间重合，尚需更多重复和时间对齐。"
+          },
+          {
+            "label": "待补证据",
+            "detail": "调度日志与算子时间线尚未采集；不能把所有延迟都归因于缓存。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "capacity",
+            "text": "新开一组固定模型与请求集的并发扫描，核对抢占和时延是否共同变化",
+            "feedback": "合理。这是负载诊断实验，需另写问题卡；它与原先只调服务端预算的实验分开。"
+          },
+          {
+            "id": "history",
+            "text": "认定本窗口抢占39次",
+            "feedback": "应使用39−9=30，并先检查标签和计数器是否重置。"
+          },
+          {
+            "id": "util",
+            "text": "内存占用高就证明算力已充分利用",
+            "feedback": "内存占用、计算利用率和有效业务产出是不同观测。"
+          }
+        ],
+        "best": "capacity",
+        "answer": "缓存压力是候选解释。记录按请求长度分组的时延，先用单卡和小负载建立可重复基线；另开并发扫描，每次只变负载并保留全部失败。检查KV、抢占增量与延迟是否在同一窗口共同变化，必要时采短时profiler。不要无依据地打开一组内存优化开关。",
+        "counterfactual": "若降低并发后抢占消失但TPOT仍差，应继续检查算子、CPU调度、通信或测量路径。"
+      },
+      {
+        "id": "protocol",
+        "title": "请求全成功，报告却不能验收",
+        "symptom": "HTTP全部200，报告声称很快；采集记录里没有completion_tokens。",
+        "evidence": [
+          {
+            "label": "HTTP状态",
+            "detail": "6次尝试均返回200，代表传输请求被处理，不等于计量完整或答案正确。"
+          },
+          {
+            "label": "SSE事件",
+            "detail": "有文本与finish_reason，但没有usage；内容被合成3块或6块。"
+          },
+          {
+            "label": "错误计算",
+            "detail": "旧脚本把数据块当token，分块方式一变，吞吐与平均TPOT随之改变。"
+          },
+          {
+            "label": "优先顺序",
+            "detail": "当前无法形成可信计量，应在调NPU参数之前修正流式能力和采集。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "chunk",
+            "text": "按SSE事件数估算token，先交报告",
+            "feedback": "会把传输策略变化误当成模型生成收益。"
+          },
+          {
+            "id": "fix",
+            "text": "检查include_usage、网关透传和服务版本，保留不完整记录",
+            "feedback": "正确的下一步。修复后先通过协议边界测试，再重新采集。"
+          },
+          {
+            "id": "kernel",
+            "text": "先优化CANN算子",
+            "feedback": "计量依据缺失，暂时无法用这份报告判断算子优化收益。"
+          }
+        ],
+        "best": "fix",
+        "answer": "先检查请求是否包含stream_options.include_usage、尾帧是否被代理缓冲或丢弃、服务版本是否支持该语义。若目标服务不能提供可靠usage，应更换经过核对的计量路径；不要用块数填补。修好后重跑原实验，旧数据保留并注明不能用于token性能对照。",
+        "counterfactual": "若usage完整，但多个token只出现一个文本事件，本课平均TPOT仍不定义；不是把0ms当作更好。"
+      }
+    ]
+  }
+}
