@@ -8,6 +8,11 @@ ROOT=Path(__file__).resolve().parents[2]
 CONTENT=ROOT/'server/content'
 
 
+def _norm(b: bytes) -> bytes:
+    """归一化行尾，消除 Windows 打包与 Linux checkout 的平台差异噪音。"""
+    return b.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+
+
 def test_eight_chapters_have_figures_and_access_boundaries():
     manifest=json.loads((ROOT/'courses/p1-trustworthy/manifest.json').read_text(encoding='utf-8'))
     pack=json.loads((CONTENT/'academy.json').read_text(encoding='utf-8'))
@@ -32,7 +37,7 @@ def test_student_archive_contains_code_and_fixtures_not_paid_lectures():
         for name,digest in manifest.items():
             body=z.read('p1-trustworthy/'+name)
             assert hashlib.sha256(body).hexdigest()==digest
-            assert body==(root/name).read_bytes()
+            assert _norm(body)==_norm((root/name).read_bytes())
         assert {'lab.py','mock_server.py','test_lab.py','run_lab.py','report-template.md'}<=set(manifest)
         assert not any('p1-lab-' in name or name.endswith('.pdf') for name in z.namelist())
 
