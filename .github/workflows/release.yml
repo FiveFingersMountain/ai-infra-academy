@@ -1,0 +1,66 @@
+# 发布流水线：打 tag v* 时自动跑全量验证，然后一键部署到生产服务器。
+#
+# 使用方法：
+#   1) 在服务器上准备好部署目录（git clone 本仓库，配置 .env 密钥）
+#   2) 在仓库 Settings → Secrets 里配置：SSH_HOST / SSH_USER / SSH_KEY / DEPLOY_DIR
+#   3) 本地跑 scripts/release.ps1（或手动）打 tag：  git tag v1.2.0 && git push origin v1.2.0
+#   4) 本工作流通过 CI 验证后，SSH 上服务器 git pull + docker compose 重建发布。
+#
+# 未配置 SSH secrets 时 deploy 任务自动跳过（CI 验证仍然生效）。
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  verify:
+    name: 发布前全量验证
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check --select E9,F63,F7,F82 app tests
+      - name: Tests
+        run: uv run pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Web build
+        working-directory: web
+        run: |
+          npm ci
+          npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  deploy:
+    name: 部署到生产服务器
+    needs: verify
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SSH_HOST != '' }}
+    steps:
+      - name: SSH 拉取 + compose 重建
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_DIR: ${{ secrets.DEPLOY_DIR }}
+          REF: ${{ github.ref_name }}
+        run: |
+          echo "$SSH_KEY" > /tmp/deploy_key
+          chmod 600 /tmp/deploy_key
+          ssh -i /tmp/deploy_key -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
+            "cd '$DEPLOY_DIR' && git fetch --tags origin && git checkout '$REF' && \
+             docker compose -f deploy/prod/docker-compose.yml up -d --build"
