@@ -1,0 +1,29 @@
+# REVIEW TEMPLATE ONLY: replace the image with your built immutable digest.
+# This HTTP service uses CPU; it does not claim to load a model or exercise NPU.
+# For an actual NPU workload, use that engine's compatible image/command and the
+# exact resource key reported by the installed device plugin. Do not guess it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: academy-method-probe
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: academy-method-probe}
+  template:
+    metadata:
+      labels: {app: academy-method-probe}
+    spec:
+      containers:
+        - name: http
+          image: REPLACE_WITH_BUILT_IMAGE_DIGEST
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            initialDelaySeconds: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            initialDelaySeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}

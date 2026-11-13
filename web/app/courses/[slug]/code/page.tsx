@@ -1,3 +1,4 @@
+import {CourseStandardCard} from "@/app/components/course-standard";
 import {TrustworthyLessonCard} from "@/app/components/trustworthy-lesson-card";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ async function CodePackBody({ params }: { params: Promise<{ slug: string }> }) {
           </div>
         </div>
       </section>
+      <div className="container"><CourseStandardCard sku={slug}/></div>
 
       <div className="container ac-document" style={{ maxWidth: 980 }}>
         <section>

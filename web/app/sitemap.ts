@@ -23,6 +23,7 @@ const STATIC: Row[] = [
   ["/blog", "weekly", 0.7],
   ["/about", "yearly", 0.4],
   ["/projects", "weekly", 0.7],
+  ["/practice", "weekly", 0.8],
   ["/purchase-guide", "yearly", 0.5],
   ["/rag-quiz", "monthly", 0.6],
   ["/workspaces", "weekly", 0.6],
@@ -59,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rows: Row[] = [
     ...STATIC,
     ...COURSES.map((slug) => [`/courses/${slug}`, "weekly", 0.9] as Row),
+    ...COURSES.map((slug) => [`/courses/${slug}/practice`, "weekly", 0.8] as Row),
     ...CODE_PAGES.map((slug) => [`/courses/${slug}/code`, "weekly", 0.6] as Row),
   ];
   return rows.map(([path, changeFrequency, priority]) => ({

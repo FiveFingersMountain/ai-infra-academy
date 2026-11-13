@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from course_structure import organize
 from sync_trustworthy_lesson import integrate
+from standardize_courses import apply_standard
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTENT=ROOT/'server/content'
@@ -67,12 +68,14 @@ def main():
         records.append({'slug':course['slug'],'unit':uid,'sources':[{'path':p.relative_to(ROOT).as_posix(),'sha256':source_hash(p)} for p in sources]})
     organize(catalog,check=args.check)
     lesson_sources=integrate(catalog,check=args.check)
+    standard_sources=apply_standard(catalog,check=args.check)
     for course in courses:
         path=ROOT/'courses'/f"{'rag-production' if course['sku']=='rag' else course['sku']}-5.2-full.md"
         record=next((r for r in records if r['slug']==course['slug']),None)
         if record is None:
             record={'slug':course['slug'],'unit':f"revised-{course['sku']}-overview",'sources':[]};records.append(record)
         record['sources'].append({'path':path.relative_to(ROOT).as_posix(),'sha256':source_hash(path)})
+        record['sources'].extend(standard_sources)
     next(r for r in records if r['slug']=='p1-inference-specialty')['sources'].extend(lesson_sources)
     manifest={'courses':records}
     expected=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'

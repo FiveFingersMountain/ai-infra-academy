@@ -109,6 +109,32 @@ def test_large_pdf_product_is_private_and_streams_ranges(coursepack_client,tmp_p
     assert http.get(url).status_code==403
 
 
+def test_standard_workbook_ticket_is_private_bound_and_revocable(coursepack_client,tmp_path,monkeypatch):
+    from datetime import datetime
+    http,db,user,course=coursepack_client
+    course.slug='rag-production';db.commit()
+    monkeypatch.setattr(coursepack_router,'PRODUCTS',tmp_path)
+    content=b'%PDF-1.7 PRIVATE_STANDARD_WORKBOOK'
+    (tmp_path/(course.slug+'-standard.pdf')).write_bytes(content)
+    base=f'/learning/coursepack/{course.slug}'
+    assert http.post(base+'/download-link?edition=standard').status_code==401
+    app.dependency_overrides[get_current_user]=lambda:user
+    assert http.post(base+'/download-link?edition=standard').status_code==403
+    grant=Entitlement(user_id=user.id,course_id=course.id,source=EntitlementSource.PURCHASE)
+    db.add(grant);db.commit()
+    url=http.post(base+'/download-link?edition=standard').json()['url']
+    response=http.get(url+'&edition=coursepack')
+    assert response.status_code==200 and response.content==content
+    assert response.headers['cache-control']=='private, no-store'
+    assert response.headers['referrer-policy']=='no-referrer'
+    other=http.post(base+'/download-link').json()['url']
+    assert http.get(other+'&edition=standard').headers['content-type']=='application/zip'
+    assert http.post(base+'/download-link?edition=../../private').status_code==422
+    grant.revoked_at=datetime.utcnow();db.commit()
+    assert http.get(url).status_code==403
+
+
+
 def test_download_ticket_is_scoped_expires_and_rechecks_access(coursepack_client):
     from datetime import datetime,timedelta,timezone
     from jose import jwt

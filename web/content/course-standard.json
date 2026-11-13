@@ -1,0 +1,2534 @@
+{
+  "schema": "academy.standard.v1",
+  "baseline_commit": "43a9231",
+  "courses": [
+    {
+      "sku": "fieldguide",
+      "slug": "ai-infra-fieldguide",
+      "title": "AI Infra 图解手册资料包",
+      "priority": 3,
+      "kind": "guide",
+      "scenario": "把原有三份PDF变成可定位参数、检查口径和设计实验的学习工具。",
+      "delivery": "参数定位卡、计量检查、瓶颈假设与实验计划",
+      "probe": "evidence",
+      "flow": [
+        "查系统地图",
+        "定位阶段",
+        "核对口径",
+        "提出假设",
+        "寻找证据",
+        "设计对照"
+      ],
+      "principle": "原PDF是参考资料；参数名字与经验口诀不能代替版本与测量。",
+      "truth": "保留已购原始PDF；新增导读和计算只作教学，不转售或公开付费PDF。",
+      "references": [
+        "https://docs.vllm.ai/en/latest/design/metrics/",
+        "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html"
+      ],
+      "image": "/images/course-standard/fieldguide-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "把SSE块数当输出token",
+          "observation": "同样usage=12，改传输分块后吞吐和TPOT发生巨大变化。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "按块数补token"
+            },
+            {
+              "id": "1",
+              "text": "核对usage与首末文本事件"
+            },
+            {
+              "id": "2",
+              "text": "增加更多小数"
+            }
+          ],
+          "best": "1",
+          "answer": "传输计数不是生成计数；单事件或缺usage按未知处理。",
+          "counterfactual": "usage完整但体验改变时，检查缓冲与网络。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "参数只按名字分类",
+          "observation": "把max_num_seqs与每轮token预算当成同一个并发限制。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "统一称为并发"
+            },
+            {
+              "id": "1",
+              "text": "定位到请求阶段和控制对象"
+            },
+            {
+              "id": "2",
+              "text": "直接把两者调最大"
+            }
+          ],
+          "best": "1",
+          "answer": "在途序列与调度工作量是不同约束，需结合长度、队列与KV。",
+          "counterfactual": "版本变化后重新核对默认与生效参数。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "口诀被当成硬件保证",
+          "observation": "按经验表预计一定能容纳某并发，没有实际设备和版本。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接宣传容量"
+            },
+            {
+              "id": "1",
+              "text": "写出假设、缺失开销和最小验证"
+            },
+            {
+              "id": "2",
+              "text": "把GB/GiB混用"
+            }
+          ],
+          "best": "1",
+          "answer": "资料是查阅和提出假设的支撑，不能替代环境与测量。",
+          "counterfactual": "如果实测不同，保留差异并更新适用边界。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-fieldguide-project",
+      "previewUnit": "revised-fieldguide-overview",
+      "steps": [
+        {
+          "task": "lifecycle",
+          "flow": [
+            "请求进入",
+            "队列",
+            "Prefill",
+            "Decode与返回"
+          ],
+          "assignment": "用一条请求标出输入计算、生成与尾部传输，写明不可直接观测的部分。",
+          "evidence": "生命周期卡与观测位置",
+          "uid": "revised-fieldguide-step-01",
+          "title": "卡 1 · 请求生命周期：一个请求从进来到结束的七个位置"
+        },
+        {
+          "task": "seqs",
+          "flow": [
+            "请求到达",
+            "在途上限",
+            "调度",
+            "完成"
+          ],
+          "assignment": "改变教学在途限制，观察队列与完成数，解释用户思考时间。",
+          "evidence": "参数含义、队列、状态预算",
+          "uid": "revised-fieldguide-step-02",
+          "title": "卡 2 · max-num-seqs：管\"并发序列数量\"的上限"
+        },
+        {
+          "task": "budget",
+          "flow": [
+            "排队工作",
+            "每轮预算",
+            "计算竞争",
+            "等待"
+          ],
+          "assignment": "比较长短请求的教学预算轨迹，指出哪类请求受到等待影响。",
+          "evidence": "工作量、轮次、等待与待测项",
+          "uid": "revised-fieldguide-step-03",
+          "title": "卡 3 · max-num-batched-tokens：管\"每轮调度搬多少 token 活\"的上限"
+        },
+        {
+          "task": "ttft",
+          "flow": [
+            "请求开始",
+            "首个非空文本",
+            "差值",
+            "异常检查"
+          ],
+          "assignment": "用首文本、末文本、结束时刻算例计算TTFT，并处理空输出。",
+          "evidence": "时刻、事件、单位与未知状态",
+          "uid": "revised-fieldguide-step-04",
+          "title": "卡 4 · TTFT：首 token 时间"
+        },
+        {
+          "task": "tpot",
+          "flow": [
+            "首文本",
+            "末文本",
+            "usage",
+            "平均估计"
+          ],
+          "assignment": "改变同一输出的分块方式，确认token依据不变；检查单事件边界。",
+          "evidence": "usage、事件数、首末时刻",
+          "uid": "revised-fieldguide-step-05",
+          "title": "卡 5 · ITL / TPOT：后续 token 速度"
+        },
+        {
+          "task": "kv",
+          "flow": [
+            "模型维度",
+            "长度与并发",
+            "KV字节",
+            "余量"
+          ],
+          "assignment": "用明确参数计算原始KV字节，并列出未覆盖开销。",
+          "evidence": "模型维度、原始字节、GB/GiB",
+          "uid": "revised-fieldguide-step-06",
+          "title": "卡 6 · 显存账：显存花在哪四本账"
+        },
+        {
+          "task": "prefill",
+          "flow": [
+            "输入长度",
+            "计算与KV建立",
+            "首步输出",
+            "观测"
+          ],
+          "assignment": "用证据卡区分队列变高与输入变长的两种假设。",
+          "evidence": "长度分组、队列、时间线",
+          "uid": "revised-fieldguide-step-07",
+          "title": "卡 7 · 现象拆解：并发变大后首 token 变慢"
+        },
+        {
+          "task": "decode",
+          "flow": [
+            "生成状态",
+            "逐步计算",
+            "KV更新",
+            "文本事件"
+          ],
+          "assignment": "对两条输出长度不同的记录解释为何总token/s不可直接比较体验。",
+          "evidence": "长度、时序、质量和窗口",
+          "uid": "revised-fieldguide-step-08",
+          "title": "卡 8 · 调度轮次与排队：每轮把哪些请求放进批里"
+        },
+        {
+          "task": "ascend",
+          "flow": [
+            "卡型与驱动",
+            "CANN与框架",
+            "引擎插件",
+            "能力验证"
+          ],
+          "assignment": "用样板环境档案检查设备、依赖与流式能力，未执行项留待验。",
+          "evidence": "实际版本、来源日期、缺口",
+          "uid": "revised-fieldguide-step-09",
+          "title": "卡 9 · 昇腾调优边界：团队经验 ≠ 厂商官方文档"
+        },
+        {
+          "task": "bottleneck",
+          "flow": [
+            "观察",
+            "竞争假设",
+            "单变量",
+            "新瓶颈"
+          ],
+          "assignment": "提交参数定位卡、最小补测和可能反证，而不是直接列调参清单。",
+          "evidence": "原始观察、假设、补测、局限",
+          "uid": "revised-fieldguide-step-10",
+          "title": "卡 10 · 参数放回链路：改参数 → 改哪个环节 → 瓶颈转移到哪"
+        }
+      ],
+      "kit": "/labs/standard/ai-infra-fieldguide.zip",
+      "practice": "/courses/ai-infra-fieldguide/practice"
+    },
+    {
+      "sku": "rag",
+      "slug": "rag-production",
+      "title": "RAG 从入门到生产",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "给有租户边界的内部材料问答建立检索、引用、拒答与评测闭环。",
+      "delivery": "切分索引、逐题检索结果、权限检查、引用与失败分类",
+      "probe": "chat",
+      "flow": [
+        "资料与版本",
+        "分块索引",
+        "权限过滤",
+        "检索与融合",
+        "证据回答",
+        "逐题评测"
+      ],
+      "principle": "先过滤再截断；只有检索命中还不能证明生成答案有依据。",
+      "truth": "CPU 词项检索与抽取式回答实际执行；Embedding、重排和模型生成按所选服务另验。",
+      "references": [
+        "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html",
+        "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+        "https://huggingface.co/Qwen/Qwen3-0.6B"
+      ],
+      "image": "/images/course-standard/rag-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "检索命中却越权",
+          "observation": "租户a的查询返回了租户b的相关文档；相关性得分很高。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "先按租户限定可见集合，再排序截断"
+            },
+            {
+              "id": "1",
+              "text": "只把答案中的租户名字删掉"
+            },
+            {
+              "id": "2",
+              "text": "提高重排模型分数"
+            }
+          ],
+          "best": "0",
+          "answer": "相关性不能覆盖权限。检查召回、重排、引用与日志的每个中间产物，拒绝越权材料进入可见上下文。",
+          "counterfactual": "若可见集合正确而返回仍泄漏，继续查缓存键、日志和模型上下文复用。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "有引用但不支持结论",
+          "observation": "返回的文档确实存在，回答中的数字却不是该文档给出的值。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "引用存在就通过"
+            },
+            {
+              "id": "1",
+              "text": "核对结论与引用的支持关系"
+            },
+            {
+              "id": "2",
+              "text": "提高生成温度"
+            }
+          ],
+          "best": "1",
+          "answer": "文档存在、文档相关和文档支持回答是三项检查。先逐题标注依据，不能只验引用ID格式。",
+          "counterfactual": "若引用支持但答案仍错，继续检查抽取、单位与版本。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "总分提高但拒答失效",
+          "observation": "修改检索后有据题改善，无依据题开始编造回答。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "删除拒答题"
+            },
+            {
+              "id": "1",
+              "text": "按题型分组并保留全部失败"
+            },
+            {
+              "id": "2",
+              "text": "只报平均相似度"
+            }
+          ],
+          "best": "1",
+          "answer": "报告各题型、分母和退化；新配置是否采用取决于预设质量门槛，不能事后删题。",
+          "counterfactual": "如果标注本身错误，先审题集版本再比较配置。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-rag-project",
+      "previewUnit": "revised-rag-overview",
+      "steps": [
+        {
+          "task": "contract",
+          "flow": [
+            "业务问题",
+            "材料与租户",
+            "已知问题集",
+            "验收规则"
+          ],
+          "assignment": "在六条材料和题集中先写可回答、材料缺失、无权限三类预期，再运行基线。",
+          "evidence": "问题ID、租户、期望来源与拒答原因",
+          "uid": "revised-rag-step-01",
+          "title": "步骤① 选方案：两阶段架构（墙 1：答得顺但不准）"
+        },
+        {
+          "task": "chunk",
+          "flow": [
+            "原文与版本",
+            "固定切分",
+            "ID与偏移",
+            "覆盖复核"
+          ],
+          "assignment": "比较两种切分长度，找出一个事实跨边界的例子，检查ID和原文定位。",
+          "evidence": "chunk ID、原文ID、字符范围、覆盖检查",
+          "uid": "revised-rag-step-02",
+          "title": "步骤② 建索引：文档分块（墙 2：找不到料）"
+        },
+        {
+          "task": "vector",
+          "flow": [
+            "可见材料",
+            "同一词表",
+            "L2归一化向量",
+            "余弦与排序对照"
+          ],
+          "assignment": "对照关键词、改写与无关查询的BM25和余弦结果，计算一个向量的范数，解释TF-IDF与语义Embedding的边界。",
+          "evidence": "词表范围、归一化方式、query、两种排序、零向量与失败",
+          "uid": "revised-rag-step-03",
+          "title": "步骤③ 做向量：Embedding 与相似度（墙 2 的下一层：关键词匹配吃不懂口语）"
+        },
+        {
+          "task": "acl",
+          "flow": [
+            "租户身份",
+            "可见材料",
+            "候选检索",
+            "截断与返回"
+          ],
+          "assignment": "对相同查询分别以a/b租户运行，检查返回、引用与日志是否包含另一租户材料。",
+          "evidence": "租户与允许集合、返回ID、越权计数",
+          "uid": "revised-rag-step-04",
+          "title": "步骤④ 选检索：向量检索与 ANN + 元数据过滤与权限（墙：库大了慢 / 越权泄漏）"
+        },
+        {
+          "task": "incremental",
+          "flow": [
+            "文档身份与租户",
+            "更新或删除",
+            "新索引快照",
+            "检索与版本核对"
+          ],
+          "assignment": "将当前年假从10改为12并删除报销文档，比较更新前后哈希、事实和检索；确认另一租户材料未被改动，原快照仍保留。",
+          "evidence": "更新前后内容哈希、文档与租户ID、删除清单、检索结果、回退快照",
+          "uid": "revised-rag-step-05",
+          "title": "步骤⑤ 做增量：增量索引（墙：答案永远过期）"
+        },
+        {
+          "task": "fusion",
+          "flow": [
+            "两路候选",
+            "排名归一",
+            "RRF融合",
+            "可选重排"
+          ],
+          "assignment": "改变融合常数，记录重复候选贡献，并解释为什么某条材料排名上升。",
+          "evidence": "每路排名、融合贡献、最终top-k",
+          "uid": "revised-rag-step-06",
+          "title": "步骤⑥ 混合+重排：BM25 + RRF + Cross-Encoder 重排（墙：型号/口语两路死穴）"
+        },
+        {
+          "task": "answer",
+          "flow": [
+            "可见证据",
+            "已知事实",
+            "引用或拒答",
+            "输出校验"
+          ],
+          "assignment": "运行有据与缺证据问题，故意指定错误来源，检查验收是否拒绝。",
+          "evidence": "回答、引用ID、支持检查、拒答状态",
+          "uid": "revised-rag-step-07",
+          "title": "步骤⑦ 收口生成：Prompt 四件套与引用 + 拒答三层 + 多轮改写与防注入（墙 3：硬编答案 / 怕泄漏）"
+        },
+        {
+          "task": "evaluate",
+          "flow": [
+            "逐题结果",
+            "Recall与MRR",
+            "失败分类",
+            "改动对照"
+          ],
+          "assignment": "对比基线和一个改动，逐题解释改善与退化，提交保留失败的决定。",
+          "evidence": "全部题目、相关性标签、指标分母、失败类别",
+          "uid": "revised-rag-step-08",
+          "title": "步骤⑧ 评估验收：评测体系与 Bad Case 分类树（墙 4：讲不清为什么好/坏 + 怕泄漏）"
+        }
+      ],
+      "kit": "/labs/standard/rag-production.zip",
+      "practice": "/courses/rag-production/practice"
+    },
+    {
+      "sku": "u2",
+      "slug": "u2-foundation-camp",
+      "title": "AI 工程底座：从代码到上线",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "把一个本地材料问答接口做成可观测、可回退的工程交付。",
+      "delivery": "服务健康与就绪探针、配置版本、发布与回退记录",
+      "probe": "http",
+      "flow": [
+        "代码版本",
+        "配置与依赖",
+        "服务进程",
+        "就绪检查",
+        "路由与观测",
+        "回退验收"
+      ],
+      "principle": "readiness 为503时，liveness仍可为200；进程存活不代表可接流量。",
+      "truth": "CPU 实际 HTTP 与配置校验；容器、集群与加速卡未在本机实测。",
+      "references": [
+        "https://docs.python.org/3/library/http.server.html",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      ],
+      "image": "/images/course-standard/u2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "进程活着却不能接请求",
+          "observation": "/healthz返回200，/readyz返回503，依赖尚未就绪。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "两类探针都改200"
+            },
+            {
+              "id": "1",
+              "text": "保持摘流，检查就绪条件"
+            },
+            {
+              "id": "2",
+              "text": "无限重启进程"
+            }
+          ],
+          "best": "1",
+          "answer": "存活与就绪目的不同；依赖暂时不可用不必总触发重启。保留探针与启动日志。",
+          "counterfactual": "若就绪为200而请求失败，再查路由、权限和业务逻辑。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "回退tag仍未恢复",
+          "observation": "候选失败，旧tag被覆盖；没有旧镜像digest。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "声称tag回去就算恢复"
+            },
+            {
+              "id": "1",
+              "text": "核对可用旧内容与数据兼容，再验证用户路径"
+            },
+            {
+              "id": "2",
+              "text": "删掉失败日志"
+            }
+          ],
+          "best": "1",
+          "answer": "回退要有可定位的旧内容和兼容边界，最终以实际用户请求复核。",
+          "counterfactual": "如果镜像一致仍失败，检查数据、外部依赖和配置。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "重试让故障扩大",
+          "observation": "同一业务请求不断重试，下游队列继续增长。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "增加重试次数"
+            },
+            {
+              "id": "1",
+              "text": "限制总预算与尝试，检查幂等"
+            },
+            {
+              "id": "2",
+              "text": "只增大单次超时"
+            }
+          ],
+          "best": "1",
+          "answer": "先控制放大效应，记录每次尝试和最终状态，按故障类型判断是否重试。",
+          "counterfactual": "若无重试仍过载，检查到达率、准入和处理能力。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-u2-project",
+      "previewUnit": "revised-u2-overview",
+      "steps": [
+        {
+          "task": "versions",
+          "flow": [
+            "输入与依赖",
+            "冻结配置",
+            "版本摘要",
+            "复现运行"
+          ],
+          "assignment": "修改一个配置，比较内容摘要，写明哪个产物应变化、哪个应保留。",
+          "evidence": "Python版本、配置、输入与文件哈希",
+          "uid": "revised-u2-step-01",
+          "title": "步骤① 建可复现：为什么「能跑」不等于「可复现」（墙 1）"
+        },
+        {
+          "task": "linux",
+          "flow": [
+            "故障现象",
+            "进程与连接",
+            "日志",
+            "最小复现"
+          ],
+          "assignment": "启动课包服务，访问正确与错误路径，保留状态和异常；另列Linux检查命令。",
+          "evidence": "请求URL、状态码、异常类型、时间",
+          "uid": "revised-u2-step-02",
+          "title": "步骤② 会排障：Linux 排障最小链（墙 2：排障靠猜）"
+        },
+        {
+          "task": "image",
+          "flow": [
+            "代码与依赖",
+            "镜像构建定义",
+            "内容身份",
+            "启动检查"
+          ],
+          "assignment": "检查课包Dockerfile的工作目录、依赖层和启动入口，写出实际构建后的验证步骤。",
+          "evidence": "Dockerfile、构建命令、待实测项",
+          "uid": "revised-u2-step-03",
+          "title": "步骤③ 打镜像：镜像分层与多阶段构建（墙 1：换机器就崩）"
+        },
+        {
+          "task": "probes",
+          "flow": [
+            "进程存活",
+            "就绪状态",
+            "路由资格",
+            "恢复"
+          ],
+          "assignment": "运行实际HTTP探针练习，观察就绪503时存活200，写出路由行为。",
+          "evidence": "两类探针响应与状态转移",
+          "uid": "revised-u2-step-04",
+          "title": "步骤④ 上 K8s：调度与探针，为什么 readiness 比 liveness 更常用（墙 3）"
+        },
+        {
+          "task": "rollback",
+          "flow": [
+            "当前版本",
+            "候选发布",
+            "验收门禁",
+            "回退"
+          ],
+          "assignment": "让候选配置未通过检查，执行演示回退，比较前后响应和配置哈希。",
+          "evidence": "基线、候选、失败原因、回退后检查",
+          "uid": "revised-u2-step-05",
+          "title": "步骤⑤ 走流水线：CI/CD 与回滚，镜像 tag 就是发布凭证（墙 3）"
+        },
+        {
+          "task": "observe",
+          "flow": [
+            "请求ID",
+            "日志与指标",
+            "异常定位",
+            "证据关联"
+          ],
+          "assignment": "选一条失败请求，把响应、日志和配置关联到同一ID，解释缺失证据。",
+          "evidence": "request_id、窗口、状态与配置版本",
+          "uid": "revised-u2-step-06",
+          "title": "步骤⑥ 看得见：可观测三件套（墙 4：坏了不知道）"
+        },
+        {
+          "task": "reliability",
+          "flow": [
+            "请求预算",
+            "超时",
+            "有限重试",
+            "失败保留"
+          ],
+          "assignment": "比较有上限与无上限的教学重试轨迹，计算一次业务请求的总尝试数。",
+          "evidence": "总预算、每次尝试、最终状态",
+          "uid": "revised-u2-step-07",
+          "title": "步骤⑦ 验质量 + 稳服务：RAG 评测口径与服务可靠性（墙 4）"
+        }
+      ],
+      "kit": "/labs/standard/u2-foundation-camp.zip",
+      "practice": "/courses/u2-foundation-camp/practice"
+    },
+    {
+      "sku": "p1",
+      "slug": "p1-inference-specialty",
+      "title": "vLLM / SGLang 推理优化",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "在固定质量与业务时延约束下，检验推理调度、缓存和容量的取舍。",
+      "delivery": "KV预算、调度与缓存教学轨迹、真实服务重复对照",
+      "probe": "chat",
+      "flow": [
+        "固定请求",
+        "队列与调度",
+        "Prefill",
+        "Decode与KV",
+        "流式计量",
+        "质量成本决定"
+      ],
+      "principle": "调度、量化和投机解码分别提出假设；不凭总吞吐或显存下降宣布成功。",
+      "truth": "容量与调度为标注的教学计算；真实 NPU 路径复用已冻结样板。",
+      "references": [
+        "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html",
+        "https://docs.vllm.ai/en/latest/design/metrics/",
+        "https://arxiv.org/abs/2309.06180"
+      ],
+      "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "显存预算看似够用却OOM",
+          "observation": "只计算了权重与原始KV，没有激活、缓冲和分配开销。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接承诺更多并发"
+            },
+            {
+              "id": "1",
+              "text": "补齐峰值与余量并实际验证"
+            },
+            {
+              "id": "2",
+              "text": "把GiB改成GB"
+            }
+          ],
+          "best": "1",
+          "answer": "理论预算帮助定位，不保证可运行；核对模型头数、精度和真实峰值。",
+          "counterfactual": "若容量足够仍失败，检查算子支持、碎片和配置。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "吞吐提高短请求更慢",
+          "observation": "调度预算增大后总产出增加，短请求首文本等待上升。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "只报吞吐"
+            },
+            {
+              "id": "1",
+              "text": "按长度与等待分组，对齐时间线并回退对照"
+            },
+            {
+              "id": "2",
+              "text": "继续拉高并发"
+            }
+          ],
+          "best": "1",
+          "answer": "调度竞争是假设，需要同环境、同请求与质量的证据；总产出不能代替体验。",
+          "counterfactual": "若等待不随预算变化，转查入口、CPU和网络。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "量化省空间就宣布更快",
+          "observation": "只得到理论字节减少，未验证格式支持和质量。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "填写等比例加速"
+            },
+            {
+              "id": "1",
+              "text": "先核对算子支持、质量与端到端结果"
+            },
+            {
+              "id": "2",
+              "text": "把未知质量当通过"
+            }
+          ],
+          "best": "1",
+          "answer": "权重与KV量化分别核对；格式名、位宽和设备收益之间还缺真实证据。",
+          "counterfactual": "若质量通过但时延差，应查解量化和调度代价。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-p1-project",
+      "previewUnit": "revised-p1-overview",
+      "steps": [
+        {
+          "task": "memory",
+          "flow": [
+            "权重与精度",
+            "KV需求",
+            "额外缓冲",
+            "可用预算"
+          ],
+          "assignment": "用GiB预算表改变长度与并发，记录哪项首先越界，并与样板课实际档案对应。",
+          "evidence": "原始字节、模型维度、长度、余量",
+          "uid": "revised-p1-step-01",
+          "title": "步骤① 先算账：KV Cache 显存账（墙 1：一涌就 OOM）"
+        },
+        {
+          "task": "pages",
+          "flow": [
+            "token需求",
+            "块分配",
+            "尾块浪费",
+            "释放与复用"
+          ],
+          "assignment": "比较不同块大小的教学分配结果，解释尾块浪费与调度需求。",
+          "evidence": "请求长度、块数、尾部浪费",
+          "uid": "revised-p1-step-02",
+          "title": "步骤② 量基线：PagedAttention 与\"显存不足的三种死法\"（墙 2：人少反而挤）"
+        },
+        {
+          "task": "schedule",
+          "flow": [
+            "固定请求",
+            "在途上限",
+            "每轮预算",
+            "等待与完成"
+          ],
+          "assignment": "对同一请求集比较预算与在途限制，找出等待增长而总产出提高的例子。",
+          "evidence": "每轮队列、请求类型、等待和完成",
+          "uid": "revised-p1-step-03",
+          "title": "步骤③ 扫拐点：Continuous Batching + Chunked Prefill（墙 3：短问题被堵）"
+        },
+        {
+          "task": "prefix",
+          "flow": [
+            "规范化输入",
+            "前缀身份",
+            "缓存命中",
+            "节省与边界"
+          ],
+          "assignment": "比较完全相同前缀与一字符变化，核对命中键及租户策略。",
+          "evidence": "前缀摘要、命中/未命中、可见范围",
+          "uid": "revised-p1-step-04",
+          "title": "步骤④ 提命中：Prefix Caching / RadixAttention（重复前缀直接命中）"
+        },
+        {
+          "task": "quant",
+          "flow": [
+            "权重格式",
+            "容量估算",
+            "硬件支持",
+            "质量门槛"
+          ],
+          "assignment": "比较位宽的理论字节，列出量化元数据、支持矩阵和质量回归待测项。",
+          "evidence": "位宽与字节、模型来源、支持/质量清单",
+          "uid": "revised-p1-step-05",
+          "title": "步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）"
+        },
+        {
+          "task": "speculate",
+          "flow": [
+            "草稿成本",
+            "验证",
+            "接受或回退",
+            "有效生成"
+          ],
+          "assignment": "改变教学接受率和额外开销，找出投机策略变慢的区域。",
+          "evidence": "假设、接受数、验证开销、敏感性",
+          "uid": "revised-p1-step-06",
+          "title": "步骤⑥ 验决策：投机解码（墙 4：想快反而慢）"
+        },
+        {
+          "task": "engine",
+          "flow": [
+            "能力要求",
+            "版本与插件",
+            "启动配置",
+            "协议验证"
+          ],
+          "assignment": "对照样板profiles填写一个能力核对表，先验usage与质量再跑压测。",
+          "evidence": "版本组、启动日志、功能验收",
+          "uid": "revised-p1-step-07",
+          "title": "步骤⑦ 查细节：采样参数与多轮对话（输出长度 = 最大杠杆）"
+        },
+        {
+          "task": "report",
+          "flow": [
+            "原始请求",
+            "统一窗口",
+            "质量时延成本",
+            "决定"
+          ],
+          "assignment": "从样板真实采集或标注教学记录中选一组，提交采用、拒绝或补测。",
+          "evidence": "原始记录、失败、重复波动、一页决定",
+          "uid": "revised-p1-step-08",
+          "title": "步骤⑧ 写报告：为什么框架快 + 一页公式链（把 12 个点连成一条线）"
+        }
+      ],
+      "kit": "/labs/standard/p1-inference-specialty.zip",
+      "practice": "/courses/p1-inference-specialty/practice"
+    },
+    {
+      "sku": "p3",
+      "slug": "p3-platform-system",
+      "title": "GPU 算力平台与调度",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "把昇腾设备接成可声明资源，核对租户配额、排队、公平和证据。",
+      "delivery": "节点与作业清单、配额决策、调度事件、资源小时核算",
+      "probe": "cluster",
+      "flow": [
+        "设备发现",
+        "可分配资源",
+        "租户配额",
+        "调度排队",
+        "Pod与存储网络",
+        "观测核算"
+      ],
+      "principle": "配额不提供完整数据隔离；共享能力和资源键必须按实际插件核对。",
+      "truth": "CPU 整数资源与配额调度器实际运行；不模拟驱动、Kubernetes或硬件隔离。",
+      "references": [
+        "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+        "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+      ],
+      "image": "/images/course-standard/p3-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "设备可见但Pod一直Pending",
+          "observation": "npu-smi正常，节点allocatable未报告所申请的资源键。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "认为设备驱动一定坏了"
+            },
+            {
+              "id": "1",
+              "text": "核对插件注册、资源键与Pod事件"
+            },
+            {
+              "id": "2",
+              "text": "把requests删除"
+            }
+          ],
+          "best": "1",
+          "answer": "设备、插件与调度资源分层检查；资源键从实际节点读取。",
+          "counterfactual": "若资源存在，再查配额、亲和、可分配余量和污点。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "有空闲设备仍拒绝作业",
+          "observation": "租户已达到配额，另一租户仍有合法资源请求。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "绕过租户配额"
+            },
+            {
+              "id": "1",
+              "text": "核对配额和调度策略并保留拒绝原因"
+            },
+            {
+              "id": "2",
+              "text": "伪造更多allocatable"
+            }
+          ],
+          "best": "1",
+          "answer": "空闲容量与租户许可不同；高利用率不能覆盖公平与治理规则。",
+          "counterfactual": "若配额未超却拒绝，检查资源单位和控制器状态。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "NPU空闲但启动慢",
+          "observation": "设备空闲，任务正等待镜像、权重或数据。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "只优化算子"
+            },
+            {
+              "id": "1",
+              "text": "拆分启动阶段并比较冷/热路径"
+            },
+            {
+              "id": "2",
+              "text": "把热缓存当冷启动结果"
+            }
+          ],
+          "best": "1",
+          "answer": "从事件、存储、网络和加载日志定位；设备利用率低不单独证明计算瓶颈。",
+          "counterfactual": "若加载结束仍空闲，继续查CPU、数据管线和调度。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-p3-project",
+      "previewUnit": "revised-p3-overview",
+      "steps": [
+        {
+          "task": "device",
+          "flow": [
+            "设备与驱动",
+            "插件注册",
+            "节点资源",
+            "健康核对"
+          ],
+          "assignment": "对教学节点清单核对可见设备与可分配数量，列出真实节点需采集的字段。",
+          "evidence": "设备、驱动、插件、allocatable",
+          "uid": "revised-p3-step-01",
+          "title": "步骤① 装底盘（墙 1：装不上）"
+        },
+        {
+          "task": "resources",
+          "flow": [
+            "作业需求",
+            "整数资源",
+            "候选节点",
+            "排队"
+          ],
+          "assignment": "运行两节点分配练习，检查不满足的作业为什么应Pending而非假运行。",
+          "evidence": "需求、可分配、已分配、Pending原因",
+          "uid": "revised-p3-step-02",
+          "title": "步骤② 分资源（墙 2：抢卡）"
+        },
+        {
+          "task": "deploy",
+          "flow": [
+            "镜像与卷",
+            "就绪检查",
+            "设备申请",
+            "业务验证"
+          ],
+          "assignment": "审查课包deployment.yaml.template的CPU服务探针与资源声明；换成真实NPU负载时，另核对插件资源键、兼容镜像和一次失败回退流程。",
+          "evidence": "manifest、事件、就绪、服务检查",
+          "uid": "revised-p3-step-03",
+          "title": "步骤③ 看健康（墙 3：看不见）"
+        },
+        {
+          "task": "network",
+          "flow": [
+            "请求与通信",
+            "链路",
+            "带宽与等待",
+            "瓶颈假设"
+          ],
+          "assignment": "用教学传输字节估算下界，说明为何实际时间可能更长。",
+          "evidence": "字节、有效带宽假设、拓扑与待测项",
+          "uid": "revised-p3-step-04",
+          "title": "步骤④ 拉高速（墙 3 的延伸：看不见的网络）"
+        },
+        {
+          "task": "storage",
+          "flow": [
+            "权重与数据",
+            "镜像或卷",
+            "加载",
+            "缓存"
+          ],
+          "assignment": "比较课堂冷/热加载预算，明确哪些阶段计入用户等待。",
+          "evidence": "文件规模、阶段、冷热状态、加载时间",
+          "uid": "revised-p3-step-05",
+          "title": "步骤⑤ 管数据（墙 3 的延伸：看不见的存储）"
+        },
+        {
+          "task": "quota",
+          "flow": [
+            "租户与需求",
+            "配额",
+            "调度",
+            "公平复核"
+          ],
+          "assignment": "运行两个租户争用同一资源，检查超配额拒绝与合法排队。",
+          "evidence": "tenant、quota、分配轨迹、等待",
+          "uid": "revised-p3-step-06",
+          "title": "步骤⑥ 切共享（墙 2 的延伸：卡不够分）"
+        },
+        {
+          "task": "cost",
+          "flow": [
+            "分配事件",
+            "资源时间",
+            "费用范围",
+            "有效产出"
+          ],
+          "assignment": "从教学分配轨迹积分设备秒，区分总费用、闲置与有效产出。",
+          "evidence": "资源秒、费率来源、失败与产出",
+          "uid": "revised-p3-step-07",
+          "title": "步骤⑦ 定口径（墙 4：算不清）"
+        }
+      ],
+      "kit": "/labs/standard/p3-platform-system.zip",
+      "practice": "/courses/p3-platform-system/practice"
+    },
+    {
+      "sku": "u3",
+      "slug": "u3-employment-camp",
+      "title": "AI Infra 作品集实战营",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "把企业材料助手做成能被复查的工程作品，串起检索、服务、性能与交付。",
+      "delivery": "项目证据索引、质量报告、容量假设、故障复盘与答辩",
+      "probe": "chat",
+      "flow": [
+        "业务与范围",
+        "质量基线",
+        "检索推理",
+        "部署观测",
+        "故障与取舍",
+        "作品答辩"
+      ],
+      "principle": "作品引用真实产物；CPU执行、教学推演与设备实测分别标记。",
+      "truth": "本机项目装配与证据门禁实际执行；不承诺就业、薪资或GPU收益。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "image": "/images/course-standard/u3-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "作品报告混用了三类结果",
+          "observation": "CPU检索、调度教学轨迹和未运行GPU被画成同一性能图。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "统一写成实测"
+            },
+            {
+              "id": "1",
+              "text": "按产物标来源，删除无证据的性能结论"
+            },
+            {
+              "id": "2",
+              "text": "只保留最高数字"
+            }
+          ],
+          "best": "1",
+          "answer": "作品价值来自可复查的判断；不同来源与环境不能拼接成收益。",
+          "counterfactual": "若同一来源仍不可比，核对负载、质量与窗口。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "有代码没有复现入口",
+          "observation": "同伴无法找到输入、依赖和运行命令。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "增加更多技术名词"
+            },
+            {
+              "id": "1",
+              "text": "补最小复现、证据索引与失败说明"
+            },
+            {
+              "id": "2",
+              "text": "只发演示视频"
+            }
+          ],
+          "best": "1",
+          "answer": "让他人按记录执行，并记录需要帮助的地方；不以文件数量当能力。",
+          "counterfactual": "若入口齐全仍失败，核对环境假设和路径。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "只展示优化成功",
+          "observation": "报告没有候选退化、失败请求或质量覆盖。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "删去反例"
+            },
+            {
+              "id": "1",
+              "text": "保留失败并解释采用或拒绝条件"
+            },
+            {
+              "id": "2",
+              "text": "把未知质量写成通过"
+            }
+          ],
+          "best": "1",
+          "answer": "工程答辩应能解释代价和反证，合理拒绝也是有效产出。",
+          "counterfactual": "若无失败是因为样本过少，应补未见输入。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-u3-project",
+      "previewUnit": "revised-u3-overview",
+      "steps": [
+        {
+          "task": "baseline",
+          "flow": [
+            "业务边界",
+            "固定材料",
+            "计量验证",
+            "质量基线"
+          ],
+          "assignment": "运行项目装配，分别标明CPU实做、教学推演和真实设备待测产物。",
+          "evidence": "项目目标、输入、版本、质量与来源",
+          "uid": "revised-u3-step-01",
+          "title": "步骤① 建基线：可信基线（墙 1：讲不出数字）"
+        },
+        {
+          "task": "memory",
+          "flow": [
+            "模型与长度",
+            "状态预算",
+            "并发假设",
+            "容量边界"
+          ],
+          "assignment": "为作品写一份原始字节预算，标明未实测的模型与设备。",
+          "evidence": "预算、假设、待测项",
+          "uid": "revised-u3-step-02",
+          "title": "步骤② 算上限：KV Cache 显存账（墙 2：算不出上限）"
+        },
+        {
+          "task": "schedule",
+          "flow": [
+            "请求类型",
+            "排队调度",
+            "分组时延",
+            "取舍"
+          ],
+          "assignment": "在教学轨迹中选择改动与拒绝条件，再对应真实样板采集步骤。",
+          "evidence": "原始轨迹、业务门槛、对照",
+          "uid": "revised-u3-step-03",
+          "title": "步骤③ 提吞吐：连续批处理与调度（墙 3：说不清瓶颈）"
+        },
+        {
+          "task": "quant",
+          "flow": [
+            "候选格式",
+            "支持检查",
+            "质量",
+            "实际收益"
+          ],
+          "assignment": "给作品增加量化候选评审表，缺硬件与质量证据时保持待验证。",
+          "evidence": "模型来源、支持、质量与待测项",
+          "uid": "revised-u3-step-04",
+          "title": "步骤④ 省显存：量化（墙 4：只报显存不报质量）"
+        },
+        {
+          "task": "speculate",
+          "flow": [
+            "草稿与验证",
+            "接受回退",
+            "工作量",
+            "收益"
+          ],
+          "assignment": "用成本模型做敏感性分析，写出一个拒绝采用的范围。",
+          "evidence": "假设、敏感性、反例",
+          "uid": "revised-u3-step-05",
+          "title": "步骤⑤ 压延迟：投机解码（墙 5：报不出投机依据）"
+        },
+        {
+          "task": "parallel",
+          "flow": [
+            "切分对象",
+            "通信与拓扑",
+            "容量",
+            "端到端"
+          ],
+          "assignment": "对比单卡容量不足与通信主导两类场景，列出最小真实验证。",
+          "evidence": "切分、原始字节、通信假设与证据",
+          "uid": "revised-u3-step-06",
+          "title": "步骤⑥ 上多卡：TP/PP（墙 6：被问\"加卡不提速\"只会背名词）"
+        },
+        {
+          "task": "portfolio",
+          "flow": [
+            "原始产物",
+            "证据索引",
+            "失败复盘",
+            "答辩"
+          ],
+          "assignment": "生成证据索引，主动删除一个必要产物，检查门禁能否发现，再修复并解释。",
+          "evidence": "文件清单、哈希、门禁、局限与答辩",
+          "uid": "revised-u3-step-07",
+          "title": "步骤⑦ 上平台 + 看成本：K8s GPU 调度 + 监控、容量与成本（墙 7：平台追问全崩、成本口径乱）"
+        }
+      ],
+      "kit": "/labs/standard/u3-employment-camp.zip",
+      "practice": "/courses/u3-employment-camp/practice"
+    },
+    {
+      "sku": "p2",
+      "slug": "p2-inference-system",
+      "title": "生产级推理系统设计",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "让多类型请求在过载和部分故障下仍按明确SLO得到有边界的服务。",
+      "delivery": "准入与排队轨迹、路由、超时/重试、降级与灰度决定",
+      "probe": "chat",
+      "flow": [
+        "业务SLO",
+        "准入与队列",
+        "租户路由",
+        "推理服务池",
+        "超时与降级",
+        "灰度验收"
+      ],
+      "principle": "超时预算覆盖整条链；重试不能把原请求成本和过载隐藏掉。",
+      "truth": "队列与路由控制为教学执行；NPU并行效率与生产可用性另验。",
+      "references": [
+        "https://sre.google/sre-book/handling-overload/",
+        "https://sre.google/sre-book/addressing-cascading-failures/",
+        "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+      ],
+      "image": "/images/course-standard/p2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "平均延迟正常但用户大量超时",
+          "observation": "均值稳定，长请求排队和尾延迟恶化。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "只报均值"
+            },
+            {
+              "id": "1",
+              "text": "按请求类别和窗口核对SLO、队列与拒绝"
+            },
+            {
+              "id": "2",
+              "text": "删除超时行"
+            }
+          ],
+          "best": "1",
+          "answer": "保留全体尝试；聚合均值不能覆盖尾部与不同类别。",
+          "counterfactual": "若服务队列不高，检查入口和客户端等待。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "一个后端失败引起全站拥塞",
+          "observation": "无限重试与长超时占满连接，其他租户也受影响。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "无限换后端重试"
+            },
+            {
+              "id": "1",
+              "text": "传播deadline、限尝试并隔离租户预算"
+            },
+            {
+              "id": "2",
+              "text": "只加一个副本"
+            }
+          ],
+          "best": "1",
+          "answer": "限重试和准入控制放大；降级仍须业务质量规则。",
+          "counterfactual": "若预算正确仍拥塞，检查共享连接池和下游容量。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "扩容没有立即缓解排队",
+          "observation": "新副本还在拉镜像和加载模型，控制器持续加副本。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "认为扩容逻辑一定无效"
+            },
+            {
+              "id": "1",
+              "text": "记录冷启动、就绪滞后和控制稳定性"
+            },
+            {
+              "id": "2",
+              "text": "把Pending当可用容量"
+            }
+          ],
+          "best": "1",
+          "answer": "实例数量不等于可服务容量；观察启动时长、就绪和排空。",
+          "counterfactual": "若全部已就绪仍差，检查客户端、存储和路由。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-p2-project",
+      "previewUnit": "revised-p2-overview",
+      "steps": [
+        {
+          "task": "slo",
+          "flow": [
+            "用户任务",
+            "合格规则",
+            "错误预算",
+            "验收"
+          ],
+          "assignment": "给长短两类请求分别定义质量和时延要求，核对聚合均值会掩盖什么。",
+          "evidence": "请求类别、门槛、失败分母、窗口",
+          "uid": "revised-p2-step-01",
+          "title": "步骤① 定 SLO：为什么用 P95/P99，不用均值（墙 1 的第一块砖）"
+        },
+        {
+          "task": "queue",
+          "flow": [
+            "到达",
+            "准入",
+            "队列",
+            "执行与拒绝"
+          ],
+          "assignment": "改变教学到达间隔和服务时间，比较等待、拒绝和吞吐。",
+          "evidence": "到达计划、排队时间、拒绝、完成",
+          "uid": "revised-p2-step-02",
+          "title": "步骤② 看队列：排队就是延迟，Little 定律算并发（墙 1：单副本排队）"
+        },
+        {
+          "task": "memory",
+          "flow": [
+            "长度分类",
+            "状态预算",
+            "并发约束",
+            "准入"
+          ],
+          "assignment": "为短问答与长材料分别算状态预算，解释为什么准入应按工作量区分。",
+          "evidence": "模型参数、长度、并发、原始字节",
+          "uid": "revised-p2-step-03",
+          "title": "步骤③ 管显存：四本账分列 + KV Cache 治理与抢占（墙 1/2 的地基）"
+        },
+        {
+          "task": "parallel",
+          "flow": [
+            "模型状态",
+            "并行切分",
+            "通信",
+            "端到端验证"
+          ],
+          "assignment": "计算教学切分与通信下界，列出拓扑、带宽和利用率假设。",
+          "evidence": "world size、切分对象、字节与通信假设",
+          "uid": "revised-p2-step-04",
+          "title": "步骤④ 选并行：TP / PP / EP 总览与三个深入（墙 2：多卡反而慢）"
+        },
+        {
+          "task": "engine",
+          "flow": [
+            "服务需求",
+            "能力矩阵",
+            "运行栈",
+            "对照"
+          ],
+          "assignment": "为两个候选填写同一能力表，缺失项标待验证，不自填通过。",
+          "evidence": "候选版本、功能、限制与证据来源",
+          "uid": "revised-p2-step-05",
+          "title": "步骤⑤ 选量化：量化选型的系统视角（墙 2/3：卡不够）"
+        },
+        {
+          "task": "gateway",
+          "flow": [
+            "租户预算",
+            "路由",
+            "超时与有限重试",
+            "降级"
+          ],
+          "assignment": "运行路由与故障教学轨迹，检查尝试数、拒绝和降级原因。",
+          "evidence": "route、tenant、deadline、attempt、结果",
+          "uid": "revised-p2-step-06",
+          "title": "步骤⑥ 上网关：多模型混部 + 限流熔断（墙 3：一个模型拖垮全部）"
+        },
+        {
+          "task": "scale",
+          "flow": [
+            "运行信号",
+            "扩缩容决定",
+            "冷启动",
+            "回退"
+          ],
+          "assignment": "比较不同控制阈值的教学轨迹，解释启动滞后与震荡风险。",
+          "evidence": "队列、控制动作、启动时长、达标请求",
+          "uid": "revised-p2-step-07",
+          "title": "步骤⑦ 做扩缩容：指标选对 + 缩容慢半拍（墙 4：扩了反而更慢）"
+        }
+      ],
+      "kit": "/labs/standard/p2-inference-system.zip",
+      "practice": "/courses/p2-inference-system/practice"
+    },
+    {
+      "sku": "u4",
+      "slug": "u4-advanced-track",
+      "title": "高阶方向：工程研究项目",
+      "priority": 3,
+      "kind": "research",
+      "scenario": "把一个工程研究问题写成可反证假设，复现基线并分析重复结果。",
+      "delivery": "预注册问题、基线、消融表、差异区间与复现清单",
+      "probe": "evidence",
+      "flow": [
+        "问题与来源",
+        "复现基线",
+        "控制变量",
+        "重复与消融",
+        "不确定性",
+        "复现评审"
+      ],
+      "principle": "统计方法只能解释给定数据；差异区间不证明外推或业务价值。",
+      "truth": "固定教学数据的配对分析实际执行；研究效果和设备性能需要自己的原始实验。",
+      "references": [
+        "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+      ],
+      "image": "/images/course-standard/u4-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "看到结果才修改主指标",
+          "observation": "候选在原指标退化，报告改用另一个指标宣布成功。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "沿用成功表述"
+            },
+            {
+              "id": "1",
+              "text": "保留原假设，另立新问题并说明探索性"
+            },
+            {
+              "id": "2",
+              "text": "删除基线"
+            }
+          ],
+          "best": "1",
+          "answer": "区分预先设定与事后探索，保留所有重复与失败。",
+          "counterfactual": "若主指标定义错误，应记录修订并重新实验。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "只比较最好的一次",
+          "observation": "基线有五轮，候选只挑最快一轮。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接计算提升率"
+            },
+            {
+              "id": "1",
+              "text": "比较同口径重复和不确定性"
+            },
+            {
+              "id": "2",
+              "text": "只看小数精度"
+            }
+          ],
+          "best": "1",
+          "answer": "轮次波动、顺序效应和样本量要说明；教学区间不能证明真实硬件收益。",
+          "counterfactual": "若差异稳定但业务无价值，还需评审成本与质量。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "研究结论无法复现",
+          "observation": "数据、版本、种子或命令缺失。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "补几张图代替记录"
+            },
+            {
+              "id": "1",
+              "text": "补最小复现与原始观察，标出不能恢复的部分"
+            },
+            {
+              "id": "2",
+              "text": "伪造缺失数据"
+            }
+          ],
+          "best": "1",
+          "answer": "一致性、复现和结论支持分别检查；缺记录应缩小可声称范围。",
+          "counterfactual": "新环境复现失败时保留差异，不覆盖旧产物。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-u4-project",
+      "previewUnit": "revised-u4-overview",
+      "steps": [
+        {
+          "task": "hypothesis",
+          "flow": [
+            "文献与问题",
+            "可反证假设",
+            "基线",
+            "评价"
+          ],
+          "assignment": "为一个工程问题写出假设、主指标、反证和停止条件，再看结果。",
+          "evidence": "来源、预注册问题、指标与反证",
+          "uid": "revised-u4-step-01",
+          "title": "第一段 · 项目目标：做成什么样算完成 / 第二段 · 里程碑图：顺序为什么不能乱"
+        },
+        {
+          "task": "milestone",
+          "flow": [
+            "复现",
+            "对照",
+            "消融",
+            "报告"
+          ],
+          "assignment": "分析配对教学数据，保留各轮差异，再设计只去掉一个因素的消融。",
+          "evidence": "每轮结果、差异、消融条件与区间方法",
+          "uid": "revised-u4-step-02",
+          "title": "第三段 · 每个里程碑的产出物与验收标准（对照表）"
+        },
+        {
+          "task": "risk",
+          "flow": [
+            "未知项",
+            "影响",
+            "最小补测",
+            "Plan B"
+          ],
+          "assignment": "为复现、算力与质量三类风险设置触发条件和替代交付。",
+          "evidence": "风险、触发、负责人、补测与替代范围",
+          "uid": "revised-u4-step-03",
+          "title": "第四段 · 风险与兜底（3 个最可能卡住的点 + Plan B） / 第五段 · 常见翻车（⚠️ 3 条）"
+        },
+        {
+          "task": "review",
+          "flow": [
+            "原始产物",
+            "一致性",
+            "反证",
+            "评审"
+          ],
+          "assignment": "让同伴按命令复现，提交一个失败与一个推翻自己解释的可能观察。",
+          "evidence": "哈希、命令、复现记录、评审问题",
+          "uid": "revised-u4-step-04",
+          "title": "第六段 · 评审话术（3 分钟怎么讲 + 5 个必答追问）"
+        }
+      ],
+      "kit": "/labs/standard/u4-advanced-track.zip",
+      "practice": "/courses/u4-advanced-track/practice"
+    },
+    {
+      "sku": "p4",
+      "slug": "p4-training-rl-infra",
+      "title": "分布式训练与 RL Infra",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "用可恢复训练状态解释并行、通信与RL数据流，而非只背框架名。",
+      "delivery": "状态预算、按样本加权梯度、恢复对照、策略版本与奖励检查",
+      "probe": "training",
+      "flow": [
+        "数据与随机状态",
+        "批次分片",
+        "前向反向",
+        "梯度聚合",
+        "优化器更新",
+        "Checkpoint恢复"
+      ],
+      "principle": "不等量分片不能直接平均rank均值；恢复还需数据位置和随机状态。",
+      "truth": "标准库线性训练与数学验证实际执行；torch/HCCL多卡和RL策略训练待设备验收。",
+      "references": [
+        "https://docs.pytorch.org/docs/stable/notes/ddp.html",
+        "https://docs.pytorch.org/tutorials/recipes/recipes/saving_and_loading_a_general_checkpoint.html",
+        "https://github.com/Ascend/pytorch"
+      ],
+      "image": "/images/course-standard/p4-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "不同分片的平均梯度不一致",
+          "observation": "一个rank有1个样本，另一个有2个；直接平均两rank均值。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接平均rank均值"
+            },
+            {
+              "id": "1",
+              "text": "按样本数核对损失与梯度缩放"
+            },
+            {
+              "id": "2",
+              "text": "把误差当随机性"
+            }
+          ],
+          "best": "1",
+          "answer": "不等量分片需要匹配全体样本口径；对比单进程参考和每片样本数。",
+          "counterfactual": "若样本数相同仍不同，检查数据、同步、精度和优化器。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "恢复后训练轨迹改变",
+          "observation": "只保存权重，没有优化器、数据位置与随机状态。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "认为权重能加载就恢复成功"
+            },
+            {
+              "id": "1",
+              "text": "补齐状态与恢复对照，明确容差"
+            },
+            {
+              "id": "2",
+              "text": "只改学习率掩盖差异"
+            }
+          ],
+          "best": "1",
+          "answer": "恢复是过程契约；CPU确定性对照不保证设备逐bit一致。",
+          "counterfactual": "若状态完整仍偏离，检查非确定算子、采样和分布式顺序。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "rank0通信超时",
+          "observation": "rank0等待all-reduce；rank1更早出现数据读取失败。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "先无限加大超时"
+            },
+            {
+              "id": "1",
+              "text": "查全rank最早异常与集体操作顺序"
+            },
+            {
+              "id": "2",
+              "text": "只看rank0日志"
+            }
+          ],
+          "best": "1",
+          "answer": "通信超时可能是其他rank未进入操作的结果；昇腾核对HCCL，CUDA核对NCCL。",
+          "counterfactual": "若所有rank操作一致，再查设备、网络与集合通信实现。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-p4-project",
+      "previewUnit": "revised-p4-overview",
+      "steps": [
+        {
+          "task": "memory",
+          "flow": [
+            "参数与精度",
+            "梯度与优化器",
+            "激活缓冲",
+            "设备预算"
+          ],
+          "assignment": "比较DDP、分片优化器与全分片的理论字节，补齐未计入的峰值项。",
+          "evidence": "参数量、状态类型、分片数、余量",
+          "uid": "revised-p4-step-01",
+          "title": "步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）"
+        },
+        {
+          "task": "gradient",
+          "flow": [
+            "数据分片",
+            "局部梯度",
+            "按样本聚合",
+            "更新"
+          ],
+          "assignment": "运行不等量分片反例，将正确加权梯度与直接平均比较。",
+          "evidence": "每片样本数、局部和、全局梯度、更新",
+          "uid": "revised-p4-step-02",
+          "title": "步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）"
+        },
+        {
+          "task": "communication",
+          "flow": [
+            "状态字节",
+            "集体通信",
+            "拓扑",
+            "时间下界"
+          ],
+          "assignment": "改变world size与假设带宽，记录估算，再列出重叠与尾部等待。",
+          "evidence": "原始字节、带宽假设、下界与未覆盖项",
+          "uid": "revised-p4-step-03",
+          "title": "步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）"
+        },
+        {
+          "task": "checkpoint",
+          "flow": [
+            "参数与优化器",
+            "数据位置与随机状态",
+            "保存",
+            "恢复对照"
+          ],
+          "assignment": "在标准库训练中中断并恢复，对比连续运行的参数与步数。",
+          "evidence": "checkpoint、步数、数据位置、连续/恢复差异",
+          "uid": "revised-p4-step-04",
+          "title": "步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）"
+        },
+        {
+          "task": "hang",
+          "flow": [
+            "rank状态",
+            "最后进度",
+            "集体操作顺序",
+            "根因假设"
+          ],
+          "assignment": "审查构造rank日志，定位最早异常与不一致的操作序列。",
+          "evidence": "rank、操作序号、首个异常、时钟边界",
+          "uid": "revised-p4-step-05",
+          "title": "步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）"
+        },
+        {
+          "task": "precision",
+          "flow": [
+            "输入与尺度",
+            "计算",
+            "非有限值",
+            "稳定性检查"
+          ],
+          "assignment": "对大数输入比较稳定softmax与朴素形式，记录非有限值处理。",
+          "evidence": "输入、dtype假设、有限值检查、损失",
+          "uid": "revised-p4-step-06",
+          "title": "步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）"
+        },
+        {
+          "task": "rollout",
+          "flow": [
+            "策略版本",
+            "rollout",
+            "奖励与样本",
+            "训练更新"
+          ],
+          "assignment": "检查教学样本中的版本、奖励和零方差组，决定哪些能进入更新。",
+          "evidence": "policy_version、奖励、有效样本、拒绝原因",
+          "uid": "revised-p4-step-07",
+          "title": "步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）"
+        }
+      ],
+      "kit": "/labs/standard/p4-training-rl-infra.zip",
+      "practice": "/courses/p4-training-rl-infra/practice"
+    },
+    {
+      "sku": "g1",
+      "slug": "g1-major-map",
+      "title": "AI Infra 专业与方向地图",
+      "priority": 3,
+      "kind": "planning",
+      "scenario": "按先修关系和个人可用时间，验证大学阶段的AI工程学习方向。",
+      "delivery": "先修依赖图、时间预算、验证任务与作品复盘",
+      "probe": "evidence",
+      "flow": [
+        "基础盘点",
+        "课程依赖",
+        "方向问题",
+        "时间安排",
+        "验证作品",
+        "复盘调整"
+      ],
+      "principle": "专业名称不等于能力；以可完成任务验证方向，不给高校或专业排名。",
+      "truth": "依赖图与时间预算为教学规划，不是学校官方培养方案或认证。",
+      "references": [
+        "https://csed.acm.org/",
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+      ],
+      "image": "/images/course-standard/g1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "课程列表没有先修关系",
+          "observation": "计划先做复杂项目，却没有编程和系统基础证据。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "按热度排序"
+            },
+            {
+              "id": "1",
+              "text": "核对依赖图并先做基础验证"
+            },
+            {
+              "id": "2",
+              "text": "把专业名当能力"
+            }
+          ],
+          "best": "1",
+          "answer": "先修可由实际任务证明；用自己学校要求复核教学图。",
+          "counterfactual": "若基础任务已独立完成，可调整路径而非重复修读。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "一次困难就放弃方向",
+          "observation": "第一次配置工具失败，被解释为不适合该方向。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "据此做长期判断"
+            },
+            {
+              "id": "1",
+              "text": "区分工具、先修与任务体验再验证"
+            },
+            {
+              "id": "2",
+              "text": "直接购买更多课程"
+            }
+          ],
+          "best": "1",
+          "answer": "记录帮助与耗时，选择低成本相邻任务比较，不作人格诊断。",
+          "counterfactual": "若多次不同任务都不喜欢，再结合长期投入调整。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "计划无法落入学期时间",
+          "observation": "课程与作品安排超出时间，还忽略考试与已有学业。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "承诺一定完成"
+            },
+            {
+              "id": "1",
+              "text": "用真实课表和约束重新排程"
+            },
+            {
+              "id": "2",
+              "text": "删除全部复盘"
+            }
+          ],
+          "best": "1",
+          "answer": "程序只核对依赖和预算，实际学习还需反馈与导师判断。",
+          "counterfactual": "新约束出现时保留旧计划和调整理由。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-g1-project",
+      "previewUnit": "revised-g1-overview",
+      "steps": [
+        {
+          "task": "path",
+          "flow": [
+            "数学编程系统",
+            "先修依赖",
+            "方向任务",
+            "验证"
+          ],
+          "assignment": "对教学依赖图找可开始的节点，再选择一个方向验证任务。",
+          "evidence": "依赖图、已有基础、可开始任务",
+          "uid": "revised-g1-step-01",
+          "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）"
+        },
+        {
+          "task": "evidence",
+          "flow": [
+            "兴趣表达",
+            "基础任务",
+            "作品",
+            "反馈"
+          ],
+          "assignment": "用一个小项目记录困难、帮助与完成产物，再解释是否继续。",
+          "evidence": "任务记录、实际耗时、求助与解释",
+          "uid": "revised-g1-step-02",
+          "title": "三条判断依据（每条可核对，不是感觉）"
+        },
+        {
+          "task": "tradeoff",
+          "flow": [
+            "候选课程",
+            "依赖与负荷",
+            "作品机会",
+            "选择"
+          ],
+          "assignment": "比较两个课程组合的先修与周负荷，指出必须推迟的内容。",
+          "evidence": "组合、依赖、周时间与取舍",
+          "uid": "revised-g1-step-03",
+          "title": "两条路的结果（摆事实，不喊口号）"
+        },
+        {
+          "task": "plan",
+          "flow": [
+            "本周起步",
+            "四周作品",
+            "阶段复盘",
+            "下一步"
+          ],
+          "assignment": "生成一份不违反先修与时间上限的学习计划，并人工复核。",
+          "evidence": "周计划、作品、复核点与局限",
+          "uid": "revised-g1-step-04",
+          "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）"
+        }
+      ],
+      "kit": "/labs/standard/g1-major-map.zip",
+      "practice": "/courses/g1-major-map/practice"
+    },
+    {
+      "sku": "g2",
+      "slug": "g2-prep-camp",
+      "title": "大学先修：第一个 AI 工程作品",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "从终端与Git入手，独立完成第一个带引用和拒答的材料检索作品。",
+      "delivery": "命令记录、版本清单、检索结果、测试和三分钟演示",
+      "probe": "chat",
+      "flow": [
+        "终端与路径",
+        "保存版本",
+        "读取材料",
+        "检索证据",
+        "引用与拒答",
+        "解释提交"
+      ],
+      "principle": "先解释输入输出和失败，再扩大工具栈；能运行不等于理解。",
+      "truth": "CPU 检索原型与文件版本校验实际执行；没有伪装为LLM推理。",
+      "references": [
+        "https://docs.python.org/3/tutorial/",
+        "https://git-scm.com/book/en/v2",
+        "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html"
+      ],
+      "image": "/images/course-standard/g2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "同一命令换目录就失败",
+          "observation": "脚本从当前目录读取相对路径，输入文件实际在别处。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "反复重装Python"
+            },
+            {
+              "id": "1",
+              "text": "记录cwd并使用明确输入路径"
+            },
+            {
+              "id": "2",
+              "text": "随意复制文件直到能跑"
+            }
+          ],
+          "best": "1",
+          "answer": "解释路径与参数，比碰运气更可复现；保留失败与最终命令。",
+          "counterfactual": "路径正确仍失败时，检查编码、权限和文件格式。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "第一作品能跑但没有引用",
+          "observation": "程序给出材料片段，演示者说不清文档来源。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "把检索原型叫作大模型"
+            },
+            {
+              "id": "1",
+              "text": "保留文档ID并核对支持关系"
+            },
+            {
+              "id": "2",
+              "text": "只美化页面"
+            }
+          ],
+          "best": "1",
+          "answer": "先解释输入如何变成结果，再加模型；引用要支持输出。",
+          "counterfactual": "若引用正确而事实错误，检查版本、切分和抽取。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "版本记录只剩最终文件",
+          "observation": "无法说明哪一次修改使结果变化。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "补写一个虚构提交ID"
+            },
+            {
+              "id": "1",
+              "text": "比较真实差异并保存自己的版本记录"
+            },
+            {
+              "id": "2",
+              "text": "删除旧实验"
+            }
+          ],
+          "best": "1",
+          "answer": "内容摘要不等于Git提交；用自己的仓库、命令与输入建立记录。",
+          "counterfactual": "若代码相同结果仍不同，检查依赖和数据版本。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-g2-project",
+      "previewUnit": "revised-g2-overview",
+      "steps": [
+        {
+          "task": "terminal",
+          "flow": [
+            "当前目录",
+            "输入文件",
+            "运行命令",
+            "输出"
+          ],
+          "assignment": "从解压包运行程序，换一个工作目录再用明确输入路径，记录差异。",
+          "evidence": "命令、cwd、输入、输出位置",
+          "uid": "revised-g2-step-01",
+          "title": "步骤① 玩终端：命令 = 动词 + 参数 + 上下文（墙 1：不会终端）"
+        },
+        {
+          "task": "version",
+          "flow": [
+            "初始文件",
+            "修改",
+            "摘要与差异",
+            "Git记录"
+          ],
+          "assignment": "比较两次输入摘要，手动在自己的仓库保存一次提交并说明变更。",
+          "evidence": "文件差异、内容哈希、自己的提交ID",
+          "uid": "revised-g2-step-02",
+          "title": "步骤② 管版本：改了、暂存了、提交了是三个动作（墙 2：代码一改就乱）"
+        },
+        {
+          "task": "retrieve",
+          "flow": [
+            "材料",
+            "切分",
+            "词项检索",
+            "引用或拒答"
+          ],
+          "assignment": "加一条有据问题与一条无据问题，核对文档ID与拒答。",
+          "evidence": "题目、材料、检索ID、输出与失败",
+          "uid": "revised-g2-step-03",
+          "title": "步骤③ 做 RAG：分块 → 检索 → 引用 → 拒答（墙 3：RAG 答不对）"
+        },
+        {
+          "task": "explain",
+          "flow": [
+            "输入输出",
+            "核心步骤",
+            "失败例",
+            "演示"
+          ],
+          "assignment": "用三分钟讲清材料怎样变成结果，引用一条原始记录并展示反例。",
+          "evidence": "README、命令、测试、演示提纲",
+          "uid": "revised-g2-step-04",
+          "title": "步骤④ 讲得清：为什么「能跑」不等于「能讲清」（墙 4：讲不清自己做了什么）"
+        }
+      ],
+      "kit": "/labs/standard/g2-prep-camp.zip",
+      "practice": "/courses/g2-prep-camp/practice"
+    },
+    {
+      "sku": "u1",
+      "slug": "u1-job-map",
+      "title": "岗位地图与学习诊断",
+      "priority": 3,
+      "kind": "planning",
+      "scenario": "用目标任务和已有作品证据定位学习缺口，形成可以复盘的行动计划。",
+      "delivery": "能力证据表、先修检查、任务选择与阶段复盘",
+      "probe": "evidence",
+      "flow": [
+        "目标任务",
+        "先修盘点",
+        "作品证据",
+        "缺口与任务",
+        "实践反馈",
+        "更新计划"
+      ],
+      "principle": "自评不是能力认证；岗位样例是教学输入，不是实时招聘统计。",
+      "truth": "规则只核对输入与证据完备性，不预测录用、薪资或个人职业结果。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://csed.acm.org/"
+      ],
+      "image": "/images/course-standard/u1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "自评分很高但没有作品",
+          "observation": "能力表有分数，没有命令、输入和实际结果。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接认定能独立交付"
+            },
+            {
+              "id": "1",
+              "text": "选一个任务补可复现证据"
+            },
+            {
+              "id": "2",
+              "text": "按自评预测录用"
+            }
+          ],
+          "best": "1",
+          "answer": "自评用于提出假设，作品与解释用于核对；不预测职业结果。",
+          "counterfactual": "若作品可复现但解释困难，增加独立追问。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "学习计划超过可用时间",
+          "observation": "每周只有6小时，却安排了20小时任务。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "继续堆课"
+            },
+            {
+              "id": "1",
+              "text": "缩小范围，保留优先验证任务"
+            },
+            {
+              "id": "2",
+              "text": "把所有未完成归因于能力"
+            }
+          ],
+          "best": "1",
+          "answer": "任务和实际时间需要共同复盘；先做低成本验证。",
+          "counterfactual": "若时间充足仍卡住，再查先修与材料。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "岗位名称相同但任务不同",
+          "observation": "两份教学岗位卡都叫平台工程，实际交付不同。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "按岗位名选课"
+            },
+            {
+              "id": "1",
+              "text": "对齐职责和产物再检查先修"
+            },
+            {
+              "id": "2",
+              "text": "直接使用薪资排名"
+            }
+          ],
+          "best": "1",
+          "answer": "角色边界需要来源与日期，不用名称代替工作内容。",
+          "counterfactual": "真实JD变化时重新对照，不把样例当实时市场。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": true,
+      "projectUnit": "standard-u1-project",
+      "previewUnit": "revised-u1-overview",
+      "steps": [
+        {
+          "task": "target",
+          "flow": [
+            "目标任务",
+            "能力要求",
+            "先修",
+            "验证任务"
+          ],
+          "assignment": "用教学岗位任务卡选择一个目标，并列三项可观察产出。",
+          "evidence": "目标任务、产出、先修与来源",
+          "uid": "revised-u1-step-01",
+          "title": "你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）"
+        },
+        {
+          "task": "evidence",
+          "flow": [
+            "自评",
+            "作品链接",
+            "可复现性",
+            "缺口"
+          ],
+          "assignment": "对已有作品逐项填写命令、输入、结果、局限；缺失项保持空缺。",
+          "evidence": "作品索引、运行记录、解释与待补项",
+          "uid": "revised-u1-step-02",
+          "title": "三条判断依据（每条可核对，不是感觉）"
+        },
+        {
+          "task": "tradeoff",
+          "flow": [
+            "时间约束",
+            "候选路径",
+            "机会成本",
+            "选择"
+          ],
+          "assignment": "对两条路径填写先修、周期假设、验证任务和放弃条件。",
+          "evidence": "路径对照、时间预算、退出条件",
+          "uid": "revised-u1-step-03",
+          "title": "两条路的结果（摆事实，不喊口号）"
+        },
+        {
+          "task": "plan",
+          "flow": [
+            "缺口",
+            "最小任务",
+            "时间盒",
+            "复盘"
+          ],
+          "assignment": "写一周任务与四周复核点，检查是否超过可用时间。",
+          "evidence": "任务、预计与实际耗时、产物、复盘",
+          "uid": "revised-u1-step-04",
+          "title": "行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）"
+        }
+      ],
+      "kit": "/labs/standard/u1-job-map.zip",
+      "practice": "/courses/u1-job-map/practice"
+    },
+    {
+      "sku": "b1",
+      "slug": "b1-enterprise",
+      "title": "企业内训与工程方案评审",
+      "priority": 3,
+      "kind": "consulting",
+      "scenario": "围绕一个明确业务问题组织技术试点、风险复核与工程验收。",
+      "delivery": "需求证据、范围清单、职责、阶段产物、风险与验收记录",
+      "probe": "evidence",
+      "flow": [
+        "业务问题",
+        "环境约束",
+        "试点假设",
+        "方案评审",
+        "阶段交付",
+        "验收复盘"
+      ],
+      "principle": "可观察验收项要有负责人和证据；未确认需求不自动成为交付承诺。",
+      "truth": "使用虚构企业教学案例；不构成报价、法律合同或客户效果背书。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "image": "/images/course-standard/b1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "diagnostics": [
+        {
+          "title": "需求没有可观察验收项",
+          "observation": "客户说要更专业更快，但没有任务、数据与门槛。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "直接承诺提升"
+            },
+            {
+              "id": "1",
+              "text": "先澄清业务任务、范围与证据"
+            },
+            {
+              "id": "2",
+              "text": "只改页面风格"
+            }
+          ],
+          "best": "1",
+          "answer": "技术试点需要可核对输入和结果；未确认条件保持待确认。",
+          "counterfactual": "若指标明确但数据无标签，先补质量定义。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "阶段到了日期就算通过",
+          "observation": "没有原始记录或负责人，里程碑仍标已完成。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "按日历自动通过"
+            },
+            {
+              "id": "1",
+              "text": "按产物与依赖复核，记录阻断与范围变化"
+            },
+            {
+              "id": "2",
+              "text": "事后补写通过"
+            }
+          ],
+          "best": "1",
+          "answer": "周期是计划假设，工程验收由证据与适用条件支持。",
+          "counterfactual": "若证据齐全但目标变更，应另立验收问题。",
+          "source": "synthetic-diagnostic"
+        },
+        {
+          "title": "性能截图代替全部验收",
+          "observation": "接口快，但质量、权限和运维交付未检查。",
+          "choices": [
+            {
+              "id": "0",
+              "text": "整体批准"
+            },
+            {
+              "id": "1",
+              "text": "分开检查质量、技术与运维，缺证据则待补"
+            },
+            {
+              "id": "2",
+              "text": "把未知写成通过"
+            }
+          ],
+          "best": "1",
+          "answer": "完整评审不是一个分数；保留失败与未确认项，不作法律或业务效果保证。",
+          "counterfactual": "如果所有检查通过，仍要明确适用环境与后续责任。",
+          "source": "synthetic-diagnostic"
+        }
+      ],
+      "observed": {
+        "offline": "verified-extracted-kit",
+        "checked_on": "2026-11-13",
+        "live": "not-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      },
+      "workbookPublic": false,
+      "projectUnit": "standard-b1-project",
+      "previewUnit": "revised-b1-overview",
+      "steps": [
+        {
+          "task": "scope",
+          "flow": [
+            "业务痛点",
+            "可观察证据",
+            "范围",
+            "试点"
+          ],
+          "assignment": "对教学企业需求分类：已确认、待确认、范围外，并给出最小试点。",
+          "evidence": "需求证据、范围、依赖与负责人",
+          "uid": "revised-b1-step-01",
+          "title": "客户痛点：可观察的证据 vs 空话 / 方案结构：三条 track + 定制规则（哪条解决哪个痛点）"
+        },
+        {
+          "task": "milestone",
+          "flow": [
+            "环境核对",
+            "基线",
+            "方案试点",
+            "阶段复核"
+          ],
+          "assignment": "检查阶段表中每项产物、负责人和前置条件，找出无法验收的节点。",
+          "evidence": "里程碑、输入、产物、阻断与决定",
+          "uid": "revised-b1-step-02",
+          "title": "交付节奏：2 / 4 / 6 周，每周交付什么"
+        },
+        {
+          "task": "acceptance",
+          "flow": [
+            "预设门槛",
+            "原始结果",
+            "风险复核",
+            "验收决定"
+          ],
+          "assignment": "用已知缺证据的教学方案运行验收检查，解释为什么应待补证而非通过。",
+          "evidence": "指标规则、逐项证据、风险、未确认项",
+          "uid": "revised-b1-step-03",
+          "title": "验收口径：先测后写，怎么算达标 / 风险边界：不承诺什么 / 决策自检：给客户的三个问题"
+        }
+      ],
+      "kit": "/labs/standard/b1-enterprise.zip",
+      "practice": "/courses/b1-enterprise/practice"
+    }
+  ]
+}

@@ -1,0 +1,886 @@
+{
+  "rag": [
+    {
+      "title": "检索命中却越权",
+      "observation": "租户a的查询返回了租户b的相关文档；相关性得分很高。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "先按租户限定可见集合，再排序截断"
+        },
+        {
+          "id": "1",
+          "text": "只把答案中的租户名字删掉"
+        },
+        {
+          "id": "2",
+          "text": "提高重排模型分数"
+        }
+      ],
+      "best": "0",
+      "answer": "相关性不能覆盖权限。检查召回、重排、引用与日志的每个中间产物，拒绝越权材料进入可见上下文。",
+      "counterfactual": "若可见集合正确而返回仍泄漏，继续查缓存键、日志和模型上下文复用。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "有引用但不支持结论",
+      "observation": "返回的文档确实存在，回答中的数字却不是该文档给出的值。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "引用存在就通过"
+        },
+        {
+          "id": "1",
+          "text": "核对结论与引用的支持关系"
+        },
+        {
+          "id": "2",
+          "text": "提高生成温度"
+        }
+      ],
+      "best": "1",
+      "answer": "文档存在、文档相关和文档支持回答是三项检查。先逐题标注依据，不能只验引用ID格式。",
+      "counterfactual": "若引用支持但答案仍错，继续检查抽取、单位与版本。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "总分提高但拒答失效",
+      "observation": "修改检索后有据题改善，无依据题开始编造回答。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "删除拒答题"
+        },
+        {
+          "id": "1",
+          "text": "按题型分组并保留全部失败"
+        },
+        {
+          "id": "2",
+          "text": "只报平均相似度"
+        }
+      ],
+      "best": "1",
+      "answer": "报告各题型、分母和退化；新配置是否采用取决于预设质量门槛，不能事后删题。",
+      "counterfactual": "如果标注本身错误，先审题集版本再比较配置。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "u2": [
+    {
+      "title": "进程活着却不能接请求",
+      "observation": "/healthz返回200，/readyz返回503，依赖尚未就绪。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "两类探针都改200"
+        },
+        {
+          "id": "1",
+          "text": "保持摘流，检查就绪条件"
+        },
+        {
+          "id": "2",
+          "text": "无限重启进程"
+        }
+      ],
+      "best": "1",
+      "answer": "存活与就绪目的不同；依赖暂时不可用不必总触发重启。保留探针与启动日志。",
+      "counterfactual": "若就绪为200而请求失败，再查路由、权限和业务逻辑。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "回退tag仍未恢复",
+      "observation": "候选失败，旧tag被覆盖；没有旧镜像digest。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "声称tag回去就算恢复"
+        },
+        {
+          "id": "1",
+          "text": "核对可用旧内容与数据兼容，再验证用户路径"
+        },
+        {
+          "id": "2",
+          "text": "删掉失败日志"
+        }
+      ],
+      "best": "1",
+      "answer": "回退要有可定位的旧内容和兼容边界，最终以实际用户请求复核。",
+      "counterfactual": "如果镜像一致仍失败，检查数据、外部依赖和配置。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "重试让故障扩大",
+      "observation": "同一业务请求不断重试，下游队列继续增长。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "增加重试次数"
+        },
+        {
+          "id": "1",
+          "text": "限制总预算与尝试，检查幂等"
+        },
+        {
+          "id": "2",
+          "text": "只增大单次超时"
+        }
+      ],
+      "best": "1",
+      "answer": "先控制放大效应，记录每次尝试和最终状态，按故障类型判断是否重试。",
+      "counterfactual": "若无重试仍过载，检查到达率、准入和处理能力。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "p1": [
+    {
+      "title": "显存预算看似够用却OOM",
+      "observation": "只计算了权重与原始KV，没有激活、缓冲和分配开销。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接承诺更多并发"
+        },
+        {
+          "id": "1",
+          "text": "补齐峰值与余量并实际验证"
+        },
+        {
+          "id": "2",
+          "text": "把GiB改成GB"
+        }
+      ],
+      "best": "1",
+      "answer": "理论预算帮助定位，不保证可运行；核对模型头数、精度和真实峰值。",
+      "counterfactual": "若容量足够仍失败，检查算子支持、碎片和配置。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "吞吐提高短请求更慢",
+      "observation": "调度预算增大后总产出增加，短请求首文本等待上升。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "只报吞吐"
+        },
+        {
+          "id": "1",
+          "text": "按长度与等待分组，对齐时间线并回退对照"
+        },
+        {
+          "id": "2",
+          "text": "继续拉高并发"
+        }
+      ],
+      "best": "1",
+      "answer": "调度竞争是假设，需要同环境、同请求与质量的证据；总产出不能代替体验。",
+      "counterfactual": "若等待不随预算变化，转查入口、CPU和网络。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "量化省空间就宣布更快",
+      "observation": "只得到理论字节减少，未验证格式支持和质量。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "填写等比例加速"
+        },
+        {
+          "id": "1",
+          "text": "先核对算子支持、质量与端到端结果"
+        },
+        {
+          "id": "2",
+          "text": "把未知质量当通过"
+        }
+      ],
+      "best": "1",
+      "answer": "权重与KV量化分别核对；格式名、位宽和设备收益之间还缺真实证据。",
+      "counterfactual": "若质量通过但时延差，应查解量化和调度代价。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "p2": [
+    {
+      "title": "平均延迟正常但用户大量超时",
+      "observation": "均值稳定，长请求排队和尾延迟恶化。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "只报均值"
+        },
+        {
+          "id": "1",
+          "text": "按请求类别和窗口核对SLO、队列与拒绝"
+        },
+        {
+          "id": "2",
+          "text": "删除超时行"
+        }
+      ],
+      "best": "1",
+      "answer": "保留全体尝试；聚合均值不能覆盖尾部与不同类别。",
+      "counterfactual": "若服务队列不高，检查入口和客户端等待。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "一个后端失败引起全站拥塞",
+      "observation": "无限重试与长超时占满连接，其他租户也受影响。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "无限换后端重试"
+        },
+        {
+          "id": "1",
+          "text": "传播deadline、限尝试并隔离租户预算"
+        },
+        {
+          "id": "2",
+          "text": "只加一个副本"
+        }
+      ],
+      "best": "1",
+      "answer": "限重试和准入控制放大；降级仍须业务质量规则。",
+      "counterfactual": "若预算正确仍拥塞，检查共享连接池和下游容量。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "扩容没有立即缓解排队",
+      "observation": "新副本还在拉镜像和加载模型，控制器持续加副本。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "认为扩容逻辑一定无效"
+        },
+        {
+          "id": "1",
+          "text": "记录冷启动、就绪滞后和控制稳定性"
+        },
+        {
+          "id": "2",
+          "text": "把Pending当可用容量"
+        }
+      ],
+      "best": "1",
+      "answer": "实例数量不等于可服务容量；观察启动时长、就绪和排空。",
+      "counterfactual": "若全部已就绪仍差，检查客户端、存储和路由。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "p3": [
+    {
+      "title": "设备可见但Pod一直Pending",
+      "observation": "npu-smi正常，节点allocatable未报告所申请的资源键。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "认为设备驱动一定坏了"
+        },
+        {
+          "id": "1",
+          "text": "核对插件注册、资源键与Pod事件"
+        },
+        {
+          "id": "2",
+          "text": "把requests删除"
+        }
+      ],
+      "best": "1",
+      "answer": "设备、插件与调度资源分层检查；资源键从实际节点读取。",
+      "counterfactual": "若资源存在，再查配额、亲和、可分配余量和污点。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "有空闲设备仍拒绝作业",
+      "observation": "租户已达到配额，另一租户仍有合法资源请求。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "绕过租户配额"
+        },
+        {
+          "id": "1",
+          "text": "核对配额和调度策略并保留拒绝原因"
+        },
+        {
+          "id": "2",
+          "text": "伪造更多allocatable"
+        }
+      ],
+      "best": "1",
+      "answer": "空闲容量与租户许可不同；高利用率不能覆盖公平与治理规则。",
+      "counterfactual": "若配额未超却拒绝，检查资源单位和控制器状态。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "NPU空闲但启动慢",
+      "observation": "设备空闲，任务正等待镜像、权重或数据。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "只优化算子"
+        },
+        {
+          "id": "1",
+          "text": "拆分启动阶段并比较冷/热路径"
+        },
+        {
+          "id": "2",
+          "text": "把热缓存当冷启动结果"
+        }
+      ],
+      "best": "1",
+      "answer": "从事件、存储、网络和加载日志定位；设备利用率低不单独证明计算瓶颈。",
+      "counterfactual": "若加载结束仍空闲，继续查CPU、数据管线和调度。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "p4": [
+    {
+      "title": "不同分片的平均梯度不一致",
+      "observation": "一个rank有1个样本，另一个有2个；直接平均两rank均值。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接平均rank均值"
+        },
+        {
+          "id": "1",
+          "text": "按样本数核对损失与梯度缩放"
+        },
+        {
+          "id": "2",
+          "text": "把误差当随机性"
+        }
+      ],
+      "best": "1",
+      "answer": "不等量分片需要匹配全体样本口径；对比单进程参考和每片样本数。",
+      "counterfactual": "若样本数相同仍不同，检查数据、同步、精度和优化器。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "恢复后训练轨迹改变",
+      "observation": "只保存权重，没有优化器、数据位置与随机状态。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "认为权重能加载就恢复成功"
+        },
+        {
+          "id": "1",
+          "text": "补齐状态与恢复对照，明确容差"
+        },
+        {
+          "id": "2",
+          "text": "只改学习率掩盖差异"
+        }
+      ],
+      "best": "1",
+      "answer": "恢复是过程契约；CPU确定性对照不保证设备逐bit一致。",
+      "counterfactual": "若状态完整仍偏离，检查非确定算子、采样和分布式顺序。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "rank0通信超时",
+      "observation": "rank0等待all-reduce；rank1更早出现数据读取失败。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "先无限加大超时"
+        },
+        {
+          "id": "1",
+          "text": "查全rank最早异常与集体操作顺序"
+        },
+        {
+          "id": "2",
+          "text": "只看rank0日志"
+        }
+      ],
+      "best": "1",
+      "answer": "通信超时可能是其他rank未进入操作的结果；昇腾核对HCCL，CUDA核对NCCL。",
+      "counterfactual": "若所有rank操作一致，再查设备、网络与集合通信实现。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "g2": [
+    {
+      "title": "同一命令换目录就失败",
+      "observation": "脚本从当前目录读取相对路径，输入文件实际在别处。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "反复重装Python"
+        },
+        {
+          "id": "1",
+          "text": "记录cwd并使用明确输入路径"
+        },
+        {
+          "id": "2",
+          "text": "随意复制文件直到能跑"
+        }
+      ],
+      "best": "1",
+      "answer": "解释路径与参数，比碰运气更可复现；保留失败与最终命令。",
+      "counterfactual": "路径正确仍失败时，检查编码、权限和文件格式。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "第一作品能跑但没有引用",
+      "observation": "程序给出材料片段，演示者说不清文档来源。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "把检索原型叫作大模型"
+        },
+        {
+          "id": "1",
+          "text": "保留文档ID并核对支持关系"
+        },
+        {
+          "id": "2",
+          "text": "只美化页面"
+        }
+      ],
+      "best": "1",
+      "answer": "先解释输入如何变成结果，再加模型；引用要支持输出。",
+      "counterfactual": "若引用正确而事实错误，检查版本、切分和抽取。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "版本记录只剩最终文件",
+      "observation": "无法说明哪一次修改使结果变化。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "补写一个虚构提交ID"
+        },
+        {
+          "id": "1",
+          "text": "比较真实差异并保存自己的版本记录"
+        },
+        {
+          "id": "2",
+          "text": "删除旧实验"
+        }
+      ],
+      "best": "1",
+      "answer": "内容摘要不等于Git提交；用自己的仓库、命令与输入建立记录。",
+      "counterfactual": "若代码相同结果仍不同，检查依赖和数据版本。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "u3": [
+    {
+      "title": "作品报告混用了三类结果",
+      "observation": "CPU检索、调度教学轨迹和未运行GPU被画成同一性能图。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "统一写成实测"
+        },
+        {
+          "id": "1",
+          "text": "按产物标来源，删除无证据的性能结论"
+        },
+        {
+          "id": "2",
+          "text": "只保留最高数字"
+        }
+      ],
+      "best": "1",
+      "answer": "作品价值来自可复查的判断；不同来源与环境不能拼接成收益。",
+      "counterfactual": "若同一来源仍不可比，核对负载、质量与窗口。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "有代码没有复现入口",
+      "observation": "同伴无法找到输入、依赖和运行命令。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "增加更多技术名词"
+        },
+        {
+          "id": "1",
+          "text": "补最小复现、证据索引与失败说明"
+        },
+        {
+          "id": "2",
+          "text": "只发演示视频"
+        }
+      ],
+      "best": "1",
+      "answer": "让他人按记录执行，并记录需要帮助的地方；不以文件数量当能力。",
+      "counterfactual": "若入口齐全仍失败，核对环境假设和路径。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "只展示优化成功",
+      "observation": "报告没有候选退化、失败请求或质量覆盖。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "删去反例"
+        },
+        {
+          "id": "1",
+          "text": "保留失败并解释采用或拒绝条件"
+        },
+        {
+          "id": "2",
+          "text": "把未知质量写成通过"
+        }
+      ],
+      "best": "1",
+      "answer": "工程答辩应能解释代价和反证，合理拒绝也是有效产出。",
+      "counterfactual": "若无失败是因为样本过少，应补未见输入。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "u1": [
+    {
+      "title": "自评分很高但没有作品",
+      "observation": "能力表有分数，没有命令、输入和实际结果。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接认定能独立交付"
+        },
+        {
+          "id": "1",
+          "text": "选一个任务补可复现证据"
+        },
+        {
+          "id": "2",
+          "text": "按自评预测录用"
+        }
+      ],
+      "best": "1",
+      "answer": "自评用于提出假设，作品与解释用于核对；不预测职业结果。",
+      "counterfactual": "若作品可复现但解释困难，增加独立追问。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "学习计划超过可用时间",
+      "observation": "每周只有6小时，却安排了20小时任务。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "继续堆课"
+        },
+        {
+          "id": "1",
+          "text": "缩小范围，保留优先验证任务"
+        },
+        {
+          "id": "2",
+          "text": "把所有未完成归因于能力"
+        }
+      ],
+      "best": "1",
+      "answer": "任务和实际时间需要共同复盘；先做低成本验证。",
+      "counterfactual": "若时间充足仍卡住，再查先修与材料。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "岗位名称相同但任务不同",
+      "observation": "两份教学岗位卡都叫平台工程，实际交付不同。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "按岗位名选课"
+        },
+        {
+          "id": "1",
+          "text": "对齐职责和产物再检查先修"
+        },
+        {
+          "id": "2",
+          "text": "直接使用薪资排名"
+        }
+      ],
+      "best": "1",
+      "answer": "角色边界需要来源与日期，不用名称代替工作内容。",
+      "counterfactual": "真实JD变化时重新对照，不把样例当实时市场。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "g1": [
+    {
+      "title": "课程列表没有先修关系",
+      "observation": "计划先做复杂项目，却没有编程和系统基础证据。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "按热度排序"
+        },
+        {
+          "id": "1",
+          "text": "核对依赖图并先做基础验证"
+        },
+        {
+          "id": "2",
+          "text": "把专业名当能力"
+        }
+      ],
+      "best": "1",
+      "answer": "先修可由实际任务证明；用自己学校要求复核教学图。",
+      "counterfactual": "若基础任务已独立完成，可调整路径而非重复修读。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "一次困难就放弃方向",
+      "observation": "第一次配置工具失败，被解释为不适合该方向。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "据此做长期判断"
+        },
+        {
+          "id": "1",
+          "text": "区分工具、先修与任务体验再验证"
+        },
+        {
+          "id": "2",
+          "text": "直接购买更多课程"
+        }
+      ],
+      "best": "1",
+      "answer": "记录帮助与耗时，选择低成本相邻任务比较，不作人格诊断。",
+      "counterfactual": "若多次不同任务都不喜欢，再结合长期投入调整。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "计划无法落入学期时间",
+      "observation": "课程与作品安排超出时间，还忽略考试与已有学业。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "承诺一定完成"
+        },
+        {
+          "id": "1",
+          "text": "用真实课表和约束重新排程"
+        },
+        {
+          "id": "2",
+          "text": "删除全部复盘"
+        }
+      ],
+      "best": "1",
+      "answer": "程序只核对依赖和预算，实际学习还需反馈与导师判断。",
+      "counterfactual": "新约束出现时保留旧计划和调整理由。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "u4": [
+    {
+      "title": "看到结果才修改主指标",
+      "observation": "候选在原指标退化，报告改用另一个指标宣布成功。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "沿用成功表述"
+        },
+        {
+          "id": "1",
+          "text": "保留原假设，另立新问题并说明探索性"
+        },
+        {
+          "id": "2",
+          "text": "删除基线"
+        }
+      ],
+      "best": "1",
+      "answer": "区分预先设定与事后探索，保留所有重复与失败。",
+      "counterfactual": "若主指标定义错误，应记录修订并重新实验。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "只比较最好的一次",
+      "observation": "基线有五轮，候选只挑最快一轮。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接计算提升率"
+        },
+        {
+          "id": "1",
+          "text": "比较同口径重复和不确定性"
+        },
+        {
+          "id": "2",
+          "text": "只看小数精度"
+        }
+      ],
+      "best": "1",
+      "answer": "轮次波动、顺序效应和样本量要说明；教学区间不能证明真实硬件收益。",
+      "counterfactual": "若差异稳定但业务无价值，还需评审成本与质量。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "研究结论无法复现",
+      "observation": "数据、版本、种子或命令缺失。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "补几张图代替记录"
+        },
+        {
+          "id": "1",
+          "text": "补最小复现与原始观察，标出不能恢复的部分"
+        },
+        {
+          "id": "2",
+          "text": "伪造缺失数据"
+        }
+      ],
+      "best": "1",
+      "answer": "一致性、复现和结论支持分别检查；缺记录应缩小可声称范围。",
+      "counterfactual": "新环境复现失败时保留差异，不覆盖旧产物。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "fieldguide": [
+    {
+      "title": "把SSE块数当输出token",
+      "observation": "同样usage=12，改传输分块后吞吐和TPOT发生巨大变化。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "按块数补token"
+        },
+        {
+          "id": "1",
+          "text": "核对usage与首末文本事件"
+        },
+        {
+          "id": "2",
+          "text": "增加更多小数"
+        }
+      ],
+      "best": "1",
+      "answer": "传输计数不是生成计数；单事件或缺usage按未知处理。",
+      "counterfactual": "usage完整但体验改变时，检查缓冲与网络。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "参数只按名字分类",
+      "observation": "把max_num_seqs与每轮token预算当成同一个并发限制。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "统一称为并发"
+        },
+        {
+          "id": "1",
+          "text": "定位到请求阶段和控制对象"
+        },
+        {
+          "id": "2",
+          "text": "直接把两者调最大"
+        }
+      ],
+      "best": "1",
+      "answer": "在途序列与调度工作量是不同约束，需结合长度、队列与KV。",
+      "counterfactual": "版本变化后重新核对默认与生效参数。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "口诀被当成硬件保证",
+      "observation": "按经验表预计一定能容纳某并发，没有实际设备和版本。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接宣传容量"
+        },
+        {
+          "id": "1",
+          "text": "写出假设、缺失开销和最小验证"
+        },
+        {
+          "id": "2",
+          "text": "把GB/GiB混用"
+        }
+      ],
+      "best": "1",
+      "answer": "资料是查阅和提出假设的支撑，不能替代环境与测量。",
+      "counterfactual": "如果实测不同，保留差异并更新适用边界。",
+      "source": "synthetic-diagnostic"
+    }
+  ],
+  "b1": [
+    {
+      "title": "需求没有可观察验收项",
+      "observation": "客户说要更专业更快，但没有任务、数据与门槛。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "直接承诺提升"
+        },
+        {
+          "id": "1",
+          "text": "先澄清业务任务、范围与证据"
+        },
+        {
+          "id": "2",
+          "text": "只改页面风格"
+        }
+      ],
+      "best": "1",
+      "answer": "技术试点需要可核对输入和结果；未确认条件保持待确认。",
+      "counterfactual": "若指标明确但数据无标签，先补质量定义。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "阶段到了日期就算通过",
+      "observation": "没有原始记录或负责人，里程碑仍标已完成。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "按日历自动通过"
+        },
+        {
+          "id": "1",
+          "text": "按产物与依赖复核，记录阻断与范围变化"
+        },
+        {
+          "id": "2",
+          "text": "事后补写通过"
+        }
+      ],
+      "best": "1",
+      "answer": "周期是计划假设，工程验收由证据与适用条件支持。",
+      "counterfactual": "若证据齐全但目标变更，应另立验收问题。",
+      "source": "synthetic-diagnostic"
+    },
+    {
+      "title": "性能截图代替全部验收",
+      "observation": "接口快，但质量、权限和运维交付未检查。",
+      "choices": [
+        {
+          "id": "0",
+          "text": "整体批准"
+        },
+        {
+          "id": "1",
+          "text": "分开检查质量、技术与运维，缺证据则待补"
+        },
+        {
+          "id": "2",
+          "text": "把未知写成通过"
+        }
+      ],
+      "best": "1",
+      "answer": "完整评审不是一个分数；保留失败与未确认项，不作法律或业务效果保证。",
+      "counterfactual": "如果所有检查通过，仍要明确适用环境与后续责任。",
+      "source": "synthetic-diagnostic"
+    }
+  ]
+}

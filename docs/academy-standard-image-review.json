@@ -1,0 +1,82 @@
+{
+  "mode": "built-in image_gen",
+  "edits": [
+    {
+      "sku": "p3",
+      "prompt": "精确修正这张算力平台图中的资源键示例，保留全部布局、组件和箭头。把所有 npu.huawei.com/ascend、npu.huawei.com/ascend=8 等示例字符串替换为“实际插件资源键”或“以节点 allocatable 为准”，不要给出任何未经验证的厂商资源键名称。底部资源配额不等于数据安全隔离与其他文字保持不变。中文清楚。"
+    },
+    {
+      "sku": "p4",
+      "prompt": "精确修正这张训练与RL图，保留布局与主链。第一：所有计算芯片上的GPU字样改为NPU，表示本图HCCL的昇腾路径。第二：顶部“分片策略”说明里将“降低显存与通信压力”改成“降低单卡状态占用；通信代价需实测”，不要承诺分片一定减少通信。第三：“随机状态”中的“保证可复现与恢复一致”改为“用于复现与恢复核对”，不承诺设备逐bit一致。其他文字与箭头保持不变。"
+    },
+    {
+      "sku": "fieldguide",
+      "prompt": "精确修正这张图解手册技术图，保留排布、组件、箭头和其他标签。把所有TTFT定义改为“客户端首文本延迟”，不要写纯Prefill或纯GPU时间。把平均TPOT定义改为“首末文本间隔除以输出token数减一；客户端估计”，不要写成Decode纯耗时或逐token ITL。Prefill框中的max_num_batched_tokens说明改为“每轮调度token预算，包含Prefill与Decode工作”。使中文和公式清楚；保留该图不直接给出性能结论的说明。"
+    },
+    {
+      "sku": "u1",
+      "prompt": "精确编辑这张岗位学习诊断图，保留上方学习诊断六步与全部布局。只修改底部技术分工区域：其标题“学习与实践技术架构”改为“岗位技术分工”；“平台”组件改为“算力平台”，三行说明改为“资源申请与调度”“服务部署与观测”“租户配额与运行治理”，不要把算力平台讲成作品提交平台。其他应用工程、推理服务、训练节点与箭头保持不变。"
+    },
+    {
+      "sku": "p2",
+      "prompt": "精确编辑这张推理系统图，只修正Goodput的括注，写为“达标请求 / 秒”，含义为满足约定质量与时延的请求速率，不是输出token速率。保留其他所有文字、技术部件、排版和箭头。中文小字清楚。"
+    }
+  ],
+  "finalDirectory": "web/public/images/course-standard/",
+  "reviewed_on": "2026-11-13",
+  "review_notes": [
+    "12 initial overviews visually inspected; P1 reuses approved sample diagram",
+    "Five targeted revisions inspected: P3 resource-key truth, P4 sharding/NPU statements, fieldguide client metrics, U1 platform role, P2 Goodput denominator",
+    "Course diagrams are teaching architecture, not generated evidence of a deployed system"
+  ],
+  "final_assets": [
+    {
+      "path": "web/public/images/course-standard/b1-standard-v1.png",
+      "sha256": "68e8877d57f70a9ba42216d08245086cf6f66944bfb991f9c2c8b9969f40eb78"
+    },
+    {
+      "path": "web/public/images/course-standard/fieldguide-standard-v1.png",
+      "sha256": "f3b923da73e8e7413d01069d60a2d9f1accb52ac426872a4df9d1afa0af5da06"
+    },
+    {
+      "path": "web/public/images/course-standard/g1-standard-v1.png",
+      "sha256": "87fdae91547a36a3d09394102cd57ca3a12960c25339748cf244a354fff0a7d8"
+    },
+    {
+      "path": "web/public/images/course-standard/g2-standard-v1.png",
+      "sha256": "63e84d10935454acda7756d9783faa66ac32248e61d4dffb750181b590fbb383"
+    },
+    {
+      "path": "web/public/images/course-standard/p2-standard-v1.png",
+      "sha256": "a4d467d84e08a4d8378c80d8e66a68022cdcb39ac872cbea2312d6ea1e6653dc"
+    },
+    {
+      "path": "web/public/images/course-standard/p3-standard-v1.png",
+      "sha256": "c1afe7ceae75ca65ba06aa5e1c34a1e7163d9696467640a0672063ec51ec64b4"
+    },
+    {
+      "path": "web/public/images/course-standard/p4-standard-v1.png",
+      "sha256": "1c9b93049a9ba1510f8dc8da165ddab65bbe673f36e777291bdd1c8a35b8849f"
+    },
+    {
+      "path": "web/public/images/course-standard/rag-standard-v1.png",
+      "sha256": "0c980f7e05b12f804f31615b5870602e4458de95f2a2e78605749233d965e479"
+    },
+    {
+      "path": "web/public/images/course-standard/u1-standard-v1.png",
+      "sha256": "0af68a26cd5c9693e5494a31ec830eeb314a9f71eaccaf8c7ae50a8f78283a05"
+    },
+    {
+      "path": "web/public/images/course-standard/u2-standard-v1.png",
+      "sha256": "737a8f2649700e81758e532695a90f2868bf148b8762ef6b2b029da7d5d7e2ed"
+    },
+    {
+      "path": "web/public/images/course-standard/u3-standard-v1.png",
+      "sha256": "11654e8547afd802bdf801ec0c51b49fb9d5a23976d21db9b4bc343913c1d0ba"
+    },
+    {
+      "path": "web/public/images/course-standard/u4-standard-v1.png",
+      "sha256": "90ae62ce566354929a8bc0ef4731b33e3c0bdb3fd8f457af0b53de9051eb7a37"
+    }
+  ]
+}

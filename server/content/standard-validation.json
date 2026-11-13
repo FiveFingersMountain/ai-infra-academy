@@ -1,0 +1,118 @@
+{
+  "schema": "academy.validation.v1",
+  "checked_on": "2026-11-13",
+  "sources": {
+    "server/content/materials/academy-standard/lab_core.py": "75e5d743ba3173bfcbf98882ff658e24d1e83488932a8ce6333a59a4bdca025f",
+    "server/content/materials/academy-standard/run_course.py": "660a433ce42a9253e2acf4953d5fc71a4b3ae8888a19dafffc1a8fb9d3b2ddbf",
+    "server/content/materials/academy-standard/live_probe.py": "1c18815a6a5f390131a8b0de154dfc780e7ccea0b58ab5db7e44eb439285a2a0",
+    "server/content/materials/academy-standard/training_probe.py": "142108c0165f06e6a5a390efb3699b597922e55b8f1d3bcca375967459dbb7e4",
+    "server/content/materials/academy-standard/test_standard.py": "7630cef6f0d69dbfd79b6c63665f9579d43c304308c22ef1fbb384166d9976d6",
+    "server/content/materials/academy-standard/inputs.json": "9e2dc9cf8ee0bb523fb85204e92e48486779f93da421b754607b16531dd05a4a",
+    "server/content/materials/academy-standard/demo_service.py": "be2852ec0d0bbd78959881c521c5a9dfca166d1366d4bd454a453ac7a067de3b",
+    "server/content/materials/academy-standard/Dockerfile": "3849a14ad369493c9995dac9a8cb7a5d04124e578cf4928eeb1a796e359c94d9",
+    "server/content/materials/academy-standard/deployment.yaml.template": "5d479e7a4ba8a64c2547296f18c6a4df39827250f9f8799a0dd206ccebb18135",
+    "courses/standard/catalog.json": "7cbab74892297637ba771ba2e4dbc173ade8eb04eab2239be7cd0c712540ba48",
+    "courses/standard/steps.json": "34fb186b96923f4891f18906c9a8c862a007b1ad9c0321bb058161ef23e07185",
+    "courses/standard/diagnostics.json": "17687a7cac562f6f944cdb740acfd8cf3b5f2c165d21c8fa511b0610522e942a",
+    "server/content/materials/p1-trustworthy/lab.py": "5ffcd4f4e9afb59e1cf280fc686fdd953271f56917542d268b920ea4c1ec81da",
+    "scripts/package_standard_courses.py": "761579705e1eeb766e89981203a738c2e30f0e051816e5c09d49c73c41460ac0"
+  },
+  "courses": [
+    {
+      "sku": "fieldguide",
+      "tasks": 10,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "be4725b5a606468381729971872d61071addc004cade651150443a0d1400193e"
+    },
+    {
+      "sku": "rag",
+      "tasks": 8,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "f3db3481b6899621025ad254f3a0bdbf4b864df711df386028cdd6646ac732f6"
+    },
+    {
+      "sku": "u2",
+      "tasks": 7,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "cfd11305b6da4ee52642091c6d79573c793f3e78ef819ef6091aed305d042c0f"
+    },
+    {
+      "sku": "p1",
+      "tasks": 8,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "2db1caf84ffe6788f5afe73199167a0c90dbdb471e6f903f3cc43adaf25cd3eb"
+    },
+    {
+      "sku": "p3",
+      "tasks": 7,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "20ddd43f48e795f9ab5a2533a981c51bd15913f41ba934f415c818a2f558e7d0"
+    },
+    {
+      "sku": "u3",
+      "tasks": 7,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "2d01ce34b772482033dcc92ed43dbc7fb8b269c32844fc6b35b4725c76ba1372"
+    },
+    {
+      "sku": "p2",
+      "tasks": 7,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "5167faae1ba8d31a9ae830b118b92783c3261f42a374cdfcffc58aadbf5050e0"
+    },
+    {
+      "sku": "u4",
+      "tasks": 4,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "5f1b56f774c009e4f657dbb8d07a1f73650a5b537c4d5a0b2efdc9e4fe865989"
+    },
+    {
+      "sku": "p4",
+      "tasks": 7,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "18c9d811b5692eb765f15534538d932264cdb211ff79dcf53587f1ebf7361b8b"
+    },
+    {
+      "sku": "g1",
+      "tasks": 4,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "37b861b67129673163b9fddc2065fbd7eb94ba2b0bc9943a579aae25f086618d"
+    },
+    {
+      "sku": "g2",
+      "tasks": 4,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "51c65a5c83aa92cf0897a2e4833373f08d4393f95bffc5c78164094d56f2babf"
+    },
+    {
+      "sku": "u1",
+      "tasks": 4,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "5d49676a2966add62325e39171e5cdd43bc9100ce3affa8c6a5c5c3eb8e91c4c"
+    },
+    {
+      "sku": "b1",
+      "tasks": 3,
+      "extracted_kit": "passed",
+      "live": "not-validated",
+      "kit_sha256": "0eaae2f3cf88574ebbb61b99e6556a2bc96e2ec708dbc139ff1e8029cc5497bb"
+    }
+  ],
+  "method_tests": "passed",
+  "method_test_log": "test_all_course_dispatches_are_distinct_and_complete (test_standard.EvidenceTests.test_all_course_dispatches_are_distinct_and_complete) ... ok\ntest_enterprise_gate_cannot_approve_missing_evidence (test_standard.EvidenceTests.test_enterprise_gate_cannot_approve_missing_evidence) ... ok\ntest_evidence_completeness_does_not_certify_ability (test_standard.EvidenceTests.test_evidence_completeness_does_not_certify_ability) ... ok\ntest_infeasible_large_task_must_be_split (test_standard.EvidenceTests.test_infeasible_large_task_must_be_split) ... ok\ntest_missing_prerequisite_and_cycles_are_not_a_valid_plan (test_standard.EvidenceTests.test_missing_prerequisite_and_cycles_are_not_a_valid_plan) ... ok\ntest_paired_analysis_is_reproducible_not_hardware_evidence (test_standard.EvidenceTests.test_paired_analysis_is_reproducible_not_hardware_evidence) ... ok\ntest_timebox_and_dependency_order (test_standard.EvidenceTests.test_timebox_and_dependency_order) ... ok\ntest_higher_model_throughput_can_increase_short_wait (test_standard.InferenceTests.test_higher_model_throughput_can_increase_short_wait) ... ok\ntest_kv_grows_with_length_and_inflight (test_standard.InferenceTests.test_kv_grows_with_length_and_inflight) ... ok\ntest_page_tail_waste_is_not_free_capacity (test_standard.InferenceTests.test_page_tail_waste_is_not_free_capacity) ... ok\ntest_prefix_identity_includes_tenant_and_exact_input (test_standard.InferenceTests.test_prefix_identity_includes_tenant_and_exact_input) ... ok\ntest_quantization_arithmetic_does_not_mark_quality_passed (test_standard.InferenceTests.test_quantization_arithmetic_does_not_mark_quality_passed) ... ok\ntest_speculation_has_a_slowdown_region (test_standard.InferenceTests.test_speculation_has_a_slowdown_region) ... ok\ntest_embedded_credentials_and_v1_path_are_rejected (test_standard.LiveBoundaryTests.test_embedded_credentials_and_v1_path_are_rejected) ... ok\ntest_plan_does_not_make_network_calls (test_standard.LiveBoundaryTests.test_plan_does_not_make_network_calls) ... ok\ntest_real_http_capability_probe_and_redirect_are_not_hardware_acceptance (test_standard.LiveBoundaryTests.test_real_http_capability_probe_and_redirect_are_not_hardware_acceptance) ... ok\ntest_unbound_profile_never_executes (test_standard.LiveBoundaryTests.test_unbound_profile_never_executes) ... ok\ntest_acl_is_applied_before_topk_even_when_private_doc_is_best (test_standard.RetrievalTests.test_acl_is_applied_before_topk_even_when_private_doc_is_best) ... ok\ntest_all_fixture_questions_and_refusal_denominators_are_retained (test_standard.RetrievalTests.test_all_fixture_questions_and_refusal_denominators_are_retained) ... ok\ntest_archived_version_cannot_override_current (test_standard.RetrievalTests.test_archived_version_cannot_override_current) ... ok\ntest_bad_overlap_is_rejected (test_standard.RetrievalTests.test_bad_overlap_is_rejected) ... ok\ntest_chunk_offsets_cover_original_without_inventing_characters (test_standard.RetrievalTests.test_chunk_offsets_cover_original_without_inventing_characters) ... ok\ntest_cosine_normalization_and_acl_before_vector_ranking (test_standard.RetrievalTests.test_cosine_normalization_and_acl_before_vector_ranking) ... ok\ntest_incremental_replace_delete_and_tenant_boundary (test_standard.RetrievalTests.test_incremental_replace_delete_and_tenant_boundary) ... ok\ntest_rrf_uses_rank_not_unrelated_raw_scores (test_standard.RetrievalTests.test_rrf_uses_rank_not_unrelated_raw_scores) ... ok\ntest_unknown_question_is_not_answered_with_a_nearby_fact (test_standard.RetrievalTests.test_unknown_question_is_not_answered_with_a_nearby_fact) ... ok\ntest_gateway_budget_and_bounded_attempts (test_standard.ServiceTests.test_gateway_budget_and_bounded_attempts) ... ok\ntest_queue_keeps_rejections_in_all_attempts (test_standard.ServiceTests.test_queue_keeps_rejections_in_all_attempts) ... ok\ntest_quota_is_distinct_from_available_capacity (test_standard.ServiceTests.test_quota_is_distinct_from_available_capacity) ... ok\ntest_real_readiness_failure_does_not_imply_dead_process (test_standard.ServiceTests.test_real_readiness_failure_does_not_imply_dead_process) ... ok\ntest_resource_time_does_not_invent_a_cloud_price (test_standard.ServiceTests.test_resource_time_does_not_invent_a_cloud_price) ... ok\ntest_changed_data_cannot_reuse_checkpoint (test_standard.TrainingTests.test_changed_data_cannot_reuse_checkpoint) ... ok\ntest_cpu_resume_matches_continuous_and_does_not_claim_gpu_determinism (test_standard.TrainingTests.test_cpu_resume_matches_continuous_and_does_not_claim_gpu_determinism) ... ok\ntest_large_logits_stay_finite (test_standard.TrainingTests.test_large_logits_stay_finite) ... ok\ntest_uneven_shards_need_sample_weighting (test_standard.TrainingTests.test_uneven_shards_need_sample_weighting) ... ok\ntest_zero_variance_and_stale_policy_are_rejected (test_standard.TrainingTests.test_zero_variance_and_stale_policy_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 36 tests in 1.701s\n\nOK\n",
+  "hardware": "not-validated",
+  "expert_review": "pending",
+  "learner_pilot": "pending"
+}

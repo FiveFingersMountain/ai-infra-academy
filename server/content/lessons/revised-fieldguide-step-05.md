@@ -1,5 +1,27 @@
 # 卡 5 · ITL / TPOT：后续 token 速度
 
+```course-standard
+{"sku":"fieldguide","task":"tpot"}
+```
+
+> 本节目标：改变同一输出的分块方式，确认token依据不变；检查单事件边界。
+
+```mermaid
+flowchart LR
+ N0["首文本"]
+ N1["末文本"]
+ N2["usage"]
+ N3["平均估计"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：平均TPOT不是逐token ITL分布，SSE块数不是token数。
+
+
 > 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
 
 ### 卡 5 · ITL / TPOT：后续 token 速度
@@ -35,3 +57,27 @@ token1 ──间隔── token2 ──间隔── token3
 **⑥ 适用版本/边界**：ITL 与 TPOT 的具体定义和计算公式各框架口径略有差异；以你使用版本的官方文档为准。
 
 ---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task tpot
+```
+
+改变同一输出的分块方式，确认token依据不变；检查单事件边界。
+
+应留证据：usage、事件数、首末时刻。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+多token只有一个文本事件时平均TPOT不定义，不能当0ms。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+新模型reasoning token要重新核对语义。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/ai-infra-fieldguide?unit=standard-fieldguide-project)；[查看实训与环境要求](/courses/ai-infra-fieldguide/practice)。

@@ -274,7 +274,7 @@ def main():
     rank = dist.get_rank()
     torch.cuda.set_device(rank)
     model = torch.nn.Linear(1024, 1024).cuda()
-    ddp = DDP(model, device_ids=[rank])
+    ddp = DDP(model, device_ids=[local_rank])
     opt = torch.optim.AdamW(ddp.parameters(), lr=1e-4)
     for step in range(5):
         x = torch.randn(32, 1024, device="cuda")
@@ -344,7 +344,7 @@ import torch.distributed as dist
 
 def main():
     dist.init_process_group("nccl")
-    rank = dist.get_rank(); torch.cuda.set_device(rank)
+    local_rank = int(__import__("os").environ["LOCAL_RANK"]); torch.cuda.set_device(local_rank)
     for mb in (16, 64, 256):
         t = torch.ones(mb * 1024 * 1024 // 4, device="cuda")
         for _ in range(3): dist.all_reduce(t)   # warmup

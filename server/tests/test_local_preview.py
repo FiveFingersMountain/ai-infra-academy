@@ -49,3 +49,4 @@ def test_local_review_is_disabled_outside_explicit_local_development(local_revie
     assert http.get('/learning/my').status_code==401
     assert http.get('/courses/b1-enterprise').status_code==404
     assert http.get('/learning/local-preview/p1-inference-specialty/download').status_code==404
+    assert http.get('/learning/local-preview/p1-inference-specialty/workbook').status_code==404

@@ -1,0 +1,66 @@
+{
+  "mode": "built-in image_gen",
+  "base": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. ",
+  "images": [
+    {
+      "sku": "rag",
+      "file": "rag-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：RAG：从资料到可核对的回答。主链：资料接入与版本 → 分块与索引 → 带权限的检索 → 融合与重排 → 引用与拒答 → 质量评测。组件：文档ID、chunk、BM25、向量检索、RRF、Cross-Encoder、证据上下文、回答验证。两条泳道：离线建库与在线问答；评测和权限用虚线支撑。"
+    },
+    {
+      "sku": "u2",
+      "file": "u2-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：AI 工程底座：从代码到可回退的服务。主链：代码与配置 → 依赖与镜像 → 健康检查 → 发布与路由 → 日志与指标 → 回退与复盘。组件：Python、Git、Linux、Docker、Kubernetes、readiness/liveness、CI/CD、request_id。区分服务主链与观测、发布控制链。"
+    },
+    {
+      "sku": "p2",
+      "file": "p2-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：推理系统：把模型接成可靠服务。主链：业务SLO → 准入与队列 → 路由与服务池 → 推理与缓存 → 超时与降级 → 灰度与验收。组件：租户、token预算、超时预算、重试上限、熔断、TP/PP/EP、扩缩容、Goodput。设备支撑标注昇腾NPU，具体引擎由环境档案选择。"
+    },
+    {
+      "sku": "p3",
+      "file": "p3-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：算力平台：从设备到租户工作负载。主链：设备发现 → 节点可分配资源 → 租户配额 → 调度与排队 → 网络与存储 → 观测与成本。组件：Ascend NPU、设备插件、Namespace、ResourceQuota、调度器、Pod、镜像、PVC、指标。底部明确：资源配额不等于数据安全隔离；资源键以实际集群为准。"
+    },
+    {
+      "sku": "p4",
+      "file": "p4-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：训练与 RL Infra：状态、通信与恢复。主链：数据与版本 → 分片与批次 → 前向与反向 → 梯度聚合 → 优化器更新 → Checkpoint与恢复。另一条独立RL支链：rollout → reward → 样本与策略版本 → update。组件：DDP、分片策略、HCCL、参数/梯度/优化器状态、数值稳定、随机状态。标注通信与计算要实测，不能承诺加卡线性加速。"
+    },
+    {
+      "sku": "u3",
+      "file": "u3-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：AI 工程作品集：把一个项目做成证据链。主链：定义业务 → 运行基线 → 实现检索与推理 → 部署与观测 → 故障与改进 → 项目答辩。组件：RAG、推理服务、环境档案、质量集、性能原始数据、版本、回退、成本。下排交付文件：代码、运行命令、数据、报告、局限；不写就业或薪资承诺。"
+    },
+    {
+      "sku": "g2",
+      "file": "g2-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：第一个 AI 工程作品：从终端到检索问答。主链：运行命令 → 保存版本 → 阅读与分块 → 检索证据 → 引用或拒答 → 解释与提交。组件：Python、终端、Git提交、文档ID、检索结果、测试、README。图面适合有编程基础大学生，术语旁用简短中文说明；底部区分检索原型与真实模型生成。"
+    },
+    {
+      "sku": "g1",
+      "file": "g1-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：大学学习路径：从基础到方向验证。主链：梳理基础 → 看课程依赖 → 选择验证任务 → 安排时间 → 做作品 → 复盘方向。组件：数学、编程、系统、机器学习、AI工程；用依赖箭头而非学科排行榜。下排证据：作业、代码、解释、复现记录。明确课程依赖图和个人计划，不暗示高校官方认证。"
+    },
+    {
+      "sku": "u1",
+      "file": "u1-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：岗位与学习诊断：用作品验证能力。主链：明确目标任务 → 盘点先修 → 检查作品证据 → 选择补齐任务 → 实践与反馈 → 更新学习计划。组件：应用工程、推理服务、平台、训练；能力分为会解释、能复现、能独立交付。支撑为自评与实际证据，缺口不等于就业预测。"
+    },
+    {
+      "sku": "u4",
+      "file": "u4-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：工程研究项目：从问题到可复查结论。主链：提出问题 → 复现基线 → 控制变量 → 对照与消融 → 分析不确定性 → 复现与评审。组件：文献与来源、假设、固定输入、随机种子、重复运行、差异与区间、失败与反证、研究记录。标注统计结果只适用于输入数据与实验边界。"
+    },
+    {
+      "sku": "fieldguide",
+      "file": "fieldguide-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：AI Infra 图解手册：用参数定位问题。主链：读系统地图 → 找请求阶段 → 识别计量口径 → 提出瓶颈假设 → 查证据 → 设计单变量实验。组件：队列、Prefill、Decode、KV Cache、max_num_seqs、max_num_batched_tokens、TTFT、平均TPOT。资料是导读和查阅支撑，不能把参数名字当成性能结论。"
+    },
+    {
+      "sku": "b1",
+      "file": "b1-standard-v1.png",
+      "prompt": "Generate ONE dense Chinese technical or learning-system architecture infographic, 16:9 landscape, professional enterprise teaching poster. White and ice-blue background, navy readable Simplified Chinese text, small realistic 3D icons tied to labeled components, blue numbered solid main-flow arrows, teal dashed support/evidence flows. Clear hierarchy, accurate technical relationships, ample readable spacing. No fake performance, certification, testimonials, brand affiliation or decorative-only shapes. Legend 实线：主流程；虚线：支撑与证据. Footer 方法可复用；环境与结果需按实际证据验收. 标题：企业工程评审：从需求到有边界的交付。主链：澄清业务问题 → 盘点环境与约束 → 设计试验 → 评审技术方案 → 约定交付与验收 → 复盘与迁移。组件：业务负责人、工程团队、环境清单、数据与质量集、风险台账、阶段产物、证据评审。明确教学案例、职责与工程验收，不写客户背书或法律保证。"
+    }
+  ]
+}

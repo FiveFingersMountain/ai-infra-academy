@@ -1,5 +1,27 @@
 # 步骤② 分资源（墙 2：抢卡）
 
+```course-standard
+{"sku":"p3","task":"resources"}
+```
+
+> 本节目标：运行两节点分配练习，检查不满足的作业为什么应Pending而非假运行。
+
+```mermaid
+flowchart LR
+ N0["作业需求"]
+ N1["整数资源"]
+ N2["候选节点"]
+ N3["排队"]
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ I["输入与环境依据"] -.-> N0
+ N3 -.-> E["原始产物与验收"]
+```
+
+**机制与边界**：扩展设备资源通常不允许随意超卖；requests/limits与配额需按实际语义声明。
+
+
 > 学习位置：目标与地图 → 核心工作流 → 实验与专题 → 验收与复盘。文中小节编号用于对照原讲义。
 
 > 文中的人物、公司、业务负载和性能目标为教学案例设定；目标不是已实现的性能承诺。标注“实测”的旧记录也不代表你的环境，GPU / 集群部分须按实验条件重新验证。
@@ -232,3 +254,27 @@ Error from server (Forbidden): ... exceeds the max limit 4 ...   ← 单 Pod 上
 - ✅ 新开租户的唯一标准动作：复制 `tenant-a-full.yaml` 改名字，五件套（Namespace + RBAC + NetworkPolicy + Quota + 审计）缺一不可。
 
 ---
+
+## 动手验证与原始证据
+
+先预测，再运行本课实训包：
+
+```bash
+python run_course.py --task resources
+```
+
+运行两节点分配练习，检查不满足的作业为什么应Pending而非假运行。
+
+应留证据：需求、可分配、已分配、Pending原因。本次工具输出的来源以 JSON 为准；教学估算、规则执行与设备实测分别解释，不把图形变化当成硬件测量。
+
+```answer
+CPU模拟器只验证规则，不验证实际Kubernetes调度和设备隔离。
+
+请引用实际输出字段，再补一个反例或能推翻解释的观察。参考推理不替你预填真实环境结果。
+```
+
+## 独立迁移与本节交付
+
+在真实集群只读核对Pod事件和节点资源。
+
+提交输入、命令、原始结果、一个失败与自己的解释。[回到整门课项目与验收](/learn/p3-platform-system?unit=standard-p3-project)；[查看实训与环境要求](/courses/p3-platform-system/practice)。

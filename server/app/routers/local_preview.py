@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from fastapi import APIRouter,Request,HTTPException
 from fastapi.responses import FileResponse,StreamingResponse
 from app.services.local_preview import enabled,require_local_preview,catalog,CONTENT
-from app.routers.coursepack import PRODUCTS
+from app.routers.coursepack import PRODUCTS,standard_directory,standard_workbook
 
 router=APIRouter(prefix='/learning/local-preview',tags=['local-preview'])
 
@@ -28,9 +28,17 @@ def download(slug:str,request:Request):
         archive.writestr('README.md',f"# {course['title']}\n\n本地调试阅读包。\n")
         for i,uid in enumerate(uid for mod in course['modules'] for uid in mod['units']):
             archive.writestr(f'lessons/{i+1:03}.md',(CONTENT/'lessons'/f'{uid}.md').read_text(encoding='utf-8'))
-        for directory in [CONTENT/'materials/common']+([CONTENT/'materials/rag'] if course['sku']=='rag' else [])+([CONTENT/'materials/p1-trustworthy'] if course['sku']=='p1' else []):
+        standard=standard_directory(slug)
+        for directory in [CONTENT/'materials/common']+([standard] if standard is not None else [])+([CONTENT/'materials/rag'] if course['sku']=='rag' else [])+([CONTENT/'materials/p1-trustworthy'] if course['sku']=='p1' else []):
             for file in sorted(directory.rglob('*')):
                 if file.is_file() and '__pycache__' not in file.parts and file.suffix!='.pyc':archive.write(file,f'{directory.name}/{file.relative_to(directory).as_posix()}')
         if course['sku']=='p1' and (PRODUCTS/'p1-trustworthy-lesson.pdf').is_file():archive.write(PRODUCTS/'p1-trustworthy-lesson.pdf','p1-trustworthy/可信压测实训讲义.pdf')
+        if standard is not None and (PRODUCTS/(slug+'-standard.pdf')).is_file():archive.write(PRODUCTS/(slug+'-standard.pdf'),'practice/主线讲义.pdf')
     stream.seek(0)
     return StreamingResponse(iter(lambda:stream.read(64*1024),b''),media_type='application/zip',headers={'Cache-Control':'private, no-store','Content-Disposition':f"attachment; filename*=UTF-8''{quote(slug+'-coursepack.zip')}"})
+
+
+@router.get('/{slug}/workbook')
+def workbook(slug:str,request:Request):
+    require_local_preview(request)
+    return standard_workbook(slug)

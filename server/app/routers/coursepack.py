@@ -3,6 +3,9 @@ from io import BytesIO
 import os
 import hashlib
 import hmac
+import json
+import re
+from typing import Literal
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -34,9 +37,9 @@ def authorized_course(db,user,slug):
 
 
 @router.post("/{slug}/download-link")
-def create_download_link(slug:str,user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+def create_download_link(slug:str,user:User=Depends(get_current_user),db:Session=Depends(get_db),edition:Literal['coursepack','standard']=Query('coursepack')):
     authorized_course(db,user,slug)
-    ticket=jwt.encode({"sub":str(user.id),"slug":slug,"aud":"coursepack-download",
+    ticket=jwt.encode({"sub":str(user.id),"slug":slug,"edition":edition,"aud":"coursepack-download",
                        "exp":datetime.now(timezone.utc)+timedelta(seconds=60)},DOWNLOAD_KEY,algorithm="HS256")
     from fastapi.responses import JSONResponse
     return JSONResponse({"url":f"/learning/coursepack/{quote(slug,safe='')}/file?ticket={ticket}","expires_in":60},
@@ -53,9 +56,27 @@ def download_with_ticket(slug:str,ticket:str=Query(min_length=1,max_length=2048)
     except (JWTError,ValueError,KeyError,TypeError):
         raise HTTPException(401,"下载链接已失效，请在学习页重新点击下载。") from None
     # Every request rechecks current entitlements, including revoked access.
-    response=download_coursepack(slug,user,db)
+    if claims.get('edition','coursepack') not in {'coursepack','standard'}:raise HTTPException(401,'invalid download edition')
+    if claims.get('edition')=='standard':
+        authorized_course(db,user,slug)
+        response=standard_workbook(slug)
+    else:response=download_coursepack(slug,user,db)
     response.headers["Referrer-Policy"]="no-referrer"
     return response
+
+
+def standard_directory(slug):
+    if not re.fullmatch(r'[a-z0-9-]+',slug):return None
+    pack=json.loads((CONTENT/'academy.json').read_text(encoding='utf-8'))
+    if not any(c['slug']==slug for c in pack['courses']):return None
+    return CONTENT/'materials/standard-courses'/slug
+
+
+def standard_workbook(slug):
+    if standard_directory(slug) is None:raise HTTPException(404,'course workbook not found')
+    path=PRODUCTS/(slug+'-standard.pdf')
+    if not path.is_file():raise HTTPException(503,'主线讲义暂不可用，请联系课程管理员。')
+    return FileResponse(path,media_type='application/pdf',filename=slug+'-workbook.pdf',headers={'Cache-Control':'private, no-store'})
 
 
 @router.get("/{slug}/download")
@@ -77,6 +98,8 @@ def download_coursepack(slug:str,user:User=Depends(get_current_user),db:Session=
                 # No authored title or URL is used as a filesystem path.
                 archive.writestr(f"lessons/{i:03}.md",lesson.content_md)
         directories=[CONTENT/"materials/common"]
+        standard=standard_directory(slug)
+        if standard is not None:directories.append(standard)
         if slug=="p1-inference-specialty":directories.append(CONTENT/"materials/p1-trustworthy")
         if slug=="rag-production":directories.append(CONTENT/"materials/rag")
         for directory in directories:
@@ -86,6 +109,8 @@ def download_coursepack(slug:str,user:User=Depends(get_current_user),db:Session=
                     archive.write(path,f"{directory.name}/{path.relative_to(directory).as_posix()}")
         if slug=="p1-inference-specialty" and (PRODUCTS/"p1-trustworthy-lesson.pdf").is_file():
             archive.write(PRODUCTS/"p1-trustworthy-lesson.pdf","p1-trustworthy/可信压测实训讲义.pdf")
+        if standard is not None and (PRODUCTS/(slug+'-standard.pdf')).is_file():
+            archive.write(PRODUCTS/(slug+'-standard.pdf'),"practice/主线讲义.pdf")
     buffer.seek(0)
     return StreamingResponse(iter(lambda:buffer.read(64*1024),b""),media_type="application/zip",headers={
         "Content-Disposition":f"attachment; filename*=UTF-8''{quote(slug+'-coursepack.zip')}",

@@ -1,0 +1,94 @@
+{
+  "sku": "p4",
+  "slug": "p4-training-rl-infra",
+  "title": "分布式训练与 RL Infra",
+  "scenario": "用可恢复训练状态解释并行、通信与RL数据流，而非只背框架名。",
+  "truth": "标准库线性训练与数学验证实际执行；torch/HCCL多卡和RL策略训练待设备验收。",
+  "schema": "academy.course-kit.v1",
+  "steps": [
+    {
+      "task": "memory",
+      "flow": [
+        "参数与精度",
+        "梯度与优化器",
+        "激活缓冲",
+        "设备预算"
+      ],
+      "assignment": "比较DDP、分片优化器与全分片的理论字节，补齐未计入的峰值项。",
+      "evidence": "参数量、状态类型、分片数、余量",
+      "title": "步骤① 算显存：训练显存四件套（墙 1：7B 放不进 24G）"
+    },
+    {
+      "task": "gradient",
+      "flow": [
+        "数据分片",
+        "局部梯度",
+        "按样本聚合",
+        "更新"
+      ],
+      "assignment": "运行不等量分片反例，将正确加权梯度与直接平均比较。",
+      "evidence": "每片样本数、局部和、全局梯度、更新",
+      "title": "步骤② 选并行：DDP / ZeRO / FSDP：分的是什么（墙 2：并行分不清）"
+    },
+    {
+      "task": "communication",
+      "flow": [
+        "状态字节",
+        "集体通信",
+        "拓扑",
+        "时间下界"
+      ],
+      "assignment": "改变world size与假设带宽，记录估算，再列出重叠与尾部等待。",
+      "evidence": "原始字节、带宽假设、下界与未覆盖项",
+      "title": "步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）"
+    },
+    {
+      "task": "checkpoint",
+      "flow": [
+        "参数与优化器",
+        "数据位置与随机状态",
+        "保存",
+        "恢复对照"
+      ],
+      "assignment": "在标准库训练中中断并恢复，对比连续运行的参数与步数。",
+      "evidence": "checkpoint、步数、数据位置、连续/恢复差异",
+      "title": "步骤④ 保一致：Checkpoint 一致性（墙 4：checkpoint 白存）"
+    },
+    {
+      "task": "hang",
+      "flow": [
+        "rank状态",
+        "最后进度",
+        "集体操作顺序",
+        "根因假设"
+      ],
+      "assignment": "审查构造rank日志，定位最早异常与不一致的操作序列。",
+      "evidence": "rank、操作序号、首个异常、时钟边界",
+      "title": "步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）"
+    },
+    {
+      "task": "precision",
+      "flow": [
+        "输入与尺度",
+        "计算",
+        "非有限值",
+        "稳定性检查"
+      ],
+      "assignment": "对大数输入比较稳定softmax与朴素形式，记录非有限值处理。",
+      "evidence": "输入、dtype假设、有限值检查、损失",
+      "title": "步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）"
+    },
+    {
+      "task": "rollout",
+      "flow": [
+        "策略版本",
+        "rollout",
+        "奖励与样本",
+        "训练更新"
+      ],
+      "assignment": "检查教学样本中的版本、奖励和零方差组，决定哪些能进入更新。",
+      "evidence": "policy_version、奖励、有效样本、拒绝原因",
+      "title": "步骤⑦ 分资源：RL Infra（墙 7：rollout 与 training 是两套资源模型）"
+    }
+  ]
+}

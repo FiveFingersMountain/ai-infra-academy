@@ -1,3 +1,4 @@
+import "./course-standard.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {LocalCourseNotice} from "./components/local-course-notice";

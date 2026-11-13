@@ -1,0 +1,3 @@
+import {CourseStandardsGrid} from "@/app/components/course-standard";
+export const metadata={title:"全部课程 · 实战主线与交付",description:"13 门课程、80 项实践任务、39 个诊断案例。按目标、系统、实验、证据和独立迁移组织学习。"};
+export default function PracticeIndex(){return <><section className="container cs-practice-hero"><p className="ac-eyebrow">A SHARED STANDARD. DISTINCT ENGINEERING WORK.</p><h1>从系统地图，<br/><em>走到独立交付。</em></h1><p>13 门课程围绕各自的问题展开：先理解全局，再逐步做实验，最后用原始产物解释决定。已有讲义与代码复用，设备、专家与学员验证分别记录。</p><div className="cs-hero-facts"><div><b>13</b><span>门课程实践主线</span></div><div><b>80</b><span>分步任务</span></div><div><b>39</b><span>构造诊断案例</span></div><div><b>106</b><span>主线课节图解与验收</span></div></div></section><CourseStandardsGrid/></>}

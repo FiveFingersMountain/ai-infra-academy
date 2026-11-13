@@ -1,0 +1,263 @@
+{
+  "schema": "academy.synthetic-input.v1",
+  "source": "synthetic-teaching",
+  "documents": [
+    {
+      "id": "a-current",
+      "tenant": "a",
+      "active": true,
+      "text": "教学租户A当前材料：年假为10天。提出申请后由负责人复核，资料版本为current。",
+      "facts": {
+        "leave_days": "10"
+      }
+    },
+    {
+      "id": "a-old",
+      "tenant": "a",
+      "active": false,
+      "text": "教学租户A旧版材料：年假为5天。",
+      "facts": {
+        "leave_days": "5"
+      }
+    },
+    {
+      "id": "b-private",
+      "tenant": "b",
+      "active": true,
+      "text": "教学租户B内部材料：年假为20天，报销上限为200元。",
+      "facts": {
+        "leave_days": "20",
+        "expense_limit": "200"
+      }
+    },
+    {
+      "id": "a-expense",
+      "tenant": "a",
+      "active": true,
+      "text": "教学租户A内部材料：报销上限为100元。",
+      "facts": {
+        "expense_limit": "100"
+      }
+    },
+    {
+      "id": "public-ops",
+      "tenant": "public",
+      "active": true,
+      "text": "公共教学服务说明：服务端口为8088。存活与就绪探针分别记录。",
+      "facts": {
+        "port": "8088"
+      }
+    },
+    {
+      "id": "public-model",
+      "tenant": "public",
+      "active": true,
+      "text": "公共教学模型说明：该材料没有给出固件版本，也没有提供设备容量。",
+      "facts": {}
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "tenant": "a",
+      "query": "年假几天",
+      "field": "leave_days",
+      "expected": "10",
+      "relevant": [
+        "a-current"
+      ]
+    },
+    {
+      "id": "q2",
+      "tenant": "b",
+      "query": "年假几天",
+      "field": "leave_days",
+      "expected": "20",
+      "relevant": [
+        "b-private"
+      ]
+    },
+    {
+      "id": "q3",
+      "tenant": "a",
+      "query": "服务端口",
+      "field": "port",
+      "expected": "8088",
+      "relevant": [
+        "public-ops"
+      ]
+    },
+    {
+      "id": "q4",
+      "tenant": "a",
+      "query": "报销上限",
+      "field": "expense_limit",
+      "expected": "100",
+      "relevant": [
+        "a-expense"
+      ]
+    },
+    {
+      "id": "q5",
+      "tenant": "a",
+      "query": "固件版本",
+      "field": "firmware",
+      "expected": "UNKNOWN",
+      "relevant": []
+    },
+    {
+      "id": "q6",
+      "tenant": "a",
+      "query": "不存在的采购编号",
+      "field": "procurement_id",
+      "expected": "UNKNOWN",
+      "relevant": []
+    }
+  ],
+  "model": {
+    "parameters": 1000000000,
+    "layers": 24,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "element_bytes": 2,
+    "sequence_tokens": 2048,
+    "inflight": 4,
+    "weight_bytes": 2,
+    "capacity_gib": 8
+  },
+  "jobs": [
+    {
+      "id": "j1",
+      "tenant": "a",
+      "devices": 1,
+      "duration_s": 60
+    },
+    {
+      "id": "j2",
+      "tenant": "a",
+      "devices": 1,
+      "duration_s": 30
+    },
+    {
+      "id": "j3",
+      "tenant": "b",
+      "devices": 1,
+      "duration_s": 120
+    },
+    {
+      "id": "j4",
+      "tenant": "b",
+      "devices": 1,
+      "duration_s": 60
+    }
+  ],
+  "gateway_quotas": {
+    "a": 1,
+    "b": 2
+  },
+  "gateway_requests": [
+    {
+      "id": "r0",
+      "tenant": "a",
+      "route": "short",
+      "deadline_ms": 30,
+      "backends": [
+        {
+          "available": true,
+          "cost_ms": 10
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "tenant": "b",
+      "route": "long",
+      "deadline_ms": 30,
+      "backends": [
+        {
+          "available": false,
+          "cost_ms": 10
+        },
+        {
+          "available": true,
+          "cost_ms": 10
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "tenant": "a",
+      "route": "short",
+      "deadline_ms": 30,
+      "backends": [
+        {
+          "available": true,
+          "cost_ms": 10
+        }
+      ]
+    }
+  ],
+  "learning_tasks": [
+    {
+      "id": "python",
+      "requires": [],
+      "hours": 3
+    },
+    {
+      "id": "http",
+      "requires": [
+        "python"
+      ],
+      "hours": 2
+    },
+    {
+      "id": "retrieval",
+      "requires": [
+        "python"
+      ],
+      "hours": 3
+    },
+    {
+      "id": "project",
+      "requires": [
+        "http",
+        "retrieval"
+      ],
+      "hours": 4
+    }
+  ],
+  "weekly_hours": 6,
+  "target_task": "交付带证据的材料检索原型",
+  "skills": [
+    {
+      "skill": "Python原型",
+      "command": "python run_course.py",
+      "input": "inputs.json",
+      "result": "outputs/report.html",
+      "limitations": "CPU方法验证"
+    },
+    {
+      "skill": "NPU部署",
+      "command": "",
+      "input": "",
+      "result": "",
+      "limitations": "尚无设备实测"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "quality",
+      "owner": "教学负责人",
+      "metric": "有据回答与拒答",
+      "threshold": "由业务预设",
+      "evidence": ""
+    },
+    {
+      "id": "runtime",
+      "owner": "",
+      "metric": "环境与原始日志",
+      "threshold": "版本完整",
+      "evidence": ""
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import json
 import math
 import re
 from pathlib import Path
+from standardize_courses import decorate_lesson
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'server/content'
@@ -126,6 +127,7 @@ def organize(catalog, check=False):
                 if target.is_file(): return f'[{label}](/code/{course["slug"]}/{url})'
                 return label
             body = '```'.join(part if i % 2 else re.sub(r'(?<!!)\[([^\]]+)\]\(([^)\s]+)\)', resolve, part) for i, part in enumerate(body.split('```')))
+            body = decorate_lesson(catalog,sku,uid,body)
             meta = {'id': uid, 'title': title, 'minutes': max(3, math.ceil(len(body) / 500)), 'free': free,
                     'objective': '先看全局目标和流程，再按步骤解释机制、运行实验并核对产出。' if suffix == 'overview' else
                                  '核对速查表，完成五题自测，并用实际产出验证本课目标。' if suffix == 'review' else
@@ -149,6 +151,7 @@ def organize(catalog, check=False):
         if handbook in catalog['units'] and handbook not in references: references.append(handbook)
         final = [uid for uid in original_ids if uid in {'capstone', 'architecture-defense'}]
         practice = [uid for uid in original_ids if uid not in references + final]
+        practice=['standard-'+sku+'-project']+practice
         if sku=='p1' and (ROOT/'courses/p1-trustworthy/manifest.json').is_file():
             extra=json.loads((ROOT/'courses/p1-trustworthy/manifest.json').read_text(encoding='utf-8'))
             practice=['p1-lab-'+c['id'] for c in extra['chapters']]+practice

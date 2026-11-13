@@ -8,6 +8,7 @@ import type { CourseDetail } from "@/lib/api";
 import {lesson as referenceLesson} from "@/lib/trustworthy-lesson";
 import {findProgram,units} from "@/lib/academy";
 import {stageFor,domainsFor,domainNames} from "@/lib/curriculum";
+import {LegacyCourseContext} from "@/app/components/course-standard";
 import { Markdown } from "@/lib/markdown";
 
 /**
@@ -156,7 +157,7 @@ function Player() {
         </p>
 
         <div className="cm-lesson-context"><Link href="/curriculum">全局课程体系 ↗</Link>{program&&<Link href={`/curriculum#course-index`}>{stageFor(program.sku).title}</Link>}{program&&domainsFor(program.sku).map(id=><Link href={`/curriculum#domain-${id}`} key={id}>{domainNames[id]} ↗</Link>)}<span>本课：地图 → 工作流 → 实验 → 验收</span></div>
-        {labChapter&&<nav className="tl-lesson-nav" aria-label="可信压测实训章节"><Link href={`/courses/${slug}/lab`}>← 完整实训课</Link><span>第 {labChapter.id} / 08 章</span><div>{referenceLesson.chapters.map(ch=><Link href={`/learn/${slug}?unit=p1-lab-${ch.id}`} key={ch.id} aria-current={ch.id===labChapter.id?"step":undefined} title={ch.title}>{ch.id}</Link>)}</div></nav>}
+        {play&&!labChapter&&!play.content_md.includes("```course-standard")&&<LegacyCourseContext slug={slug}/>}{labChapter&&<nav className="tl-lesson-nav" aria-label="可信压测实训章节"><Link href={`/courses/${slug}/lab`}>← 完整实训课</Link><span>第 {labChapter.id} / 08 章</span><div>{referenceLesson.chapters.map(ch=><Link href={`/learn/${slug}?unit=p1-lab-${ch.id}`} key={ch.id} aria-current={ch.id===labChapter.id?"step":undefined} title={ch.title}>{ch.id}</Link>)}</div></nav>}
         {error ? (
           <div className="player-blocked">
             <p>🔒 {error}</p>

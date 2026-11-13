@@ -1,0 +1,428 @@
+{
+  "schema": "academy.standard.v1",
+  "baseline_commit": "43a9231",
+  "courses": [
+    {
+      "sku": "fieldguide",
+      "slug": "ai-infra-fieldguide",
+      "title": "AI Infra 图解手册资料包",
+      "priority": 3,
+      "kind": "guide",
+      "scenario": "把原有三份PDF变成可定位参数、检查口径和设计实验的学习工具。",
+      "delivery": "参数定位卡、计量检查、瓶颈假设与实验计划",
+      "probe": "evidence",
+      "flow": [
+        "查系统地图",
+        "定位阶段",
+        "核对口径",
+        "提出假设",
+        "寻找证据",
+        "设计对照"
+      ],
+      "principle": "原PDF是参考资料；参数名字与经验口诀不能代替版本与测量。",
+      "truth": "保留已购原始PDF；新增导读和计算只作教学，不转售或公开付费PDF。",
+      "references": [
+        "https://docs.vllm.ai/en/latest/design/metrics/",
+        "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html"
+      ],
+      "image": "/images/course-standard/fieldguide-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "rag",
+      "slug": "rag-production",
+      "title": "RAG 从入门到生产",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "给有租户边界的内部材料问答建立检索、引用、拒答与评测闭环。",
+      "delivery": "切分索引、逐题检索结果、权限检查、引用与失败分类",
+      "probe": "chat",
+      "flow": [
+        "资料与版本",
+        "分块索引",
+        "权限过滤",
+        "检索与融合",
+        "证据回答",
+        "逐题评测"
+      ],
+      "principle": "先过滤再截断；只有检索命中还不能证明生成答案有依据。",
+      "truth": "CPU 词项检索与抽取式回答实际执行；Embedding、重排和模型生成按所选服务另验。",
+      "references": [
+        "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html",
+        "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+        "https://huggingface.co/Qwen/Qwen3-0.6B"
+      ],
+      "image": "/images/course-standard/rag-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "u2",
+      "slug": "u2-foundation-camp",
+      "title": "AI 工程底座：从代码到上线",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "把一个本地材料问答接口做成可观测、可回退的工程交付。",
+      "delivery": "服务健康与就绪探针、配置版本、发布与回退记录",
+      "probe": "http",
+      "flow": [
+        "代码版本",
+        "配置与依赖",
+        "服务进程",
+        "就绪检查",
+        "路由与观测",
+        "回退验收"
+      ],
+      "principle": "readiness 为503时，liveness仍可为200；进程存活不代表可接流量。",
+      "truth": "CPU 实际 HTTP 与配置校验；容器、集群与加速卡未在本机实测。",
+      "references": [
+        "https://docs.python.org/3/library/http.server.html",
+        "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      ],
+      "image": "/images/course-standard/u2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "p1",
+      "slug": "p1-inference-specialty",
+      "title": "vLLM / SGLang 推理优化",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "在固定质量与业务时延约束下，检验推理调度、缓存和容量的取舍。",
+      "delivery": "KV预算、调度与缓存教学轨迹、真实服务重复对照",
+      "probe": "chat",
+      "flow": [
+        "固定请求",
+        "队列与调度",
+        "Prefill",
+        "Decode与KV",
+        "流式计量",
+        "质量成本决定"
+      ],
+      "principle": "调度、量化和投机解码分别提出假设；不凭总吞吐或显存下降宣布成功。",
+      "truth": "容量与调度为标注的教学计算；真实 NPU 路径复用已冻结样板。",
+      "references": [
+        "https://docs.vllm.ai/projects/ascend/en/latest/community/versioning_policy.html",
+        "https://docs.vllm.ai/en/latest/design/metrics/",
+        "https://arxiv.org/abs/2309.06180"
+      ],
+      "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "p3",
+      "slug": "p3-platform-system",
+      "title": "GPU 算力平台与调度",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "把昇腾设备接成可声明资源，核对租户配额、排队、公平和证据。",
+      "delivery": "节点与作业清单、配额决策、调度事件、资源小时核算",
+      "probe": "cluster",
+      "flow": [
+        "设备发现",
+        "可分配资源",
+        "租户配额",
+        "调度排队",
+        "Pod与存储网络",
+        "观测核算"
+      ],
+      "principle": "配额不提供完整数据隔离；共享能力和资源键必须按实际插件核对。",
+      "truth": "CPU 整数资源与配额调度器实际运行；不模拟驱动、Kubernetes或硬件隔离。",
+      "references": [
+        "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+        "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+        "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+      ],
+      "image": "/images/course-standard/p3-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "u3",
+      "slug": "u3-employment-camp",
+      "title": "AI Infra 作品集实战营",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "把企业材料助手做成能被复查的工程作品，串起检索、服务、性能与交付。",
+      "delivery": "项目证据索引、质量报告、容量假设、故障复盘与答辩",
+      "probe": "chat",
+      "flow": [
+        "业务与范围",
+        "质量基线",
+        "检索推理",
+        "部署观测",
+        "故障与取舍",
+        "作品答辩"
+      ],
+      "principle": "作品引用真实产物；CPU执行、教学推演与设备实测分别标记。",
+      "truth": "本机项目装配与证据门禁实际执行；不承诺就业、薪资或GPU收益。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "image": "/images/course-standard/u3-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "p2",
+      "slug": "p2-inference-system",
+      "title": "生产级推理系统设计",
+      "priority": 1,
+      "kind": "technical",
+      "scenario": "让多类型请求在过载和部分故障下仍按明确SLO得到有边界的服务。",
+      "delivery": "准入与排队轨迹、路由、超时/重试、降级与灰度决定",
+      "probe": "chat",
+      "flow": [
+        "业务SLO",
+        "准入与队列",
+        "租户路由",
+        "推理服务池",
+        "超时与降级",
+        "灰度验收"
+      ],
+      "principle": "超时预算覆盖整条链；重试不能把原请求成本和过载隐藏掉。",
+      "truth": "队列与路由控制为教学执行；NPU并行效率与生产可用性另验。",
+      "references": [
+        "https://sre.google/sre-book/handling-overload/",
+        "https://sre.google/sre-book/addressing-cascading-failures/",
+        "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
+      ],
+      "image": "/images/course-standard/p2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "u4",
+      "slug": "u4-advanced-track",
+      "title": "高阶方向：工程研究项目",
+      "priority": 3,
+      "kind": "research",
+      "scenario": "把一个工程研究问题写成可反证假设，复现基线并分析重复结果。",
+      "delivery": "预注册问题、基线、消融表、差异区间与复现清单",
+      "probe": "evidence",
+      "flow": [
+        "问题与来源",
+        "复现基线",
+        "控制变量",
+        "重复与消融",
+        "不确定性",
+        "复现评审"
+      ],
+      "principle": "统计方法只能解释给定数据；差异区间不证明外推或业务价值。",
+      "truth": "固定教学数据的配对分析实际执行；研究效果和设备性能需要自己的原始实验。",
+      "references": [
+        "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+      ],
+      "image": "/images/course-standard/u4-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "p4",
+      "slug": "p4-training-rl-infra",
+      "title": "分布式训练与 RL Infra",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "用可恢复训练状态解释并行、通信与RL数据流，而非只背框架名。",
+      "delivery": "状态预算、按样本加权梯度、恢复对照、策略版本与奖励检查",
+      "probe": "training",
+      "flow": [
+        "数据与随机状态",
+        "批次分片",
+        "前向反向",
+        "梯度聚合",
+        "优化器更新",
+        "Checkpoint恢复"
+      ],
+      "principle": "不等量分片不能直接平均rank均值；恢复还需数据位置和随机状态。",
+      "truth": "标准库线性训练与数学验证实际执行；torch/HCCL多卡和RL策略训练待设备验收。",
+      "references": [
+        "https://docs.pytorch.org/docs/stable/notes/ddp.html",
+        "https://docs.pytorch.org/tutorials/recipes/recipes/saving_and_loading_a_general_checkpoint.html",
+        "https://github.com/Ascend/pytorch"
+      ],
+      "image": "/images/course-standard/p4-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "g1",
+      "slug": "g1-major-map",
+      "title": "AI Infra 专业与方向地图",
+      "priority": 3,
+      "kind": "planning",
+      "scenario": "按先修关系和个人可用时间，验证大学阶段的AI工程学习方向。",
+      "delivery": "先修依赖图、时间预算、验证任务与作品复盘",
+      "probe": "evidence",
+      "flow": [
+        "基础盘点",
+        "课程依赖",
+        "方向问题",
+        "时间安排",
+        "验证作品",
+        "复盘调整"
+      ],
+      "principle": "专业名称不等于能力；以可完成任务验证方向，不给高校或专业排名。",
+      "truth": "依赖图与时间预算为教学规划，不是学校官方培养方案或认证。",
+      "references": [
+        "https://csed.acm.org/",
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
+      ],
+      "image": "/images/course-standard/g1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "g2",
+      "slug": "g2-prep-camp",
+      "title": "大学先修：第一个 AI 工程作品",
+      "priority": 2,
+      "kind": "technical",
+      "scenario": "从终端与Git入手，独立完成第一个带引用和拒答的材料检索作品。",
+      "delivery": "命令记录、版本清单、检索结果、测试和三分钟演示",
+      "probe": "chat",
+      "flow": [
+        "终端与路径",
+        "保存版本",
+        "读取材料",
+        "检索证据",
+        "引用与拒答",
+        "解释提交"
+      ],
+      "principle": "先解释输入输出和失败，再扩大工具栈；能运行不等于理解。",
+      "truth": "CPU 检索原型与文件版本校验实际执行；没有伪装为LLM推理。",
+      "references": [
+        "https://docs.python.org/3/tutorial/",
+        "https://git-scm.com/book/en/v2",
+        "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html"
+      ],
+      "image": "/images/course-standard/g2-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "not-device-validated",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "u1",
+      "slug": "u1-job-map",
+      "title": "岗位地图与学习诊断",
+      "priority": 3,
+      "kind": "planning",
+      "scenario": "用目标任务和已有作品证据定位学习缺口，形成可以复盘的行动计划。",
+      "delivery": "能力证据表、先修检查、任务选择与阶段复盘",
+      "probe": "evidence",
+      "flow": [
+        "目标任务",
+        "先修盘点",
+        "作品证据",
+        "缺口与任务",
+        "实践反馈",
+        "更新计划"
+      ],
+      "principle": "自评不是能力认证；岗位样例是教学输入，不是实时招聘统计。",
+      "truth": "规则只核对输入与证据完备性，不预测录用、薪资或个人职业结果。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://csed.acm.org/"
+      ],
+      "image": "/images/course-standard/u1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    },
+    {
+      "sku": "b1",
+      "slug": "b1-enterprise",
+      "title": "企业内训与工程方案评审",
+      "priority": 3,
+      "kind": "consulting",
+      "scenario": "围绕一个明确业务问题组织技术试点、风险复核与工程验收。",
+      "delivery": "需求证据、范围清单、职责、阶段产物、风险与验收记录",
+      "probe": "evidence",
+      "flow": [
+        "业务问题",
+        "环境约束",
+        "试点假设",
+        "方案评审",
+        "阶段交付",
+        "验收复盘"
+      ],
+      "principle": "可观察验收项要有负责人和证据；未确认需求不自动成为交付承诺。",
+      "truth": "使用虚构企业教学案例；不构成报价、法律合同或客户效果背书。",
+      "references": [
+        "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
+        "https://sre.google/sre-book/service-level-objectives/"
+      ],
+      "image": "/images/course-standard/b1-standard-v1.png",
+      "status": {
+        "content": "authored",
+        "offline": "pending",
+        "live": "requires-personal-or-team-evidence",
+        "expert_review": "pending",
+        "learner_pilot": "pending"
+      }
+    }
+  ]
+}
