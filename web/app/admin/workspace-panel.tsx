@@ -40,12 +40,13 @@ const STATUS_BADGE: Record<string, string> = {
 const fmtCost = (c: number) => `¥${(c / 100).toFixed(2)}`;
 const fmtMin = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? m % 60 + "m" : ""}` : `${m}m`);
 
-type Tab = "overview" | "list" | "quotas" | "costs" | "alerts" | "pools";
+type Tab = "overview" | "batch" | "list" | "quotas" | "costs" | "alerts" | "pools";
 
 export function WorkspacePanel() {
   const [tab, setTab] = useState<Tab>("overview");
   const tabs: [Tab, string][] = [
     ["overview", "概览与资源"],
+    ["batch", "开班管理"],
     ["list", "环境列表"],
     ["quotas", "额度管理"],
     ["costs", "成本看板"],
@@ -67,6 +68,7 @@ export function WorkspacePanel() {
         ))}
       </div>
       {tab === "overview" && <Overview />}
+      {tab === "batch" && <BatchTab />}
       {tab === "list" && <WorkspaceList />}
       {tab === "quotas" && <Quotas />}
       {tab === "costs" && <Costs />}
@@ -617,6 +619,176 @@ function Pools() {
           昇腾选用 <code>huawei</code> + <code>b1.ascend-16g / c1.ascend-64g</code>。
           云 API 失败会自动计入启动失败率并标记 ERROR，可在环境列表一键重置恢复。
         </p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Class batch management (导师开班) ---------------- */
+
+interface BatchResult {
+  course_slug: string;
+  plan_title: string;
+  flavor: string;
+  stats: { eligible: number; started: number; queued: number; reused: number; skipped: number; promoted: number };
+  results: { user_id: number; workspace_id: number; status: string; error: string }[];
+}
+
+function BatchTab() {
+  const [courses, setCourses] = useState<QuotaData["courses"] | null>(null);
+  const [courseSlug, setCourseSlug] = useState("");
+  const [idsInput, setIdsInput] = useState("");
+  const [result, setResult] = useState<BatchResult | null>(null);
+  const [check, setCheck] = useState<AdminWs[] | null>(null);
+  const [busy, setBusy] = useState<"" | "open" | "check" | "end">("");
+  const [error, setError] = useState("");
+  const [msg, setMsg] = useState("");
+
+  const loadCourses = useCallback(() => {
+    adminApi<QuotaData>("/admin/workspaces/quotas")
+      .then((d) => {
+        setCourses(d.courses);
+        setCourseSlug((prev) => prev || (d.courses[0]?.course_slug ?? ""));
+      })
+      .catch((e) => setError(e.message));
+  }, []);
+  useEffect(loadCourses, [loadCourses]);
+
+  async function openClass() {
+    if (!courseSlug) return;
+    setBusy("open"); setError(""); setMsg(""); setResult(null); setCheck(null);
+    const ids = idsInput.split(",").map((s) => s.trim()).filter(Boolean).map(Number).filter((n) => !Number.isNaN(n));
+    try {
+      const r = await adminApi<BatchResult>("/admin/workspaces/batch-start", {
+        method: "POST",
+        body: JSON.stringify({ course_slug: courseSlug, user_ids: ids.length ? ids : null }),
+      });
+      setResult(r);
+      setMsg(`开班完成：${r.stats.started} 就绪 / ${r.stats.queued} 排队 / ${r.stats.reused} 复用 / ${r.stats.skipped} 跳过`);
+    } catch (e) { setError(e instanceof Error ? e.message : "开班失败"); }
+    finally { setBusy(""); }
+  }
+
+  async function readiness() {
+    if (!courseSlug) return;
+    setBusy("check"); setError(""); setMsg("");
+    try {
+      const r = await adminApi<{ total: number; items: AdminWs[] }>(
+        `/admin/workspaces/list?course_slug=${encodeURIComponent(courseSlug)}&page_size=200`
+      );
+      setCheck(r.items);
+    } catch (e) { setError(e instanceof Error ? e.message : "就绪检查失败"); }
+    finally { setBusy(""); }
+  }
+
+  async function endClass() {
+    if (!courseSlug) return;
+    setBusy("end"); setError(""); setMsg("");
+    try {
+      const r = await adminApi<{ stopped: number; idle_paused: number; promoted: number }>(
+        `/admin/workspaces/recycle-now?course_slug=${encodeURIComponent(courseSlug)}&mode=stop`,
+        { method: "POST" }
+      );
+      setMsg(`下课回收完成：停止 ${r.stopped} 个（数据保留、停止计费），补位 ${r.promoted} 个`);
+      setCheck(null); setResult(null);
+    } catch (e) { setError(e instanceof Error ? e.message : "下课回收失败"); }
+    finally { setBusy(""); }
+  }
+
+  const runningCount = (s: string) => (check ?? []).filter((w) => w.status === s).length;
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <div className="panel">
+        <h3>导师一键开班</h3>
+        <p style={{ color: "var(--text-dim)", fontSize: 13, lineHeight: 1.7 }}>
+          选一门课，一键给全班建好实战环境：已购学员自动开通，容量不足自动排队（扩容即补位），已存在环境的学员直接复用。
+          开课前 5 分钟点「就绪检查」，确认没人掉队再上课。
+        </p>
+        <div className="wsp-form">
+          <select
+            value={courseSlug}
+            onChange={(e) => { setCourseSlug(e.target.value); setResult(null); setCheck(null); }}
+            style={{ minWidth: 240 }}
+          >
+            {courses?.map((c) => (
+              <option key={c.course_slug} value={c.course_slug}>
+                {c.title}（{c.baseline_minutes ? fmtMin(c.baseline_minutes) + " 额度" : "仅 CPU"}）
+              </option>
+            ))}
+          </select>
+          <input
+            className="field-input"
+            style={{ width: 260 }}
+            placeholder="可选：学员 user_id，逗号分隔；留空=全部已购学员"
+            value={idsInput}
+            onChange={(e) => setIdsInput(e.target.value)}
+          />
+          <button className="btn btn-primary" onClick={openClass} disabled={busy !== "" || !courseSlug}>
+            {busy === "open" ? "开班中…" : "一键开班"}
+          </button>
+          <button className="btn btn-ghost" onClick={readiness} disabled={busy !== "" || !courseSlug}>
+            {busy === "check" ? "检查中…" : "就绪检查"}
+          </button>
+          <button className="btn btn-ghost" onClick={endClass} disabled={busy !== "" || !courseSlug}>
+            {busy === "end" ? "回收中…" : "下课回收"}
+          </button>
+        </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        {msg && <p className="wsp-msg">{msg}</p>}
+
+        {result && (
+          <div className="wsp-pool-grid" style={{ marginTop: 16 }}>
+            <div className="wsp-pool-card">
+              <div className="wsp-pool-head">
+                <span className="ws-chip ws-chip-nvidia">{result.plan_title}</span>
+                <span className="wsp-pool-price">{result.flavor}</span>
+              </div>
+              <div className="wsp-pool-nums">
+                <div><b>{result.stats.started}</b><span>就绪</span></div>
+                <div><b>{result.stats.queued}</b><span>排队</span></div>
+                <div><b>{result.stats.reused}</b><span>复用</span></div>
+                <div><b>{result.stats.skipped}</b><span>跳过</span></div>
+              </div>
+              {result.stats.queued > 0 && <p className="wsp-pool-warn">有 {result.stats.queued} 人排队：去「资源池」扩容后自动补位</p>}
+              {result.stats.skipped > 0 && <p className="wsp-err">有 {result.stats.skipped} 人未开通（未购/额度用尽），见下方明细</p>}
+            </div>
+          </div>
+        )}
+
+        {result && (
+          <table className="admin-table" style={{ marginTop: 16 }}>
+            <thead>
+              <tr><th>学员</th><th>环境</th><th>状态</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              {result.results.map((r) => (
+                <tr key={r.user_id}>
+                  <td>#{r.user_id}</td>
+                  <td>#{r.workspace_id}</td>
+                  <td><span className={`wsb ${r.status === "running" ? "wsb-ok" : r.status === "queued" ? "wsb-warn" : r.status === "skipped" ? "wsb-bad" : "wsb-muted"}`}>{r.status}</span></td>
+                  <td style={{ color: "var(--text-dim)", fontSize: 12 }}>{r.error || "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {check && (
+          <div style={{ marginTop: 20 }}>
+            <h4 style={{ margin: "0 0 8px" }}>该课当前状态</h4>
+            <div className="wsp-pool-nums">
+              <div><b>{runningCount("running")}</b><span>运行中</span></div>
+              <div><b>{runningCount("queued")}</b><span>排队</span></div>
+              <div><b>{runningCount("error")}</b><span>失败</span></div>
+              <div><b>{runningCount("paused")}</b><span>挂起</span></div>
+              <div><b>{runningCount("stopped")}</b><span>已停止</span></div>
+            </div>
+            {runningCount("error") > 0 && (
+              <p className="wsp-err" role="alert">有失败环境：在「环境列表」按课程过滤后一键重置，再点「就绪检查」确认。</p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

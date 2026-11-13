@@ -115,6 +115,7 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
             <h2>点一下，环境就绪。</h2>
             <p className="ws-sub">
               浏览器里打开 VS Code + 终端，课程代码与数据已预置。关掉 15 分钟自动挂起；GPU 按分钟计费，教学额度用尽自动暂停。
+              <Link href="/workspaces/guide" style={{ color: "#9cbcff", marginLeft: 6 }}>第一次使用？看指南 →</Link>
             </p>
           </div>
           <div className="ws-facts">

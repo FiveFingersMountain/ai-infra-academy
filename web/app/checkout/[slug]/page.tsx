@@ -58,7 +58,8 @@ function Checkout() {
       await api("/payments/mock/pay", { method: "POST", body: JSON.stringify({ order_no: order.order_no }) });
       const status = await api<{ status: string }>(`/payments/orders/${order.order_no}`);
       if (status.status !== "paid") throw new Error("订单尚未支付，请稍后重试");
-      router.replace(`/learn/${slug}`);
+      // 有实战环境的课 -> 环境中心自动开环境；纯资料/无环境课 -> 直接去学习
+      router.replace(plan ? `/workspaces?launch=${encodeURIComponent(slug)}` : `/learn/${slug}`);
     } catch (e) { setError(e instanceof Error ? e.message : "支付确认失败"); }
     finally { setBusy(false); }
   }

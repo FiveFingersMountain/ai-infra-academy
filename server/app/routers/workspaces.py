@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.deps import get_current_admin, get_current_user, require_roles
-from app.models import AdminRole, AdminUser, User
+from app.models import AdminRole, AdminUser, Course, Entitlement, User
 from app.models_workspaces import (
     CostAlertEvent,
     CostAlertRule,
@@ -389,22 +389,136 @@ def admin_reset(workspace_id: int, admin: AdminUser = Depends(get_current_admin)
 
 
 @admin_router.post("/recycle-now")
-def recycle_now(admin: AdminUser = Depends(require_roles(AdminRole.OWNER, AdminRole.OPS)), db: Session = Depends(get_db)) -> dict:
-    """Ops 一键：空闲挂起 + 过夜实例强制回收 + 队列补位。"""
+def recycle_now(
+    course_slug: str | None = None,
+    mode: str = "pause",
+    admin: AdminUser = Depends(require_roles(AdminRole.OWNER, AdminRole.OPS)),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Ops 一键回收。
+
+    不传 course_slug：全局空闲挂起 + 队列补位（日常运维）。
+    传 course_slug：针对该课程「下课」——mode=stop（默认，停止并保留数据，
+    不再计费）或 mode=pause（仅挂起）。回收不会销毁学员数据卷。
+    """
     now = datetime.utcnow()
-    reclaimed = 0
-    for w in db.scalars(
-        select(Workspace).where(
-            Workspace.status.in_([WsStatus.RUNNING, WsStatus.PAUSED, WsStatus.STARTING])
-        )
-    ).all():
-        hb = w.last_heartbeat_at
-        if hb and (now - hb).total_seconds() > ws.IDLE_TIMEOUT_MINUTES * 60:
-            ws.pause_workspace(db, w)
-            reclaimed += 1
+    query = select(Workspace).where(
+        Workspace.status.in_([WsStatus.RUNNING, WsStatus.PAUSED, WsStatus.STARTING])
+    )
+    if course_slug:
+        query = query.where(Workspace.course_slug == course_slug)
+    rows = db.scalars(query).all()
+
+    idle_paused = 0
+    stopped = 0
+    if course_slug and mode == "stop":
+        for w in rows:
+            if w.status in (WsStatus.RUNNING, WsStatus.STARTING, WsStatus.PAUSED):
+                ws.stop_workspace(db, w)
+                stopped += 1
+    else:
+        for w in rows:
+            hb = w.last_heartbeat_at
+            if hb and (now - hb).total_seconds() > ws.IDLE_TIMEOUT_MINUTES * 60:
+                ws.pause_workspace(db, w)
+                idle_paused += 1
     promoted = ws.promote_queue(db)
     db.commit()
-    return {"idle_paused": reclaimed, "promoted": promoted}
+    return {"idle_paused": idle_paused, "stopped": stopped, "promoted": promoted}
+
+
+# ---------------------------------------------------------------------------
+# Admin: class batch start (导师开班)
+# ---------------------------------------------------------------------------
+
+
+class BatchStartRequest(BaseModel):
+    course_slug: str = Field(min_length=2, max_length=64)
+    # 不传则默认给「已购该课（有 entitlement）」的全部学员开班。
+    user_ids: list[int] | None = None
+
+
+@admin_router.post("/batch-start")
+def batch_start(
+    req: BatchStartRequest,
+    admin: AdminUser = Depends(require_roles(AdminRole.OWNER, AdminRole.OPS)),
+    db: Session = Depends(get_db),
+) -> dict:
+    """导师一键开班：给全班批量创建（或复用）环境。
+
+    - 容量不足的学员进入排队，不会被判失败；扩容后自动补位。
+    - 已存在活跃环境的学员直接复用（幂等），不会重复计费。
+    - 未购买 / 额度用尽的学员会被跳过并在结果里给出原因。
+    """
+    plan = ws.course_plan(req.course_slug)
+    if not plan or not plan.get("flavor"):
+        raise HTTPException(400, "该课程未开放实战环境")
+
+    if req.user_ids:
+        users = [u for uid in req.user_ids if (u := db.get(User, uid)) is not None]
+    else:
+        db_course = db.scalars(select(Course).where(Course.slug == req.course_slug)).one_or_none()
+        if db_course is None:
+            raise HTTPException(400, "未找到该课程记录，请在开班时提供学员名单")
+        entitlements = db.scalars(
+            select(Entitlement).where(Entitlement.course_id == db_course.id)
+        ).all()
+        users = [u for e in entitlements if (u := db.get(User, e.user_id)) is not None]
+
+    started = queued = reused = skipped = 0
+    results: list[dict] = []
+    for user in users:
+        existing = ws.existing_active(db, user.id, req.course_slug)
+        if existing is not None:
+            reused += 1
+            results.append(
+                {
+                    "user_id": user.id,
+                    "workspace_id": existing.id,
+                    "status": existing.status.value,
+                    "error": existing.last_error or "",
+                }
+            )
+            continue
+        try:
+            w = ws.start_workspace(db, user, req.course_slug)
+            status = w.status.value
+            if status == "running":
+                started += 1
+            elif status == "queued":
+                queued += 1
+            elif status == "error":
+                skipped += 1
+            else:
+                reused += 1
+            results.append(
+                {
+                    "user_id": user.id,
+                    "workspace_id": w.id,
+                    "status": status,
+                    "error": w.last_error or "",
+                }
+            )
+        except ValueError as exc:
+            skipped += 1
+            results.append({"user_id": user.id, "status": "skipped", "error": str(exc)})
+
+    promoted = ws.promote_queue(db)
+    db.commit()
+    return {
+        "course_slug": req.course_slug,
+        "plan_title": plan["title"],
+        "flavor": plan["flavor"],
+        "stats": {
+            "eligible": len(users),
+            "started": started,
+            "queued": queued,
+            "reused": reused,
+            "skipped": skipped,
+            "promoted": promoted,
+        },
+        "results": results,
+    }
 
 
 # ---------------------------------------------------------------------------

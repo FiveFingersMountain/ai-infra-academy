@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     app_name: str = "JINBEI AI Infra Academy"
     environment: str = "dev"  # dev | staging | prod
     local_course_preview: bool = False
-    cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000", "https://academy.jinbei.com"]
+    cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:3210", "http://127.0.0.1:3210", "https://academy.jinbei.com"]
     secret_key: str = "change-me-in-prod"
 
     # Database

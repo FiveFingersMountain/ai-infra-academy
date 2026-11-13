@@ -21,6 +21,8 @@ export default function WorkspacesPage() {
   const [mine, setMine] = useState<WorkspaceItem[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
+  const [autoMsg, setAutoMsg] = useState("");
+  const launchedRef = useRef(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const load = useCallback(async () => {
@@ -60,6 +62,24 @@ export default function WorkspacesPage() {
       if (timer.current) clearInterval(timer.current);
     };
   }, [mine]);
+
+  // auto-launch support: /workspaces?launch=<slug> (purchase-success handoff)
+  useEffect(() => {
+    if (launchedRef.current || loggedIn !== true || plans === null) return;
+    const launch = new URLSearchParams(window.location.search).get("launch");
+    if (!launch) return;
+    const hasActive = mine.some(
+      (w) =>
+        w.course_slug === launch &&
+        ["queued", "starting", "running", "paused"].includes(w.status)
+    );
+    const key = `ws_launch_${launch}`;
+    if (hasActive || sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    launchedRef.current = true;
+    setAutoMsg(`已为你自动启动「${launch}」的实战环境，马上就好…`);
+    act(0, "start", launch);
+  }, [loggedIn, plans, mine]);
 
   async function act(wsId: number, method: string, courseSlug?: string) {
     setBusy(wsId);
@@ -101,6 +121,7 @@ export default function WorkspacesPage() {
           <h1 style={{ fontSize: 30, margin: "0 0 8px" }}>我的实战环境</h1>
           <p style={{ color: "var(--text-dim)", margin: 0 }}>
             浏览器打开 VS Code + 终端，课程代码与数据已预置。GPU 按分钟计费，额度用尽自动暂停；CPU 沙箱免费不限时。
+            　<Link href="/workspaces/guide" style={{ color: "#9cbcff" }}>第一次使用？看 5 分钟指南 →</Link>
           </p>
         </div>
         <div className="ws-hub-summary">
@@ -116,6 +137,7 @@ export default function WorkspacesPage() {
       </div>
 
       {error && <p className="form-error" role="alert">{error}</p>}
+      {autoMsg && <p className="ws-auto-msg" role="status">{autoMsg}</p>}
 
       {loggedIn === false && (
         <div className="ws-login-prompt panel">
