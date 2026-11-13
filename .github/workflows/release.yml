@@ -6,13 +6,15 @@
 #   3) 本地跑 scripts/release.ps1（或手动）打 tag：  git tag v1.2.0 && git push origin v1.2.0
 #   4) 本工作流通过 CI 验证后，SSH 上服务器 git pull + docker compose 重建发布。
 #
-# 未配置 SSH secrets 时 deploy 任务自动跳过（CI 验证仍然生效）。
+# 未配置 SSH secrets 时 deploy 步骤自动跳过（CI 验证仍然生效）。
+# 注意：secrets 只能用在 step 级 if，不能用在 job 级 if（否则工作流解析失败）。
 name: Release
 
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -49,9 +51,9 @@ jobs:
     name: 部署到生产服务器
     needs: verify
     runs-on: ubuntu-latest
-    if: ${{ secrets.SSH_HOST != '' }}
     steps:
-      - name: SSH 拉取 + compose 重建
+      - name: 部署（需先配置 SSH secrets）
+        if: ${{ secrets.SSH_HOST != '' }}
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -64,3 +66,6 @@ jobs:
           ssh -i /tmp/deploy_key -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
             "cd '$DEPLOY_DIR' && git fetch --tags origin && git checkout '$REF' && \
              docker compose -f deploy/prod/docker-compose.yml up -d --build"
+      - name: 跳过部署
+        if: ${{ secrets.SSH_HOST == '' }}
+        run: echo "未配置 SSH_HOST 等 secrets，本次仅验证不部署。"
