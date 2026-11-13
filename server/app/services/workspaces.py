@@ -1066,12 +1066,21 @@ def recycle_workspace(db: Session, ws: Workspace) -> None:
 
 
 def _default_rules(db: Session) -> None:
+    # 预算封顶阈值可用环境变量覆盖（单位：分）：
+    #   WS_ALERT_USER_DAY_CENTS / WS_ALERT_WORKSPACE_CENTS / WS_ALERT_TOTAL_DAY_CENTS
+    # 已存在的库不会自动改阈值——后台「成本告警」页可直接调（新库才走这里）。
     if db.query(CostAlertRule).count() == 0:
         db.add_all(
             [
-                CostAlertRule(name="学员单日花费上限", scope="user_day", threshold_cents=2000, notify_channel="console"),
-                CostAlertRule(name="单个工作区花费上限", scope="workspace", threshold_cents=1000, notify_channel="console"),
-                CostAlertRule(name="平台单日总花费告警", scope="total_day", threshold_cents=10000, notify_channel="console"),
+                CostAlertRule(name="学员单日花费上限", scope="user_day",
+                              threshold_cents=_env_int("WS_ALERT_USER_DAY_CENTS", 2000),
+                              notify_channel="console"),
+                CostAlertRule(name="单个工作区花费上限", scope="workspace",
+                              threshold_cents=_env_int("WS_ALERT_WORKSPACE_CENTS", 1000),
+                              notify_channel="console"),
+                CostAlertRule(name="平台单日总花费告警", scope="total_day",
+                              threshold_cents=_env_int("WS_ALERT_TOTAL_DAY_CENTS", 10000),
+                              notify_channel="console"),
             ]
         )
         db.flush()

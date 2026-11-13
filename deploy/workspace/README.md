@@ -2,6 +2,11 @@
 
 > 完整平台文档见 `docs/practical-environment-platform.md`。本目录是「学员环境本体」的
 > 最小可跑样例：**code-server + 课程镜像**，对应平台后台里的 CPU 沙箱档（免费）。
+>
+> **生产上线**（全栈 + HTTPS + 华为云昇腾）看两处：
+> - 云上资源准备：`docs/huawei-onboarding.md`（AK/SK、VPC/子网、镜像导入、规格映射、Checklist）
+> - 服务器部署：`deploy/prod/README.md`（Caddy HTTPS + compose + 备份/恢复）
+> - 只读联调脚本：本目录 `huawei_smoke.py`（验签名/权限，不创建资源）
 
 ## 前置
 

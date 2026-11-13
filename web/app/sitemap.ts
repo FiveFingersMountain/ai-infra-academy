@@ -1,0 +1,69 @@
+import type { MetadataRoute } from "next";
+
+/**
+ * 动态生成 sitemap.xml：站点域名来自构建时环境变量
+ *   SITE_URL（如 https://academy.yourdomain.com）
+ * 未配置时默认占位域名，保证本地/未上线构建不报错。
+ * 上线后只需在 .env / 构建参数里设置 SITE_URL，无需改代码。
+ */
+export function siteUrl(): string {
+  const raw =
+    process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://academy.example.com";
+  return raw.replace(/\/+$/, "");
+}
+
+type Row = [string, "weekly" | "monthly" | "yearly", number];
+
+const STATIC: Row[] = [
+  ["/", "weekly", 1.0],
+  ["/curriculum", "weekly", 0.9],
+  ["/methodology", "monthly", 0.8],
+  ["/fieldguide", "monthly", 0.8],
+  ["/assessment", "monthly", 0.7],
+  ["/blog", "weekly", 0.7],
+  ["/about", "yearly", 0.4],
+  ["/projects", "weekly", 0.7],
+  ["/purchase-guide", "yearly", 0.5],
+  ["/rag-quiz", "monthly", 0.6],
+  ["/workspaces", "weekly", 0.6],
+  ["/workspaces/guide", "monthly", 0.5],
+];
+
+const COURSES = [
+  "rag-production",
+  "u1-job-map",
+  "g1-major-map",
+  "g2-prep-camp",
+  "u2-foundation-camp",
+  "u3-employment-camp",
+  "u4-advanced-track",
+  "p1-inference-specialty",
+  "p2-inference-system",
+  "p3-platform-system",
+  "p4-training-rl-infra",
+  "b1-enterprise",
+  "ai-infra-fieldguide",
+];
+
+const CODE_PAGES = [
+  "rag-production",
+  "u2-foundation-camp",
+  "p1-inference-specialty",
+  "p2-inference-system",
+  "p3-platform-system",
+  "p4-training-rl-infra",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = siteUrl();
+  const rows: Row[] = [
+    ...STATIC,
+    ...COURSES.map((slug) => [`/courses/${slug}`, "weekly", 0.9] as Row),
+    ...CODE_PAGES.map((slug) => [`/courses/${slug}/code`, "weekly", 0.6] as Row),
+  ];
+  return rows.map(([path, changeFrequency, priority]) => ({
+    url: `${base}${path}`,
+    changeFrequency,
+    priority,
+  }));
+}

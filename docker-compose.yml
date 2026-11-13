@@ -57,6 +57,8 @@ services:
         API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8000}
         ACADEMY_CONTACT_EMAIL: ${ACADEMY_CONTACT_EMAIL:-}
         ACADEMY_CONTACT_WECHAT: ${ACADEMY_CONTACT_WECHAT:-}
+        # public origin for sitemap.xml / robots.txt (no trailing slash)
+        SITE_URL: ${SITE_URL:-https://academy.example.com}
     restart: unless-stopped
     environment:
       API_BASE_URL: http://server:8000

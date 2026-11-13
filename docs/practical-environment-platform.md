@@ -152,6 +152,15 @@ docker compose -f docker-compose.workspace.yml up -d
 > 阶段 1 与「平台后台」的关系：后台调度已就绪（本地 Provider 模拟），
 > 验证期学员端启动走模拟实例；接入真实云只需切换 `WS_PROVIDER` 并配置密钥。
 
+## 九·零、生产部署与站点域名
+
+- **全栈上线**（Postgres + server + web + Caddy HTTPS + 备份）见 `deploy/prod/README.md`；
+- **华为云资源准备**（AK/SK、网络、镜像导入、规格映射、Checklist）见 `docs/huawei-onboarding.md`；
+- **站点域名**：`sitemap.xml` / `robots.txt` 由 `web/app/sitemap.ts` + `web/app/robots.ts`
+  动态生成，域名来自构建时环境变量 `SITE_URL`（默认 `https://academy.example.com`）。
+  上线只需在 `.env` 设 `SITE_URL=https://你的域名` 并重新构建 web，无需改代码；
+  支付回调域名用 `API_DOMAIN`（见 `deploy/prod/docker-compose.yml` 的 `PAY_NOTIFY_BASE_URL`）。
+
 ## 九·补、接入华为云（昇腾优先，已接线）
 
 生产默认云端：**华为云 ECS（昇腾 910B NPU，GPU 档位可映射华为 GPU 规格）**。
@@ -239,7 +248,9 @@ python deploy/workspace/huawei_smoke.py
 ## 十一、成本看板与告警
 
 - **看板**：概览卡片（今日/7天/30天、成功率、额度使用）→ 每日曲线 → 按课程/厂商 → Top 学员。
-- **告警**：三条默认规则（学员单日 ¥20、单工作区 ¥10、平台单日 ¥100），后台可改阈值、启停、事件标记已处理；可接 webhook。
+- **告警**：三条默认规则（学员单日 ¥20、单工作区 ¥10、平台单日 ¥100）——新库的初始阈值可用
+  `WS_ALERT_USER_DAY_CENTS / WS_ALERT_WORKSPACE_CENTS / WS_ALERT_TOTAL_DAY_CENTS`（单位分）预设；
+  存量库直接在后台改阈值、启停、事件标记已处理；可接 webhook。
 
 ## 十二、运维 Runbook（高频动作）
 
@@ -283,3 +294,7 @@ python deploy/workspace/huawei_smoke.py
 - [x] 华为云（昇腾优先）适配器接线：AK/SK 签名、ECS 创建/关机/开机/删除、异步轮询（starting→running）、
       公网地址回写、昇腾镜像 digest 门禁、失败计入启动成功率（离线测试 31 项通过）
 - [x] `deploy/workspace/huawei_smoke.py` 只读联调脚本（真实账号到手后先验证签名）
+- [x] 生产部署样例：`deploy/prod/`（Caddy 自动 HTTPS + 全栈 compose + 备份脚本 + Runbook）
+- [x] 华为云接入指南 `docs/huawei-onboarding.md` + 只读资源盘点 `deploy/huawei/list_resources.py`
+- [x] sitemap/robots 改为构建时 `SITE_URL` 生成，去掉硬编码占位域名
+- [x] 预算告警阈值可配置（`WS_ALERT_*_CENTS`），`.env.example` 补齐环境/华为云/站点变量
