@@ -115,6 +115,25 @@ class WorkspacePool(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_now, onupdate=_now)
 
 
+class AdminOpLog(Base):
+    """后台敏感操作审计：谁在何时对什么对象做了什么。
+
+    开班 / 扩容 / 一键回收 / 强制停止 / 额度加购 / 告警变更等破坏性或
+    涉钱操作必须留痕，运营与合规需要时可以回溯。
+    """
+
+    __tablename__ = "admin_op_logs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    admin_id: Mapped[int] = mapped_column(Integer, default=0)
+    admin_name: Mapped[str] = mapped_column(String(64), default="")
+    action: Mapped[str] = mapped_column(String(64), index=True)  # workspace.stop / pool.scale / quota.adjust ...
+    target_type: Mapped[str] = mapped_column(String(32), default="")  # workspace|pool|quota|alert|class
+    target_id: Mapped[str] = mapped_column(String(64), default="")
+    detail: Mapped[str] = mapped_column(String(1000), default="")  # JSON 快照
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_now, index=True)
+
+
 class CostAlertRule(Base):
     __tablename__ = "cost_alert_rules"
 

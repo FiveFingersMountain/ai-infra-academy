@@ -4,6 +4,9 @@
 #   cp .env.example .env  ->  填 SITE_DOMAIN / API_DOMAIN / 密钥 / HUAWEI_*
 #   docker compose -f deploy/prod/docker-compose.yml up -d --build
 # 首次先跑 deploy/workspace/huawei_smoke.py 验证华为云签名/权限。
+#
+# 固定项目名 -> 数据卷为 academy_pgdata / academy_products（backup.sh 依赖此命名）。
+name: academy
 services:
   caddy:
     image: caddy:2-alpine
@@ -62,12 +65,13 @@ services:
       WECHAT_MP_THUMB_MEDIA_ID: ${WECHAT_MP_THUMB_MEDIA_ID:-}
       # ---- 实战环境平台 ----
       WS_PROVIDER: ${WS_PROVIDER:-local}
-      WS_NVIDIA_CAPACITY: ${WS_NVIDIA_CAPACITY:-20}
+      WS_NVIDIA_CAPACITY: ${WS_NVIDIA_CAPACITY:-30}
       WS_ASCEND_CAPACITY: ${WS_ASCEND_CAPACITY:-6}
       WS_IDLE_TIMEOUT_MINUTES: ${WS_IDLE_TIMEOUT_MINUTES:-15}
       WS_RECYCLE_HOUR: ${WS_RECYCLE_HOUR:-7}
       WS_TICK_SECONDS: ${WS_TICK_SECONDS:-60}
       WS_MAX_QUEUED: ${WS_MAX_QUEUED:-40}
+      WS_ORPHAN_SWEEP_TICKS: ${WS_ORPHAN_SWEEP_TICKS:-30}
       WS_ALERT_USER_DAY_CENTS: ${WS_ALERT_USER_DAY_CENTS:-2000}
       WS_ALERT_WORKSPACE_CENTS: ${WS_ALERT_WORKSPACE_CENTS:-1000}
       WS_ALERT_TOTAL_DAY_CENTS: ${WS_ALERT_TOTAL_DAY_CENTS:-10000}

@@ -68,24 +68,26 @@ def _env_int(name: str, default: int) -> int:
 TICK_SECONDS = _env_int("WS_TICK_SECONDS", 60)
 IDLE_TIMEOUT_MINUTES = _env_int("WS_IDLE_TIMEOUT_MINUTES", 15)
 RECYCLE_HOUR = _env_int("WS_RECYCLE_HOUR", 7)  # 07:00 daily force recycle
+# 孤儿实例清理频率：每 N 个 tick 做一次云上实例对账（默认 30 tick ≈ 30 分钟）
+ORPHAN_SWEEP_TICKS = _env_int("WS_ORPHAN_SWEEP_TICKS", 30)
 PROVIDER = os.environ.get("WS_PROVIDER", "local")  # local|tencent|huawei|aliyun
 # Demo/local sandbox: when set, LocalProvider hands out this browser URL
 # (e.g. http://localhost:8080 -> a real code-server container) instead of the
 # synthetic *.academy.lan host. Empty = keep the synthetic URL (tests/CI).
 LOCAL_BASE_URL = os.environ.get("WS_LOCAL_BASE_URL", "").strip().rstrip("/")
 
-# Capacity defaults (first cohort <= 20 learners).
+# Capacity defaults (30-concurrent-learner preset).
 #
 # IMPORTANT: pool limit is a concurrency GATE, not a reserved capacity — no
 # cloud instance is pre-purchased, so a larger gate costs nothing. The real
 # cost ceiling comes from per-course quota (e.g. 480 min) and the idle/force
-# reclaim rules. For a 20-learner class the worst-case GPU bill is bounded:
-#   20 cards x 8 h x ~1.8 CNY/h = ~288 CNY per batch.
+# reclaim rules. For a 30-learner class the worst-case GPU bill is bounded:
+#   30 cards x 8 h x ~1.8 CNY/h = ~432 CNY per batch.
 # So set the gate high enough that learners never queue; the actual ceiling
 # becomes the cloud account's GPU quota (request it when opening the class).
 DEFAULT_POOL_LIMITS = {
     "cpu": 0,        # 0 = unlimited
-    "nvidia": _env_int("WS_NVIDIA_CAPACITY", 20),
+    "nvidia": _env_int("WS_NVIDIA_CAPACITY", 30),
     "ascend": _env_int("WS_ASCEND_CAPACITY", 6),
 }
 MAX_QUEUED = _env_int("WS_MAX_QUEUED", 40)
@@ -775,6 +777,35 @@ def queue_position(db: Session, ws: Workspace) -> int:
     return int(earlier or 0) + 1
 
 
+def estimate_queue_wait(db: Session, ws: Workspace) -> int | None:
+    """排队预计等待分钟数（仅供学员参考，按需实例释放时刻不可精确预测）。
+
+    算法：按同厂商近期已结束会话的平均时长（分钟），均摊到当前可用槽位：
+    eta ≈ 名次 × 平均会话时长 / 槽位数。没有历史数据时按 30 分钟/槽位兜底。
+    """
+    if ws.status != WsStatus.QUEUED:
+        return None
+    pos = queue_position(db, ws)
+    limit = max(1, pool_limit(db, ws.vendor.value))
+    rows = db.execute(
+        select(Workspace.started_at, Workspace.paused_at, Workspace.recycled_at)
+        .where(
+            Workspace.vendor == ws.vendor,
+            Workspace.status.in_([WsStatus.PAUSED, WsStatus.STOPPED, WsStatus.RECYCLED]),
+            Workspace.started_at.is_not(None),
+        )
+        .order_by(Workspace.id.desc())
+        .limit(30)
+    ).all()
+    durations: list[float] = []
+    for started, paused, recycled in rows:
+        end = paused or recycled
+        if started and end and end > started:
+            durations.append((end - started).total_seconds() / 60)
+    avg = sum(durations) / len(durations) if durations else 30.0
+    return max(1, int(round(pos * avg / limit)))
+
+
 # ---------------------------------------------------------------------------
 # Billing / ledger
 # ---------------------------------------------------------------------------
@@ -791,7 +822,9 @@ def bill_minutes(db: Session, ws: Workspace, minutes: int = 1) -> None:
     now = datetime.utcnow()
     ws.used_minutes += minutes
     ws.cost_cents += cost
-    ws.last_heartbeat_at = now
+    # 注意：这里绝不能刷新 last_heartbeat_at——心跳只代表「学员真实活动」。
+    # 旧实现每次计费都写心跳，导致 tick 里「闲置 15 分钟自动挂起」的条件永远
+    # 不成立，GPU 空转无限烧钱。心跳只由 /heartbeat（前端活动）更新。
     db.add(
         WorkspaceLedger(
             workspace_id=ws.id,
@@ -954,7 +987,8 @@ def promote_queue(db: Session) -> int:
                 select(Workspace)
                 .where(Workspace.vendor == VendorKind(vendor), Workspace.status == WsStatus.QUEUED)
                 .order_by(Workspace.id.asc())
-            ).one_or_none()
+                .limit(1)  # 必须 limit(1)：排队 ≥2 时 one_or_none() 会抛 MultipleResultsFound
+            ).first()
             if ws is None:
                 break
             _provision(db, ws)
@@ -1195,6 +1229,47 @@ def seed_pools(db: Session) -> None:
     db.flush()
 
 
+def reclaim_orphans(db: Session) -> int:
+    """清理云上「孤儿实例」（运营加固，P2）。
+
+    两类场景：
+    1) RECYCLED 但实例仍在：销毁调用曾失败会泄漏云实例，这里再补一次幂等删除；
+    2) RUNNING 但实例已被外部删除：立即标记 ERROR 停止计费（GPU 空转源头之一）。
+    local 模拟驱动没有真实实例，直接跳过；云适配器未配置时返回 0。
+    """
+    try:
+        provider = get_provider()
+    except ProviderError:
+        return 0
+    if provider.name == "local":
+        return 0
+    cleaned = 0
+    # 1) 回收后可能残留的实例
+    for ws in db.scalars(
+        select(Workspace).where(
+            Workspace.status == WsStatus.RECYCLED,
+            Workspace.instance_id != "",
+        )
+    ).all():
+        try:
+            provider.destroy(ws)  # 幂等：实例已删则忽略
+            cleaned += 1
+        except Exception:  # noqa: BLE001 - 下轮重试
+            continue
+    # 2) RUNNING 但实例已不存在 -> 停止计费（STARTING 已由 poll_pending 处理）
+    for ws in db.scalars(
+        select(Workspace).where(Workspace.status == WsStatus.RUNNING)
+    ).all():
+        try:
+            provider.poll(ws)
+        except ProviderError:
+            ws.status = WsStatus.ERROR
+            ws.last_error = "实例已被外部清理或不存在，已停止计费（自动检测）"
+            cleaned += 1
+    db.flush()
+    return cleaned
+
+
 def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
     now = now or datetime.utcnow()
     seed_pools(db)
@@ -1209,21 +1284,27 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
     billed = 0
     auto_paused = 0
     for ws in billable:
-        # cost accrual: one minute per tick while RUNNING
-        bill_minutes(db, ws, 1)
-        billed += 1
-        # quota enforcement
-        if ws.vendor != VendorKind.CPU:
-            used = used_minutes(db, ws.user_id, ws.course_slug)
-            if used >= ws.granted_minutes:
+        try:
+            # cost accrual: one minute per tick while RUNNING
+            bill_minutes(db, ws, 1)
+            billed += 1
+            # quota enforcement: 用实时额度（管理员中途加购立即生效）
+            if ws.vendor != VendorKind.CPU:
+                used = used_minutes(db, ws.user_id, ws.course_slug)
+                if used >= effective_quota(db, ws.user_id, ws.course_slug):
+                    pause_workspace(db, ws)
+                    auto_paused += 1
+                    continue
+            # idle suspension（心跳只由学员真实活动更新，见 bill_minutes 注释）
+            # 回退链 last_heartbeat_at -> started_at -> created_at：
+            # 老数据可能没有心跳记录，若只判断「hb 存在」，此类实例将永不被闲置挂起，
+            # GPU 无限空转计费。只要有启动/创建时间即可判定闲置。
+            hb = ws.last_heartbeat_at or ws.started_at or ws.created_at
+            if hb and (now - hb).total_seconds() > IDLE_TIMEOUT_MINUTES * 60:
                 pause_workspace(db, ws)
                 auto_paused += 1
-                continue
-        # idle suspension
-        hb = ws.last_heartbeat_at
-        if hb and (now - hb).total_seconds() > IDLE_TIMEOUT_MINUTES * 60:
-            pause_workspace(db, ws)
-            auto_paused += 1
+        except Exception as exc:  # noqa: BLE001 - 单个工作区异常不拖垮整轮 tick
+            print(f"[ws-tick] workspace {ws.id} 计费/回收处理失败：{exc}", flush=True)
 
     recycled = 0
     if now.hour == RECYCLE_HOUR and now.minute < TICK_SECONDS // 60 + 1:
@@ -1236,6 +1317,15 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
             recycle_workspace(db, ws)
             recycled += 1
 
+    # 云上孤儿实例对账（低频）：回收残留实例 + 外部死亡实例停止计费
+    orphan_cleaned = 0
+    if getattr(tick, "_seq", 0) % max(1, ORPHAN_SWEEP_TICKS) == 0:
+        try:
+            orphan_cleaned = reclaim_orphans(db)
+        except Exception as exc:  # noqa: BLE001 - 对账失败不影响计费主流程
+            print(f"[ws-tick] 孤儿实例对账失败：{exc}", flush=True)
+    tick._seq = getattr(tick, "_seq", 0) + 1
+
     events = check_alerts(db, now)
     db.commit()
     return {
@@ -1245,6 +1335,7 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, Any]:
         "billed_minutes": billed,
         "auto_paused": auto_paused,
         "recycled": recycled,
+        "orphans_cleaned": orphan_cleaned,
         "alerts": len(events),
     }
 

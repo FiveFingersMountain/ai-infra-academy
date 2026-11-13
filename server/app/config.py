@@ -87,3 +87,28 @@ def get_settings() -> Settings:
 
 
 settings = get_settings()
+
+
+def validate_prod_settings() -> None:
+    """生产环境启动自检：默认密钥/模拟驱动/关键配置缺失时拒绝启动。
+
+    防止裸跑 uvicorn 时静默使用 change-me-* 默认密钥（令牌可伪造），
+    或 WS_PROVIDER=local 在生产上误用模拟驱动造成计费/实例失真。
+    """
+    if settings.environment != "prod":
+        return
+    problems: list[str] = []
+    if settings.secret_key == "change-me-in-prod":
+        problems.append("secret_key 仍为默认值 change-me-in-prod")
+    if settings.jwt_secret == "change-me-jwt":
+        problems.append("jwt_secret 仍为默认值 change-me-jwt")
+    if settings.admin_session_secret == "change-me-admin":
+        problems.append("admin_session_secret 仍为默认值 change-me-admin")
+    if os.environ.get("WS_PROVIDER", "local") == "local":
+        problems.append("WS_PROVIDER 必须为 huawei（生产禁止使用 local 模拟驱动）")
+    if not settings.pay_notify_base_url.startswith("https://"):
+        problems.append("pay_notify_base_url 必须是 https 回调地址")
+    if problems:
+        raise RuntimeError(
+            "生产环境启动自检失败：\n  - " + "\n  - ".join(problems)
+        )

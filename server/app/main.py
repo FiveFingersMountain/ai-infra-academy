@@ -11,6 +11,10 @@ from app.routers import admin, auth, content, coursegen, coursepack, courses, le
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    # 生产启动自检：默认密钥/模拟驱动等硬性配置缺失时拒绝启动
+    from app.config import validate_prod_settings
+
+    validate_prod_settings()
     # Dev convenience: create tables on first boot. Prod relies on
     # alembic migrations (see server Dockerfile CMD).
     if settings.environment == "dev":

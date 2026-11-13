@@ -23,7 +23,6 @@ export default function WorkspacesPage() {
   const [busy, setBusy] = useState<number | null>(null);
   const [autoMsg, setAutoMsg] = useState("");
   const launchedRef = useRef(false);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const load = useCallback(async () => {
     setError("");
@@ -46,22 +45,37 @@ export default function WorkspacesPage() {
     load();
   }, [load]);
 
-  // heartbeat for any running workspace
+  // 状态轮询（15s）+ 活动心跳（5min 节流）：
+  // - queued→starting→running、扩容补位、闲置自动挂起都无需手动刷新；
+  // - 心跳只在学员真实交互时上报，闲置自动挂起才能真正生效。
   useEffect(() => {
-    if (timer.current) clearInterval(timer.current);
     const token = tokenStore.get();
-    const running = mine.filter((w) => w.status === "running");
-    if (token && running.length) {
-      timer.current = setInterval(() => {
-        running.forEach((w) =>
-          wsApi(`/workspaces/${w.id}/heartbeat`, { method: "POST" }, token).catch(() => {})
-        );
-      }, 60000);
-    }
-    return () => {
-      if (timer.current) clearInterval(timer.current);
+    if (!token) return;
+    let lastBeat = 0;
+    const poll = setInterval(() => load(), 15000);
+    const beat = () => {
+      const now = Date.now();
+      if (now - lastBeat < 5 * 60 * 1000) return;
+      const running = mine.filter((w) => w.status === "running");
+      if (!running.length) return;
+      lastBeat = now;
+      running.forEach((w) =>
+        wsApi(`/workspaces/${w.id}/heartbeat`, { method: "POST" }, token).catch(() => {})
+      );
     };
-  }, [mine]);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") beat();
+    };
+    window.addEventListener("click", beat);
+    window.addEventListener("keydown", beat);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(poll);
+      window.removeEventListener("click", beat);
+      window.removeEventListener("keydown", beat);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [mine, load]);
 
   // auto-launch support: /workspaces?launch=<slug> (purchase-success handoff)
   useEffect(() => {
@@ -162,17 +176,40 @@ export default function WorkspacesPage() {
                       </span>
                     </div>
                     <span className={`ws-badge ws-${w.status}`}>
-                      {w.status === "queued" ? `排队中 · 第 ${w.queue_position} 位` : STATUS_LABEL[w.status] ?? w.status}
+                      {w.status === "queued"
+                        ? `排队中 · 第 ${w.queue_position} 位${w.queue_eta_minutes ? ` · 预计约 ${w.queue_eta_minutes} 分钟` : ""}`
+                        : STATUS_LABEL[w.status] ?? w.status}
                     </span>
                   </div>
 
                   {w.status === "error" && w.last_error && (
                     <p className="ws-error" role="alert">{w.last_error}</p>
                   )}
+                  {w.status === "paused" && w.granted_minutes > 0 && w.remaining_minutes <= 0 && (
+                    <p className="ws-error" role="alert">
+                      额度已用尽，环境已自动暂停。请联系课程管理员加购额度后再「恢复」。
+                    </p>
+                  )}
                   {w.status === "running" && (
-                    <a className="ws-open-btn" href={w.access_url} target="_blank" rel="noreferrer">
-                      打开环境 ↗
-                    </a>
+                    <div className="ws-open-row">
+                      <a className="ws-open-btn" href={w.access_url} target="_blank" rel="noreferrer">
+                        打开环境 ↗
+                      </a>
+                      {w.access_token && (
+                        <button
+                          className="btn btn-ghost ws-copy-btn"
+                          onClick={() => navigator.clipboard?.writeText(w.access_token ?? "")}
+                          title="复制登录密码"
+                        >
+                          复制密码
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  {w.status === "running" && w.access_token && (
+                    <p className="ws-token-hint">
+                      首次打开需登录：密码 <code>{w.access_token}</code>
+                    </p>
                   )}
                   {w.status === "queued" && (
                     <p className="ws-mine-note">资源占满自动排队，扩容后自动补位。</p>

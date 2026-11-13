@@ -4,7 +4,7 @@
 # 把 image 换成你自己构建的 academy/cpu:<slug>（模板见 Dockerfile.cpu）。
 services:
   code-server:
-    image: codercom/code-server:latest
+    image: academy/cpu:u2
     container_name: academy-ws-sample
     restart: unless-stopped
     ports:

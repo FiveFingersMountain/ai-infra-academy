@@ -18,6 +18,7 @@ if config.config_file_name is not None:
 
 from app.database import Base  # noqa: E402
 import app.models  # noqa: E402,F401  (register all models on Base)
+import app.models_workspaces  # noqa: E402,F401  (workspace platform tables)
 
 target_metadata = Base.metadata
 

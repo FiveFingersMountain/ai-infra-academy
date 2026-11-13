@@ -26,6 +26,7 @@ export interface WorkspaceItem {
   image: string;
   status: string;
   queue_position: number | null;
+  queue_eta_minutes: number | null;
   access_url: string;
   access_token: string;
   region: string;

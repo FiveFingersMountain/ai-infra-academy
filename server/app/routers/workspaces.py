@@ -9,13 +9,14 @@ from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.deps import get_current_admin, get_current_user, require_roles
 from app.models import AdminRole, AdminUser, Course, Entitlement, User
 from app.models_workspaces import (
+    AdminOpLog,
     CostAlertEvent,
     CostAlertRule,
     VendorKind,
@@ -29,6 +30,34 @@ from app.services import workspaces as ws
 
 router = APIRouter(prefix="/workspaces", tags=["workspaces"])
 admin_router = APIRouter(prefix="/admin/workspaces", tags=["admin-workspaces"])
+
+
+def _record_op(
+    db: Session,
+    admin: AdminUser,
+    action: str,
+    target_type: str = "",
+    target_id: str | int = "",
+    detail: dict | None = None,
+) -> None:
+    """写一条后台操作审计（随请求事务一起提交）。
+
+    只在破坏性 / 涉钱操作上调用：开班、扩容、一键回收、强制停止/重置、
+    额度加购、告警规则变更等，便于事后追溯「谁在何时做了什么」。
+    """
+    import json
+
+    db.add(
+        AdminOpLog(
+            admin_id=admin.id,
+            admin_name=admin.username,
+            action=action,
+            target_type=target_type,
+            target_id=str(target_id),
+            detail=json.dumps(detail or {}, ensure_ascii=False)[:1000],
+        )
+    )
+    db.flush()
 
 
 # ---------------------------------------------------------------------------
@@ -95,6 +124,7 @@ def _payload(db: Session, w: Workspace) -> dict:
         "image": w.image,
         "status": w.status.value,
         "queue_position": ws.queue_position(db, w) if w.status == WsStatus.QUEUED else None,
+        "queue_eta_minutes": ws.estimate_queue_wait(db, w),
         "access_url": w.access_url if w.status == WsStatus.RUNNING else "",
         "access_token": w.access_token if w.status == WsStatus.RUNNING else "",
         "region": w.region,
@@ -307,6 +337,8 @@ def scale_pool(
     row.running_limit = max(0, row.running_limit + req.delta)
     db.flush()
     promoted = ws.promote_queue(db) if req.delta > 0 else 0
+    _record_op(db, admin, "pool.scale", "pool", req.vendor,
+               {"vendor": req.vendor, "delta": req.delta, "running_limit": row.running_limit, "promoted": promoted})
     db.commit()
     return {"vendor": req.vendor, "running_limit": row.running_limit, "promoted": promoted}
 
@@ -335,15 +367,32 @@ def list_workspaces(
     if course_slug:
         query = query.filter(Workspace.course_slug == course_slug)
     if q:
-        query = query.filter(Workspace.title.ilike(f"%{q}%"))
+        # 按学员检索：手机号 / 昵称 / 环境标题（运维定位「谁的环境卡了」）
+        query = (
+            query.outerjoin(User, Workspace.user_id == User.id)
+            .filter(
+                or_(
+                    Workspace.title.ilike(f"%{q}%"),
+                    User.phone.ilike(f"%{q}%"),
+                    User.nickname.ilike(f"%{q}%"),
+                )
+            )
+        )
     total = query.count()
     items = query.offset((page - 1) * page_size).limit(page_size).all()
+    user_ids = {w.user_id for w in items}
+    users = {
+        u.id: u
+        for u in db.query(User).filter(User.id.in_(user_ids)).all()
+    } if user_ids else {}
     return {
         "total": total,
         "items": [
             {
                 **_payload(db, w),
                 "user_id": w.user_id,
+                "user_phone": users[w.user_id].phone if w.user_id in users else None,
+                "user_nickname": users[w.user_id].nickname if w.user_id in users else None,
                 "provider": w.provider,
                 "instance_id": w.instance_id,
                 "paused_at": w.paused_at.isoformat() if w.paused_at else None,
@@ -364,6 +413,8 @@ def _admin_get(workspace_id: int, db: Session) -> Workspace:
 def admin_suspend(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
     w = _admin_get(workspace_id, db)
     ws.pause_workspace(db, w, "admin-suspend")
+    _record_op(db, admin, "workspace.suspend", "workspace", w.id,
+               {"course_slug": w.course_slug, "user_id": w.user_id})
     return _payload(db, w)
 
 
@@ -371,6 +422,8 @@ def admin_suspend(workspace_id: int, admin: AdminUser = Depends(get_current_admi
 def admin_resume(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
     w = _admin_get(workspace_id, db)
     ws.resume_workspace(db, w)
+    _record_op(db, admin, "workspace.resume", "workspace", w.id,
+               {"course_slug": w.course_slug, "user_id": w.user_id})
     return _payload(db, w)
 
 
@@ -378,6 +431,8 @@ def admin_resume(workspace_id: int, admin: AdminUser = Depends(get_current_admin
 def admin_stop(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
     w = _admin_get(workspace_id, db)
     ws.stop_workspace(db, w)
+    _record_op(db, admin, "workspace.stop", "workspace", w.id,
+               {"course_slug": w.course_slug, "user_id": w.user_id})
     return _payload(db, w)
 
 
@@ -385,6 +440,8 @@ def admin_stop(workspace_id: int, admin: AdminUser = Depends(get_current_admin),
 def admin_reset(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
     w = _admin_get(workspace_id, db)
     ws.reset_workspace(db, w)
+    _record_op(db, admin, "workspace.reset", "workspace", w.id,
+               {"course_slug": w.course_slug, "user_id": w.user_id})
     return _payload(db, w)
 
 
@@ -418,11 +475,16 @@ def recycle_now(
                 stopped += 1
     else:
         for w in rows:
-            hb = w.last_heartbeat_at
+            # 与 tick 相同的回退链：老数据可能没有心跳，缺失时按启动/创建时间判定闲置
+            hb = w.last_heartbeat_at or w.started_at or w.created_at
             if hb and (now - hb).total_seconds() > ws.IDLE_TIMEOUT_MINUTES * 60:
                 ws.pause_workspace(db, w)
                 idle_paused += 1
     promoted = ws.promote_queue(db)
+    _record_op(db, admin, "recycle." + ("stop" if course_slug and mode == "stop" else "pause"),
+               "class" if course_slug else "global",
+               course_slug or "",
+               {"idle_paused": idle_paused, "stopped": stopped, "promoted": promoted, "mode": mode})
     db.commit()
     return {"idle_paused": idle_paused, "stopped": stopped, "promoted": promoted}
 
@@ -504,6 +566,9 @@ def batch_start(
             results.append({"user_id": user.id, "status": "skipped", "error": str(exc)})
 
     promoted = ws.promote_queue(db)
+    _record_op(db, admin, "class.batch-start", "class", req.course_slug,
+               {"eligible": len(users), "started": started, "queued": queued,
+                "reused": reused, "skipped": skipped, "promoted": promoted})
     db.commit()
     return {
         "course_slug": req.course_slug,
@@ -594,6 +659,9 @@ def adjust_quota(
         )
     )
     db.flush()
+    _record_op(db, admin, "quota.adjust", "quota", f"{req.user_id}:{req.course_slug}",
+               {"delta_minutes": req.delta_minutes, "reason": req.reason,
+                "effective_after": ws.effective_quota(db, req.user_id, req.course_slug)})
     return {
         "user_id": req.user_id,
         "course_slug": req.course_slug,
@@ -725,6 +793,8 @@ def create_alert_rule(
     rule = CostAlertRule(**req.model_dump())
     db.add(rule)
     db.flush()
+    _record_op(db, admin, "alert.create", "alert", rule.id,
+               {"name": rule.name, "scope": rule.scope, "threshold_cents": rule.threshold_cents})
     return {"id": rule.id, "name": rule.name, "scope": rule.scope, "threshold_cents": rule.threshold_cents}
 
 
@@ -739,6 +809,7 @@ def toggle_alert_rule(
         raise HTTPException(404, "规则不存在")
     rule.enabled = not rule.enabled
     db.flush()
+    _record_op(db, admin, "alert.toggle", "alert", rule.id, {"enabled": rule.enabled})
     return {"id": rule.id, "enabled": rule.enabled}
 
 
@@ -754,6 +825,45 @@ def acknowledge_alert(
     event.acknowledged = True
     db.flush()
     return {"id": event.id, "acknowledged": True}
+
+
+# ---------------------------------------------------------------------------
+# Admin: operation audit (操作审计)
+# ---------------------------------------------------------------------------
+
+
+@admin_router.get("/op-logs")
+def list_op_logs(
+    action: str | None = None,
+    admin_name: str | None = None,
+    page: int = 1,
+    page_size: int = 30,
+    admin: AdminUser = Depends(require_roles(AdminRole.OWNER, AdminRole.OPS)),
+    db: Session = Depends(get_db),
+) -> dict:
+    """后台操作审计查询：谁在何时对哪个对象做了什么（越权/涉钱操作留痕）。"""
+    query = db.query(AdminOpLog).order_by(AdminOpLog.id.desc())
+    if action:
+        query = query.filter(AdminOpLog.action == action)
+    if admin_name:
+        query = query.filter(AdminOpLog.admin_name == admin_name)
+    total = query.count()
+    items = query.offset((page - 1) * page_size).limit(page_size).all()
+    return {
+        "total": total,
+        "items": [
+            {
+                "id": o.id,
+                "admin_name": o.admin_name,
+                "action": o.action,
+                "target_type": o.target_type,
+                "target_id": o.target_id,
+                "detail": o.detail,
+                "created_at": o.created_at.isoformat(),
+            }
+            for o in items
+        ],
+    }
 
 
 # ---------------------------------------------------------------------------

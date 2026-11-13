@@ -1,7 +1,7 @@
 # 生产部署 Runbook（db + server + web + Caddy HTTPS）
 
 覆盖：买课 + 后台 + **实战环境（华为云昇腾优先）** 全栈上线。单机 Docker Compose 即可承载首批
-≤20 人班级（GPU 按量租用，不预购服务器）。
+≤30 人班级（GPU 按量租用，不预购服务器）。
 
 ## 1. 前置
 
@@ -58,13 +58,21 @@ docker compose -f deploy/prod/docker-compose.yml logs -f server   # 看迁移/�
 
 - EIP 用**流量计费**（`HUAWEI_EIP_BANDWIDTH`，默认 10 Mbps），不用固定带宽；
 - 学员闲置 15 分钟自动挂起（`WS_IDLE_TIMEOUT_MINUTES`）；每日 07:00 强制回收过夜实例；
+  调度器每 30 tick 对账一次云上孤儿实例（销毁残留 + 外部死亡实例停止计费）；
 - GPU 额度随课附赠、按分钟计费、用尽自动暂停；容量上限 ≠ 预留成本，真实上限是云账号 GPU 配额；
-- 预算估算：20 人班最坏 ≈ 20 卡 × 8h × ¥1.8 ≈ ¥288/班，占 p1 收入比例 < 0.5%。
+- 预算估算：30 人班最坏 ≈ 30 卡 × 8h × ¥1.8 ≈ ¥432/班，占 p1 收入比例 < 0.7%。
 
 ## 7. 恢复
 
 ```bash
-docker compose -f deploy/prod/docker-compose.yml exec -T db \
-  pg_restore -U academy -d academy --clean < backups/academy-db-xxxx.sql
-# products 卷恢复：解包 tgz 到对应卷目录（容器停止时执行）
+# 1) 数据库：解压后用 psql 恢复（与 backup.sh 对称）
+gunzip -c backups/academy-db-<stamp>.sql.gz | \
+  docker compose -f deploy/prod/docker-compose.yml exec -T db \
+  psql -U academy -d academy
+# 2) 课程产品卷 academy_products：停 server 后解包到卷
+docker compose -f deploy/prod/docker-compose.yml stop server
+docker run --rm -v academy_products:/data \
+  -v "$(pwd)/backups:/in:ro" alpine \
+  sh -c "rm -rf /data/* && tar xzf /in/academy-products-<stamp>.tgz -C /data"
+docker compose -f deploy/prod/docker-compose.yml start server
 ```

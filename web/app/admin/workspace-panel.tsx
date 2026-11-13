@@ -40,7 +40,22 @@ const STATUS_BADGE: Record<string, string> = {
 const fmtCost = (c: number) => `¥${(c / 100).toFixed(2)}`;
 const fmtMin = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? m % 60 + "m" : ""}` : `${m}m`);
 
-type Tab = "overview" | "batch" | "list" | "quotas" | "costs" | "alerts" | "pools";
+/** 客户端 CSV 导出（带 BOM，Excel 打开不乱码）。 */
+function downloadCsv(filename: string, header: string[], rows: (string | number)[][]) {
+  const esc = (v: string | number) => {
+    const s = String(v ?? "");
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = [header, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+type Tab = "overview" | "batch" | "list" | "quotas" | "costs" | "alerts" | "pools" | "oplogs";
 
 export function WorkspacePanel() {
   const [tab, setTab] = useState<Tab>("overview");
@@ -52,6 +67,7 @@ export function WorkspacePanel() {
     ["costs", "成本看板"],
     ["alerts", "成本告警"],
     ["pools", "资源池 / 扩容"],
+    ["oplogs", "操作审计"],
   ];
   return (
     <section>
@@ -74,6 +90,7 @@ export function WorkspacePanel() {
       {tab === "costs" && <Costs />}
       {tab === "alerts" && <Alerts />}
       {tab === "pools" && <Pools />}
+      {tab === "oplogs" && <OpLogs />}
     </section>
   );
 }
@@ -121,6 +138,7 @@ function Overview() {
   ];
 
   async function recycleNow() {
+    if (!window.confirm("确认一键回收？将挂起所有超过闲置时限的空闲环境，并为排队中的学员自动补位。")) return;
     setBusy(true); setMsg("");
     try {
       const r = await adminApi<{ idle_paused: number; promoted: number }>("/admin/workspaces/recycle-now", { method: "POST" });
@@ -178,7 +196,8 @@ function Overview() {
 /* ---------------- Workspace list ---------------- */
 
 interface AdminWs {
-  id: number; user_id: number; course_slug: string; title: string;
+  id: number; user_id: number; user_phone?: string; user_nickname?: string;
+  course_slug: string; title: string;
   flavor: string; vendor: string; status: string; queue_position: number | null;
   used_minutes: number; granted_minutes: number; remaining_minutes: number;
   cost_cents: number; last_error: string; instance_id: string; provider: string;
@@ -188,6 +207,7 @@ function WorkspaceList() {
   const [status, setStatus] = useState("");
   const [vendor, setVendor] = useState("");
   const [course, setCourse] = useState("");
+  const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<{ total: number; items: AdminWs[] } | null>(null);
   const [error, setError] = useState("");
@@ -198,14 +218,19 @@ function WorkspaceList() {
     if (status) qs.set("status", status);
     if (vendor) qs.set("vendor", vendor);
     if (course) qs.set("course_slug", course);
+    if (q.trim()) qs.set("q", q.trim());
     qs.set("page", String(page));
     adminApi<{ total: number; items: AdminWs[] }>(`/admin/workspaces/list?${qs}`)
       .then(setData)
       .catch((e) => setError(e.message));
-  }, [status, vendor, course, page]);
+  }, [status, vendor, course, q, page]);
   useEffect(load, [load]);
 
   async function act(id: number, method: string) {
+    if (["stop", "reset"].includes(method)) {
+      const label = method === "stop" ? "停止（保留数据，不再计费）" : "重置（销毁并重建环境）";
+      if (!window.confirm(`确认对工作区 #${id} 执行「${label}」？`)) return;
+    }
     setBusy(id); setError("");
     try { await adminApi(`/admin/workspaces/${id}/${method}`, { method: "POST" }); load(); }
     catch (e) { setError(e instanceof Error ? e.message : "操作失败"); }
@@ -226,7 +251,34 @@ function WorkspaceList() {
           <option value="cpu">CPU</option>
         </select>
         <input className="field-input" placeholder="课程 slug（如 p1-inference-specialty）" value={course} onChange={(e) => { setPage(1); setCourse(e.target.value); }} />
+        <input className="field-input" placeholder="搜索学员：手机号 / 昵称 / 标题" value={q} onChange={(e) => { setPage(1); setQ(e.target.value); }} style={{ minWidth: 220 }} />
         <button className="btn btn-ghost" onClick={load}>刷新</button>
+        <button
+          className="btn btn-ghost"
+          onClick={() => {
+            const qs = new URLSearchParams();
+            if (status) qs.set("status", status);
+            if (vendor) qs.set("vendor", vendor);
+            if (course) qs.set("course_slug", course);
+            if (q.trim()) qs.set("q", q.trim());
+            qs.set("page_size", "2000");
+            adminApi<{ total: number; items: AdminWs[] }>(`/admin/workspaces/list?${qs}`)
+              .then((d) =>
+                downloadCsv(
+                  `workspaces-${new Date().toISOString().slice(0, 10)}.csv`,
+                  ["ID", "学员ID", "手机号", "昵称", "课程", "标题", "厂商", "状态", "已用分钟", "剩余分钟", "花费元", "实例ID"],
+                  d.items.map((w) => [
+                    w.id, w.user_id, w.user_phone ?? "", w.user_nickname ?? "",
+                    w.course_slug, w.title, w.vendor, w.status,
+                    w.used_minutes, w.remaining_minutes, (w.cost_cents / 100).toFixed(2), w.instance_id,
+                  ])
+                )
+              )
+              .catch((e) => setError(e.message));
+          }}
+        >
+          导出 CSV
+        </button>
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}
       {!data ? <p className="empty-hint">加载中…</p> : (
@@ -237,7 +289,14 @@ function WorkspaceList() {
               {data.items.map((w) => (
                 <tr key={w.id}>
                   <td>{w.id}</td>
-                  <td>#{w.user_id}</td>
+                  <td>
+                    #{w.user_id}
+                    {(w.user_phone || w.user_nickname) && (
+                      <div style={{ color: "var(--text-dim)", fontSize: 12 }}>
+                        {w.user_nickname || ""}{w.user_nickname && w.user_phone ? " · " : ""}{w.user_phone || ""}
+                      </div>
+                    )}
+                  </td>
                   <td>
                     <div>{w.course_slug}</div>
                     <span className={`ws-chip ws-chip-${w.vendor}`}>{VENDOR_LABEL[w.vendor]}</span>{" "}
@@ -394,6 +453,19 @@ function Costs() {
     <div style={{ marginTop: 16 }}>
       <div className="panel">
         <h3>每日 GPU 花费（近 {data.range_days} 天，元）</h3>
+        <button
+          className="btn btn-ghost"
+          style={{ marginBottom: 12 }}
+          onClick={() =>
+            downloadCsv(
+              `workspace-costs-${new Date().toISOString().slice(0, 10)}.csv`,
+              ["日期", "花费元"],
+              data.series.daily.map(([d, c]) => [d, (c / 100).toFixed(2)])
+            )
+          }
+        >
+          导出每日花费 CSV
+        </button>
         <Bars data={data.series.daily.map(([d, c]) => [d, Math.round(c / 100)])} />
       </div>
       <div className="wsp-two-col">
@@ -556,6 +628,80 @@ function Alerts() {
   );
 }
 
+/* ---------------- Operation audit (操作审计) ---------------- */
+
+interface OpLog {
+  id: number; admin_name: string; action: string;
+  target_type: string; target_id: string; detail: string; created_at: string;
+}
+
+const OP_LABEL: Record<string, string> = {
+  "pool.scale": "资源池扩容/缩容",
+  "workspace.suspend": "强制挂起",
+  "workspace.resume": "强制恢复",
+  "workspace.stop": "强制停止",
+  "workspace.reset": "强制重置",
+  "recycle.pause": "一键回收（挂起）",
+  "recycle.stop": "下课回收（停止）",
+  "class.batch-start": "一键开班",
+  "quota.adjust": "额度加购",
+  "alert.create": "新建告警规则",
+  "alert.toggle": "启停告警规则",
+};
+
+function OpLogs() {
+  const [logs, setLogs] = useState<OpLog[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(() => {
+    setBusy(true);
+    adminApi<{ total: number; items: OpLog[] }>("/admin/workspaces/op-logs?page_size=100")
+      .then((d) => { setLogs(d.items); setTotal(d.total); })
+      .catch((e) => setError(e.message))
+      .finally(() => setBusy(false));
+  }, []);
+  useEffect(load, [load]);
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <div className="panel">
+        <h3>操作审计</h3>
+        <p style={{ color: "var(--text-dim)", fontSize: 13, lineHeight: 1.7 }}>
+          后台破坏性 / 涉钱操作的留痕：谁在何时对哪个对象做了什么。开班、扩容、一键回收、强制停止/重置、额度加购、告警变更等均记录，OWNER / OPS 可查。
+        </p>
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <button className="btn btn-ghost" onClick={load} disabled={busy}>刷新</button>
+          <span style={{ color: "var(--text-dim)", fontSize: 12 }}>共 {total} 条</span>
+        </div>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        {logs && (
+          <table className="admin-table" style={{ marginTop: 16 }}>
+            <thead><tr><th>时间</th><th>操作人</th><th>操作</th><th>对象</th><th>详情</th></tr></thead>
+            <tbody>
+              {!logs.length && <tr><td colSpan={5} className="empty-hint">暂无操作记录</td></tr>}
+              {logs.map((l) => (
+                <tr key={l.id}>
+                  <td style={{ color: "var(--text-dim)", fontSize: 12, whiteSpace: "nowrap" }}>
+                    {new Date(l.created_at).toLocaleString()}
+                  </td>
+                  <td>{l.admin_name}</td>
+                  <td>{OP_LABEL[l.action] ?? l.action}</td>
+                  <td style={{ fontSize: 12 }}>
+                    {l.target_type}{l.target_id ? ` · ${l.target_id}` : ""}
+                  </td>
+                  <td style={{ fontSize: 12, maxWidth: 420, wordBreak: "break-all" }}>{l.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- Pools / scaling ---------------- */
 
 function Pools() {
@@ -564,6 +710,7 @@ function Pools() {
   const [msg, setMsg] = useState("");
 
   async function scale(vendor: string, delta: number) {
+    if (delta < 0 && !window.confirm(`确认将 ${VENDOR_LABEL[vendor]} 容量缩减 ${-delta} 个？缩容不会中断运行中实例，只停止新调度。`)) return;
     setBusy(vendor); setMsg("");
     try {
       const r = await adminApi<{ running_limit: number; promoted: number }>("/admin/workspaces/scale", {
@@ -685,6 +832,7 @@ function BatchTab() {
 
   async function endClass() {
     if (!courseSlug) return;
+    if (!window.confirm("确认下课回收？将停止该课程全部运行中环境（数据保留、停止计费），并为等待补位的学员重新排队。")) return;
     setBusy("end"); setError(""); setMsg("");
     try {
       const r = await adminApi<{ stopped: number; idle_paused: number; promoted: number }>(

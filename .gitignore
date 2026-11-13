@@ -1,10 +1,12 @@
 
 # local dev artifacts
 server/academy.db
+server/_migtest.db
 server/.venv/
 __pycache__/
 *.pyc
 .env
+backups/
 _internal/backups/
 _internal/qa/
 _internal/authoring-previews/

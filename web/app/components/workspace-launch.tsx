@@ -27,7 +27,10 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const wsRef = useRef<WorkspaceItem | null>(null);
+  useEffect(() => {
+    wsRef.current = ws;
+  }, [ws]);
 
   const load = useCallback(async () => {
     try {
@@ -35,6 +38,7 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
       setPlan(p);
     } catch {
       setPlan(null);
+      setError("实战环境暂不可用，请稍后重试");
       return;
     }
     const token = tokenStore.get();
@@ -52,19 +56,48 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
     load();
   }, [load]);
 
-  // heartbeat while running so the 15-min idle reaper doesn't suspend active learners
+  // 状态轮询（15s）+ 活动心跳（5min 节流）：
+  // - 排队/启动中/扩容补位等状态变化无需手动刷新；
+  // - 心跳只在学员真实交互时上报，闲置自动挂起才能真正生效。
   useEffect(() => {
-    if (timer.current) clearInterval(timer.current);
-    if (ws?.status === "running") {
-      timer.current = setInterval(() => {
-        const token = tokenStore.get();
-        if (token) wsApi(`/workspaces/${ws.id}/heartbeat`, { method: "POST" }, token).catch(() => {});
-      }, 60000);
-    }
-    return () => {
-      if (timer.current) clearInterval(timer.current);
+    const token = tokenStore.get();
+    if (!token) return;
+    let alive = true;
+    let lastBeat = 0;
+    const refresh = async () => {
+      try {
+        const list = await wsApi<WorkspaceItem[]>("/workspaces/my", undefined, token);
+        if (!alive) return;
+        setWs(list.find((w) => w.course_slug === slug) ?? null);
+        setError("");
+      } catch {
+        // 轮询失败静默保留旧状态，下个周期自动重试
+      }
     };
-  }, [ws?.id, ws?.status]);
+    const beat = () => {
+      const now = Date.now();
+      if (now - lastBeat < 5 * 60 * 1000) return;
+      const cur = wsRef.current;
+      if (!cur || cur.status !== "running") return;
+      lastBeat = now;
+      wsApi(`/workspaces/${cur.id}/heartbeat`, { method: "POST" }, token).catch(() => {});
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") beat();
+    };
+    refresh();
+    const poll = setInterval(refresh, 15000);
+    window.addEventListener("click", beat);
+    window.addEventListener("keydown", beat);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      alive = false;
+      clearInterval(poll);
+      window.removeEventListener("click", beat);
+      window.removeEventListener("keydown", beat);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [slug]);
 
   async function act(method: "start" | "pause" | "resume" | "stop" | "reset") {
     setBusy(true);
@@ -100,8 +133,11 @@ export function WorkspaceLaunchSection({ slug, compact }: Props) {
   }
 
   if (!plan) {
-    if (!error && plan === null) return null; // no plan for this course (e.g. b1)
-    return null;
+    return error ? (
+      <section className="ws-section container" style={{ maxWidth: 850 }}>
+        <p className="ws-error" role="alert">{error}</p>
+      </section>
+    ) : null;
   }
 
   const gpu = plan.vendor !== "cpu";
@@ -184,17 +220,39 @@ function WorkspaceStatus({
     <div className="ws-active">
       <div className="ws-status-row">
         <span className={`ws-badge ws-${ws.status}`}>
-          {queued ? `${STATUS_LABEL[ws.status]} · 第 ${ws.queue_position} 位` : STATUS_LABEL[ws.status] ?? ws.status}
+          {queued
+            ? `${STATUS_LABEL[ws.status]} · 第 ${ws.queue_position} 位${ws.queue_eta_minutes ? ` · 预计约 ${ws.queue_eta_minutes} 分钟` : ""}`
+            : STATUS_LABEL[ws.status] ?? ws.status}
         </span>
         {running && (
-          <a className="btn btn-primary ws-open" href={ws.access_url} target="_blank" rel="noreferrer">
-            打开环境 ↗
-          </a>
+          <>
+            <a className="btn btn-primary ws-open" href={ws.access_url} target="_blank" rel="noreferrer">
+              打开环境 ↗
+            </a>
+            {ws.access_token && (
+              <button
+                className="btn btn-ghost"
+                onClick={() => navigator.clipboard?.writeText(ws.access_token ?? "")}
+                title="复制登录密码"
+              >
+                复制密码
+              </button>
+            )}
+          </>
         )}
         {queued && <span className="ws-tip">资源占满时自动排队，管理员扩容后自动补位，无需重试。</span>}
       </div>
 
+      {running && ws.access_token && (
+        <p className="ws-token-hint">首次打开需登录：密码 <code>{ws.access_token}</code></p>
+      )}
+
       {ws.last_error && error && <p className="ws-error" role="alert">{ws.last_error}</p>}
+      {paused && ws.granted_minutes > 0 && ws.remaining_minutes <= 0 && (
+        <p className="ws-error" role="alert">
+          额度已用尽，环境已自动暂停。请联系课程管理员加购额度后再「恢复」。
+        </p>
+      )}
 
       <div className="ws-quota">
         <div className="ws-quota-head">
