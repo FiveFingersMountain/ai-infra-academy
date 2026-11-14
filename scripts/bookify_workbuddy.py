@@ -16,6 +16,7 @@ from pathlib import Path
 
 STAGING = Path(r"C:\Users\wanghongxin\AppData\Local\Temp\opencode")
 Q = STAGING / "wb-qwen"
+Q2 = STAGING / "wb-qwen2"   # beginner-friendly rewrite of the narrative chapters
 D = STAGING / "wb-doubao"
 X = STAGING / "wb-extra"
 OUT = STAGING / "wb-book"
@@ -89,7 +90,8 @@ UNITS = [
         "prep": "一台电脑、一个浏览器即可，本章不需要账号。",
         "learn": "WorkBuddy 是什么、能做什么；三天的路线图；最终交付三件套；5 条常见误判",
         "case": "你第一次听说 WorkBuddy，想让 AI 替自己干活，但不确定它靠不靠谱、从哪开始。",
-        "files": [Q / "01-overview.md"],
+        "files": [Q2 / "01-overview.md"],
+        "qwen2": True,
         "mermaid": None,  # original already contains the 3-day route map
         "summary": [
             "WorkBuddy 是「会干活的 AI 同事」，不是聊天机器人：你说任务，它规划、执行、交付文件。",
@@ -106,7 +108,8 @@ UNITS = [
         "prep": "准备一个空的练习文件夹（建议叫「WorkBuddy-练习」）。",
         "learn": "安装与登录；认识工作台四个核心区域；授权一个练习文件夹；看懂任务从下达到交付的链路；下达第一个任务",
         "case": "你装好了 WorkBuddy，但不确定界面上一堆区域是干什么的，也不知道第一条指令该怎么说。",
-        "files": [Q / "02-day1-up.md"],
+        "files": [Q2 / "02-day1-up.md"],
+        "qwen2": True,
         "mermaid": M["lifecycle"],
         "summary": [
             "输入框就是下任务的地方；只授权练习文件夹，别把整个桌面授权出去。",
@@ -123,7 +126,8 @@ UNITS = [
         "prep": "已完成第 1 章，手上有一份 WorkBuddy 生成的周报初稿。",
         "learn": "看懂规划、执行、交付三阶段；在过程中打断与修正；用验收清单检查第一个交付物",
         "case": "WorkBuddy 交回一份和你想的不太一样的文件，你决定在哪一步叫停、改什么。",
-        "files": [Q / "02-day1-first.md"],
+        "files": [Q2 / "02-day1-first.md"],
+        "qwen2": True,
         "mermaid": M["exec"],
         "summary": [
             "执行分三阶段：规划（拆步骤）→ 执行（调工具）→ 交付（给文件），别只看结果。",
@@ -140,7 +144,8 @@ UNITS = [
         "prep": "一份你自己的真实工作记录（聊天记录、笔记、本周事项都行）。",
         "learn": "6 个高频文档场景的可抄指令：方案、总结、邮件、推送文案、周报、会议纪要",
         "case": "你手里攒了一堆零散工作记录，要变成一份能直接交出去的周报。",
-        "files": [Q / "02-day2-docs.md"],
+        "files": [Q2 / "02-day2-docs.md"],
+        "qwen2": True,
         "mermaid": M["docs"],
         "summary": [
             "文档指令要给出结构框架，WorkBuddy 产出的内容才贴合需求。",
@@ -157,7 +162,8 @@ UNITS = [
         "prep": "一张真实或示例的原始数据表（有字段名和若干行数据即可）。",
         "learn": "表格清洗、统计、图表说明；PPT 从大纲到单页要点再到美化的指令链",
         "case": "一张又乱又旧的销售表，要变成一份能上台讲的汇报 PPT。",
-        "files": [Q / "02-day2-sheets.md"],
+        "files": [Q2 / "02-day2-sheets.md"],
+        "qwen2": True,
         "mermaid": M["pipeline"],
         "summary": [
             "数据流水线：清洗（可追溯）→ 统计（口径写清）→ 图表（趋势 / 构成 / 对比）。",
@@ -174,7 +180,8 @@ UNITS = [
         "prep": "一个你想拆解的 3 步以上真实任务。",
         "learn": "把大任务拆成可并行的小任务；多 Agent 并行；用 MCP 连接办公软件做跨软件自动化；模板复用",
         "case": "一个 5 步以上的大任务，你想分成几路同时干。",
-        "files": [Q / "02-day3-flow.md"],
+        "files": [Q2 / "02-day3-flow.md"],
+        "qwen2": True,
         "mermaid": None,  # original already contains the multi-agent diagram
         "summary": [
             "复杂任务先拆解：一个大任务 = 几个能独立验收的小任务。",
@@ -191,7 +198,8 @@ UNITS = [
         "prep": "Day 2 做出的周报、数据表和 PPT（三件套）。",
         "learn": "三层验收方法；敏感数据与合规边界；把个人经验固化成团队 SOP",
         "case": "一份要发出去的汇报，怎么判断「能不能用」。",
-        "files": [Q / "02-day3-quality.md"],
+        "files": [Q2 / "02-day3-quality.md"],
+        "qwen2": True,
         "mermaid": M["quality"],
         "summary": [
             "三层验收：完整性（件数对得上）→ 正确性（数字可复算）→ 可用性（口径一致）。",
@@ -259,7 +267,8 @@ UNITS = [
         "prep": "三天做出的三件套（周报 + 数据表 + 汇报 PPT）。",
         "learn": "三天复盘清单；5 题自测；把模板与常见坑沉淀成自己的方法",
         "case": "三天学完了，你手里有一套三件套，想确认自己真的会了。",
-        "files": [Q / "04-review.md"],
+        "files": [Q2 / "04-review.md"],
+        "qwen2": True,
         "mermaid": M["review"],
         "summary": [
             "复盘清单按 Day1 / Day2 / Day3 逐项打勾，别跳着验收。",
@@ -321,10 +330,14 @@ def build() -> None:
                 raise SystemExit(f"missing: {path}")
             parts.append(strip_first_heading(path.read_text(encoding="utf-8")).strip())
         body = "\n\n---\n\n".join(parts)
-        head = [f"# {unit['chapter']} · {unit['title']}", "", guide(unit).strip(),
-                "", f"> 💡 **本章从这个问题开始**：{unit['case']}", ""]
-        if unit["mermaid"]:
-            head += ["```mermaid", unit["mermaid"].strip(), "```", ""]
+        head = [f"# {unit['chapter']} · {unit['title']}", "", guide(unit).strip(), ""]
+        if unit.get("qwen2"):
+            # Beginner rewrite already opens with its own case story and one mermaid flow.
+            head.append("")
+        else:
+            head += ["", f"> 💡 **本章从这个问题开始**：{unit['case']}", ""]
+            if unit["mermaid"]:
+                head += ["```mermaid", unit["mermaid"].strip(), "```", ""]
         out = "\n".join(head) + "\n\n---\n\n" + body.strip() + "\n\n" + summary_block(unit)
         (OUT / f"{unit['uid']}.md").write_text(out, encoding="utf-8")
         print(f"bookified {unit['uid']} ({len(out)} chars)")

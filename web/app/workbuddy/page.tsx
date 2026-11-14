@@ -45,10 +45,151 @@ const consoleLines = [
 
 const howToRead = [
   { n: "01", title: "下载讲义包", body: "页面底部的下载按钮，6 份文件一次拿走，离线也能看。" },
-  { n: "02", title: "从第 0 章开始，每天 1-2 章", body: "每天约 1.5-2 小时。每章先读导读卡，再看图，再跟着做。" },
+  { n: "02", title: "从第 0 章开始，每天 1-2 章", body: "每天约 1.5-2 小时。每章先看案例，再看流程图，然后跟着做。" },
   { n: "03", title: "每章结尾做小练习", body: "练习只用几分钟，但能确认你真学会了，而不是看会了。" },
   { n: "04", title: "三天后验收三件套", body: "用第 10 章的复盘清单 + 5 题自测收尾，再沉淀 3 条自己的模板。" },
 ];
+
+const workCases = [
+  {
+    icon: "📄",
+    kind: "weekly" as const,
+    role: "运营 · 小王",
+    task: "周报数据散在三个表里",
+    before: "手动整理 1 小时，还常漏统计口径",
+    after: "AI 出初稿，她只改结论，10 分钟交差",
+  },
+  {
+    icon: "🧾",
+    kind: "resume" as const,
+    role: "HR · 小李",
+    task: "一次筛 40 份简历",
+    before: "逐份看到眼酸，容易漏硬性条件",
+    after: "AI 出对比表，她只看关键列",
+  },
+  {
+    icon: "📈",
+    kind: "sales" as const,
+    role: "销售 · 小张",
+    task: "周报全靠回忆",
+    before: "汇报前翻半天聊天记录",
+    after: "AI 从跟进表生成，风险一目了然",
+  },
+];
+
+const workSteps = [
+  { title: "你说清楚任务", body: "大白话，说清要干什么" },
+  { title: "它拆成步骤", body: "自动规划执行顺序" },
+  { title: "它动手执行", body: "读文件、调工具、写内容" },
+  { title: "它交付文件", body: "文档 / 表格 / PPT" },
+  { title: "你验收把关", body: "检查、修改、确认" },
+];
+
+function CaseArt({ kind }: { kind: "weekly" | "resume" | "sales" }) {
+  const box = "wb-case-art";
+  if (kind === "weekly") {
+    return (
+      <svg className={box} viewBox="0 0 260 92" role="img" aria-label="散乱的表格和笔记，变成一份整齐的周报">
+        <g transform="translate(12 10)">
+          <rect x="2" y="6" width="32" height="42" rx="4" fill="#24304a" transform="rotate(-7 18 27)" />
+          <rect x="14" y="2" width="32" height="42" rx="4" fill="#2d3b57" transform="rotate(5 30 23)" />
+          <rect x="26" y="8" width="32" height="42" rx="4" fill="#354568" transform="rotate(12 42 29)" />
+        </g>
+        <path d="M92 46h34" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M120 40l7 6-7 6" stroke="#22d3ee" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform="translate(150 6)">
+          <rect x="0" y="0" width="62" height="76" rx="6" fill="#e9eef8" />
+          <rect x="9" y="12" width="44" height="5" rx="2.5" fill="#a8b4cc" />
+          <rect x="9" y="24" width="44" height="3" rx="1.5" fill="#c3cbdc" />
+          <rect x="9" y="32" width="36" height="3" rx="1.5" fill="#c3cbdc" />
+          <rect x="9" y="40" width="44" height="3" rx="1.5" fill="#c3cbdc" />
+          <rect x="9" y="48" width="26" height="3" rx="1.5" fill="#c3cbdc" />
+          <rect x="9" y="58" width="22" height="10" rx="2" fill="#22d3ee" />
+        </g>
+        <text x="10" y="86" fill="#7c8ba6" fontSize="9">表格 · 笔记 · 聊天</text>
+        <text x="150" y="86" fill="#4ade80" fontSize="9">周报.docx ✓</text>
+      </svg>
+    );
+  }
+  if (kind === "resume") {
+    return (
+      <svg className={box} viewBox="0 0 260 92" role="img" aria-label="一叠简历，变成一张对比表">
+        <g transform="translate(20 6)">
+          {[0, 1, 2, 3].map((i) => (
+            <g key={i} transform={`translate(${i * 6} ${i * 8}) rotate(${i * 3 - 4} 22 28)`}>
+              <rect width="44" height="56" rx="4" fill={["#24304a", "#2d3b57", "#354568", "#3d4f76"][i]} />
+              <circle cx="11" cy="13" r="5" fill="#5a6f96" />
+              <rect x="21" y="9" width="15" height="3" rx="1.5" fill="#5a6f96" />
+              <rect x="9" y="27" width="26" height="2.4" rx="1.2" fill="#4a5f85" />
+              <rect x="9" y="34" width="20" height="2.4" rx="1.2" fill="#4a5f85" />
+            </g>
+          ))}
+        </g>
+        <path d="M92 46h34" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M120 40l7 6-7 6" stroke="#22d3ee" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform="translate(150 12)">
+          <rect x="0" y="0" width="66" height="62" rx="4" fill="#e9eef8" />
+          <rect x="0" y="0" width="66" height="15" rx="4" fill="#cfd8ea" />
+          {[0, 1, 2, 3].map((r) => (
+            <g key={r}>
+              <rect x="6" y={22 + r * 10} width="16" height="4" rx="2" fill="#a8b4cc" />
+              <rect x="26" y={22 + r * 10} width="12" height="4" rx="2" fill="#c3cbdc" />
+              <rect x="42" y={22 + r * 10} width="18" height="4" rx="2" fill={r === 0 ? "#4ade80" : "#c3cbdc"} />
+            </g>
+          ))}
+        </g>
+        <text x="20" y="86" fill="#7c8ba6" fontSize="9">40 份简历</text>
+        <text x="150" y="86" fill="#4ade80" fontSize="9">对比表.xlsx ✓</text>
+      </svg>
+    );
+  }
+  return (
+    <svg className={box} viewBox="0 0 260 92" role="img" aria-label="零散的聊天记录，变成一张有图表的销售周报">
+      <g transform="translate(14 14)">
+        <path d="M0 8a8 8 0 018-8h44a8 8 0 018 8v20a8 8 0 01-8 8H24l-10 8v-8H8a8 8 0 01-8-8z" fill="#2d3b57" />
+        <rect x="10" y="12" width="30" height="3" rx="1.5" fill="#6c82a8" />
+        <rect x="10" y="20" width="22" height="3" rx="1.5" fill="#6c82a8" />
+      </g>
+      <path d="M92 46h34" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M120 40l7 6-7 6" stroke="#22d3ee" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(152 8)">
+        <rect x="0" y="0" width="60" height="66" rx="5" fill="#101724" stroke="#24304a" />
+        <rect x="8" y="36" width="9" height="20" rx="2" fill="#22d3ee" />
+        <rect x="23" y="26" width="9" height="30" rx="2" fill="#818cf8" />
+        <rect x="38" y="16" width="9" height="40" rx="2" fill="#4ade80" />
+        <path d="M8 12h40" stroke="#24304a" strokeWidth="2" strokeLinecap="round" />
+      </g>
+      <text x="14" y="88" fill="#7c8ba6" fontSize="9">聊天 · 跟进记录</text>
+      <text x="152" y="88" fill="#4ade80" fontSize="9">销售周报 ✓</text>
+    </svg>
+  );
+}
+
+function StepIcon({ i }: { i: number }) {
+  const paths = [
+    <path key="0" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H6a2 2 0 0 1-2-2z" fill="currentColor" />,
+    <g key="1" fill="currentColor">
+      <rect x="4" y="5" width="16" height="2.4" rx="1.2" />
+      <rect x="4" y="10.8" width="16" height="2.4" rx="1.2" />
+      <rect x="4" y="16.6" width="16" height="2.4" rx="1.2" />
+    </g>,
+    <g key="2" fill="currentColor">
+      <circle cx="12" cy="12" r="3.6" />
+      {[0, 45, 90, 135].map((a) => (
+        <rect key={a} x="11" y="2.5" width="2" height="4" rx="1" transform={`rotate(${a} 12 12)`} />
+      ))}
+    </g>,
+    <g key="3">
+      <path d="M6 3h7l5 5v13H6z" fill="currentColor" opacity="0.9" />
+      <path d="M13 3v5h5" fill="#0b1118" />
+    </g>,
+    <g key="4">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </g>,
+  ];
+  return <svg className="wb-step-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[i]}</svg>;
+}
 
 export default function WorkBuddyPage() {
   return (
@@ -127,6 +268,29 @@ export default function WorkBuddyPage() {
         </div>
       </section>
 
+      {/* HOW IT WORKS */}
+      <section className="wb-flow">
+        <div className="container">
+          <p className="ac-eyebrow">HOW IT WORKS · 它是怎么干活的</p>
+          <h2>五个动作，从一句话到一份文件。</h2>
+          <ol className="wb-flow-track">
+            {workSteps.map((s, i) => (
+              <li key={s.title}>
+                <span className="wb-flow-no">{String(i + 1).padStart(2, "0")}</span>
+                <span className="wb-flow-ico">
+                  <StepIcon i={i} />
+                </span>
+                <b>{s.title}</b>
+                <small>{s.body}</small>
+              </li>
+            ))}
+          </ol>
+          <p className="wb-flow-note">
+            <b>你只动手两次</b>：第 1 步说清任务，第 5 步验收结果。中间三步它自己干。
+          </p>
+        </div>
+      </section>
+
       {/* HOW TO READ */}
       <section className="wb-start">
         <div className="container">
@@ -138,6 +302,34 @@ export default function WorkBuddyPage() {
                 <span>{s.n}</span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* REAL WORK CASES */}
+      <section className="wb-cases">
+        <div className="container">
+          <p className="ac-eyebrow">REAL WORK · REAL RESULTS</p>
+          <h2>这三个场景，学完你也能这样干。</h2>
+          <div className="wb-case-grid">
+            {workCases.map((c) => (
+              <article key={c.role}>
+                <CaseArt kind={c.kind} />
+                <header>
+                  <b aria-hidden="true">{c.icon}</b>
+                  <span>{c.role}</span>
+                </header>
+                <h3>{c.task}</h3>
+                <div className="wb-case-row wb-case-before">
+                  <span>以前</span>
+                  <p>{c.before}</p>
+                </div>
+                <div className="wb-case-row wb-case-after">
+                  <span>学完</span>
+                  <p>{c.after}</p>
+                </div>
               </article>
             ))}
           </div>

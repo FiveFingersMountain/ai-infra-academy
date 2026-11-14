@@ -6,7 +6,7 @@ import {curriculumStages,programsInStage,plannedCourses} from "@/lib/curriculum"
 import {ProgramCard} from "./academy";
 import wb from "@/content/workbuddy.json";
 function CatalogFreeBand(){
- return <div className="wb-free-band"><div className="wb-free-band-main"><p className="ac-eyebrow">FREE COURSE · 无需登录 · 可直接下载</p><h3>{wb.title}</h3><p>{wb.subtitle} 12 节讲义、12 个办公场景与整套模板，全部免费。</p><div className="wb-free-band-stats">{wb.stats.slice(0,3).map(s=><div key={s.v}><b>{s.k}</b><span>{s.v}</span></div>)}</div><div className="wb-free-band-cta"><Link href="/workbuddy" className="btn btn-primary">进入免费课 ↗</Link><a href={wb.download.zip} className="btn btn-ghost" download>下载讲义包 ↓</a></div></div><div className="wb-free-band-visual" aria-hidden="true"><b>🤖</b><span>FREE · 3 DAYS · WORKBUDDY</span></div></div>;
+ return <div className="wb-free-band"><div className="wb-free-band-main"><p className="ac-eyebrow">FREE COURSE · 零基础 · 可下载</p><h3>{wb.title}</h3><p>{wb.subtitle} 全部免费。</p><div className="wb-free-band-stats">{wb.stats.slice(0,3).map(s=><div key={s.v}><b>{s.k}</b><span>{s.v}</span></div>)}</div><div className="wb-free-band-cta"><Link href="/workbuddy" className="btn btn-primary">进入免费课 ↗</Link><a href={wb.download.zip} className="btn btn-ghost" download>下载讲义包 ↓</a></div></div><div className="wb-free-band-visual" aria-hidden="true"><b>🤖</b><span>FREE · 3 DAYS · WORKBUDDY</span></div></div>;
 }
 export function Catalog({programs}:{programs:Program[]}){
  const [filter,setFilter]=useState("all"),[query,setQuery]=useState("");

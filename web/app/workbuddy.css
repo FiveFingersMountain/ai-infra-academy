@@ -117,6 +117,43 @@
   .wb-lesson>summary{flex-direction:column;gap:6px;align-items:flex-start}
 }
 
+/* ===== 真实工作案例 Before/After ===== */
+.wb-cases{padding:84px 0}
+.wb-case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.wb-case-grid article{border:1px solid var(--border);border-radius:16px;background:linear-gradient(165deg,#141b2c,#101724);padding:22px;display:flex;flex-direction:column;gap:12px}
+.wb-case-art{width:100%;height:auto;display:block;border:1px solid #24304a;border-radius:10px;background:#0d1422;padding:4px 0 0}
+.wb-case-grid header{display:flex;align-items:center;gap:10px}
+.wb-case-grid header b{font-size:26px;line-height:1}
+.wb-case-grid header span{font:11px Consolas,monospace;letter-spacing:.1em;color:#a5b4fc}
+.wb-case-grid h3{font-size:16px;line-height:1.55;color:#e6ebf5}
+.wb-case-row{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.8}
+.wb-case-row span{flex:0 0 40px;font-size:11px;font-weight:700;padding-top:1px}
+.wb-case-before{background:#151c2b;border:1px solid #24304a;color:#8ba0bd}
+.wb-case-before span{color:#7c8ba6}
+.wb-case-after{background:#12251f;border:1px solid #1f4a3a;color:#b7e0cd}
+.wb-case-after span{color:#4ade80}
+@media(max-width:1020px){.wb-case-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.wb-case-grid{grid-template-columns:1fr}}
+
+/* ===== 五步工作流 ===== */
+.wb-flow{padding:78px 0 70px;border-bottom:1px solid var(--border)}
+.wb-flow-track{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:none}
+.wb-flow-track li{position:relative;border:1px solid var(--border);border-radius:14px;background:linear-gradient(170deg,#141b2c,#101724);padding:20px 16px 18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.wb-flow-track li:after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#22d3ee;font-size:15px;z-index:2}
+.wb-flow-track li:last-child:after{display:none}
+.wb-flow-no{font:10px Consolas,monospace;letter-spacing:.12em;color:#5a6f96}
+.wb-flow-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.28);color:#22d3ee;margin:2px 0 4px}
+.wb-step-icon{width:20px;height:20px;display:block}
+.wb-flow-track b{font-size:15.5px;line-height:1.45;color:#e6ebf5}
+.wb-flow-track small{color:var(--text-dim);font-size:13px;line-height:1.7}
+.wb-flow-note{margin-top:22px;border-left:3px solid #22d3ee;background:#0f1a29;border-radius:0 10px 10px 0;padding:12px 18px;font-size:14.5px;line-height:1.85;color:#b8c4d8}
+.wb-flow-note b{color:#22d3ee}
+@media(max-width:1020px){
+  .wb-flow-track{grid-template-columns:1fr 1fr}
+  .wb-flow-track li:after{display:none}
+}
+@media(max-width:640px){.wb-flow-track{grid-template-columns:1fr}}
+
 /* ===== 书式主线：路由图 / 怎么读 / 三件套 / 章目录 ===== */
 .wb-route{padding-top:88px;padding-bottom:64px}
 .wb-route-strip{display:grid;grid-template-columns:repeat(6,1fr) 1.15fr;gap:12px;align-items:stretch}
@@ -170,3 +207,37 @@
   .wb-start-grid,.wb-docs{grid-template-columns:1fr}
   .wb-lesson-no{flex-basis:auto}
 }
+
+/* ===== 用户偏好：字号放大，正文精简 ===== */
+.wb-lede{font-size:17.5px}
+.wb-hero-proof{font-size:14.5px}
+.wb h2{font-size:clamp(28px,3.6vw,40px)}
+.wb-day h3{font-size:22px}
+.wb-day-goal{font-size:14.5px}
+.wb-day-lessons{font-size:14px}
+.wb-value-grid h3{font-size:19px}
+.wb-value-grid p{font-size:14.5px}
+.wb-start-grid h3{font-size:16.5px}
+.wb-start-grid p{font-size:14px}
+.wb-case-grid h3{font-size:17.5px}
+.wb-case-row{font-size:14px}
+.wb-case-row span{font-size:12px}
+.wb-scenarios-grid h3{font-size:17px}
+.wb-scenarios-grid p{font-size:14px}
+.wb-doc b{font-size:15px}
+.wb-doc p{font-size:13px}
+.wb-lesson>summary h4{font-size:16px}
+.wb-lesson>summary p{font-size:13.5px}
+.wb-lesson>summary>small{font-size:12px}
+.wb-module>summary h3{font-size:19px}
+.wb-module>summary small{font-size:13px}
+.wb-route-node b{font-size:15.5px}
+.wb-route-node small{font-size:12.5px}
+.wb-flow-track small{font-size:13.5px}
+.wb-flow-note{font-size:15px}
+.wb-faq summary{font-size:16px}
+.wb-faq p{font-size:15px}
+.wb-download-files li{font-size:14px}
+.wb-lesson>article .md-body{font-size:16px;line-height:1.9}
+.wb-lesson>article .md-body .md-h2{font-size:23px}
+.wb-lesson>article .md-body .md-h3{font-size:19px}
