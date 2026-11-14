@@ -51,4 +51,34 @@ python run_chapter.py --case transfer --out metrics-transfer
 在实际昇腾环境按该版本工具与 exporter 的字段说明核对设备可见、健康、AICore相关指标及内存；先保存原始命令/指标文本，再映射到平台口径。不要把 DCGM 的字段名直接改成 NPU 就声称已适配。提交原始样本、口径卡、三个实验结果和最小补测计划。
 
 原始依据：[NVML utilization 定义](https://docs.nvidia.com/deploy/nvml-api/620/api/structnvmlUtilization__t.html)、[DCGM 字段](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-api/dcgm-api-field-ids.html)、[DCGM 功能概览](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html)。
+
+### 接回整门课项目
+
+```course-standard
+{"sku": "p3", "task": "observe"}
+```
+
+```mermaid
+flowchart LR
+ S0["指标定义与窗口"]
+ S1["带时间戳采集"]
+ S2["覆盖与重置检查"]
+ S3["业务关联与补测"]
+ S0 --> S1
+ S1 --> S2
+ S2 --> S3
+```
+
+复算已知连续区间9秒10%加1秒90%的加权18%与样本均值50%，说明未知采样覆盖时不能这样外推。
+
+要留证据：指标定义、已知持续时间、加权与样本均值、覆盖与未知项
+
+在本课实训包中运行：
+
+```bash
+python run_course.py --task observe
+```
+
+本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。
+
 <!-- commercial-depth:end -->

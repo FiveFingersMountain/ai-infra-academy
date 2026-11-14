@@ -44,7 +44,7 @@ def client():
 
 def _seed_published_course(session) -> Course:
     course = Course(
-        slug="agent-rag-101",
+        slug="sample-course",
         title="Agent & RAG 实战",
         price_cents=99000,
         published=True,
@@ -90,7 +90,7 @@ def test_sms_login_flow(client):
 def test_course_catalog_shows_free_preview_but_hides_fileid(client):
     http, session = client
     _seed_published_course(session)
-    resp = http.get("/courses/agent-rag-101")
+    resp = http.get("/courses/sample-course")
     assert resp.status_code == 200
     payload = resp.json()
     lessons = payload["chapters"][0]["lessons"]
@@ -118,7 +118,7 @@ def test_play_permission_gate(client):
     ]
     headers = {"Authorization": f"Bearer {token}"}
 
-    lessons = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"]
+    lessons = http.get("/courses/sample-course").json()["chapters"][0]["lessons"]
     preview_id = lessons[0]["id"]
     paid_id = lessons[1]["id"]
 
@@ -142,7 +142,7 @@ def test_progress_completion_rule(client):
         json={"phone": "13800000004", "code": _code_store["13800000004"]},
     ).json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
-    lesson_id = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"][0]["id"]
+    lesson_id = http.get("/courses/sample-course").json()["chapters"][0]["lessons"][0]["id"]
 
     resp = http.post(
         "/learning/progress",
@@ -171,7 +171,7 @@ def test_checkout_grants_access_only_after_payment_and_is_idempotent(client):
     http, session = client
     course = _seed_published_course(session)
     headers = _login(http)
-    lessons = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"]
+    lessons = http.get("/courses/sample-course").json()["chapters"][0]["lessons"]
     paid_url = f"/learning/lessons/{lessons[1]['id']}/play-url"
     response = http.post("/payments/orders", headers=headers, json={"course_id": course.id, "channel": "wechat"})
     assert response.status_code == 200
@@ -215,7 +215,7 @@ def test_unpurchased_progress_is_rejected_without_writes(client):
     http, session = client
     _seed_published_course(session)
     headers = _login(http)
-    paid_id = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"][1]["id"]
+    paid_id = http.get("/courses/sample-course").json()["chapters"][0]["lessons"][1]["id"]
     response = http.post("/learning/progress", headers=headers, json={"lesson_id": paid_id, "position_s": 1, "duration_s": 1})
     assert response.status_code == 403
     assert session.query(LessonProgress).count() == 0
@@ -225,7 +225,7 @@ def test_progress_uses_stored_duration(client):
     http, session = client
     _seed_published_course(session)
     headers = _login(http)
-    lesson_id = http.get("/courses/agent-rag-101").json()["chapters"][0]["lessons"][0]["id"]
+    lesson_id = http.get("/courses/sample-course").json()["chapters"][0]["lessons"][0]["id"]
     response = http.post("/learning/progress", headers=headers, json={"lesson_id": lesson_id, "position_s": 1, "duration_s": 1})
     assert response.json()["completed"] is False
 

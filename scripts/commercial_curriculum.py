@@ -22,7 +22,10 @@ def enrich_metadata(rows):
         record=verified.get(uid,{});kit=ROOT/'web/public'/row['kit'].lstrip('/') if row['kit'] else None
         row['starterVerified']=bool(kit and record.get('status')=='verified-extracted' and record.get('kit_sha256')==hashlib.sha256(kit.read_bytes()).hexdigest() and record.get('author_sha256')==hashlib.sha256(author.read_bytes()).hexdigest() and record.get('fixture_sha256')==hashlib.sha256(spec.read_bytes()).hexdigest())
         full=ROOT/'server/storage/products/chapters'/(uid+'-full.zip');source=ROOT/'server/content/lessons'/(uid+'.md');proof=complete.get(uid,{})
-        row['fullKit']=bool(full.is_file() and proof.get('source_sha256')==hashlib.sha256(source.read_bytes()).hexdigest() and proof.get('starter_sha256')==record.get('kit_sha256') and proof.get('image')==row['image'] and proof.get('zip_sha256')==hashlib.sha256(full.read_bytes()).hexdigest())
+        images=proof.get('images',{})
+        image_files={p.name:p for p in (ROOT/'web/public/images').rglob('*.png')} if images else {}
+        images_match=bool(images) and all(name.split('/')[-1] in image_files and hashlib.sha256(image_files[name.split('/')[-1]].read_bytes()).hexdigest()==sha for name,sha in images.items())
+        row['fullKit']=bool(row['starterVerified'] and full.is_file() and images_match and proof.get('source_sha256')==hashlib.sha256(source.read_bytes()).hexdigest() and proof.get('starter_sha256')==record.get('kit_sha256') and proof.get('image')==row['image'] and proof.get('zip_sha256')==hashlib.sha256(full.read_bytes()).hexdigest())
     return rows
 
 def enhance_lesson(uid,body):
@@ -36,7 +39,16 @@ def enhance_lesson(uid,body):
     if replacements.is_file() and uid in json.loads(replacements.read_text(encoding='utf-8')):
         quiz_path=AUTHOR/'review-questions.json';quizzes=json.loads(quiz_path.read_text(encoding='utf-8')) if quiz_path.is_file() else {}
         quiz='\n\n```course-quiz\n'+json.dumps(quizzes[uid],ensure_ascii=False)+'\n```\n' if uid in quizzes else ''
-        return first+'\n\n'+START+'\n'+figure+author.read_text(encoding='utf-8').strip()+quiz+'\n'+END+'\n'
+        context=''
+        if re.fullmatch(r'revised-[a-z0-9]+-step-\d+',uid):
+            standards=json.loads((ROOT/'web/content/course-standard.json').read_text(encoding='utf-8'))['courses']
+            for course in standards:
+                step=next((s for s in course['steps'] if s['uid']==uid),None)
+                if step:
+                    graph=['flowchart LR']+[f' S{i}[{json.dumps(label,ensure_ascii=False)}]' for i,label in enumerate(step['flow'])]+[f' S{i} --> S{i+1}' for i in range(len(step['flow'])-1)]
+                    context='\n\n### 接回整门课项目\n\n```course-standard\n'+json.dumps({'sku':course['sku'],'task':step['task']})+'\n```\n\n```mermaid\n'+'\n'.join(graph)+'\n```\n\n'+step['assignment']+'\n\n要留证据：'+step['evidence']+'\n\n在本课实训包中运行：\n\n```bash\npython run_course.py --task '+step['task']+'\n```\n\n本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。\n'
+                    break
+        return first+'\n\n'+START+'\n'+figure+author.read_text(encoding='utf-8').strip()+context+quiz+'\n'+END+'\n'
     opening=START+'\n'+figure+END+'\n'
     closing=START+'\n'+author.read_text(encoding='utf-8').strip()+'\n'+END+'\n'
     return first+'\n\n'+opening+'\n'+rest.lstrip()+'\n'+closing

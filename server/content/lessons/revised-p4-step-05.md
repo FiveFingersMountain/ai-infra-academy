@@ -43,4 +43,34 @@ python run_chapter.py --case transfer --out collective-transfer
 独立任务：增加一个同操作不同shape的反例，以及一个不同进程组恰好同序号的情况，说明日志还缺哪些字段。提交时间轴、至少两个候选原因、区分检查和恢复后的同任务验证。真实集群上的故障注入只在授权测试环境进行，不在生产作业上随意杀rank。
 
 来源：[PyTorch Distributed](https://docs.pytorch.org/docs/stable/distributed.html)、[PyTorch DDP设计](https://docs.pytorch.org/docs/stable/notes/ddp.html)、[Ascend PyTorch](https://github.com/Ascend/pytorch)。
+
+### 接回整门课项目
+
+```course-standard
+{"sku": "p4", "task": "hang"}
+```
+
+```mermaid
+flowchart LR
+ S0["rank状态"]
+ S1["最后进度"]
+ S2["集体操作顺序"]
+ S3["根因假设"]
+ S0 --> S1
+ S1 --> S2
+ S2 --> S3
+```
+
+审查构造rank日志，定位最早异常与不一致的操作序列。
+
+要留证据：rank、操作序号、首个异常、时钟边界
+
+在本课实训包中运行：
+
+```bash
+python run_course.py --task hang
+```
+
+本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。
+
 <!-- commercial-depth:end -->

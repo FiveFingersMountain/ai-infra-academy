@@ -15,7 +15,7 @@ def seed_demo() -> None:
             return
         course = Course(
             slug="agent-rag-101", title="Agent & RAG 实战", subtitle="从模型调用到可验证的检索与工具链",
-            price_cents=99000, difficulty="intermediate", tags="Agent,RAG,Infra", published=True,
+            price_cents=99000, difficulty="intermediate", tags="Agent,RAG,Infra", published=False,
             description="用于验证课程浏览、匿名试听、沙箱购买和学习权限的演示课程。视频素材尚未上传。",
         )
         db.add(course)
@@ -31,7 +31,7 @@ def seed_demo() -> None:
             Lesson(chapter_id=chapter.id, title="检索与回答质量评估",
                    duration_s=1500, video_file_id="vod-003", sort=3),
         ])
-    print("Demo course ready: /courses/agent-rag-101")
+    print("Demo course seeded (unpublished): sample only, not visible in the public catalog.")
 
 
 if __name__ == "__main__":

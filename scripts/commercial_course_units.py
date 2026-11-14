@@ -35,6 +35,8 @@ def main():
             questions.append({'prompt':q,'options':[{'id':chr(65+j),'text':v} for j,v in enumerate(choices)],'answers':[answer],'correct':a,'wrong':{chr(65+j):'回到本课的证据、范围与独立验证，不能从演示跨越到保证。' for j,v in enumerate(choices) if v!=a}})
         for i,(q,a,w1,w2,explanation) in enumerate(extra[sku]):
             choices=[a,w1,w2];rotation=(i+1)%3;choices=choices[rotation:]+choices[:rotation];answer=chr(65+choices.index(a));questions.append({'prompt':q,'options':[{'id':chr(65+j),'text':v} for j,v in enumerate(choices)],'answers':[answer],'correct':explanation,'wrong':{chr(65+j):explanation for j,v in enumerate(choices) if v!=a}})
+        if sku=='b1':
+            questions[1]={'prompt':'企业试点总体验收前，哪些条件必须分别有证据？（多选）','options':[{'id':'A','text':'业务题集达到事先约定的质量与拒答门槛'},{'id':'B','text':'数据授权和租户隔离有可复核记录'},{'id':'C','text':'运行、告警、回滚及责任人完成交接'},{'id':'D','text':'演示HTTP 200且性能高，即可抵消其他缺项'}],'answers':['A','B','C'],'correct':'业务质量、授权隔离与运维交接分别验收；性能不能抵消关键缺项。','wrong':{'D':'HTTP成功与性能不能证明授权、答案质量或运维交接通过。'}}
         assert len(questions)==5;quizzes[f'revised-{sku}-review']=questions
     (AUTHOR/'replacements.json').write_text(json.dumps(replacements,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');(AUTHOR/'review-questions.json').write_text(json.dumps(quizzes,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Course syntheses:',len(briefs)*3,'; corrected quizzes:',sum(map(len,quizzes.values())))

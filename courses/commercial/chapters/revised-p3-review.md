@@ -18,7 +18,7 @@ NVML时间利用率不是SM占用或FLOPS；配额不证明数据隔离。
 
 ### 闭卷重画本课主线
 
-device → resources → deploy → network → storage → quota → cost
+device → resources → observe → network → storage → quota → cost
 
 不用框架名堆砌：每个部件写输入、处理、输出、失败与证据。再打开上文图示，标出你遗漏的因果关系。
 
@@ -26,7 +26,7 @@ device → resources → deploy → network → storage → quota → cost
 | --- | --- | --- |
 | 01 | 步骤① 装底盘（墙 1：装不上） | 设备、驱动、插件、allocatable |
 | 02 | 步骤② 分资源（墙 2：抢卡） | 需求、可分配、已分配、Pending原因 |
-| 03 | 步骤③ 看健康（墙 3：看不见） | manifest、事件、就绪、服务检查 |
+| 03 | 步骤③ 看健康（墙 3：看不见） | 指标定义、已知持续时间、加权与样本均值、覆盖与未知项 |
 | 04 | 步骤④ 拉高速（墙 3 的延伸：看不见的网络） | 字节、有效带宽假设、拓扑与待测项 |
 | 05 | 步骤⑤ 管数据（墙 3 的延伸：看不见的存储） | 文件规模、阶段、冷热状态、加载时间 |
 | 06 | 步骤⑥ 切共享（墙 2 的延伸：卡不够分） | tenant、quota、分配轨迹、等待 |

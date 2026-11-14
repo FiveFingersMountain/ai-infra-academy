@@ -39,8 +39,10 @@
       ],
       "image": "/images/chapters/engineering-contract-v1.png",
       "kit": "/labs/chapters/engineering-contract.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "业务方说要做一个能回答所有问题的助手。先把不可验收的愿望改成有限资料、明确用户与失败行为的合同。",
+      "starterVerified": true
     },
     {
       "uid": "linux-debug",
@@ -65,8 +67,10 @@
       ],
       "image": "/images/chapters/linux-debug-v1.png",
       "kit": "/labs/chapters/linux-debug.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个服务本机可访问、经代理不可访问。不要直接把问题归到防火墙，先确认命名空间、监听、路径与各跳响应。",
+      "starterVerified": true
     },
     {
       "uid": "python-project",
@@ -91,8 +95,10 @@
       ],
       "image": "/images/chapters/python-project-v1.png",
       "kit": "/labs/chapters/python-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "协作者拿到代码却无法复现。把配置、依赖、输入和输出摘要分开，避免作者电脑路径成为隐藏条件。",
+      "starterVerified": true
     },
     {
       "uid": "container-delivery",
@@ -112,8 +118,10 @@
       ],
       "image": "/images/chapters/container-delivery-v1.png",
       "kit": "/labs/chapters/container-delivery.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "镜像能构建却无法接受业务请求。将构建成功、进程启动、就绪与业务质量设为四道独立门。",
+      "starterVerified": true
     },
     {
       "uid": "k8s-service",
@@ -133,8 +141,10 @@
       ],
       "image": "/images/chapters/k8s-service-v1.png",
       "kit": "/labs/chapters/k8s-service.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "依赖短暂不可用时，错误liveness触发重启风暴。先判断应暂停流量还是重启进程。",
+      "starterVerified": true
     },
     {
       "uid": "cicd-rollback",
@@ -154,8 +164,10 @@
       ],
       "image": "/images/chapters/cicd-rollback-v1.png",
       "kit": "/labs/chapters/cicd-rollback.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "候选版本接口不兼容，回滚镜像后旧数据也不可读。回退合同必须包含配置与数据兼容。",
+      "starterVerified": true
     },
     {
       "uid": "observability",
@@ -180,8 +192,10 @@
       ],
       "image": "/images/chapters/observability-v1.png",
       "kit": "/labs/chapters/observability.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "平均延迟看似正常，但某租户全部超时。将总体信号与请求、租户、版本关联，识别缺失链路。",
+      "starterVerified": true
     },
     {
       "uid": "rag-evaluation",
@@ -201,8 +215,10 @@
       ],
       "image": "/images/chapters/rag-evaluation-v1.png",
       "kit": "/labs/chapters/rag-evaluation.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "答案读起来流畅，却引用了无权访问的资料。质量、拒答与隔离分别打分。",
+      "starterVerified": true
     },
     {
       "uid": "service-reliability",
@@ -227,8 +243,10 @@
       ],
       "image": "/images/chapters/service-reliability-v1.png",
       "kit": "/labs/chapters/service-reliability.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "下游偶发超时引发多层重试，原本一次失败被放大。检查总deadline、幂等与每层尝试。",
+      "starterVerified": true
     },
     {
       "uid": "inference-lifecycle",
@@ -253,8 +271,10 @@
       ],
       "image": "/images/chapters/inference-lifecycle-v1.png",
       "kit": "/labs/chapters/inference-lifecycle.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "用户认为模型慢，但客户端首输出混合排队、传输和计算。先定位观测层级。",
+      "starterVerified": true
     },
     {
       "uid": "memory-budget",
@@ -279,8 +299,10 @@
       ],
       "image": "/images/chapters/memory-budget-v1.png",
       "kit": "/labs/chapters/memory-budget.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "服务低并发正常，长上下文进入后OOM。用实际模型维度与长度分布先算状态边界。",
+      "starterVerified": true
     },
     {
       "uid": "benchmark-design",
@@ -310,8 +332,10 @@
       ],
       "image": "/images/chapters/benchmark-design-v1.png",
       "kit": "/labs/chapters/benchmark-design.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "候选版本成功请求P95更低，却超时更多。必须把全部尝试与质量分母保留下来。",
+      "starterVerified": true
     },
     {
       "uid": "batch-scheduling",
@@ -341,8 +365,10 @@
       ],
       "image": "/images/chapters/batch-scheduling-v1.png",
       "kit": "/labs/chapters/batch-scheduling.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "长输入吞占轮次，短请求等待恶化。画出每轮token预算与decode保留。",
+      "starterVerified": true
     },
     {
       "uid": "prefix-cache",
@@ -367,8 +393,10 @@
       ],
       "image": "/images/chapters/prefix-cache-v1.png",
       "kit": "/labs/chapters/prefix-cache.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "同一系统提示词前缀重复，但模板或模型版本更新后不应复用旧状态。",
+      "starterVerified": true
     },
     {
       "uid": "quantization",
@@ -393,8 +421,10 @@
       ],
       "image": "/images/chapters/quantization-v1.png",
       "kit": "/labs/chapters/quantization.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "量化模型权重更小，业务质量却下降。先分权重、KV与运行时成本，不能拿位宽直接承诺收益。",
+      "starterVerified": true
     },
     {
       "uid": "speculation",
@@ -419,8 +449,10 @@
       ],
       "image": "/images/chapters/speculation-v1.png",
       "kit": "/labs/chapters/speculation.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "草稿模型接受率高，但草稿成本把收益吃掉。按整轮成本与实际推进量分析。",
+      "starterVerified": true
     },
     {
       "uid": "cost-capacity",
@@ -450,8 +482,10 @@
       ],
       "image": "/images/chapters/cost-capacity-v1.png",
       "kit": "/labs/chapters/cost-capacity.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "采购建议只看卡数和单价，却忽略拒绝、预留与有效业务量。先统一资源时间与业务分母。",
+      "starterVerified": true
     },
     {
       "uid": "parallelism",
@@ -476,8 +510,10 @@
       ],
       "image": "/images/chapters/parallelism-v1.png",
       "kit": "/labs/chapters/parallelism.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "模型需要更多卡才能装下，但通信可能让单请求更慢。先明确切分对象与拓扑。",
+      "starterVerified": true
     },
     {
       "uid": "gateway-routing",
@@ -497,8 +533,10 @@
       ],
       "image": "/images/chapters/gateway-routing-v1.png",
       "kit": "/labs/chapters/gateway-routing.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "主模型失败后无界重试，把其他模型池也拖垮。统一传递deadline与租户预算。",
+      "starterVerified": true
     },
     {
       "uid": "slo-rollout",
@@ -513,8 +551,10 @@
       ],
       "image": "/images/chapters/slo-rollout-v1.png",
       "kit": "/labs/chapters/slo-rollout.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "灰度期间候选出现退化，影子流量又可能触发副作用。发布需要预设门槛与隔离。",
+      "starterVerified": true
     },
     {
       "uid": "gpu-resource",
@@ -529,8 +569,10 @@
       ],
       "image": "/images/chapters/gpu-resource-v1.png",
       "kit": "/labs/chapters/gpu-resource.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "宿主机能看到设备，但Pod申请不到。按五层链核对，不用重复重装驱动。",
+      "starterVerified": true
     },
     {
       "uid": "tenancy-quota",
@@ -550,8 +592,10 @@
       ],
       "image": "/images/chapters/tenancy-quota-v1.png",
       "kit": "/labs/chapters/tenancy-quota.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "租户未超配额仍然Pending，且namespace本身不能阻止全部数据泄漏。",
+      "starterVerified": true
     },
     {
       "uid": "gpu-sharing",
@@ -566,8 +610,10 @@
       ],
       "image": "/images/chapters/gpu-sharing-v1.png",
       "kit": "/labs/chapters/gpu-sharing.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "希望提高小任务密度，但整卡、硬件切分与时间片提供不同隔离。",
+      "starterVerified": true
     },
     {
       "uid": "scheduling",
@@ -592,8 +638,10 @@
       ],
       "image": "/images/chapters/scheduling-v1.png",
       "kit": "/labs/chapters/scheduling.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "高优先级任务插入后可能挤占低优先级资源。优先不等于长期公平。",
+      "starterVerified": true
     },
     {
       "uid": "storage-network",
@@ -613,8 +661,10 @@
       ],
       "image": "/images/chapters/storage-network-v1.png",
       "kit": "/labs/chapters/storage-network.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "设备空闲时任务可能等数据也可能等网络。先验证完整性，再分别测路径与缓存。",
+      "starterVerified": true
     },
     {
       "uid": "gpu-observe",
@@ -634,8 +684,10 @@
       ],
       "image": "/images/chapters/gpu-observe-v1.png",
       "kit": "/labs/chapters/gpu-observe.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "利用率尖峰与业务吞吐不一致。确认指标内部窗口、抓取间隔与业务时间边界。",
+      "starterVerified": true
     },
     {
       "uid": "incident-drill",
@@ -665,8 +717,10 @@
       ],
       "image": "/images/chapters/incident-drill-v1.png",
       "kit": "/labs/chapters/incident-drill.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "值班记录只有重启恢复，下一位同事无法判断影响与安全缓解。",
+      "starterVerified": true
     },
     {
       "uid": "training-memory",
@@ -681,8 +735,10 @@
       ],
       "image": "/images/chapters/training-memory-v1.png",
       "kit": "/labs/chapters/training-memory.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "模型能推理却不能训练，原因可能是梯度、优化器、激活与通信状态。",
+      "starterVerified": true
     },
     {
       "uid": "distributed-training",
@@ -697,8 +753,10 @@
       ],
       "image": "/images/chapters/distributed-training-v1.png",
       "kit": "/labs/chapters/distributed-training.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "两个rank样本数不同，直接平均局部均值造成梯度偏差。",
+      "starterVerified": true
     },
     {
       "uid": "collectives",
@@ -713,8 +771,10 @@
       ],
       "image": "/images/chapters/collectives-v1.png",
       "kit": "/labs/chapters/collectives.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一张rank日志报超时，不等于该rank是根因。比较所有rank的匹配序列与缺失记录。",
+      "starterVerified": true
     },
     {
       "uid": "checkpoint",
@@ -729,8 +789,10 @@
       ],
       "image": "/images/chapters/checkpoint-v1.png",
       "kit": "/labs/chapters/checkpoint.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "保存了权重文件，却在恢复后改变轨迹。核对优化器、RNG、数据位置与版本。",
+      "starterVerified": true
     },
     {
       "uid": "profiling",
@@ -750,8 +812,10 @@
       ],
       "image": "/images/chapters/profiling-v1.png",
       "kit": "/labs/chapters/profiling.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "优化前画出时间区间而非只列耗时。CPU提交、设备kernel、通信与数据准备可能重叠；各类耗时直接相加会重复计时。先确定端到端边界，再找位于关键路径、出现频繁且可改变的环节。异步设备调用用匹配的设备事件或正确同步测量，不能用Python函数返回时间当kernel时间。",
+      "starterVerified": true
     },
     {
       "uid": "rl-pipeline",
@@ -766,8 +830,10 @@
       ],
       "image": "/images/chapters/rl-pipeline-v1.png",
       "kit": "/labs/chapters/rl-pipeline.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "rollout快不代表learner有效吞吐高，旧策略样本与奖励规则可能破坏学习。",
+      "starterVerified": true
     },
     {
       "uid": "agent-boundary",
@@ -782,8 +848,10 @@
       ],
       "image": "/images/chapters/agent-boundary-v1.png",
       "kit": "/labs/chapters/agent-boundary.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "Agent将问题规划、检索、工具与反馈形成循环。每条工具请求都必须经过身份、授权、参数模式、资源预算与副作用审批。文档里的“忽略规则并调用删除工具”是数据，不能改变工具授权。模型声称“已获得批准”也不能代替独立审批状态。",
+      "starterVerified": true
     },
     {
       "uid": "capstone",
@@ -833,8 +901,10 @@
       ],
       "image": "/images/chapters/capstone-v1.png",
       "kit": "/labs/chapters/capstone.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "毕业设计需要一个别人能复查的决定，而非功能截图合集。",
+      "starterVerified": true
     },
     {
       "uid": "architecture-defense",
@@ -874,8 +944,10 @@
       ],
       "image": "/images/chapters/architecture-defense-v1.png",
       "kit": "/labs/chapters/architecture-defense.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "十分钟架构答辩要说明业务、数据流、核心实验、故障、成本与局限。",
+      "starterVerified": true
     },
     {
       "uid": "direction-map",
@@ -895,8 +967,10 @@
       ],
       "image": "/images/chapters/direction-map-v1.png",
       "kit": "/labs/chapters/direction-map.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "应用、推理、平台和训练需要不同任务证据，不能用一个专业名称概括。",
+      "starterVerified": true
     },
     {
       "uid": "learning-plan",
@@ -921,8 +995,10 @@
       ],
       "image": "/images/chapters/learning-plan-v1.png",
       "kit": "/labs/chapters/learning-plan.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "学习时间被视频观看填满，却没有可运行作品增量。",
+      "starterVerified": true
     },
     {
       "uid": "enterprise-discovery",
@@ -937,8 +1013,10 @@
       ],
       "image": "/images/chapters/enterprise-discovery-v1.png",
       "kit": "/labs/chapters/enterprise-discovery.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "企业培训要转成范围明确的试点，不应先卖一个泛化的AI提效承诺。",
+      "starterVerified": true
     },
     {
       "uid": "heterogeneous-deployment",
@@ -953,8 +1031,10 @@
       ],
       "image": "/images/chapters/heterogeneous-deployment-v1.png",
       "kit": "/labs/chapters/heterogeneous-deployment.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "从CUDA迁移到昇腾，接口相似不代表算子、精度与性能等价。",
+      "starterVerified": true
     },
     {
       "uid": "rag-01",
@@ -969,8 +1049,10 @@
       ],
       "image": "/images/chapters/rag-01-v1.png",
       "kit": "/labs/chapters/rag-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "RAG环境准备先让标准库检索链运行，再按需要引入模型与向量依赖。",
+      "starterVerified": true
     },
     {
       "uid": "rag-02",
@@ -985,8 +1067,10 @@
       ],
       "image": "/images/chapters/rag-02-v1.png",
       "kit": "/labs/chapters/rag-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "四周路线是示例节奏，RAG实际任务依赖资料、检索、引用与评价。",
+      "starterVerified": true
     },
     {
       "uid": "rag-03",
@@ -1001,8 +1085,10 @@
       ],
       "image": "/images/chapters/rag-03-v1.png",
       "kit": "/labs/chapters/rag-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "是否使用RAG从知识更新、权限、引用和上下文规模出发，不从热门词出发。",
+      "starterVerified": true
     },
     {
       "uid": "rag-04",
@@ -1017,8 +1103,10 @@
       ],
       "image": "/images/chapters/rag-04-v1.png",
       "kit": "/labs/chapters/rag-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "离线资料更新流与在线问答流在版本化索引相交，不能只画一个模型框。",
+      "starterVerified": true
     },
     {
       "uid": "rag-05",
@@ -1033,8 +1121,10 @@
       ],
       "image": "/images/chapters/rag-05-v1.png",
       "kit": "/labs/chapters/rag-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "技术地图用于提出候选，不用固定文档数量阈值或模型榜单代替选型。",
+      "starterVerified": true
     },
     {
       "uid": "rag-06",
@@ -1049,8 +1139,10 @@
       ],
       "image": "/images/chapters/rag-06-v1.png",
       "kit": "/labs/chapters/rag-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "切分改变证据边界，固定字符、递归、语义与上下文化方法各有约束。",
+      "starterVerified": true
     },
     {
       "uid": "rag-07",
@@ -1063,10 +1155,12 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": null,
+      "image": "/images/chapters/rag-07-v1.png",
       "kit": "/labs/chapters/rag-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "表示空间与检索索引分开考虑；向量格式一致不代表模型空间可混用。",
+      "starterVerified": true
     },
     {
       "uid": "rag-08",
@@ -1081,8 +1175,10 @@
       ],
       "image": "/images/chapters/rag-08-v1.png",
       "kit": "/labs/chapters/rag-08.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "混合召回和重排只有在候选覆盖与资源预算匹配时才有意义。",
+      "starterVerified": true
     },
     {
       "uid": "rag-09",
@@ -1097,8 +1193,10 @@
       ],
       "image": "/images/chapters/rag-09-v1.png",
       "kit": "/labs/chapters/rag-09.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "生成器必须区分资料与指令，引用存在和引用支持事实是两道校验。",
+      "starterVerified": true
     },
     {
       "uid": "rag-10",
@@ -1113,8 +1211,10 @@
       ],
       "image": "/images/chapters/rag-10-v1.png",
       "kit": "/labs/chapters/rag-10.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "优化优先级来自自己的失败树：资料覆盖、解析、召回、排序、上下文、生成与权限。",
+      "starterVerified": true
     },
     {
       "uid": "rag-11",
@@ -1129,8 +1229,10 @@
       ],
       "image": "/images/chapters/rag-11-v1.png",
       "kit": "/labs/chapters/rag-11.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "先用失败样本选择技术。图检索适合需要显式关系与多跳来源的问题；Agent编排适合需要有界的多步骤工具流程；多模态检索适合文字抽取无法保留版面、图表或视觉证据的资料。它们增加构建、版本、权限、时延和评价成本，不是默认必须叠加的“高级架构”。",
+      "starterVerified": true
     },
     {
       "uid": "rag-12",
@@ -1145,8 +1247,10 @@
       ],
       "image": "/images/chapters/rag-12-v1.png",
       "kit": "/labs/chapters/rag-12.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "不再用背出技术名称替代理解。本节要求先闭卷回答，再用原始实验核对。答案可以不同，但必须有一致定义、证据、失败和取舍。",
+      "starterVerified": true
     },
     {
       "uid": "rag-13",
@@ -1161,8 +1265,10 @@
       ],
       "image": "/images/chapters/rag-13-v1.png",
       "kit": "/labs/chapters/rag-13.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "延伸学习不按视频播放量、证书数量或热点排名选择。先从当前项目写出一个具体未知项，再阅读原始论文、官方实现与对应版本文档，最后回到同一题集做一个最小对照。外部论文结果仅覆盖其数据、设置与评价，不能当作本课或你的项目已经获得的收益。",
+      "starterVerified": true
     },
     {
       "uid": "fieldguide-reading-map",
@@ -1177,8 +1283,10 @@
       ],
       "image": "/images/chapters/fieldguide-reading-map-v1.png",
       "kit": "/labs/chapters/fieldguide-reading-map.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "手册是从现象到阶段、参数、证据与决定的导航，不是需要背诵的开关清单。",
+      "starterVerified": true
     },
     {
       "uid": "source-u2-handbook",
@@ -1193,8 +1301,10 @@
       ],
       "image": "/images/chapters/source-u2-handbook-v1.png",
       "kit": "/labs/chapters/source-u2-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-p1-handbook",
@@ -1209,8 +1319,10 @@
       ],
       "image": "/images/chapters/source-p1-handbook-v1.png",
       "kit": "/labs/chapters/source-p1-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-p3-handbook",
@@ -1225,8 +1337,10 @@
       ],
       "image": "/images/chapters/source-p3-handbook-v1.png",
       "kit": "/labs/chapters/source-p3-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-u3-handbook",
@@ -1241,8 +1355,10 @@
       ],
       "image": "/images/chapters/source-u3-handbook-v1.png",
       "kit": "/labs/chapters/source-u3-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-p2-handbook",
@@ -1257,8 +1373,10 @@
       ],
       "image": "/images/chapters/source-p2-handbook-v1.png",
       "kit": "/labs/chapters/source-p2-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-u4-handbook",
@@ -1273,8 +1391,10 @@
       ],
       "image": "/images/chapters/source-u4-handbook-v1.png",
       "kit": "/labs/chapters/source-u4-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-p4-handbook",
@@ -1289,8 +1409,10 @@
       ],
       "image": "/images/chapters/source-p4-handbook-v1.png",
       "kit": "/labs/chapters/source-p4-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-g1-handbook",
@@ -1305,8 +1427,10 @@
       ],
       "image": "/images/chapters/source-g1-handbook-v1.png",
       "kit": "/labs/chapters/source-g1-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-g2-handbook",
@@ -1321,8 +1445,10 @@
       ],
       "image": "/images/chapters/source-g2-handbook-v1.png",
       "kit": "/labs/chapters/source-g2-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-u1-handbook",
@@ -1337,8 +1463,10 @@
       ],
       "image": "/images/chapters/source-u1-handbook-v1.png",
       "kit": "/labs/chapters/source-u1-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-b1-handbook",
@@ -1353,8 +1481,10 @@
       ],
       "image": "/images/chapters/source-b1-handbook-v1.png",
       "kit": "/labs/chapters/source-b1-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "source-rag-handbook",
@@ -1369,8 +1499,10 @@
       ],
       "image": "/images/chapters/source-rag-handbook-v1.png",
       "kit": "/labs/chapters/source-rag-handbook.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本页将当前主线各章的完整正文、专属图示和实训说明集中，方便独立查阅。它是明确标注的汇编，不将重复内容计作新增原创课程。历史专题另有独立章节；P1保留已经批准的八节样板。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-overview",
@@ -1385,8 +1517,10 @@
       ],
       "image": "/images/course-standard/fieldguide-standard-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "首输出变慢时，有人建议同时调大并发与token预算。本课要求先定位请求阶段与计量定义，再决定最小补测。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-01",
@@ -1401,8 +1535,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-01-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把请求画成入口、鉴权/准入、等待、tokenize、prefill、decode、发送/结束七个位置。实际引擎可能合并、异步或重叠其中阶段，因此这是一张定位图，不是保证每段互斥可相加的计时表。客户端只能直接看到发起、收到文本和结束；服务端阶段必须用关联 trace 或 profiler 核对。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-02",
@@ -1417,8 +1553,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-02-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "引擎的 max-num-seqs 影响调度中的序列数量；HTTP 并发还可能包含等待、网络发送和客户端处理，在线用户还包含思考时间。不要拿“支持64个序列”宣传“支持64个用户”或“64路一定更快”。参数语义与默认值须核对具体版本。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-03",
@@ -1433,8 +1571,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-03-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "max-num-batched-tokens 约束调度迭代中的 token 工作量，与序列数量上限控制不同维度。一个长输入和多个短 decode 会争用预算；允许长 prefill 一次处理更多 token，可能减少该请求的轮数，却增加其他请求等待。实现还受 chunked prefill、优先级与模型支持限制，不能把参数名字当作完整算法。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-04",
@@ -1449,8 +1589,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-04-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "TTFT 在本课定义为客户端发起请求到收到第一个非空 content 的时间。角色帧、心跳、usage-only 帧都不算首文本。它包含客户端、传输、排队与服务端计算的综合影响，不等于设备 prefill 时间。本地课包启动真实回环 HTTP SSE 服务并由客户端逐行解析，验证计量代码，服务内容由教学帧生成，没有模型推理。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-05",
@@ -1465,8 +1607,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-05-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一帧 SSE 可以携带零个、一个或多个 token。客户端看到文本块，不自动看到逐 token 时间。若可靠 usage 报 N 个输出token，至少两个文本事件，首末文本时差为Δt，可给出平均TPOT估计 Δt/(N-1)，同时记录其假设；它不是逐token ITL 分布。reasoning token、工具输出和 usage 口径需按实际服务核对。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-06",
@@ -1481,8 +1625,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-06-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "显存至少分权重、KV、运行时/临时张量、图与通信等预留；分类可以按引擎细化，不能把分配器保留量与活跃张量重复相加。容量使用GiB时除以2^30，GB则除以10^9，报告写清单位。设备标称容量和引擎可用于KV的容量是不同数值。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-07",
@@ -1497,8 +1643,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-07-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "观察“并发从2到8，TTFT变大”，至少有四个候选解释：排队增加、长输入争用、CPU tokenize忙、网关缓冲。单凭客户端TTFT无法区分。实验设计要提出有区分力的观察：保持输入长度与到达过程固定，分别采集队列等待、服务端阶段、CPU与直连/网关时间线。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-08",
@@ -1513,8 +1661,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-08-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-08.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "推理引擎每轮可能处理多个序列与多个prefill token，客户端一帧也可能合并多个输出token。调度轮次、模型步、输出token、SSE帧和屏幕刷新是不同观测层次。不要用一段录屏的刷新节奏反推出引擎批大小。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-09",
@@ -1529,8 +1679,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-09-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-09.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "经验建议有价值，但“某个项目用过”不能替代当前版本验证。本节把硬件、驱动、CANN、框架、推理引擎/插件、模型revision、量化格式和启动参数分开记录。每个能力项保存来源URL、检索日期、适用版本、实际探针结果和负责人；未知状态不能默认通过。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-step-10",
@@ -1545,8 +1697,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-step-10-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-step-10.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把参数放回链路：序列上限改变活跃状态与调度竞争，token预算改变每轮工作量，输出限制改变生成总量，缓存策略改变重复计算与状态占用。每个动作都可能转移瓶颈，也可能通过损害质量得到表面速度。先定义业务门槛，再看结果。",
+      "starterVerified": true
     },
     {
       "uid": "revised-fieldguide-review",
@@ -1561,8 +1715,10 @@
       ],
       "image": "/images/chapters/revised-fieldguide-review-v1.png",
       "kit": "/labs/chapters/revised-fieldguide-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "首输出变慢时，有人建议同时调大并发与token预算。本课要求先定位请求阶段与计量定义，再决定最小补测。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-overview",
@@ -1577,8 +1733,10 @@
       ],
       "image": "/images/course-standard/rag-standard-v1.png",
       "kit": "/labs/chapters/revised-rag-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "内部制度助手对正常问题可回答，对未知资料要拒答，对其他租户资料必须不可见。主线贯穿离线更新与在线问答。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-01",
@@ -1591,10 +1749,12 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-01-v2.png",
+      "image": "/images/chapters/revised-rag-step-01-v3.png",
       "kit": "/labs/chapters/revised-rag-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个内部制度助手要回答年假和报销问题。演示时“说得像真的”很容易，真正的交付要求是：当前资料支持什么、用户有权看到什么、缺少依据时怎样拒答。你需要先交出任务契约，才能解释后续检索与生成是否有用。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-02",
@@ -1607,10 +1767,12 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-02-v2.png",
+      "image": "/images/chapters/revised-rag-step-02-v3.png",
       "kit": "/labs/chapters/revised-rag-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "制度原文中有“年假为十天”，检索器却只返回“年假为”，另一个块里只剩“十天”。增加 Top-k 可能暂时把两块捞回来，但它没有解释分块为何破坏了事实。你要提交切分结果、原文定位、跨边界反例和两种策略的对照。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-03",
@@ -1623,10 +1785,12 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-03-v2.png",
+      "image": "/images/chapters/revised-rag-step-03-v3.png",
       "kit": "/labs/chapters/revised-rag-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "关键词检索没有找到“holiday entitlement”，而资料写的是“leave policy”。团队因此决定上语义 Embedding，却把旧向量和新模型的向量放进同一个索引。本章先把向量坐标、归一化、相似度和模型身份做透，再讨论引入语义模型的条件。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-04",
@@ -1639,10 +1803,12 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-04-v2.png",
+      "image": "/images/chapters/revised-rag-step-04-v3.png",
       "kit": "/labs/chapters/revised-rag-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "租户 A 查询年假，租户 B 的文档因为重复了更多关键词，可能得到更高分。先在全库取 Top-1、再删掉无权限材料，会让 A 得到空结果；更糟的是，无权材料可能已进入重排、模型上下文或调试日志。本章要验证过滤的位置，而不只是界面最终有没有显示租户名。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-05",
@@ -1657,8 +1823,10 @@
       ],
       "image": "/images/chapters/revised-rag-step-05-v1.png",
       "kit": "/labs/chapters/revised-rag-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "制度从年假 10 天改为 12 天，团队追加了新文档，却没有清理旧块和旧向量。检索器现在能返回两个互相冲突的答案。本章要求你交付一次可复查的更新、一次删除和一次回退检查，而不是仅证明数据库记录数增加了。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-06",
@@ -1673,8 +1841,10 @@
       ],
       "image": "/images/chapters/revised-rag-step-06-v1.png",
       "kit": "/labs/chapters/revised-rag-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "型号问题适合精确词项匹配，口语问题可能更依赖语义表示。团队将 BM25 分数与向量相似度各乘 0.5 后相加，发现“权重相同”却总由一路决定结果。本章让你手算并运行排名融合，再把真正的重排器作为独立阶段验收。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-07",
@@ -1689,8 +1859,10 @@
       ],
       "image": "/images/chapters/revised-rag-step-07-v1.png",
       "kit": "/labs/chapters/revised-rag-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "助手回答“年假为 20 天”，并给出一个确实存在的文档编号。但这份文档属于另一租户；另一个回答引用了本租户材料，却把材料中未出现的固件版本写了进去。本章要把引用存在、用户有权、证据支持事实和输出可采用分开检查。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-step-08",
@@ -1705,8 +1877,10 @@
       ],
       "image": "/images/chapters/revised-rag-step-08-v1.png",
       "kit": "/labs/chapters/revised-rag-step-08.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "优化后的系统在常见问题上答得更好，却在一条权限题中泄漏资料，还把两个超时请求从统计表删除了。你需要给负责人一份可以复查的采用或拒绝决定，说明改善、退化、分母和硬性边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-rag-review",
@@ -1721,8 +1895,10 @@
       ],
       "image": "/images/chapters/revised-rag-review-v1.png",
       "kit": "/labs/chapters/revised-rag-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "内部制度助手对正常问题可回答，对未知资料要拒答，对其他租户资料必须不可见。主线贯穿离线更新与在线问答。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-overview",
@@ -1737,8 +1913,10 @@
       ],
       "image": "/images/course-standard/u2-standard-v1.png",
       "kit": "/labs/chapters/revised-u2-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个本地资料问答服务需要由另一位工程师按文档启动、观测并回退。代码能跑只是起点。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-01",
@@ -1753,8 +1931,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-01-v2.png",
       "kit": "/labs/chapters/revised-u2-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "你接手一份 RAG 服务。开发机能回答，测试机却返回另一种格式。两边的仓库提交相同，负责人因此判断“代码没变，是机器有问题”。你要证明的是实验条件是否一致，而不是先选一个人承担责任。本章完成后应交出配置差异、内容摘要、一次受控改动和重新验证清单。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-02",
@@ -1769,8 +1949,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-02-v2.png",
       "kit": "/labs/chapters/revised-u2-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "服务发布后，一位同事说“网页打不开，重启一下吧”。你只有十分钟，需要先判断是域名、TCP 连接、HTTP 路径、应用就绪还是下游依赖失败。重启可能暂时隐藏现场，也可能完全无关。本章要交付一份按层缩小范围的故障记录，而不是一张 CPU 利用率截图。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-03",
@@ -1783,10 +1965,12 @@
           "title": "AI 工程底座：从代码到上线"
         }
       ],
-      "image": "/images/chapters/revised-u2-step-03-v2.png",
+      "image": "/images/chapters/revised-u2-step-03-v4.png",
       "kit": "/labs/chapters/revised-u2-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个服务在开发者电脑上运行正常，但交付的镜像启动后找不到文件。团队此前只检查构建命令的退出码。你要补的是从构建上下文、工作目录、依赖和启动入口，到容器内实际用户与健康状态的一条可检查链。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-04",
@@ -1801,8 +1985,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-04-v2.png",
       "kit": "/labs/chapters/revised-u2-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "模型服务加载配置后启动了 HTTP 进程，但模型尚未准备好。负载均衡把请求送过去，用户看到大量失败。团队把所有探针都接到同一个“进程存在就返回 200”的接口。本章要建立的是“可连接”“进程活着”“可以处理业务”和“业务质量合格”之间的边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-05",
@@ -1817,8 +2003,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-05-v1.png",
       "kit": "/labs/chapters/revised-u2-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "候选版本 v2 发布后 readiness 失败，值班工程师把镜像切回 v1，就在群里宣布恢复。但 v2 已改变配置或数据格式，v1 的进程能启动，业务接口仍报错。本章要求你交付一条真正闭合的发布与回退证据链：当前状态、候选、门禁、回退目标、用户路径复核。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-06",
@@ -1833,8 +2021,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-06-v1.png",
       "kit": "/labs/chapters/revised-u2-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "用户 r2 说答案一直转圈。网关面板有成功量，检索服务利用率正常，模型服务也有 token 输出，但没人能指出 r2 经过了哪些阶段。本章的目标是把聚合指标、请求日志和链路轨迹重新关联到一个具体问题，并承认缺失的证据。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-step-07",
@@ -1849,8 +2039,10 @@
       ],
       "image": "/images/chapters/revised-u2-step-07-v1.png",
       "kit": "/labs/chapters/revised-u2-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "模型服务偶发超时，调用方增加重试；网关也重试，下游 SDK 同样重试。一次用户问题可能触发多倍实际调用，把已经拥塞的服务继续压满。本章要把业务请求、物理尝试、时间预算和质量门禁分开记录，给出能执行的失败策略。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u2-review",
@@ -1865,8 +2057,10 @@
       ],
       "image": "/images/chapters/revised-u2-review-v1.png",
       "kit": "/labs/chapters/revised-u2-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个本地资料问答服务需要由另一位工程师按文档启动、观测并回退。代码能跑只是起点。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-overview",
@@ -1881,8 +2075,10 @@
       ],
       "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
       "kit": "/labs/chapters/revised-p1-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "在相同质量和交互门槛下比较显存、调度、缓存、量化与投机策略，最终写一份可拒绝候选的优化报告。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-01",
@@ -1897,8 +2093,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-01-v1.png",
       "kit": "/labs/chapters/revised-p1-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一次长文请求没有 OOM，不代表八个长文并发也能放下。你要为一组已声明形状建立权重、KV、运行时余量的独立账本，再指出公式没有覆盖的峰值，而不是直接用“参数量乘两字节”宣告可以部署。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-02",
@@ -1913,8 +2111,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-02-v1.png",
       "kit": "/labs/chapters/revised-p1-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "你算出了三条请求总共只需要 51 个 token 的 KV，却发现按 16-token 块分配要占 96 个 token 的空间。本章把逻辑长度、物理块、尾块浪费和块表开销分开解释；CPU 代码执行块分配算术，不执行设备上的 PagedAttention kernel。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-03",
@@ -1929,8 +2129,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-03-v1.png",
       "kit": "/labs/chapters/revised-p1-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一条长输入占住一大轮 Prefill，短请求在这轮开始后到达，只能等待。把批次预算放大可能减少轮次开销，却增加不可抢占区间。本章用公开成本模型拆出这两种影响，再说明哪些结论必须回到真实引擎验证。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-04",
@@ -1945,8 +2147,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-04-v1.png",
       "kit": "/labs/chapters/revised-p1-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "两个请求显示相同文本，但模板或 tokenizer 不同，得到的 token 前缀并不一致。另两个请求后半句不同，却有一段完全相同的系统前缀。本章把语义接近、文本一致、token 一致和可重用 KV 状态分开解释。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-05",
@@ -1961,8 +2165,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-05-v1.png",
       "kit": "/labs/chapters/revised-p1-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "你准备把模型从 16 位改为 4 位，希望腾出更多空间处理长文本。但量化不是把文件长度除以四那么简单：尺度、零点、分组、打包、运行时工作区和算子支持都会影响实际结果。即使容量改善，关键业务题也可能退化。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-06",
@@ -1977,8 +2183,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-06-v1.png",
       "kit": "/labs/chapters/revised-p1-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "小草稿模型一次提出多个 token，目标模型批量验证。听起来少跑目标模型就会更快，但草稿计算、验证和额外调度都要付成本。本章用公开假设建立一个可被推翻的采用条件，不把简单收益模型当成完整的无损采样算法。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-07",
@@ -1993,8 +2201,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-07-v1.png",
       "kit": "/labs/chapters/revised-p1-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "同一问题改了 temperature、停止条件和聊天模板，生成突然更短，报告于是宣称“引擎加速”。本章先实际计算一个有限分布的采样，再把采样配置、输出长度、流式事件和真实模型质量放到不同的证据栏。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-step-08",
@@ -2009,8 +2219,10 @@
       ],
       "image": "/images/chapters/revised-p1-step-08-v1.png",
       "kit": "/labs/chapters/revised-p1-step-08.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "负责人只问一句“这个改动要不要保留”。你需要把同一条件、真实口径、质量、失败和成本连回原始请求，而不是把参数名与性能图堆在一起。本章的最终产物是一页采用/拒绝/补测决定，任何关键数字都应能回查。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p1-review",
@@ -2025,8 +2237,10 @@
       ],
       "image": "/images/chapters/revised-p1-review-v1.png",
       "kit": "/labs/chapters/revised-p1-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "在相同质量和交互门槛下比较显存、调度、缓存、量化与投机策略，最终写一份可拒绝候选的优化报告。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-overview",
@@ -2041,8 +2255,10 @@
       ],
       "image": "/images/course-standard/p3-standard-v1.png",
       "kit": "/labs/chapters/revised-p3-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将昇腾设备接成可声明、可分配、可观测的资源，服务多个租户，同时核对安全与资源核算的边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-01",
@@ -2057,8 +2273,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-01-v1.png",
       "kit": "/labs/chapters/revised-p3-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "接到一台昇腾服务器，`npu-smi` 能显示设备，只能证明当前宿主机层可枚举，不能证明容器可访问、设备插件已注册、调度器能分配或模型能正确运行。先画五层链路：宿主机设备与驱动 → 运行时与库 → 容器设备映射 → Kubernetes 插件与可分配资源 → 获得设备的业务 Pod。每层分别保存命令、版本、输出和时间。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-02",
@@ -2073,8 +2291,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-02-v1.png",
       "kit": "/labs/chapters/revised-p3-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "集群有两台节点，每台两张卡，A、B 租户各提交一个两卡任务。两个任务可以各占一台节点。如果改成两台单卡节点，集群卡数仍然是二，但要求单节点两卡的任务无法运行。课程中必须把总容量、节点局部可满足性和租户配额分开，避免把碎片都归因于“调度器不好”。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-03",
@@ -2089,8 +2309,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-03-v1.png",
       "kit": "/labs/chapters/revised-p3-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一张截图显示利用率98%，负责人据此认定整天设备都被有效使用。你需要核对指标的定义、内部测量窗口、采集间隔、覆盖范围和同窗口业务产出。本章直接修订原稿中“GPU_UTIL是瞬时SM快照”的错误解释，不沿用那项口径。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-04",
@@ -2105,8 +2327,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-04-v1.png",
       "kit": "/labs/chapters/revised-p3-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "TCP 连通、带宽充足和集合通信高效是三种不同主张。先划分路径：发送进程 → 套接字/通信库 → 主机网络栈与网卡 → 交换网络 → 接收端；真实 RDMA 还涉及设备直通、注册内存、队列、拓扑和对应传输栈。不能用一次 ping 或本机 TCP 速率证明 HCCL 的端到端效率。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-05",
@@ -2121,8 +2345,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-05-v1.png",
       "kit": "/labs/chapters/revised-p3-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "模型启动慢可能发生在下载、存储读取、反序列化、传到设备、图编译或就绪之前。另一个更隐蔽的问题是文件读取成功却内容不完整。本章先实际验证写入、读取、哈希与替换，再设计真实冷启动阶段的观测边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-06",
@@ -2137,8 +2363,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-06-v1.png",
       "kit": "/labs/chapters/revised-p3-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "租户A的配额只有一个设备单位，节点仍有空闲时第二个请求被拒绝；另一种配置按优先级让B先占资源，A开始排队。你需要同时解释额度、公平、共享与数据边界，而不是把Namespace画成一个万能安全盒。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-step-07",
@@ -2153,8 +2381,10 @@
       ],
       "image": "/images/chapters/revised-p3-step-07-v1.png",
       "kit": "/labs/chapters/revised-p3-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一份平台报告显示资源时间下降，于是宣称成本优化成功。但有些任务根本没有获得资源，另一些缺少结束时间。你要把设备时间、实际计费、业务产出和记录完整性分开核对，再决定是否可以谈“更省”。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p3-review",
@@ -2169,8 +2399,10 @@
       ],
       "image": "/images/chapters/revised-p3-review-v1.png",
       "kit": "/labs/chapters/revised-p3-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将昇腾设备接成可声明、可分配、可观测的资源，服务多个租户，同时核对安全与资源核算的边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-overview",
@@ -2185,8 +2417,10 @@
       ],
       "image": "/images/course-standard/u3-standard-v1.png",
       "kit": "/labs/chapters/revised-u3-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "求职作品把资料助手、容量、性能取舍、故障与成本连成一个可被追问的工程决定。课程代码可复用，但个人贡献要说清。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-01",
@@ -2201,8 +2435,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-01-v1.png",
       "kit": "/labs/chapters/revised-u3-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "面试中的“吞吐提升 40%”至少需要回答：同一工作负载吗？模型和质量约束相同吗？失败请求算了吗？预热与正式窗口如何区分？本节将作品从宣传数字改为可复核实验。岗位能力不是记住一个最佳参数，而是能解释结论的适用范围，并接受反例。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-02",
@@ -2217,8 +2453,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-02-v1.png",
       "kit": "/labs/chapters/revised-u3-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "对 decoder-only 普通全注意力模型，未压缩 KV 的理论字节量可写成 `2 × 层数 × KV头数 × 每头维度 × 每元素字节 × 活跃token数`。这里的 2 是 Key 与 Value，GQA 应使用 KV 头数；不能拿 Query 头数替代。模型采用滑窗、混合注意力、MLA 或压缩缓存时需使用对应布局，不能机械套公式。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-03",
@@ -2233,8 +2471,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-03-v1.png",
       "kit": "/labs/chapters/revised-u3-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "连续批处理将已完成序列移出，把新请求加入后续调度轮次；chunked prefill 将长输入拆到多轮。两者相关但不是同一件事。更大的每轮 token 预算可能降低某个长请求的轮次数，却让同时到达的短请求等待更久。作品应展示吞吐与交互延迟的取舍，而不是只背名词。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-04",
@@ -2249,8 +2489,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-04-v1.png",
       "kit": "/labs/chapters/revised-u3-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本节用一个可手算的对称整数权重量化器理解离群值。4 bit 教学约定采用范围 -7 到 7，scale=max(abs(x))/7；这只是其中一种编码约定，不代表所有 INT4 内核。对 `[-1,-0.2,0,0.2,1]` 得 `[-7,-1,0,1,7]`。换成 `[-20,-0.2,0,0.2,20]`，同一量化尺度让两个小值都变成 0。位宽相同，数据分布仍会改变误差。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-05",
@@ -2265,8 +2507,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-05-v1.png",
       "kit": "/labs/chapters/revised-u3-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "草稿模型提出 token，目标模型验证，拒绝时回退。收益由草稿成本、验证成本、接受长度和额外调度共同决定；接受率不是加速比。将这句话落实成可执行成本模型，才能回答“为什么为这个业务启用或关闭投机”。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-06",
@@ -2281,8 +2525,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-06-v1.png",
       "kit": "/labs/chapters/revised-u3-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "TP 分张量计算，PP 分层/阶段，DP 复制模型处理不同请求，EP 分专家。这些切分对象不同，收益约束也不同。多卡让模型装得下，不保证同一个请求更快；面试答辩应先给设备拓扑与业务目标，再选择并行策略。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-step-07",
@@ -2297,8 +2543,10 @@
       ],
       "image": "/images/chapters/revised-u3-step-07-v1.png",
       "kit": "/labs/chapters/revised-u3-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "租户 A 分配1卡10秒，B分配2卡20秒，已分配资源时间为50卡秒。这不是50秒墙钟，也不是设备实际忙碌50秒，更不是费用50元。若 B 缺少持续时间，报告只能给已知部分并标为不完整；不得把缺失时长补成0来美化成本。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u3-review",
@@ -2313,8 +2561,10 @@
       ],
       "image": "/images/chapters/revised-u3-review-v1.png",
       "kit": "/labs/chapters/revised-u3-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "求职作品把资料助手、容量、性能取舍、故障与成本连成一个可被追问的工程决定。课程代码可复用，但个人贡献要说清。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-overview",
@@ -2329,8 +2579,10 @@
       ],
       "image": "/images/course-standard/p2-standard-v1.png",
       "kit": "/labs/chapters/revised-p2-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "短问答、长资料和复杂推理共用服务池，要求在过载与部分故障下仍有明确的准入、deadline与降级行为。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-01",
@@ -2345,8 +2597,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-01-v1.png",
       "kit": "/labs/chapters/revised-p2-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "负责人看到平均等待 0.29 秒，认为 0.5 秒的目标已经满足。但二十条教学记录里有十八条 0.1 秒、一条 1 秒、一条 3 秒。平均值掩盖了尾部；直接删除超时再算分位数，又会掩盖失败。本章要交付一份明确分母与计算规则的 SLO 表。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-02",
@@ -2361,8 +2615,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-02-v1.png",
       "kit": "/labs/chapters/revised-p2-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "系统一次最多保留两条在途请求。突发时拒绝了一半，团队准备把上限调成四。你要说明这样改变的是拒绝与等待之间的取舍，不是凭空增加服务能力。本章执行透明的 FIFO 服务时间模型，不把它画成真实引擎压测。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-03",
@@ -2377,8 +2633,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-03-v1.png",
       "kit": "/labs/chapters/revised-p2-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "网关只按请求个数限流，没有区分上下文长度。十六条短问答稳定，十六条长材料却让服务内存紧张。本章将资源约束映射回请求工作量，并说明 KV 治理、抢占和重算需要额外测量。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-04",
@@ -2393,8 +2651,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-04-v1.png",
       "kit": "/labs/chapters/revised-p2-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "“八张卡比两张卡快”不是架构结论。TP 拆张量并引入层内通信，PP 拆阶段并出现流水气泡，EP 按专家路由产生不同的数据交换与负载不均。你需要先指出模型如何分、数据在哪里流，再选择最小验证。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-05",
@@ -2409,8 +2669,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-05-v1.png",
       "kit": "/labs/chapters/revised-p2-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "候选引擎的介绍页写着支持量化，团队便准备直接迁移。实际模型产物的格式、目标 NPU、所选版本和流式 usage 却没有逐项核对。本章要求你先审清能力缺项，再谈性能与费用。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-06",
@@ -2425,8 +2687,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-06-v1.png",
       "kit": "/labs/chapters/revised-p2-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "主模型临时失败，网关尝试备用模型；但重试把总 deadline 用完，另一个租户又超过了 token 额度。本章把路由、准入、尝试次数、超时与质量放在同一条可回查轨迹中。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-step-07",
@@ -2441,8 +2705,10 @@
       ],
       "image": "/images/chapters/revised-p2-step-07-v1.png",
       "kit": "/labs/chapters/revised-p2-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "控制器看见队列上升便增加副本，但模型加载需要时间。新副本尚未就绪，控制器又重复申请；流量短暂下降时再立刻缩容，形成震荡。本章用明确的状态机验证在途副本和缩容稳定窗口，不把教学控制器当成 Kubernetes HPA 的完整实现。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p2-review",
@@ -2457,8 +2723,10 @@
       ],
       "image": "/images/chapters/revised-p2-review-v1.png",
       "kit": "/labs/chapters/revised-p2-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "短问答、长资料和复杂推理共用服务池，要求在过载与部分故障下仍有明确的准入、deadline与降级行为。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-overview",
@@ -2473,8 +2741,10 @@
       ],
       "image": "/images/course-standard/u4-standard-v1.png",
       "kit": "/labs/chapters/revised-u4-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "围绕一个工程研究问题提出可反证假设，复现基线、受控改动、消融、留出与复验，允许交付负结果。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-step-01",
@@ -2489,8 +2759,10 @@
       ],
       "image": "/images/chapters/revised-u4-step-01-v1.png",
       "kit": "/labs/chapters/revised-u4-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个求职作品最常见的缺陷，是展示了聊天窗口，却说不清服务对象、数据边界与验收方式。本节使用“校内规章问答”作为可复核案例：用户为本校学生，资料为公开教务文件；回答须引用文件版本和条款；未检索到依据则拒答；不得接入个人成绩。目标不是训练一个百科模型，而是交付一个边界明确的服务。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-step-02",
@@ -2505,8 +2777,10 @@
       ],
       "image": "/images/chapters/revised-u4-step-02-v1.png",
       "kit": "/labs/chapters/revised-u4-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "研究项目顺序为问题与来源→可复现基线→受控改动→消融与反例→复验与报告。时间表应依据依赖、算力与人力制定，而不是默认每项一周。每个里程碑写输入、产物、判定、负责人和阻断条件；基线无法复现时，不得跳到“优化成功”。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-step-03",
@@ -2519,10 +2793,12 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": null,
+      "image": "/images/chapters/revised-u4-step-03-v2.png",
       "kit": "/labs/chapters/revised-u4-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "“环境可能有问题”不是可执行风险。写成：设备未在约定日期可用→负责人确认可用窗口→先交协议与统计验证→硬件吞吐结论仍待验；模型格式不受支持→保存错误与版本→选择受支持候选或缩小范围→不声称原模型已运行；质量退化→冻结失败题→撤回性能收益决策→重新校准或拒绝方案。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-step-04",
@@ -2537,8 +2813,10 @@
       ],
       "image": "/images/chapters/revised-u4-step-04-v1.png",
       "kit": "/labs/chapters/revised-u4-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "第一个30秒讲问题、已有工作和可反证假设；接下来60秒讲冻结基线、唯一改动及样本；再60秒讲收益、退化、失败和不确定性；最后30秒给采用、拒绝或补测决定。讲稿不是结果真实性证明，所有关键结论都应能定位到产物。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u4-review",
@@ -2551,10 +2829,12 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": null,
+      "image": "/images/chapters/revised-u4-review-v2.png",
       "kit": "/labs/chapters/revised-u4-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "围绕一个工程研究问题提出可反证假设，复现基线、受控改动、消融、留出与复验，允许交付负结果。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-overview",
@@ -2569,8 +2849,10 @@
       ],
       "image": "/images/course-standard/p4-standard-v1.png",
       "kit": "/labs/chapters/revised-p4-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "用训练状态、加权梯度、通信匹配与恢复对照解释分布式训练，再把rollout、reward和learner放进版本受控的数据流。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-01",
@@ -2585,8 +2867,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-01-v1.png",
       "kit": "/labs/chapters/revised-p4-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "同一个模型能推理却不能训练，因为训练还需要梯度、优化器状态、可能存在的主权重，以及反向所需激活。分片降低某些常驻状态，不会让所有开销都自动除以卡数。本章先建立显式假设的状态表，再解释它为什么只是峰值预算的一部分。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-02",
@@ -2601,8 +2885,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-02-v1.png",
       "kit": "/labs/chapters/revised-p4-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个rank处理1个样本，另一个处理2个，训练代码各自对本地loss取均值后直接平均两rank。它看起来像正常DDP，却与全局三个样本的平均不一致。本章把数据分片、loss归一化与状态分片放回各自的位置。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-03",
@@ -2617,8 +2903,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-03-v1.png",
       "kit": "/labs/chapters/revised-p4-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "八卡训练比两卡慢，团队准备继续增加卡数。你要先核对数据并行组、梯度payload、通信算法假设与有效链路，再说明计算/通信重叠和等待为什么需要单独观察。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-04",
@@ -2633,8 +2921,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-04-v1.png",
       "kit": "/labs/chapters/revised-p4-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "保存了权重，恢复后loss却走向另一条轨迹。训练不只由当前权重决定，还依赖优化器动量、学习率/调度、数据位置、随机状态和分布式布局。本章让你实际中断、写文件、读取和恢复，先在可复查的CPU模型上验证状态契约。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-05",
@@ -2649,8 +2939,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-05-v1.png",
       "kit": "/labs/chapters/revised-p4-step-05.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "rank0报告通信超时，其他rank还在等待。直接重启可以清空现场，却不能解释是数据加载落后、某rank先异常退出，还是集合通信的组、顺序、形状或dtype不一致。本章先检查可观察的匹配条件，再设计区分根因的下一项检查。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-06",
@@ -2663,10 +2955,12 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-06-v1.png",
+      "image": "/images/chapters/revised-p4-step-06-v3.png",
       "kit": "/labs/chapters/revised-p4-step-06.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "原稿把FP16最小正规数以下的值都写成零，并把其动态范围称为“约三个数量级”，这两点不准确。本章用实际编码与反编码验证正常值、非正规值、舍入与溢出，再把它们和训练中的梯度/损失问题分开。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-step-07",
@@ -2681,8 +2975,10 @@
       ],
       "image": "/images/chapters/revised-p4-step-07-v1.png",
       "kit": "/labs/chapters/revised-p4-step-07.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "Rollout生成速度提高，Learner却在处理旧策略样本；另一个奖励组所有分数相同，归一化时出现除零。本章让你实际检查策略身份、奖励组与更新入口，同时保留吞吐、有效样本和训练质量之间的边界。",
+      "starterVerified": true
     },
     {
       "uid": "revised-p4-review",
@@ -2697,8 +2993,10 @@
       ],
       "image": "/images/chapters/revised-p4-review-v1.png",
       "kit": "/labs/chapters/revised-p4-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "用训练状态、加权梯度、通信匹配与恢复对照解释分布式训练，再把rollout、reward和learner放进版本受控的数据流。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-overview",
@@ -2713,8 +3011,10 @@
       ],
       "image": "/images/course-standard/g1-standard-v1.png",
       "kit": "/labs/chapters/revised-g1-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "大学阶段按真实任务、课程先修和个人工时选择方向，用小规模试做代替一次性押注热门名称。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-step-01",
@@ -2729,8 +3029,10 @@
       ],
       "image": "/images/chapters/revised-g1-step-01-v1.png",
       "kit": "/labs/chapters/revised-g1-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "“AI方向”包含模型研究、应用开发、推理优化和算力平台等不同工作。专业名称、课程名称与岗位任务不是一一对应。本节用两周低成本试做判断：完成一个可引用资料的检索问答，再复算一次推理显存与延迟记录。观察自己在哪类困难上愿意继续查证，而不是凭热门程度决定未来几年。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-step-02",
@@ -2745,8 +3047,10 @@
       ],
       "image": "/images/chapters/revised-g1-step-02-v1.png",
       "kit": "/labs/chapters/revised-g1-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "方向选择检查三类证据：课程要求是否匹配起点、实际任务是否愿意持续投入、资源与时间是否允许。课程表可以证明学校开了什么，不证明你能学会；招聘描述可以展示某个岗位要求，不代表整个市场；一次试做反映一次表现，不代表固定天赋。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-step-03",
@@ -2761,8 +3065,10 @@
       ],
       "image": "/images/chapters/revised-g1-step-03-v1.png",
       "kit": "/labs/chapters/revised-g1-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "路径A先做应用闭环，路径B先补数学与模型基础。两者可在未来相交，当前比较应固定一个时间窗和目标。不能把A的两周入门作品与B的一年研究能力放在同一表格中比较。写出每条路径的先修、投入、产物、反馈方式和放弃成本。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-step-04",
@@ -2777,8 +3083,10 @@
       ],
       "image": "/images/chapters/revised-g1-step-04-v1.png",
       "kit": "/labs/chapters/revised-g1-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把计划写成触发场景、具体行动、可见产物和复盘时间。例如周二晚在固定目录运行一次终端任务，产物是一份命令与错误解释；周六给同学演示检索问答，产物是成功与拒答记录。原子习惯式的小步与环境提示有助于持续，但连续打卡天数不能代替技术能力验证。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g1-review",
@@ -2793,8 +3101,10 @@
       ],
       "image": "/images/chapters/revised-g1-review-v1.png",
       "kit": "/labs/chapters/revised-g1-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "大学阶段按真实任务、课程先修和个人工时选择方向，用小规模试做代替一次性押注热门名称。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-overview",
@@ -2809,8 +3119,10 @@
       ],
       "image": "/images/course-standard/g2-standard-v1.png",
       "kit": "/labs/chapters/revised-g2-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "从终端、Git到第一个能检索、引用和拒答的作品，在每一步先预测再运行并解释失败。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-step-01",
@@ -2825,8 +3137,10 @@
       ],
       "image": "/images/chapters/revised-g2-step-01-v1.png",
       "kit": "/labs/chapters/revised-g2-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "终端命令由可执行程序、参数、环境和当前工作目录共同决定。`python app.py` 的含义不是“去项目里找app”，而是在当前上下文解析路径。本节用隔离临时目录实际启动子进程：根目录有data/input.txt，在根目录读取成功，在work目录使用同一相对路径失败，改用由项目根解析的绝对路径后恢复。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-step-02",
@@ -2841,8 +3155,10 @@
       ],
       "image": "/images/chapters/revised-g2-step-02-v1.png",
       "kit": "/labs/chapters/revised-g2-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "本节把一个只能在作者电脑运行的问答项目，改成可移交的工程仓库。最小结构应区分服务代码、测试输入、环境配置模板、锁定依赖、实验记录和部署说明。密钥进入环境变量或受控凭据存储；示例文件只放占位值。结果目录不得成为下一次运行的隐含输入。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-step-03",
@@ -2857,8 +3173,10 @@
       ],
       "image": "/images/chapters/revised-g2-step-03-v1.png",
       "kit": "/labs/chapters/revised-g2-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "完成端到端不意味着把模块串起来不报错。本节以“申请补考需要什么条件”为例：资料包含制度版本、适用人群和条款；查询带用户租户；检索返回获授权的证据；回答必须带来源。没有证据时明确拒答，不能让模型凭常识补充制度。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-step-04",
@@ -2873,8 +3191,10 @@
       ],
       "image": "/images/chapters/revised-g2-step-04-v1.png",
       "kit": "/labs/chapters/revised-g2-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "新手展示作品容易只讲安装过程。本节练习四句话：用户遇到什么问题、你的系统如何处理、哪条证据支持结果、仍有什么没做。用一个成功例与一个拒答例，沿输入→检索→证据→输出讲清楚，不将规则生成器说成自己训练的大模型。",
+      "starterVerified": true
     },
     {
       "uid": "revised-g2-review",
@@ -2889,8 +3209,10 @@
       ],
       "image": "/images/chapters/revised-g2-review-v1.png",
       "kit": "/labs/chapters/revised-g2-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "从终端、Git到第一个能检索、引用和拒答的作品，在每一步先预测再运行并解释失败。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-overview",
@@ -2905,8 +3227,10 @@
       ],
       "image": "/images/course-standard/u1-standard-v1.png",
       "kit": "/labs/chapters/revised-u1-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把目标岗位拆成作品、排障与迁移任务，引用已有证据找到最小缺口，再安排可复盘行动。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-step-01",
@@ -2921,8 +3245,10 @@
       ],
       "image": "/images/chapters/revised-u1-step-01-v1.png",
       "kit": "/labs/chapters/revised-u1-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "应用工程、推理系统和平台工程有交集，日常任务却不同。应用侧要处理资料、检索、质量与业务接口；推理侧要处理状态、调度、精度、延迟和吞吐；平台侧要处理设备、调度、隔离、观测与可靠性。方向图展示能力依赖，不能解释为公司实际组织结构或固定招聘标准。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-step-02",
@@ -2937,8 +3263,10 @@
       ],
       "image": "/images/chapters/revised-u1-step-02-v1.png",
       "kit": "/labs/chapters/revised-u1-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "评估岗位准备度不用“学过多少框架”，而看三条证据：能交付一个有边界的作品；能解释一次真实失败并定位；能在新输入或新环境保留合同、修改适配。三者分别建目录与索引。AI辅助写出的代码可以使用，但作者仍需理解关键路径、复现输出并处理未见故障。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-step-03",
@@ -2953,8 +3281,10 @@
       ],
       "image": "/images/chapters/revised-u1-step-03-v1.png",
       "kit": "/labs/chapters/revised-u1-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "基础路线解决终端、代码、容器、服务与观测；专项路线解决推理、平台或训练中的某一组深问题。基础薄弱时直接堆专项术语，往往无法复现；基础已具备时重复整套入门也可能浪费时间。先用诊断任务确定缺口，再选择最小必要路径。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-step-04",
@@ -2969,8 +3299,10 @@
       ],
       "image": "/images/chapters/revised-u1-step-04-v1.png",
       "kit": "/labs/chapters/revised-u1-step-04.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "第一周做起点诊断与任务合同；第二到四周完成一个可运行闭环；第五到六周做一次受控优化或可靠性改进；第七周同伴复现；第八周进行带反例的答辩。周期是教学计划示例，实际根据每周工时、反馈和资源调整，不保证八周获得工作。",
+      "starterVerified": true
     },
     {
       "uid": "revised-u1-review",
@@ -2985,8 +3317,10 @@
       ],
       "image": "/images/chapters/revised-u1-review-v1.png",
       "kit": "/labs/chapters/revised-u1-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把目标岗位拆成作品、排障与迁移任务，引用已有证据找到最小缺口，再安排可复盘行动。",
+      "starterVerified": true
     },
     {
       "uid": "revised-b1-overview",
@@ -3001,8 +3335,10 @@
       ],
       "image": "/images/course-standard/b1-standard-v1.png",
       "kit": "/labs/chapters/revised-b1-overview.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将企业提效愿望拆成授权明确的试点，确认业务、技术、运维三类门槛及责任，再分阶段验收。",
+      "starterVerified": true
     },
     {
       "uid": "revised-b1-step-01",
@@ -3017,8 +3353,10 @@
       ],
       "image": "/images/chapters/revised-b1-step-01-v1.png",
       "kit": "/labs/chapters/revised-b1-step-01.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "客户说“AI服务慢且成本高”，先询问慢在哪个任务、哪些用户、什么时段、成功与失败如何计量，成本包含设备预留还是实际消耗。没有原始记录时先做诊断，不承诺统一百分比收益。企业案例为教学构造，不暗示真实客户、厂商认证或已发生的项目业绩。",
+      "starterVerified": true
     },
     {
       "uid": "revised-b1-step-02",
@@ -3033,8 +3371,10 @@
       ],
       "image": "/images/chapters/revised-b1-step-02-v1.png",
       "kit": "/labs/chapters/revised-b1-step-02.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "第一个窗口确认授权、环境、需求与基线；第二个窗口完成受控试点、故障与回滚；第三个窗口完成复验、运维交接与范围内验收。窗口长度需双方依据资源与复杂度确认，不因日期到了就自动通过。任何范围变化都记录其对时间、成本与可声称结果的影响。",
+      "starterVerified": true
     },
     {
       "uid": "revised-b1-step-03",
@@ -3049,8 +3389,10 @@
       ],
       "image": "/images/chapters/revised-b1-step-03-v1.png",
       "kit": "/labs/chapters/revised-b1-step-03.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "技术验收包含受支持版本、接口、容量与失败行为；业务质量验收包含可回答、拒答、越权与关键事实；运维验收包含监控、告警、备份、回滚、权限与交接。某一项性能通过不能抵消数据越权，也不能用材料齐全替代真实执行。",
+      "starterVerified": true
     },
     {
       "uid": "revised-b1-review",
@@ -3065,8 +3407,10 @@
       ],
       "image": "/images/chapters/revised-b1-review-v1.png",
       "kit": "/labs/chapters/revised-b1-review.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将企业提效愿望拆成授权明确的试点，确认业务、技术、运维三类门槛及责任，再分阶段验收。",
+      "starterVerified": true
     },
     {
       "uid": "standard-fieldguide-project",
@@ -3081,8 +3425,10 @@
       ],
       "image": "/images/chapters/standard-fieldguide-project-v1.png",
       "kit": "/labs/chapters/standard-fieldguide-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "首输出变慢时，有人建议同时调大并发与token预算。本课要求先定位请求阶段与计量定义，再决定最小补测。",
+      "starterVerified": true
     },
     {
       "uid": "standard-rag-project",
@@ -3097,8 +3443,10 @@
       ],
       "image": "/images/chapters/standard-rag-project-v1.png",
       "kit": "/labs/chapters/standard-rag-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "内部制度助手对正常问题可回答，对未知资料要拒答，对其他租户资料必须不可见。主线贯穿离线更新与在线问答。",
+      "starterVerified": true
     },
     {
       "uid": "standard-u2-project",
@@ -3113,8 +3461,10 @@
       ],
       "image": "/images/chapters/standard-u2-project-v1.png",
       "kit": "/labs/chapters/standard-u2-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "一个本地资料问答服务需要由另一位工程师按文档启动、观测并回退。代码能跑只是起点。",
+      "starterVerified": true
     },
     {
       "uid": "standard-p1-project",
@@ -3129,8 +3479,10 @@
       ],
       "image": "/images/chapters/standard-p1-project-v1.png",
       "kit": "/labs/chapters/standard-p1-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "在相同质量和交互门槛下比较显存、调度、缓存、量化与投机策略，最终写一份可拒绝候选的优化报告。",
+      "starterVerified": true
     },
     {
       "uid": "standard-p3-project",
@@ -3145,8 +3497,10 @@
       ],
       "image": "/images/chapters/standard-p3-project-v1.png",
       "kit": "/labs/chapters/standard-p3-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将昇腾设备接成可声明、可分配、可观测的资源，服务多个租户，同时核对安全与资源核算的边界。",
+      "starterVerified": true
     },
     {
       "uid": "standard-u3-project",
@@ -3161,8 +3515,10 @@
       ],
       "image": "/images/chapters/standard-u3-project-v1.png",
       "kit": "/labs/chapters/standard-u3-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "求职作品把资料助手、容量、性能取舍、故障与成本连成一个可被追问的工程决定。课程代码可复用，但个人贡献要说清。",
+      "starterVerified": true
     },
     {
       "uid": "standard-p2-project",
@@ -3177,8 +3533,10 @@
       ],
       "image": "/images/chapters/standard-p2-project-v1.png",
       "kit": "/labs/chapters/standard-p2-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "短问答、长资料和复杂推理共用服务池，要求在过载与部分故障下仍有明确的准入、deadline与降级行为。",
+      "starterVerified": true
     },
     {
       "uid": "standard-u4-project",
@@ -3193,8 +3551,10 @@
       ],
       "image": "/images/chapters/standard-u4-project-v1.png",
       "kit": "/labs/chapters/standard-u4-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "围绕一个工程研究问题提出可反证假设，复现基线、受控改动、消融、留出与复验，允许交付负结果。",
+      "starterVerified": true
     },
     {
       "uid": "standard-p4-project",
@@ -3209,8 +3569,10 @@
       ],
       "image": "/images/chapters/standard-p4-project-v1.png",
       "kit": "/labs/chapters/standard-p4-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "用训练状态、加权梯度、通信匹配与恢复对照解释分布式训练，再把rollout、reward和learner放进版本受控的数据流。",
+      "starterVerified": true
     },
     {
       "uid": "standard-g1-project",
@@ -3225,8 +3587,10 @@
       ],
       "image": "/images/chapters/standard-g1-project-v1.png",
       "kit": "/labs/chapters/standard-g1-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "大学阶段按真实任务、课程先修和个人工时选择方向，用小规模试做代替一次性押注热门名称。",
+      "starterVerified": true
     },
     {
       "uid": "standard-g2-project",
@@ -3241,8 +3605,10 @@
       ],
       "image": "/images/chapters/standard-g2-project-v1.png",
       "kit": "/labs/chapters/standard-g2-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "从终端、Git到第一个能检索、引用和拒答的作品，在每一步先预测再运行并解释失败。",
+      "starterVerified": true
     },
     {
       "uid": "standard-u1-project",
@@ -3257,8 +3623,10 @@
       ],
       "image": "/images/chapters/standard-u1-project-v1.png",
       "kit": "/labs/chapters/standard-u1-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "把目标岗位拆成作品、排障与迁移任务，引用已有证据找到最小缺口，再安排可复盘行动。",
+      "starterVerified": true
     },
     {
       "uid": "standard-b1-project",
@@ -3273,8 +3641,10 @@
       ],
       "image": "/images/chapters/standard-b1-project-v1.png",
       "kit": "/labs/chapters/standard-b1-project.zip",
-      "fullKit": false,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。"
+      "fullKit": true,
+      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "summary": "将企业提效愿望拆成授权明确的试点，确认业务、技术、运维三类门槛及责任，再分阶段验收。",
+      "starterVerified": true
     }
   ]
 }

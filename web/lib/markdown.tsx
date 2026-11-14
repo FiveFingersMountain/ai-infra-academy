@@ -60,6 +60,13 @@ export function Markdown({ source,idPrefix="" }: { source: string;idPrefix?:stri
   while (i < lines.length) {
     const line = lines[i];
 
+    // Authoring boundaries are comments, not learner-visible prose.
+    if (line.trimStart().startsWith("<!--")) {
+      while (i < lines.length && !lines[i].includes("-->")) i += 1;
+      i += 1;
+      continue;
+    }
+
     // fenced code
     if (line.trimStart().startsWith("```")) {
       const language = line.trim().slice(3).trim();

@@ -52,7 +52,7 @@ def admin_headers(client):
 
 def _seed_course(session) -> Course:
     course = Course(
-        slug="agent-rag-101",
+        slug="sample-course",
         title="Agent & RAG 实战",
         price_cents=99000,
         published=True,

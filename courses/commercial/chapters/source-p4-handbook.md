@@ -804,6 +804,35 @@ python run_chapter.py --case transfer --out collective-transfer
 
 来源：[PyTorch Distributed](https://docs.pytorch.org/docs/stable/distributed.html)、[PyTorch DDP设计](https://docs.pytorch.org/docs/stable/notes/ddp.html)、[Ascend PyTorch](https://github.com/Ascend/pytorch)。
 
+### 接回整门课项目
+
+```course-standard
+{"sku": "p4", "task": "hang"}
+```
+
+```mermaid
+flowchart LR
+ S0["rank状态"]
+ S1["最后进度"]
+ S2["集体操作顺序"]
+ S3["根因假设"]
+ S0 --> S1
+ S1 --> S2
+ S2 --> S3
+```
+
+审查构造rank日志，定位最早异常与不一致的操作序列。
+
+要留证据：rank、操作序号、首个异常、时钟边界
+
+在本课实训包中运行：
+
+```bash
+python run_course.py --task hang
+```
+
+本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。
+
 ---
 
 ## 课程单元 06 · 步骤⑥ 稳精度：混合精度稳定性（墙 6：loss spike）
@@ -849,6 +878,35 @@ Loss scaling可帮助某些小梯度范围问题，不修复任意不稳定公�
 独立交付：分别给表示范围、舍入精度、算法稳定性设计一个例子，保存原始数值与解释。真实torch_npu训练时记录参数/归约/缓冲/优化器状态精度、loss scale与非有限检查；先重放异常batch，再改变一个条件，不从单次loss下降宣布训练质量通过。
 
 来源：[PyTorch dtype信息](https://docs.pytorch.org/docs/stable/type_info.html)、[PyTorch AMP](https://docs.pytorch.org/docs/stable/amp.html)。
+
+### 接回整门课项目
+
+```course-standard
+{"sku": "p4", "task": "precision"}
+```
+
+```mermaid
+flowchart LR
+ S0["输入与尺度"]
+ S1["计算"]
+ S2["非有限值"]
+ S3["稳定性检查"]
+ S0 --> S1
+ S1 --> S2
+ S2 --> S3
+```
+
+对大数输入比较稳定softmax与朴素形式，记录非有限值处理。
+
+要留证据：输入、dtype假设、有限值检查、损失
+
+在本课实训包中运行：
+
+```bash
+python run_course.py --task precision
+```
+
+本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。
 
 ---
 

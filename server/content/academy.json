@@ -1481,7 +1481,7 @@
     "source-p4-handbook": {
       "id": "source-p4-handbook",
       "title": "完整讲义与学习安排｜分布式训练与 RL Infra",
-      "minutes": 64,
+      "minutes": 65,
       "free": false,
       "objective": "按完整讲义理解机制，结合任务卡、配套代码和验收标准完成学习。"
     },
@@ -2076,7 +2076,7 @@
     "revised-p4-step-05": {
       "id": "revised-p4-step-05",
       "title": "步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）",
-      "minutes": 4,
+      "minutes": 5,
       "free": false,
       "objective": "围绕“步骤⑤ 排 hang：NCCL 排障（墙 5：hang 排不出）”理解机制、检查代码与失败边界，保留可复查的学习证据。"
     },

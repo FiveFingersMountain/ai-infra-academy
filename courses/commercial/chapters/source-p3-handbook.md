@@ -696,6 +696,35 @@ python run_chapter.py --case transfer --out metrics-transfer
 
 原始依据：[NVML utilization 定义](https://docs.nvidia.com/deploy/nvml-api/620/api/structnvmlUtilization__t.html)、[DCGM 字段](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-api/dcgm-api-field-ids.html)、[DCGM 功能概览](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html)。
 
+### 接回整门课项目
+
+```course-standard
+{"sku": "p3", "task": "observe"}
+```
+
+```mermaid
+flowchart LR
+ S0["指标定义与窗口"]
+ S1["带时间戳采集"]
+ S2["覆盖与重置检查"]
+ S3["业务关联与补测"]
+ S0 --> S1
+ S1 --> S2
+ S2 --> S3
+```
+
+复算已知连续区间9秒10%加1秒90%的加权18%与样本均值50%，说明未知采样覆盖时不能这样外推。
+
+要留证据：指标定义、已知持续时间、加权与样本均值、覆盖与未知项
+
+在本课实训包中运行：
+
+```bash
+python run_course.py --task observe
+```
+
+本章独立包使用上文 run_chapter.py，两者对应同一机制的不同粒度。
+
 ---
 
 ## 课程单元 04 · 步骤④ 拉高速（墙 3 的延伸：看不见的网络）

@@ -33,7 +33,7 @@ def user(db):
 
 @pytest.fixture
 def course(db):
-    c = Course(slug="agent-rag-101", title="Agent & RAG 实战", price_cents=99000)
+    c = Course(slug="sample-course", title="Agent & RAG 实战", price_cents=99000)
     db.add(c)
     db.flush()
     return c
