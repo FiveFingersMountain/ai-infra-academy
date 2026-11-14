@@ -10,31 +10,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = Path(r"C:\Users\wanghongxin\AppData\Local\Temp\opencode")
-Q = STAGING / "wb-qwen"
-D = STAGING / "wb-doubao"
+BOOK = STAGING / "wb-book"
 X = STAGING / "wb-extra"
 
 JSON = ROOT / "web" / "content" / "workbuddy.json"
 LESSONS = ROOT / "courses" / "workbuddy" / "lessons"
 ZIP = ROOT / "web" / "public" / "downloads" / "workbuddy-3day-kit.zip"
 
-BODIES = {
-    "wb-overview": Q / "01-overview.md",
-    "wb-day1-up": Q / "02-day1-up.md",
-    "wb-day1-first": Q / "02-day1-first.md",
-    "wb-day2-docs": Q / "02-day2-docs.md",
-    "wb-day2-sheets": Q / "02-day2-sheets.md",
-    "wb-day3-flow": Q / "02-day3-flow.md",
-    "wb-day3-quality": Q / "02-day3-quality.md",
-    "wb-review": Q / "04-review.md",
-    "wb-quickref": X / "quickref.md",
-}
-
-MERGE_BODIES = {
-    "wb-scenarios": [Q / "03-scenarios-index.md", D / "scenarios.md"],
-    "wb-templates": [D / "templates-docs.md", D / "templates-sheets.md", D / "templates-deck.md"],
-    "wb-playbook": [D / "playbook.md"],
-}
+# Every unit is now a single bookified chapter produced by bookify_workbuddy.py.
+BODIES = {uid: BOOK / f"{uid}.md" for uid in (
+    "wb-overview", "wb-day1-up", "wb-day1-first", "wb-day2-docs", "wb-day2-sheets",
+    "wb-day3-flow", "wb-day3-quality", "wb-scenarios", "wb-templates", "wb-playbook",
+    "wb-review", "wb-quickref",
+)}
 
 
 def read(path: Path) -> str:
@@ -49,10 +37,6 @@ def main() -> None:
 
     for uid, path in BODIES.items():
         units[uid]["body"] = read(path)
-
-    for uid, paths in MERGE_BODIES.items():
-        parts = [read(p) for p in paths]
-        units[uid]["body"] = "\n\n---\n\n".join(parts)
 
     # Provenance copies in the repo (single file per lesson).
     LESSONS.mkdir(parents=True, exist_ok=True)
