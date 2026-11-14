@@ -9,6 +9,7 @@ import "./curriculum.css";
 import "./system-stories.css";
 import "./curriculum-map.css";
 import "./trustworthy-lesson.css";
+import "./workbuddy.css";
 export const metadata: Metadata = {
   title: { default: "JINBEI Academy｜把 AI 原理变成工程作品", template: "%s | JINBEI Academy" },
   description: "面向在职工程师与大学生的 AI 工程课程：RAG 应用、推理优化与 GPU 平台。先读真实样课，再用可复现的实验与作品建立能力。",

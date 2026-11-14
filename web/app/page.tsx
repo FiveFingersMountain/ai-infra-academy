@@ -3,6 +3,7 @@ import Image from "next/image";
 import {CurriculumHero} from "./components/curriculum-experience";
 import {LearningEngine} from "./components/learning-engine";
 import { featuredPrograms, programs, units, previewHref } from "@/lib/academy";
+import wb from "@/content/workbuddy.json";
 import { ProgramCard, FAQ } from "./components/academy";
 import { PathFinder } from "./components/path-finder";
 import {CurriculumOrientation} from "./components/curriculum-map";
@@ -23,6 +24,7 @@ export default function HomePage() {
     <CurriculumOrientation compact/>
     <PathFinder />
     <nav className="ac-tech-strip" aria-label="按技术找课程"><div className="container"><div className="ac-tech-strip-intro"><strong>按技术找课程</strong><small>点击进入学习路径</small></div>{technologyCourses.map((tech) => <Link key={tech.name} href={`/courses/${tech.slug}`} aria-label={`${tech.name}：${tech.detail}，查看课程`}><b>{tech.name}</b><small>{tech.detail} <i aria-hidden="true">↗</i></small></Link>)}</div></nav>
+    <section className="wb-free-band container" style={{marginTop:30}}><div className="wb-free-band-main"><p className="ac-eyebrow">FREE COURSE · 免费引流课 · 无需登录</p><h3>{wb.title}</h3><p>{wb.subtitle} 12 节讲义、12 个办公场景、5 类模板，全部免费下载。</p><div className="wb-free-band-stats">{wb.stats.slice(0,3).map(s=><div key={s.v}><b>{s.k}</b><span>{s.v}</span></div>)}</div><div className="wb-free-band-cta"><Link href="/workbuddy" className="btn btn-primary">进入免费课 ↗</Link><a href={wb.download.zip} className="btn btn-ghost" download>下载讲义包 ↓</a></div></div><div className="wb-free-band-visual" aria-hidden="true"><b>🤖</b><span>FREE · 3 DAYS · WORKBUDDY</span></div></section>
     <section className="container ac-guide-entry"><div className="cx-guide-entry-art"><Image src="/images/courses/fieldguide.png" alt="模型、推理参数与工程手册相连接的系统概览" fill sizes="(max-width: 600px) 90vw, 180px"/><span>277 PAGES / 3 PDFs</span></div><div><p className="ac-eyebrow">¥99 / 先把知识框架搭起来</p><h2>从一套图解，走进 AI 工程。</h2><p>模型架构、38 个推理参数与昇腾调优。三份学习手册，先看真实内页，再决定是否带走。</p><Link href="/fieldguide" className="ac-text-link">翻开内页，了解 ¥99 完整资料包 ↗</Link></div></section>
     <section className="ac-section container" id="programs">
       <div className="ac-section-top"><div><p className="ac-eyebrow">CHOOSE YOUR NEXT CAPABILITY</p><h2>学一门课，解决一类真实问题。</h2><p className="ac-muted">先补共同基础，再按应用、推理、平台、训练选择一个方向。完整目录按阶段展示。</p></div><Link href="/courses" className="ac-text-link">比较全部课程 ↗</Link></div>

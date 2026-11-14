@@ -19,6 +19,7 @@ const STATIC: Row[] = [
   ["/curriculum", "weekly", 0.9],
   ["/methodology", "monthly", 0.8],
   ["/fieldguide", "monthly", 0.8],
+  ["/workbuddy", "weekly", 0.9],
   ["/assessment", "monthly", 0.7],
   ["/blog", "weekly", 0.7],
   ["/about", "yearly", 0.4],
