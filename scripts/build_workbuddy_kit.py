@@ -54,7 +54,8 @@ def main() -> None:
         )
         + "\n\n## 文件说明\n\n"
         + "| 文件 | 内容 |\n|---|---|\n"
-        + "| day1-day3.md | 12 节完整讲义（合并版） |\n"
+        + "| day1-day3.md | 12 节完整讲义合并版（每章含样例 + 自测） |\n"
+        + "| instructor-guide.md | 讲师指南与演示脚本（开营备课用） |\n"
         + "| scenarios.md | 12 个办公场景实战卡 |\n"
         + "| templates.md | 文档 / 表格 / PPT / 话术模板 |\n"
         + "| playbook.md | 指令话术与修正对照 |\n"
@@ -68,6 +69,7 @@ def main() -> None:
         for name, text in [
             ("README.md", readme),
             ("day1-day3.md", full_lessons),
+            ("instructor-guide.md", read(X / "instructor-guide.md")),
             ("scenarios.md", units["wb-scenarios"]["body"]),
             ("templates.md", units["wb-templates"]["body"]),
             ("playbook.md", units["wb-playbook"]["body"]),

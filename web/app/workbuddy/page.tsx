@@ -374,8 +374,12 @@ export default function WorkBuddyPage() {
       <section className="wb-lessons container" id="lessons">
         <p className="ac-eyebrow">TABLE OF CONTENTS · 章节目录</p>
         <h2>十二个章节，现在就读。</h2>
-        <p className="ac-muted" style={{ marginBottom: 26 }}>
-          每章按统一体例编排：导读卡（学完你能 / 前置准备）→ 流程图 → 跟着做 → 小结与练习。点击章节展开正文。
+        <p className="ac-muted" style={{ marginBottom: 18 }}>
+          每章统一体例：🎯 输入→输出样例 → 🖼 流程图 → 👣 一步一步做 → 🧪 本章自测 → ✅ 小结 → ✍️ 练习。点击章节展开正文。
+        </p>
+        <p className="wb-lessons-note">
+          功能细节以官方文档为准：
+          <a href="https://www.workbuddy.cn/docs" target="_blank" rel="noreferrer">workbuddy.cn/docs</a>
         </p>
         {wb.modules.map((m, mi) => (
           <details className="wb-module" key={m.title} open={mi === 0}>
@@ -395,6 +399,12 @@ export default function WorkBuddyPage() {
                       <div>
                         <h4>{u.title}</h4>
                         <p>{u.objective}</p>
+                        <span className="wb-lesson-badges">
+                          {u.body.includes("本章样例") ? <em>🎯 样例</em> : null}
+                          {u.body.includes("course-quiz") ? <em>🧪 自测</em> : null}
+                          <em>✅ 小结</em>
+                          <em>✍️ 练习</em>
+                        </span>
                       </div>
                       <small>{u.minutes} 分钟</small>
                     </summary>
@@ -451,7 +461,7 @@ export default function WorkBuddyPage() {
             <p className="ac-eyebrow">FREE DOWNLOAD KIT</p>
             <h2>整套讲义，打包带走。</h2>
             <p className="ac-muted">
-              12 章书式讲义 + 12 张场景卡 + 模板库 + 指令话术手册 + 验收清单，一次下载，离线可用。
+              12 章书式讲义（每章含样例 + 自测）+ 讲师指南 + 12 张场景卡 + 模板库 + 指令话术手册 + 验收清单，一次下载，离线可用。
             </p>
             <ul className="wb-download-files">
               {wb.download.files.map((f) => (

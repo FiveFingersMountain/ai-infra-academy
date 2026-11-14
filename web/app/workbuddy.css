@@ -190,6 +190,10 @@
 .wb-doc-deck>div:after{background:linear-gradient(100deg,#818cf8,#22d3ee);opacity:.55}
 
 .wb-lesson>summary{display:flex;align-items:baseline;gap:14px;position:relative;padding-right:78px}
+.wb-lessons-note{font-size:13px;color:#718096;margin-bottom:22px}
+.wb-lessons-note a{color:#22d3ee;text-decoration:none;border-bottom:1px solid rgba(34,211,238,.35)}
+.wb-lesson-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.wb-lesson-badges em{font-style:normal;font-size:11.5px;color:#93a7c4;border:1px solid #24304a;background:#131a28;border-radius:6px;padding:1px 7px;line-height:1.7}
 .wb-lesson-no{font:11px Consolas,monospace;color:#22d3ee;letter-spacing:.06em;white-space:nowrap;flex:0 0 84px}
 .wb-lesson>summary>div{flex:1;min-width:0}
 .wb-lesson>summary>small{color:#718096;font-size:11px;white-space:nowrap}
