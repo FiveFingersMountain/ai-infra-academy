@@ -58,7 +58,14 @@ class Settings(BaseSettings):
     wechat_pay_mch_id: str = ""
     wechat_pay_app_id: str = ""
     wechat_pay_api_v3_key: str = ""
+    wechat_pay_merchant_serial: str = ""
+    wechat_pay_private_key_file: str = ""
+    wechat_pay_public_key_id: str = ""
+    wechat_pay_public_key_file: str = ""
     alipay_app_id: str = ""
+    alipay_seller_id: str = ""
+    alipay_private_key_file: str = ""
+    alipay_public_key_file: str = ""
     pay_notify_base_url: str = "https://example.com"  # public https endpoint
 
     # Tencent Cloud VOD
@@ -70,6 +77,9 @@ class Settings(BaseSettings):
     sms_secret_id: str = ""
     sms_secret_key: str = ""
     sms_app_id: str = ""
+    sms_region: str = "ap-guangzhou"
+    sms_sign_name: str = ""
+    sms_template_id: str = ""
 
     # WeChat MP (公众号 draft box for content distribution)
     wechat_mp_app_id: str = ""

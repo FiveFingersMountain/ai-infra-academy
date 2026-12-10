@@ -60,6 +60,16 @@ class User(Base):
     entitlements: Mapped[list["Entitlement"]] = relationship(back_populates="user")
 
 
+class SmsLoginChallenge(Base):
+    __tablename__ = "sms_login_challenges"
+
+    phone: Mapped[str] = mapped_column(String(20), primary_key=True)
+    issued_at: Mapped[int] = mapped_column(Integer)
+    expires_at: Mapped[int] = mapped_column(Integer)
+    attempts_remaining: Mapped[int] = mapped_column(Integer)
+    code_digest: Mapped[str | None] = mapped_column(String(64))
+
+
 class Course(Base):
     __tablename__ = "courses"
 

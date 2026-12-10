@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import QRCode from "qrcode";
 import type { CourseDetail } from "@/lib/api";
 import { api, tokenStore } from "@/lib/client-api";
 import { findProgram, programUnits } from "@/lib/academy";
@@ -11,7 +12,7 @@ import { wsApi, fmtMinutes, type WorkspacePlan } from "@/lib/workspace-api";
 interface Order {
   order_no: string;
   amount_cents: number;
-  pay_payload: { mode?: string; redirect_url?: string };
+  pay_payload: { mode?: string; channel?: string; code_url?: string };
 }
 
 function Checkout() {
@@ -19,6 +20,7 @@ function Checkout() {
   const router = useRouter();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
+  const [qrImage, setQrImage] = useState("");
   const [plan, setPlan] = useState<WorkspacePlan | null>(null);
   const [channel, setChannel] = useState("wechat");
   const [busy, setBusy] = useState(false);
@@ -44,18 +46,26 @@ function Checkout() {
     if (!course || !accepted || program?.consultationOnly) return;
     setBusy(true); setError("");
     try {
-      setOrder(await api<Order>("/payments/orders", {
+      const created = await api<Order>("/payments/orders", {
         method: "POST", body: JSON.stringify({ course_id: course.id, channel }),
-      }));
+      });
+      if (created.pay_payload.mode === "qr") {
+        const codeUrl = created.pay_payload.code_url;
+        if (!codeUrl) throw new Error("未收到付款码，请重试");
+        setQrImage(await QRCode.toDataURL(codeUrl, { width: 232, margin: 3 }));
+      }
+      setOrder(created);
     } catch (e) { setError(e instanceof Error ? e.message : "订单创建失败，请重试"); }
     finally { setBusy(false); }
   }
 
-  async function confirmSandbox() {
+  async function confirmPayment() {
     if (!order) return;
     setBusy(true); setError("");
     try {
-      await api("/payments/mock/pay", { method: "POST", body: JSON.stringify({ order_no: order.order_no }) });
+      if (order.pay_payload.mode === "mock") {
+        await api("/payments/mock/pay", { method: "POST", body: JSON.stringify({ order_no: order.order_no }) });
+      }
       const status = await api<{ status: string }>(`/payments/orders/${order.order_no}`);
       if (status.status !== "paid") throw new Error("订单尚未支付，请稍后重试");
       // 有实战环境的课 -> 环境中心自动开环境；纯资料/无环境课 -> 直接去学习
@@ -96,8 +106,12 @@ function Checkout() {
             <p style={{ margin: "16px 0", overflowWrap: "anywhere" }}>订单号：{order.order_no}</p>
             {order.pay_payload.mode === "mock" ? <>
               <p style={{ color: "var(--text-dim)", marginBottom: 16 }}>当前为开发沙箱，不会实际扣款。确认后将开通该课程的学习权限。</p>
-              <button className="btn btn-primary" onClick={confirmSandbox} disabled={busy}>{busy ? "确认中…" : "模拟支付并开始学习"}</button>
-            </> : <p>请按支付服务提供的指引完成支付。</p>}
+              <button className="btn btn-primary" onClick={confirmPayment} disabled={busy}>{busy ? "确认中…" : "模拟支付并开始学习"}</button>
+            </> : <>
+              <p>使用{order.pay_payload.channel === "wechat" ? "微信" : "支付宝"}扫描二维码付款，付款后返回本页查询结果。</p>
+              {qrImage && <img src={qrImage} alt="本订单付款二维码" width={232} height={232} style={{ display: "block", margin: "16px 0", maxWidth: "100%", height: "auto" }} />}
+              <button className="btn btn-primary" onClick={confirmPayment} disabled={busy}>{busy ? "查询中…" : "查询支付结果"}</button>
+            </>}
           </>}
         </>}
         {error && <p className="form-error" role="alert">{error}</p>}

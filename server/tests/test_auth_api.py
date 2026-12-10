@@ -209,6 +209,157 @@ def test_sandbox_and_unsigned_callbacks_unavailable_in_production(client, monkey
     assert http.post("/payments/notify/wechat", json={"order_no": "anything"}).status_code == 503
 
 
+def test_production_sms_delivery_is_throttled_expiring_and_single_use(client, monkeypatch):
+    import httpx
+
+    from app.config import settings
+    from app.services import sms
+
+    http, _ = client
+    clock = [1_800_000_000]
+    delivered = []
+
+    def deliver(url, *, content, headers, timeout):
+        import json
+
+        assert url == "https://sms.tencentcloudapi.com/"
+        assert headers["Authorization"].startswith("TC3-HMAC-SHA256 Credential=")
+        assert headers["X-TC-Action"] == "SendSms"
+        payload = json.loads(content)
+        assert payload["PhoneNumberSet"] == ["+8613800000012"]
+        delivered.append(payload["TemplateParamSet"][0])
+        return httpx.Response(200, json={"Response": {"SendStatusSet": [{"Code": "Ok"}]}},
+                              request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(settings, "environment", "prod")
+    for name in ("sms_secret_id", "sms_secret_key", "sms_app_id", "sms_sign_name", "sms_template_id"):
+        monkeypatch.setattr(settings, name, "configured-for-test")
+    monkeypatch.setattr(sms.time, "time", lambda: clock[0])
+    monkeypatch.setattr(sms.httpx, "post", deliver)
+    phone = {"phone": "13800000012"}
+    sent = http.post("/auth/sms-code", json=phone)
+    assert sent.json() == {"sent": True}
+    assert http.post("/auth/sms-code", json=phone).status_code == 429
+    assert http.post("/auth/login", json={**phone, "code": delivered[0]}).status_code == 200
+    assert http.post("/auth/login", json={**phone, "code": delivered[0]}).status_code == 400
+
+    clock[0] += 60
+    assert http.post("/auth/sms-code", json=phone).status_code == 200
+    wrong = "000000" if delivered[-1] != "000000" else "999999"
+    for _ in range(5):
+        assert http.post("/auth/login", json={**phone, "code": wrong}).status_code == 400
+    assert http.post("/auth/login", json={**phone, "code": delivered[-1]}).status_code == 400
+
+    clock[0] += 60
+    assert http.post("/auth/sms-code", json=phone).status_code == 200
+    clock[0] += 300
+    assert http.post("/auth/login", json={**phone, "code": delivered[-1]}).status_code == 400
+
+
+@pytest.mark.parametrize("channel", ["wechat", "alipay"])
+def test_signed_merchant_checkout_checks_amount_and_grants_once(client, monkeypatch, tmp_path, channel):
+    import base64
+    import json
+    import time
+
+    import httpx
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    from app.config import settings
+    from app.models import Entitlement
+
+    http, session = client
+    course = _seed_published_course(session)
+    headers = _login(http)
+    merchant_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    provider_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    private_file, public_file = tmp_path / "merchant.pem", tmp_path / "provider.pem"
+    private_file.write_bytes(merchant_key.private_bytes(serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    public_file.write_bytes(provider_key.public_key().public_bytes(serialization.Encoding.PEM,
+        serialization.PublicFormat.SubjectPublicKeyInfo))
+    wechat_key = b"a" * 32
+    options = {
+        "environment": "prod", "pay_notify_base_url": "https://academy.invalid",
+        "wechat_pay_app_id": "wechat-app", "wechat_pay_mch_id": "wechat-merchant",
+        "wechat_pay_api_v3_key": wechat_key.decode(), "wechat_pay_merchant_serial": "merchant-serial",
+        "wechat_pay_public_key_id": "PUB_KEY_ID_test", "wechat_pay_private_key_file": str(private_file),
+        "wechat_pay_public_key_file": str(public_file), "alipay_app_id": "alipay-app",
+        "alipay_seller_id": "alipay-seller", "alipay_private_key_file": str(private_file),
+        "alipay_public_key_file": str(public_file),
+    }
+    for name, value in options.items():
+        monkeypatch.setattr(settings, name, value)
+
+    def sign(payload):
+        return base64.b64encode(provider_key.sign(payload, padding.PKCS1v15(), hashes.SHA256())).decode()
+
+    def signed_wechat_headers(body):
+        timestamp, nonce = str(int(time.time())), "sample-nonce"
+        return {"Wechatpay-Timestamp": timestamp, "Wechatpay-Nonce": nonce,
+                "Wechatpay-Serial": "PUB_KEY_ID_test",
+                "Wechatpay-Signature": sign(f"{timestamp}\n{nonce}\n".encode() + body + b"\n")}
+
+    def merchant_post(url, **kwargs):
+        if channel == "wechat":
+            payload = json.loads(kwargs["content"])
+            assert payload["amount"] == {"total": 99000, "currency": "CNY"}
+            assert payload["notify_url"].endswith("/payments/notify/wechat")
+            assert kwargs["headers"]["Authorization"].startswith("WECHATPAY2-SHA256-RSA2048 ")
+            body = b'{"code_url":"weixin://wxpay/bizpayurl?pr=sample"}'
+            reply_headers = signed_wechat_headers(body)
+        else:
+            data = kwargs["data"]
+            payload = json.loads(data["biz_content"])
+            assert payload["total_amount"] == "990.00"
+            assert data["notify_url"].endswith("/payments/notify/alipay")
+            value = json.dumps({"code": "10000", "out_trade_no": payload["out_trade_no"],
+                                "qr_code": "https://qr.alipay.com/checkout"}).encode()
+            body = b'{"alipay_trade_precreate_response":' + value + b',"sign":"' + sign(value).encode() + b'"}'
+            reply_headers = {}
+        return httpx.Response(200, content=body, headers=reply_headers, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", merchant_post)
+    created = http.post("/payments/orders", headers=headers, json={"course_id": course.id, "channel": channel})
+    assert created.status_code == 200
+    order_no = created.json()["order_no"]
+    assert created.json()["pay_payload"]["mode"] == "qr"
+
+    def callback(amount, valid=True):
+        path = f"/payments/notify/{channel}"
+        if channel == "wechat":
+            trade = {"appid": "wechat-app", "mchid": "wechat-merchant", "out_trade_no": order_no,
+                     "transaction_id": "trade-1", "trade_state": "SUCCESS", "trade_type": "NATIVE",
+                     "amount": {"currency": "CNY", "total": amount}}
+            nonce = b"abcdefghijkl"
+            cipher = AESGCM(wechat_key).encrypt(nonce, json.dumps(trade).encode(), b"transaction")
+            body = json.dumps({"event_type": "TRANSACTION.SUCCESS", "resource": {
+                "algorithm": "AEAD_AES_256_GCM", "nonce": nonce.decode(), "associated_data": "transaction",
+                "ciphertext": base64.b64encode(cipher).decode(),
+            }}).encode()
+            signature_headers = signed_wechat_headers(body)
+            if not valid:
+                signature_headers["Wechatpay-Signature"] = "AAAA"
+            return http.post(path, content=body, headers=signature_headers)
+
+        form = {"app_id": "alipay-app", "seller_id": "alipay-seller", "out_trade_no": order_no,
+                "trade_no": "trade-1", "trade_status": "TRADE_SUCCESS",
+                "total_amount": f"{amount // 100}.{amount % 100:02d}"}
+        encoded = "&".join(f"{key}={value}" for key, value in sorted(form.items())).encode()
+        return http.post(path, data={**form, "sign_type": "RSA2", "sign": sign(encoded) if valid else "AAAA"})
+
+    assert callback(99000, valid=False).status_code == 400
+    assert callback(98999).status_code == 400
+    assert session.query(Entitlement).count() == 0
+    for _ in range(2):
+        response = callback(99000)
+        assert response.status_code == (204 if channel == "wechat" else 200)
+        assert response.text == ("" if channel == "wechat" else "success")
+    assert session.query(Entitlement).count() == 1
+
+
 def test_unpurchased_progress_is_rejected_without_writes(client):
     from app.models import LessonProgress
 

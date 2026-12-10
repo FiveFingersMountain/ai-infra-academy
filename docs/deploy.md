@@ -35,7 +35,7 @@ curl -X POST http://localhost:8000/admin/bootstrap
 > `debug_code`（会因未配置短信服务而失败）。部署验证阶段可在
 > `.env` 临时设置 `ENVIRONMENT=dev` 并重建 server，体验完再改回。
 > 开发环境提供模拟支付确认，任何非 dev 环境均禁用模拟支付和模拟回调。
-> 当前尚未实现真实商户网关，生产支付返回 503，不会模拟成功。
+> 生产支持微信 Native、支付宝当面付和腾讯云短信。正式环境填写各服务配置后执行联调。缺少配置的支付渠道或短信服务返回 503。
 
 ## 二、云服务器生产部署
 
@@ -102,11 +102,21 @@ docker exec $(docker ps -qf name=academy-db-1) pg_dump -U academy academy \
 
 ## 三、第三方服务接入清单（按上线阶段）
 
+### 收款与短信联调
+
+微信商户需开通 Native，填写商户号、应用 ID、API v3 密钥、商户 API 证书序列号、商户 RSA 私钥路径、微信支付公钥 ID 和公钥路径。支付宝应用需签约当面付，填写应用 ID、实际收款方的 `seller_id`、应用私钥路径和支付宝公钥路径。密钥文件使用 PEM，`*_FILE` 按 API 容器内的绝对路径填写。通过生产 Compose 的覆盖文件把宿主机密钥目录只读挂载到 API 容器，覆盖文件和密钥留在服务器的部署目录。
+
+腾讯云短信需有已审核的签名与验证码模板。模板使用一个验证码变量，短信应用 ID 填 SDK App ID。API 使用 `SMS_REGION` 指定的地域和独立的短信凭据。`alembic upgrade head` 会建验证码表，生产 Compose 启动时自动执行。
+
+支付通知入口由 `PAY_NOTIFY_BASE_URL` 和 `/payments/notify/wechat`、`/payments/notify/alipay` 组成。生产 Compose 按 `API_DOMAIN` 配置。联调先确认手机验证码可达，再用两种渠道各完成一笔经授权的小额订单。核对价格、渠道、订单与商户流水，检查付款前后的付费正文及私有课包权限，并记录重复通知只开通一次。真实收款、短信送达及付费交付以目标环境的验收记录为准。
+
+接口资料见 [微信 Native 支付回调](https://pay.wechatpay.cn/doc/v3/merchant/4012791882)、[支付宝 Easy SDK](https://github.com/alipay/alipay-easysdk) 和 [腾讯云发送短信](https://cloud.tencent.com/document/api/382/55981)。
+
 | 阶段 | 服务 | 接入点（代码已留位） |
 |---|---|---|
 | 视频 | 腾讯云 VOD | `server/app/services/vod.py`（填 VOD_SUB_APP_ID/密钥即生效签名） |
-| 支付 | 微信支付 Native | `server/app/services/payments.py`（按 PaymentGateway 协议实现 WechatPayGateway） |
-| 支付 | 支付宝当面付 | 同上 AlipayGateway |
+| 支付 | 微信支付 Native | `server/app/services/payment_providers.py` 的 `WechatPayGateway` |
+| 支付 | 支付宝当面付 | `server/app/services/payment_providers.py` 的 `AlipayGateway` |
 | 短信 | 腾讯云 SMS | `server/app/routers/auth.py::_send_sms_via_provider` |
 | 内容分发 | 公众号草稿箱 | `server/app/services/publisher.py`（填 WECHAT_MP_APP_ID/WECHAT_MP_SECRET/WECHAT_MP_THUMB_MEDIA_ID 即走真实 API，否则 dev mock 记录） |
 | 内容分发 | 抖音/小红书/B站 | 同上 MockPublisher（记录式，各平台开放 API 需企业资质后逐个接） |

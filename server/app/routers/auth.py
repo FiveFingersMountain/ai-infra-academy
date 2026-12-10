@@ -1,10 +1,6 @@
-"""Learner auth endpoints.
+"""Learner authentication with Tencent Cloud SMS outside development."""
 
-SMS provider is pluggable: dev mode returns the code in the response
-(never in prod); prod wires Tencent Cloud SMS in send_sms_code().
-"""
-
-import random
+import secrets
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -14,6 +10,7 @@ from app.config import settings
 from app.database import get_db
 from app.models import User
 from app.services.auth import create_access_token
+from app.services.sms import consume_login_code, send_login_code
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -38,21 +35,24 @@ class TokenResponse(BaseModel):
 
 @router.post("/sms-code")
 def send_sms_code(req: SmsRequest, db: Session = Depends(get_db)) -> dict:
-    code = f"{random.randint(0, 999999):06d}"
-    _code_store[req.phone] = code
-    if settings.environment == "prod":
-        _send_sms_via_provider(req.phone, code)  # pragma: no cover - provider wiring
+    if settings.environment != "dev":
+        send_login_code(db, req.phone)
         return {"sent": True}
-    # dev convenience: return the code so the flow is testable without SMS
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    _code_store[req.phone] = code
     return {"sent": True, "debug_code": code}
 
 
 @router.post("/login", response_model=TokenResponse)
 def login(req: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
-    expected = _code_store.get(req.phone)
-    if not expected or expected != req.code:
+    if settings.environment == "dev":
+        valid = _code_store.get(req.phone) == req.code
+        if valid:
+            _code_store.pop(req.phone, None)
+    else:
+        valid = consume_login_code(db, req.phone, req.code)
+    if not valid:
         raise HTTPException(400, "invalid or expired code")
-    _code_store.pop(req.phone, None)
 
     user = db.scalars(select_user(req.phone)).one_or_none()
     is_new = user is None
@@ -68,9 +68,3 @@ def select_user(phone: str):
     from sqlalchemy import select
 
     return select(User).where(User.phone == phone)
-
-
-def _send_sms_via_provider(phone: str, code: str) -> None:
-    """Wire Tencent Cloud SMS here in prod (qcloud-sdk-python)."""
-
-    raise NotImplementedError("SMS provider not configured")
