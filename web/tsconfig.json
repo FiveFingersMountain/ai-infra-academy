@@ -38,7 +38,11 @@
     ".next-development/types/**/*.ts",
     ".next-development/dev/types/**/*.ts",
     ".next-preview/types/**/*.ts",
-    ".next-preview/dev/types/**/*.ts"
+    ".next-preview/dev/types/**/*.ts",
+    ".next-learning-paths/types/**/*.ts",
+    ".next-learning-paths/dev/types/**/*.ts",
+    ".next-paths-release/types/**/*.ts",
+    ".next-paths-release/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

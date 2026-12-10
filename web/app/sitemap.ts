@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guidedPractices, practiceHref } from "@/lib/learning-paths";
 
 /**
  * 动态生成 sitemap.xml：站点域名来自构建时环境变量
@@ -16,6 +17,7 @@ type Row = [string, "weekly" | "monthly" | "yearly", number];
 
 const STATIC: Row[] = [
   ["/", "weekly", 1.0],
+  ["/courses", "weekly", 0.9],
   ["/curriculum", "weekly", 0.9],
   ["/methodology", "monthly", 0.8],
   ["/fieldguide", "monthly", 0.8],
@@ -60,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
   const rows: Row[] = [
     ...STATIC,
+    ...guidedPractices.map((practice) => [practiceHref(practice.slug), "monthly", 0.7] as Row),
     ...COURSES.map((slug) => [`/courses/${slug}`, "weekly", 0.9] as Row),
     ...COURSES.map((slug) => [`/courses/${slug}/practice`, "weekly", 0.8] as Row),
     ...CODE_PAGES.map((slug) => [`/courses/${slug}/code`, "weekly", 0.6] as Row),

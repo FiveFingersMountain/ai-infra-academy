@@ -12,5 +12,9 @@ _internal/qa/
 _internal/authoring-previews/
 server/storage/products/
 
+# Next.js build outputs
+web/.next/
+web/.next-*/
+
 # deploy secrets
 .env

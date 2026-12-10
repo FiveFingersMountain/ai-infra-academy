@@ -1,31 +1,68 @@
 import Link from "next/link";
-import {programs} from "@/lib/academy";
-import {ArchitectureOverview,ArchitectureCourseCard} from "./components/architecture";
-import {StudyAdvisor} from "./components/study-advisor";
-import {InstructorStrip} from "./components/project-origin";
-import {QuickDiagnosis} from "./components/quick-diagnosis";
-import {ReviewQueue} from "./components/review-queue";
-import {PracticeBand} from "./components/practice-band";
-import {FAQ} from "./components/academy";
-import wb from "@/content/workbuddy.json";
-export default function HomePage(){
- return <div className="ax-page lp-home">
-   <section className="container ax-hero">
-     <div className="lp-hero-copy"><p className="ax-overline"><span className="lp-status-dot"/>面向真实问题的 AI 工程学习</p>
-       <h1>把 AI 知识，<br/>变成<span>能交付的作品。</span></h1>
-       <p className="ax-lead">从底层硬件到 Agent 与应用，沿着清晰的课程地图，<br className="ax-desktop-break"/>读懂原理、动手实验，做出自己的工程项目。</p>
-       <div className="ax-actions"><Link href="/courses" className="btn btn-primary">探索全部课程 <span aria-hidden="true">↗</span></Link><Link href="#find-your-course" className="btn btn-ghost">找到我的起点 →</Link></div>
-       <ul className="lp-hero-proof"><li>真实图文课件</li><li>可运行的起步实验</li><li>明确的项目验收</li></ul>
-     </div>
-     <div className="ax-hero-map"><div className="ax-map-caption"><div><span className="lp-label">YOUR AI LEARNING MAP</span><h2>一套系统，六层能力</h2></div><span className="lp-map-tag">按需选择起点</span></div><ArchitectureOverview/><p className="lp-map-note">每一层，都能找到对应的课件与实践任务。<Link href="/curriculum">查看完整地图 ↗</Link></p></div>
-   </section>
-   <section className="lp-free-strip"><div className="container ax-free-entry"><div><span className="lp-label">免费开始 · 3 天实践</span><h2>{wb.title}</h2><p>用周报、数据表和汇报 PPT，体验 AI 如何帮你完成真实工作。</p></div><Link href="/workbuddy" className="btn btn-ghost">进入免费课 →</Link></div></section>
-   <PracticeBand/>
-   <section className="container ax-section" id="popular-courses"><div className="ax-section-title"><div><p className="ax-overline">围绕一个问题，练成一项能力</p><h2>从这几门课开始探索</h2></div><Link href="/courses" className="ac-text-link">全部课程 ↗</Link></div><div className="ax-course-grid">{["u2","p1","p4","rag"].map(sku=><ArchitectureCourseCard key={sku} program={programs.find(p=>p.sku===sku)!}/>)}</div></section>
-   <StudyAdvisor/>
-   <div className="container jg-strip-wrap"><InstructorStrip/></div>
-   <section className="container qd-wrap" id="quick-diagnosis"><div className="ax-section-title"><div><p className="ax-overline">先诊断，再开始</p><h2>3 分钟做题，找到第一个该补的缺口。</h2></div><Link href="/assessment" className="ac-text-link">完整能力测评 ↗</Link></div><div className="qd-grid"><QuickDiagnosis/><ReviewQueue/></div></section>
-   <section className="container lp-learning-loop"><div className="ax-section-title"><div><p className="ax-overline">每一节课，都有下一步行动</p><h2>学进去，也能用出来。</h2></div><Link href="/courses#samples" className="ac-text-link">打开真实样课 ↗</Link></div><ol>{[["01","看懂原理","用系统地图与算例，解释为什么。"],["02","动手验证","运行起步实验，保留输入、版本与结果。"],["03","对照复盘","用自测和失败分析，找到理解中的缺口。"],["04","交付作品","整理项目与证据，说明方案的取舍。"]].map(([n,title,description])=><li key={n}><span>{n}</span><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
-   <FAQ/>
- </div>;
+import { programs } from "@/lib/academy";
+import { guidedPractices } from "@/lib/learning-paths";
+import { ArchitectureCourseCard } from "./components/architecture";
+import { LearningPathCards, MeetingWorkSample, PracticeCard } from "./components/learning-paths";
+import { StudyAdvisor } from "./components/study-advisor";
+import { InstructorStrip } from "./components/project-origin";
+import { QuickDiagnosis } from "./components/quick-diagnosis";
+import { ReviewQueue } from "./components/review-queue";
+import { PracticeBand } from "./components/practice-band";
+import { FAQ } from "./components/academy";
+
+const featuredPrograms = ["rag", "p1", "p4"].map((sku) => programs.find((program) => program.sku === sku)!);
+
+export default function HomePage() {
+  return (
+    <div className="ax-page lp-home paths-home">
+      <section className="container paths-hero">
+        <div className="paths-hero-copy">
+          <h1>从会用 AI，<br />到能交付项目。</h1>
+          <p>用 WorkBuddy 完成第一个办公任务，练会可复用的工作流，再按方向学习 AI 工程。</p>
+          <div className="paths-actions">
+            <Link href="/workbuddy" className="btn btn-primary">免费学 WorkBuddy <span aria-hidden="true">→</span></Link>
+            <Link href="#learning-levels" className="btn btn-ghost">查看三级课程</Link>
+          </div>
+        </div>
+        <MeetingWorkSample />
+      </section>
+
+      <LearningPathCards />
+      <StudyAdvisor />
+
+      <section className="paths-band" id="applied-projects">
+        <div className="container paths-section">
+          <div className="paths-section-heading paths-heading-action">
+            <div><h2>应用级项目</h2><p>选一个真实工作场景，从材料处理做到结果复核。</p></div>
+            <Link href="/courses#applied" className="paths-link">查看应用级项目 →</Link>
+          </div>
+          <div className="paths-grid paths-grid-two">
+            {guidedPractices.filter((practice) => practice.level === "applied").map((practice) => <PracticeCard key={practice.slug} practice={practice} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="container paths-section" id="popular-courses">
+        <div className="paths-section-heading paths-heading-action">
+          <div><h2>专业级 AI 工程课程</h2><p>按知识库应用、推理优化或分布式训练选方向，查看先修与项目要求。</p></div>
+          <div className="paths-professional-links">
+            <Link href="/courses#professional" className="paths-link">浏览专业级课程 →</Link>
+            <Link href="/curriculum" className="paths-link">六层工程地图 →</Link>
+          </div>
+        </div>
+        <div className="ax-course-grid">{featuredPrograms.map((program) => <ArchitectureCourseCard key={program.sku} program={program} />)}</div>
+      </section>
+
+      <PracticeBand />
+      <div className="container jg-strip-wrap"><InstructorStrip /></div>
+      <section className="container qd-wrap" id="quick-diagnosis">
+        <div className="ax-section-title">
+          <h2>专业级能力自测</h2>
+          <Link href="/assessment" className="paths-link">完整能力测评 →</Link>
+        </div>
+        <div className="qd-grid"><QuickDiagnosis /><ReviewQueue /></div>
+      </section>
+      <FAQ />
+    </div>
+  );
 }

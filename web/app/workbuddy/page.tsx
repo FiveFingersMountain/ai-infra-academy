@@ -206,12 +206,12 @@ export default function WorkBuddyPage() {
             </h1>
             <p className="wb-lede">{wb.heroLede}</p>
             <div className="wb-hero-actions">
-              <a className="btn btn-primary btn-lg" href={wb.ctaPrimary.href} download>
-                {wb.ctaPrimary.label} ↓
-              </a>
-              <Link className="btn btn-ghost btn-lg" href={wb.ctaSecondary.href}>
+              <Link className="btn btn-primary btn-lg" href={wb.ctaSecondary.href}>
                 {wb.ctaSecondary.label} →
               </Link>
+              <a className="btn btn-ghost btn-lg" href={wb.ctaPrimary.href} download>
+                {wb.ctaPrimary.label} ↓
+              </a>
             </div>
             <ul className="wb-hero-proof">
               {wb.outcomes.map((o) => (
@@ -393,7 +393,7 @@ export default function WorkBuddyPage() {
               {m.units.map((id) => {
                 const u = units[id];
                 return (
-                  <details className="wb-lesson" key={id}>
+                  <details className="wb-lesson" key={id} open={id === "wb-overview"}>
                     <summary>
                       <span className="wb-lesson-no">{CHAPTER[id]}</span>
                       <div>
@@ -452,6 +452,12 @@ export default function WorkBuddyPage() {
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="container paths-section wb-path-next">
+        <h2>准备做一个完整项目？</h2>
+        <p>用新的材料练习把会议纪要变成行动清单，或从销售明细写出可核对的周报。</p>
+        <Link href="/courses#applied" className="paths-link">进入应用级项目 →</Link>
       </section>
 
       {/* DOWNLOAD */}

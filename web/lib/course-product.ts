@@ -2,7 +2,7 @@ import type {Program} from "./academy";
 import {programUnits} from "./academy";
 import {courseVisuals} from "./course-visuals";
 export type CourseLevel = "beginner" | "practice" | "advanced";
-export const levelLabels: Record<CourseLevel,string> = {beginner:"入门",practice:"进阶",advanced:"高阶"};
+export const levelLabels: Record<CourseLevel,string> = {beginner:"工程基础",practice:"专项进阶",advanced:"工程高阶"};
 export function productLevel(p:Program):CourseLevel {
   return ["p3","p2","p4","u4","b1"].includes(p.sku)?"advanced":["p1","u3"].includes(p.sku)?"practice":"beginner";
 }
@@ -16,8 +16,7 @@ export function courseProduct(p:Program) {
   };
 }
 export type StudyGoal = "applications" | "inference" | "hardware" | "training" | "agents" | "operators";
-export function recommendCourse(goal:StudyGoal,experience:"new"|"developer"|"experienced") {
-  if(experience==="new") return {sku:"g2",reason:"先用一个小而完整的检索作品熟悉开发与验证，再进入目标方向。",prep:"还没写过代码，可先体验下方 WorkBuddy 免费课。"};
+export function recommendProfessionalCourse(goal:StudyGoal,experience:"developer"|"experienced") {
   if(experience==="developer") return {sku:goal==="applications"?"rag":"u2",reason:goal==="applications"?"有基础 Python，就可以从检索、引用和评测开始做知识库。":"先把 Python、容器、部署与监控串起来，为后续系统课程打基础。",prep:"请再核对课程页先修要求；建议不能替代实际项目验证。"};
   const choices: Record<StudyGoal,{sku:string;reason:string;prep:string}>={
     applications:{sku:"rag",reason:"从知识库问答切入，把检索质量、引用和拒答接入实际应用。",prep:"需要基础 Python、文件处理与 HTTP 概念。"},

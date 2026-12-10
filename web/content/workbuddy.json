@@ -1,19 +1,19 @@
 {
   "slug": "workbuddy-3day",
-  "title": "WorkBuddy 三天从入门到精通",
+  "title": "WorkBuddy 办公入门",
   "kicker": "FREE / 3 DAYS TO PRO",
   "subtitle": "会用浏览器和 Office 就能学。3 天 12 章案例，带你做出周报 + 数据表 + 汇报 PPT 三件套。",
-  "heroEyebrow": "TENCENT WORKBUDDY · FREE 3-DAY COURSE",
-  "heroHeadlineA": "3 天，",
-  "heroHeadlineB": "从 AI 小白到 AI 办公高手。",
-  "heroLede": "会用浏览器和 Office 就能学。12 章案例照做，每天约 2 小时，3 天确定带走：能独立交付的周报 + 数据表 + 汇报 PPT 三件套，加 12 张场景卡与整套模板。讲义全免费下载。",
+  "heroEyebrow": "入门级 · 免费课程",
+  "heroHeadlineA": "用 WorkBuddy 完成",
+  "heroHeadlineB": "你的第一个办公任务。",
+  "heroLede": "会用浏览器和 Office 就能学。从给出一份材料开始，练习写周报、整理表格和准备汇报，再逐项核对 AI 的输出。课程按 3 天、12 章安排，也可以按自己的节奏学习。",
   "ctaPrimary": {
     "label": "免费下载讲义包",
     "href": "/downloads/workbuddy-3day-kit.zip"
   },
   "ctaSecondary": {
-    "label": "从第一天开始",
-    "href": "#path"
+    "label": "开始第一课",
+    "href": "#lessons"
   },
   "stats": [
     {
