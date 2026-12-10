@@ -135,30 +135,59 @@ export default function WorkBuddyCampPage() {
       <section className="mb-16">
         <h2 className="text-3xl font-bold text-center mb-8">3 天课程安排</h2>
         <div className="space-y-6">
-          {campModules.modules.map((day, dayIndex) => (
-            <div key={day.day} className="bg-white rounded-lg shadow-sm border p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="bg-blue-600 text-white px-3 py-1 rounded text-sm font-semibold">
-                  Day {dayIndex + 1}
-                </span>
-                <h3 className="text-2xl font-bold">{day.title}</h3>
-                <span className="text-gray-500 text-sm ml-auto">{day.duration}</span>
+          {campModules.modules.map((day, dayIndex) => {
+            const lessonSlugs = [
+              ["competitive-analysis", "weekly-report", "quality-verification"],
+              ["meeting-notes", "proposal-outline", "data-analysis"],
+              ["workflow-map", "batch-generation", "template-library"],
+            ];
+
+            return (
+              <div key={day.day} className="bg-white rounded-lg shadow-sm border p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="bg-blue-600 text-white px-3 py-1 rounded text-sm font-semibold">
+                    Day {dayIndex + 1}
+                  </span>
+                  <h3 className="text-2xl font-bold">{day.title}</h3>
+                  <span className="text-gray-500 text-sm ml-auto">{day.duration}</span>
+                </div>
+                <p className="text-gray-600 mb-4">{day.objective}</p>
+                <div className="space-y-4">
+                  {day.modules.map((mod, modIndex) => {
+                    const slug = lessonSlugs[dayIndex]?.[modIndex];
+                    const content = (
+                      <>
+                        <h4 className="font-semibold mb-2">{mod.name}</h4>
+                        <p className="text-sm text-gray-600 mb-2">{mod.desc}</p>
+                        <p className="text-xs text-blue-600">
+                          <strong>带走：</strong>
+                          {mod.takeaway}
+                        </p>
+                      </>
+                    );
+
+                    if (slug) {
+                      return (
+                        <Link
+                          key={mod.name}
+                          href={`/workbuddy-camp/lessons/${slug}`}
+                          className="block bg-gray-50 p-4 rounded hover:bg-blue-50 hover:shadow-sm transition-colors"
+                        >
+                          {content}
+                        </Link>
+                      );
+                    }
+
+                    return (
+                      <div key={mod.name} className="bg-gray-50 p-4 rounded">
+                        {content}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <p className="text-gray-600 mb-4">{day.objective}</p>
-              <div className="space-y-4">
-                {day.modules.map((mod) => (
-                  <div key={mod.name} className="bg-gray-50 p-4 rounded">
-                    <h4 className="font-semibold mb-2">{mod.name}</h4>
-                    <p className="text-sm text-gray-600 mb-2">{mod.desc}</p>
-                    <p className="text-xs text-blue-600">
-                      <strong>带走：</strong>
-                      {mod.takeaway}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
