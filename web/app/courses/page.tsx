@@ -39,6 +39,14 @@ export default function CoursesPage() {
           </article>
           {guidedPractices.filter((practice) => practice.level === "beginner").map((practice) => <PracticeCard key={practice.slug} practice={practice} />)}
         </div>
+        <div className="paths-camp-banner">
+          <div>
+            <p className="paths-camp-eyebrow">进阶推荐 · ¥2,980</p>
+            <h3>WorkBuddy 3 天 AI 办公实战营</h3>
+            <p>带走 15 个可直接复用的工作流模板，每个配验证清单和常见错误库。直播带练，学完就会用。</p>
+          </div>
+          <Link href="/workbuddy-camp" className="btn btn-primary">查看实战营 <span aria-hidden="true">→</span></Link>
+        </div>
       </section>
 
       <div className="paths-band">

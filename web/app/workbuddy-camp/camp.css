@@ -1,0 +1,686 @@
+/* WorkBuddy 3-day Camp Landing Page */
+
+.camp-page {
+  --camp-accent: #0f62fe;
+  --camp-accent-soft: #edf5ff;
+  --camp-text: #1a1a2e;
+  --camp-muted: #5a6072;
+  --camp-bg: #fbfcfd;
+  --camp-card: #ffffff;
+  --camp-border: #e2e6ee;
+  --camp-radius: 12px;
+  color: var(--camp-text);
+  background: var(--camp-bg);
+}
+
+/* ===== Hero ===== */
+.camp-hero {
+  padding: 3rem 0 4rem;
+  background: linear-gradient(180deg, #f0f4ff 0%, var(--camp-bg) 100%);
+}
+
+.camp-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.camp-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--camp-accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.camp-hero-copy h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.camp-hero-sub {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--camp-muted);
+  margin-bottom: 1.5rem;
+}
+
+.camp-hero-sub strong {
+  color: var(--camp-text);
+}
+
+.camp-hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.camp-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--camp-border);
+}
+
+.camp-hero-stats dt {
+  font-size: 0.75rem;
+  color: var(--camp-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.camp-hero-stats dd {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Hero Card */
+.camp-hero-card {
+  background: var(--camp-card);
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.camp-card-header {
+  padding: 0.75rem 1.25rem;
+  background: #f7f8fa;
+  border-bottom: 1px solid var(--camp-border);
+  font-size: 0.8rem;
+  color: var(--camp-muted);
+  font-weight: 600;
+}
+
+.camp-card-body {
+  padding: 1.25rem;
+}
+
+.camp-card-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--camp-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1rem 0 0.5rem;
+}
+
+.camp-card-label:first-child {
+  margin-top: 0;
+}
+
+.camp-card-code {
+  background: #f4f5f7;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: "SF Mono", "Consolas", monospace;
+  color: #333;
+}
+
+.camp-card-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--camp-muted);
+}
+
+/* ===== Sections ===== */
+.camp-section {
+  padding: 4rem 0;
+}
+
+.camp-section-heading {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+}
+
+.camp-section-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.camp-section-heading p {
+  color: var(--camp-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.camp-overline {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--camp-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Pain Points ===== */
+.camp-pain {
+  background: #fff;
+}
+
+.camp-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.camp-pain-card {
+  padding: 1.5rem;
+  background: var(--camp-bg);
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+  text-align: center;
+}
+
+.camp-pain-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.camp-pain-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.camp-pain-card p {
+  font-size: 0.875rem;
+  color: var(--camp-muted);
+  line-height: 1.5;
+}
+
+/* ===== Difference Table ===== */
+.camp-diff {
+  background: var(--camp-bg);
+}
+
+.camp-diff-table-wrap {
+  overflow-x: auto;
+}
+
+.camp-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.camp-diff-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.camp-diff-table th,
+.camp-diff-table td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--camp-border);
+}
+
+.camp-diff-table thead th {
+  background: #f7f8fa;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--camp-muted);
+}
+
+.camp-diff-table thead th:last-child {
+  color: var(--camp-accent);
+}
+
+.camp-diff-table tbody th {
+  font-weight: 600;
+  width: 120px;
+  color: var(--camp-text);
+}
+
+.camp-diff-table td:last-child {
+  background: var(--camp-accent-soft);
+  font-weight: 500;
+}
+
+/* ===== Curriculum ===== */
+.camp-curriculum {
+  background: #fff;
+}
+
+.camp-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.camp-day-card {
+  background: var(--camp-bg);
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+  overflow: hidden;
+}
+
+.camp-day-header {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--camp-border);
+}
+
+.camp-day-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--camp-accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.camp-day-2 .camp-day-label {
+  background: #e67e22;
+}
+
+.camp-day-3 .camp-day-label {
+  background: #27ae60;
+}
+
+.camp-day-header h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.camp-day-header p {
+  font-size: 0.8rem;
+  color: var(--camp-muted);
+  margin: 0.25rem 0 0;
+}
+
+.camp-day-modules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.camp-day-modules li {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--camp-border);
+}
+
+.camp-day-modules li:last-child {
+  border-bottom: none;
+}
+
+.camp-day-modules h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.camp-day-modules p {
+  font-size: 0.8rem;
+  color: var(--camp-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.camp-takeaway {
+  margin-top: 0.5rem !important;
+  font-size: 0.8rem !important;
+  color: var(--camp-accent) !important;
+}
+
+/* ===== Deliverables ===== */
+.camp-deliverables {
+  background: var(--camp-bg);
+}
+
+.camp-deliverable-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.camp-deliverable-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid var(--camp-border);
+  border-radius: 8px;
+}
+
+.camp-deliverable-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--camp-accent);
+  min-width: 1.5rem;
+}
+
+.camp-deliverable-item strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.camp-deliverable-cat {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--camp-muted);
+}
+
+/* ===== Testimonials ===== */
+.camp-testimonials {
+  background: #fff;
+}
+
+.camp-testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.camp-testimonial-card {
+  padding: 1.5rem;
+  background: var(--camp-bg);
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+}
+
+.camp-testimonial-role {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--camp-muted);
+  margin-bottom: 1rem;
+}
+
+.camp-testimonial-before,
+.camp-testimonial-after {
+  margin-bottom: 0.75rem;
+}
+
+.camp-testimonial-before span,
+.camp-testimonial-after span {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-bottom: 0.25rem;
+}
+
+.camp-testimonial-before span {
+  background: #fde8e8;
+  color: #c0392b;
+}
+
+.camp-testimonial-after span {
+  background: #e8f8e8;
+  color: #27ae60;
+}
+
+.camp-testimonial-before p,
+.camp-testimonial-after p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--camp-muted);
+  margin: 0.25rem 0 0;
+}
+
+.camp-testimonial-metric {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--camp-accent);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--camp-border);
+  margin: 0;
+}
+
+.camp-footnote {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--camp-muted);
+  margin-top: 1.5rem;
+}
+
+/* ===== Pricing ===== */
+.camp-pricing {
+  background: var(--camp-bg);
+}
+
+.camp-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.camp-price-card {
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+  text-align: center;
+}
+
+.camp-price-featured {
+  border-color: var(--camp-accent);
+  box-shadow: 0 4px 24px rgba(15, 98, 254, 0.1);
+  position: relative;
+}
+
+.camp-price-badge {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--camp-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+}
+
+.camp-price-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.camp-price-amount {
+  margin-bottom: 0.25rem;
+}
+
+.camp-price-original {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--camp-muted);
+  text-decoration: line-through;
+}
+
+.camp-price-amount strong {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--camp-text);
+}
+
+.camp-price-unit {
+  font-size: 0.875rem;
+  color: var(--camp-muted);
+}
+
+.camp-price-note {
+  font-size: 0.8rem;
+  color: var(--camp-muted);
+  margin-bottom: 1.5rem;
+}
+
+.camp-price-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 2;
+  color: var(--camp-text);
+}
+
+.camp-price-features li::before {
+  content: "✓ ";
+  color: var(--camp-accent);
+  font-weight: 700;
+}
+
+.camp-price-cta {
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== FAQ ===== */
+.camp-faq {
+  background: #fff;
+}
+
+.camp-faq-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.camp-faq-item {
+  border-bottom: 1px solid var(--camp-border);
+  padding: 0;
+}
+
+.camp-faq-item summary {
+  padding: 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.camp-faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  color: var(--camp-muted);
+  font-weight: 300;
+}
+
+.camp-faq-item[open] summary::after {
+  content: "−";
+}
+
+.camp-faq-item p {
+  padding: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--camp-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== Final CTA ===== */
+.camp-final-cta {
+  background: linear-gradient(180deg, var(--camp-bg) 0%, #f0f4ff 100%);
+  text-align: center;
+}
+
+.camp-final-inner h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.camp-final-inner p {
+  color: var(--camp-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.camp-final-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 820px) {
+  .camp-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .camp-hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .camp-pain-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .camp-days {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-deliverable-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .camp-testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .camp-hero {
+    padding: 2rem 0 3rem;
+  }
+
+  .camp-section {
+    padding: 2.5rem 0;
+  }
+
+  .camp-pain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .camp-deliverable-grid {
+    grid-template-columns: 1fr;
+  }
+}
