@@ -1,4 +1,5 @@
 // Server-side API client for SSR pages.
+import {presentCourseData} from "./course-names";
 
 const API_BASE = process.env.API_BASE_URL ?? "http://localhost:8000";
 
@@ -41,7 +42,7 @@ async function fetchApi<T>(path: string, revalidate = 300): Promise<T | null> {
       signal: AbortSignal.timeout(3500),
     });
     if (!res.ok) return null;
-    return (await res.json()) as T;
+    return presentCourseData((await res.json()) as T);
   } catch {
     // API down during web-only dev: render gracefully
     return null;

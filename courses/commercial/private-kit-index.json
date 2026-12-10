@@ -1,0 +1,3413 @@
+{
+  "schema": "academy.private-chapter-delivery.v1",
+  "chapters": [
+    {
+      "uid": "engineering-contract",
+      "source_sha256": "0af7646e1ba7eaeb27307bc61fb8570fe4a453b8e0aeba699d0b002624097751",
+      "author_sha256": "df2d54a818a092be6874ceca12e40f5f03bc308b470260c30645c4c41f4b313b",
+      "fixture_sha256": "3e593351f5e186f4ac4c0ac32f2d41b418c259484b8d4270d476cbff71f392e3",
+      "starter_sha256": "b4c8286dd8edf77f34586980efbd5acb99b0a12d740ad2f4e6dd3bad73e7bce1",
+      "image": "/images/chapters/engineering-contract-v1.png",
+      "images": {
+        "assets/engineering-contract-v1.png": "55bd33647f1b1f739af3a582fd73fc35cadc1fff4a74ffe3076f011de873fb76"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "13087e947a060b7391158698ffe0d919f07209e56ce110c061cdce973802b6b1",
+      "bytes": 2258791,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "linux-debug",
+      "source_sha256": "0243c4affc2a2accc3f66c22fc8982fc08760acfd84983e4714da3167f878e10",
+      "author_sha256": "6b44f14a2a94ca83746ea5708b71231626386e9308cb007f0aec49a8fa32a2d4",
+      "fixture_sha256": "e7c1c1626ce3728e0c797778106062ad8f88c475eab68b49760f280099511cff",
+      "starter_sha256": "a9fe2818d453e890c21259c17c8fce566e7a30bb33a7b1441ccb3e8db220abc9",
+      "image": "/images/chapters/linux-debug-v1.png",
+      "images": {
+        "assets/linux-debug-v1.png": "2913c3382bad81190f2b90212c9b20a91fe0f9dd83bedd73bca65dc565ead3d2"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "32b77adc92693b962343ca7ecd083078a97d73e05feab942fdfe8a9299a07196",
+      "bytes": 2022318,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "python-project",
+      "source_sha256": "8f5f4382f4c64303068030c3a2e2a4e64c9f6cfbf99569fd5583504c26da4c52",
+      "author_sha256": "7d7a633e6e0971f703b214f3084fd6ad0a8166fad7dfdb3ab9df496d2f1a6763",
+      "fixture_sha256": "42ba3e915966d1b603e5c04eff742195cd1211bdeedef20e41ba5d77661c6231",
+      "starter_sha256": "97ea66bff6bb9b5de075f824ee6b36481c40f12431768a6d22ad82e13cbd6c2a",
+      "image": "/images/chapters/python-project-v1.png",
+      "images": {
+        "assets/python-project-v1.png": "70284f1ef423934c9daf6ace2bdf5e06e93c89c1e7971b9cfc759bc159cc8563"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "973e1421be3768330d2f449c034b1f6150ddfe67b9a42b93e0efe60fd2ebecc1",
+      "bytes": 2013079,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "container-delivery",
+      "source_sha256": "90b22b9b98bf80cf59496e515ca765ffcf4d803de23a63df3c1f00ff275d93bf",
+      "author_sha256": "d856bdcfccbbcafd9c17ef00c31da59003fb10cc45a0e3ec9a3853d0c9532f9a",
+      "fixture_sha256": "13d66125b6142c7659cb6238f408a52ad6fec4f6991f584b0e66ff8b390eca6f",
+      "starter_sha256": "849d3c563465487d6392f178ebfbe140d6c84743e230683dffcdc136581f7c9c",
+      "image": "/images/chapters/container-delivery-v1.png",
+      "images": {
+        "assets/container-delivery-v1.png": "3851cd683ff39a11ace5519542e56f4471e30fcc00abc9567691bea88d31b536"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a191fbdb6a5b54829150958c86880071b2f12fd5c3b5dd7f645135819ebfcefe",
+      "bytes": 2077031,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "k8s-service",
+      "source_sha256": "a49ba84474ab551f8fddc01d305623fefc5e7a10d4abfaf7033b52e71d93890d",
+      "author_sha256": "9e45a63957f3aa94cf3bc2f2adf5eb9a8e8e91f4abff549c6003a4350bf0c818",
+      "fixture_sha256": "22e44499bce00697010301ad353cb9739e11a052dc765b22aefab58f1206c8f0",
+      "starter_sha256": "c3412bc5e295dfd07aee14944d60660f07f233898e4621ddc8131e750b028b72",
+      "image": "/images/chapters/k8s-service-v1.png",
+      "images": {
+        "assets/k8s-service-v1.png": "06a9b6f943ee804e4bdbdbfe1b5978af5397791c8381ddf333ec6bace11cde94"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "44f2877d7a4aeab6b922fc6bfab13a9298a9577154f8b8543ded18a10a2255f5",
+      "bytes": 2024951,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "cicd-rollback",
+      "source_sha256": "ba2b95ef1d2cf9fcaf73be3458edc2d91a30247d57c9aae82e6e0fcb0989fba6",
+      "author_sha256": "81922230c560f7b9d4c8711e5ebe4a53e03d7f7db397289618fdcf3e31299016",
+      "fixture_sha256": "bfee481e409a0dde86362ba05ccde3c8879f85c0013a9615dec27d308ca3e7b6",
+      "starter_sha256": "ccba45f5f4ccd7aabef04379b8660fc37568f1cce775d2a4b6eb5b4ac6d2725e",
+      "image": "/images/chapters/cicd-rollback-v1.png",
+      "images": {
+        "assets/cicd-rollback-v1.png": "06a2d9fdcdc5ea51dae183a91253cc6865ae0892ce8000c26424449b839adbee"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "85054fe6eb13919cdddbdd10a1e61d464e683651527752fef53f4d5bade4141e",
+      "bytes": 2066816,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "observability",
+      "source_sha256": "9499aa4d729414e0f7cba8774a7c860355cd17ddeb1f48ac2a1995641909461e",
+      "author_sha256": "9143ca11fa085877e15f8e74857246458aecb5c8aa3bf68a39ce6eec2a0cf466",
+      "fixture_sha256": "4489a5a658e7e6082bfe7d84ed3a704011b995e39517efdcfb71a65e50b0e177",
+      "starter_sha256": "694bf34c8322d20fecc541429ec0f034f0ad28910c899e41942495069e618da4",
+      "image": "/images/chapters/observability-v1.png",
+      "images": {
+        "assets/observability-v1.png": "5ba876b62248650deb4c2b0a6256569653915aff24ad88962371d1c19fb0388a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c7db66fd93601f383f9c5c09c82ca10bc16e550a19827d8e5db12cfc425cea3b",
+      "bytes": 2126450,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-evaluation",
+      "source_sha256": "856d601ab2bb6ab5cacf013065187b4538219ddced9a073a4bbb18de112ef0f9",
+      "author_sha256": "5ce2e463220ac5a6ed8891ef7bf8bbcf6122165ad6d5d731801285c87de3bdff",
+      "fixture_sha256": "52cfb86f7c6666b4d49beec1d819b50dfb89da9da4d858c9b966d101d36f8c74",
+      "starter_sha256": "6618a116f2b166bc47653e55e797bb1855e9ebe7c63a348342a1e7b78875013b",
+      "image": "/images/chapters/rag-evaluation-v1.png",
+      "images": {
+        "assets/rag-evaluation-v1.png": "95785f644dc582323818f66dcf359c357700980260adef83e8f49fabe0f06ebf"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fbe15426d3469028be660b9b593370d5a2518569729f227dbf91d487984d33de",
+      "bytes": 2087539,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "service-reliability",
+      "source_sha256": "487b1aabcac8c9a41fbd1b78cde8bd6b9d5629172fe16d35fb0806d6e1214c49",
+      "author_sha256": "76c34644e84758f3626c6ec358450548bb5b5dc691ac9c217067acd067ba2757",
+      "fixture_sha256": "f163aade974c6b3a7c1b7165700719f274cbc1056f6748623253123239325ea3",
+      "starter_sha256": "6331b626afd85e702a5fd1961785f113b8b8b9042309af2a983de21e4cf63cfc",
+      "image": "/images/chapters/service-reliability-v1.png",
+      "images": {
+        "assets/service-reliability-v1.png": "3e7331a6e61fee5246c3e6c0f2a638ddb6059c9f03025aacc9585d77627829b5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "7948aad00b59df34a9c52f0dbe909dd0d2aff1887ef3cec8457d511e801d8ba0",
+      "bytes": 2070054,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "inference-lifecycle",
+      "source_sha256": "0d2e1296468162318c27d62361219700de32be7376377ef2996d2bdb9ca415d1",
+      "author_sha256": "6b664f4888553a5e9ec9aa2d47afb3c506f23215ea4c02446460d6b00d10b158",
+      "fixture_sha256": "2b079c5f089f934c6f6c5dd72206f8699bb925b7d09957c1baec5bd49b1e25e5",
+      "starter_sha256": "7c8cb0d017271cab683c7bf4700c71b3740c0964cc61d374be633e0600185942",
+      "image": "/images/chapters/inference-lifecycle-v1.png",
+      "images": {
+        "assets/inference-lifecycle-v1.png": "973e6bbdbb3334897e3196230a87d9b3d591fc7a7c3f17bd3066a66e2893f567"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ae24a44e0cf70c1d10074e735d6ba5d733851fc631939716e70372424b0b1adb",
+      "bytes": 2168944,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "memory-budget",
+      "source_sha256": "1c2dc4dbe696fde20f39bd7c95e60c88df903cd166d0f8738a954e9cafc229a2",
+      "author_sha256": "02251b60ed29157783ac1142a8fb85d4b4b109f6a9c9ecc0fd22a57118693e30",
+      "fixture_sha256": "a86c0b22e75c0569fc7729ff78f20e852d004c5f2e8baad159e6b93d89f0e18d",
+      "starter_sha256": "156a25ab664f46d0290708fe37f0cdcc1e9c0bac38edffc2388cfc882f7892df",
+      "image": "/images/chapters/memory-budget-v1.png",
+      "images": {
+        "assets/memory-budget-v1.png": "2848c25be105f5c79056e7a302eff42c40910f74dcf41a8beeed7b6cde55e5b1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8c72505cc5a2ed422ca316767a82e86f9c6e21b055cff790a129b736e4d0cc88",
+      "bytes": 2094015,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "benchmark-design",
+      "source_sha256": "8e88c79622a8076a957740f26679d2d21bf4df58af70b710503185f737429155",
+      "author_sha256": "374269a11d246cc26fed8a0e188b3a905c67873c651b56f9121551947acfc8aa",
+      "fixture_sha256": "1bdcdaa9e1d2aaf7e958b5a329f6f12c415e2f590900a23e14aecabacce7e5c4",
+      "starter_sha256": "25857458b0af21e702f236f39fd5df672f5abc1c051aa1a06ebafb90bdd97a96",
+      "image": "/images/chapters/benchmark-design-v1.png",
+      "images": {
+        "assets/benchmark-design-v1.png": "023089c9f5a864eec0bd98b5557921cf1850e3b07daae79f81b10cb3aec04ab3"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "247eeda387cdc27c4e42ebec7df8eef48603bf7fd36f48189ef4d0ca57a317ff",
+      "bytes": 2089864,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "batch-scheduling",
+      "source_sha256": "b4a3a2d5ba5bfc5de5c1d408c1ff130b4e2e5c850db57a3294e3d1ac0eb791c1",
+      "author_sha256": "4f8fedae252da7b99370e34c8c9239027ec4e09ccb8e391912babaaa70e8b623",
+      "fixture_sha256": "a5f18daba5af4dda350cd7a256125fdc34cbea4e1eaf812e1d36230eab5a05cc",
+      "starter_sha256": "a2bfec4192a0128578577f7dc4d0550fa0815f2d5175c817de6cb1652a97ffed",
+      "image": "/images/chapters/batch-scheduling-v1.png",
+      "images": {
+        "assets/batch-scheduling-v1.png": "3ed98db7727981591d14046dd6ac5bd718883627bdc5b88916a2345a3c184059"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8f6d74170182f390af06ab5eae3c6e6d7984eaff3adc13f3735995a1a232f705",
+      "bytes": 2122283,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "prefix-cache",
+      "source_sha256": "d30940c5ef95e5922e0313f0aa4e4cd28d49c075a4b5c1eb40f98b88bdca09c3",
+      "author_sha256": "d8f3ec3d2de218c33bdc5728adbfd8be28154c8b23a41f2875323a26fc3c629c",
+      "fixture_sha256": "4f6281af744a40cfcecda83bd78aa2e45f3dcb3c936862d9ea32264f189ee77a",
+      "starter_sha256": "d536716a1c08678bf77d250ee226b1c230fcb3257368fd5245d7248f3f1dd781",
+      "image": "/images/chapters/prefix-cache-v1.png",
+      "images": {
+        "assets/prefix-cache-v1.png": "d14d496ba6ff18723caee368f2d7501f3d42b1dc14c3494ea0be2b1347cb9a2a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "744857eeb9422ca2d5e012b874ec76e83fd70e1e95fa4e756e966e201e9e01af",
+      "bytes": 2114108,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "quantization",
+      "source_sha256": "03ce55e420987097b06ed2aef3ab802f83a3fd7aa669da2ff87f45b0021e7d2b",
+      "author_sha256": "fb2673a7cf176df892601a8ff7b345779c597914d6db3c60f5ea76d179866f10",
+      "fixture_sha256": "de530afee6b9aef5220649f03b83ba920fa5eed963648d048b56146d9c9e40c6",
+      "starter_sha256": "f1c713ad6b87df147b1d0a0d2c9922d67011b25ce6664be711543cd7a9ba046b",
+      "image": "/images/chapters/quantization-v1.png",
+      "images": {
+        "assets/quantization-v1.png": "ccdad55c0758e7a4c93f9eef55067f316670a11a21b74c519cecc518db720055"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "2d0385a80694f5611f4d341a901f41a1472a4a7189ed24b5b9c7ab62b47b2c43",
+      "bytes": 2034179,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "speculation",
+      "source_sha256": "291acb3161cc132702b6f30d56a52f2d298f31fd147b02d2151739af31a6a999",
+      "author_sha256": "bffcda205c54f3c4863df7a3e9f73d00d00fb6d2c36f7b5fa96ece2ab7ad54dd",
+      "fixture_sha256": "588dd8d479b36206ab7c1d38dd5571151cb3cfa44d93f2547d83405fe032c3f0",
+      "starter_sha256": "5d8a93a5246fdd63ac755a588523a09151251b430b42c5d27c578fd489318bba",
+      "image": "/images/chapters/speculation-v1.png",
+      "images": {
+        "assets/speculation-v1.png": "42cde1140dbd0a96d28037834182af0c774413a277be92506bb2c1c9220cf8c0"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e3b7b855d36de462fa798bb4b2d6ac5a2eaa5f65a349f0900e879e34995c1e46",
+      "bytes": 2034859,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "cost-capacity",
+      "source_sha256": "c977f663f00742d04417d87f1f79f4d9714944ae663a096655dbfe2467bc9957",
+      "author_sha256": "9d1aa8d37a0d802901f21bed174aaf78af5ebefb5cafd84f281d07586b00edb2",
+      "fixture_sha256": "54491258271f0a5801071b697bf3b6ab3f5b658ba7defa13c0ae62bf14ab6e47",
+      "starter_sha256": "ea0d419ed07c7b8ead94cf356c67869cf684c3003f12c45253e46781d98a896f",
+      "image": "/images/chapters/cost-capacity-v1.png",
+      "images": {
+        "assets/cost-capacity-v1.png": "f3a7969bf6912314424bdccd38094454a08b8816c66fc441d97f6c8901db4174"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e5db1e774ec4f1ab9fd0f661165a8788f1578755efaee2e0a5017710e041e7b5",
+      "bytes": 2071010,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "parallelism",
+      "source_sha256": "fc6c0c4a313e522704353e961c5c881da75293115a1f374d77a5179750e2743f",
+      "author_sha256": "808060c7fc4f024a16d6bd1fc8c31b252497ca857cc6daf1914ccdda78c44f35",
+      "fixture_sha256": "6079ab07ddf52b2bf122a4aa0bf5ffe4c48bbdd9b14b86b309a8aa5a263b51fe",
+      "starter_sha256": "b0c5a2045c4cb78e73afa75aacaa317c4e68f3dbe42a1e073f12055565b2269d",
+      "image": "/images/chapters/parallelism-v1.png",
+      "images": {
+        "assets/parallelism-v1.png": "34f6bad11b20d9f96a529d18d16850a9f00a7ccff305b0a648bcc033c120856c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5ce625647a1fcedbcb1fcd2dbe78b26d1075f77de170448b5283d1d00b90e2cf",
+      "bytes": 2120564,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "gateway-routing",
+      "source_sha256": "ca165ed895fec8e2fc594d92521dfdd0c10611c95543004310dcca65e4b87351",
+      "author_sha256": "626f141d2b636eb469a6c113125512c253cffd36107b3942666921f78981798d",
+      "fixture_sha256": "9be9bd176530dbcdbdfe329556a548351f0ae3650c3e2bae1703079629eec75e",
+      "starter_sha256": "6a1f81bf40fab8e54ececaedd0906681ae5faf127a6584162bb83cca981300cb",
+      "image": "/images/chapters/gateway-routing-v1.png",
+      "images": {
+        "assets/gateway-routing-v1.png": "fba73591d9d5853c11965f7c4b395358fc2f9ea2a23180ab7b56507bc14fd1e2"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c3846cf5f618e06315bdeb1f66059b69fe5ec7fe108526e7ac12ef3d05d368be",
+      "bytes": 2111210,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "slo-rollout",
+      "source_sha256": "5beade759fb94c7f090806231bb75c12b397ffc24697591b145ec126fb353dd9",
+      "author_sha256": "78a7631170a806d08f734afa3926a5a7e68a6b31aada086767ced25df9862215",
+      "fixture_sha256": "b038557e8a0e9f8a7fe953d76d966e0178b4b157093c90b04b88cf06fb17695b",
+      "starter_sha256": "b555cde89742c18ae77a24545a54ee806499a3df03685c5d33aff25d6d573c19",
+      "image": "/images/chapters/slo-rollout-v1.png",
+      "images": {
+        "assets/slo-rollout-v1.png": "ccc595d1653462b944dcb89d5d7e3c245484569d7a8183c1cd78d154dd9d6b73"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "0c6ad662a9697ca6e8a30fd519e32c69cb3b474d9341be579c8d312ba635ec8d",
+      "bytes": 2076962,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "gpu-resource",
+      "source_sha256": "dc617489a282a947e34896d8b9a7d5578fdaad84cdf1a2fdf53e3a8ebbfb253f",
+      "author_sha256": "9c2e4bada78da4cc4146a7fe6b04ddeb9f8d1faceb808c285df9c6fb1c8cf67e",
+      "fixture_sha256": "4ac35ce3ab4f731db1fbdada2640e3e126146b7754b4dd892ee245dc70462af7",
+      "starter_sha256": "208135af25172406cb789641797d05cdc046d3dd55cf2418bfe0fb7b24cbb078",
+      "image": "/images/chapters/gpu-resource-v1.png",
+      "images": {
+        "assets/gpu-resource-v1.png": "1954e929fbf57b91f012c61808c31016672d444f2eca7c91555d123cb371c43a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "75e7ac51f1fcc1f9d35148c6153c108fa319023e580e824084661b8acc8f6f2e",
+      "bytes": 2094922,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "tenancy-quota",
+      "source_sha256": "faba337e1149390b766f67d17284085c0a11f0d6e45784f71b4cc983ec0f6d23",
+      "author_sha256": "ba8514009aed5cbee1780e0cd6c96c9918e95cec57cd8d9dcd7f416e54d39089",
+      "fixture_sha256": "64b3cbfb70d1ab0f2f33ac72e22c2d5b95c9492e800fd8bde035d1ca32131884",
+      "starter_sha256": "89308623dfd73e20b0670e286db67243d4630eb6b88a495f39b17128fd26e7c8",
+      "image": "/images/chapters/tenancy-quota-v1.png",
+      "images": {
+        "assets/tenancy-quota-v1.png": "4edaa314e8c830383af39c9b7b09f1cf4e2407c3d8406131adbae3c7aa785a5e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c9e5688b6e1543b3d99c1e88e463fb864ee2d70cc97cb7bade3111babbb6f4b1",
+      "bytes": 2158651,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "gpu-sharing",
+      "source_sha256": "649fd8e7a8e1084bf699f7e8dde2a535f202beac45259a5af5a0291830409542",
+      "author_sha256": "14fcbf44ae494e7c8d24ce4f39560fb9b6a80790fbe5a3b8ac79bb3979967052",
+      "fixture_sha256": "13716be2c1f7be6faa8697d4cf3deb8d73da38ce4292e1b11a0e77beeeef3982",
+      "starter_sha256": "0ce449ecfa71c473fa93686015ea1ee1b73eb60df62c592d2086659a9f271b7b",
+      "image": "/images/chapters/gpu-sharing-v1.png",
+      "images": {
+        "assets/gpu-sharing-v1.png": "414715810b5dfce908ffaf8309b7b304975d2b917c53f63ba91d02943b5f6023"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "0e921f744b2a97ee8e47bb39bf387ac275680cd7b35e48e316fb9fd2e2e2d576",
+      "bytes": 2105055,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "scheduling",
+      "source_sha256": "c40d8b491106d94f545624b949cd1eb23b522ca9e99b02c8257e9baa1b2018f7",
+      "author_sha256": "f0564d4825988094ebbf6b95e435c445a994f2b4a3492d73a670785d822b5088",
+      "fixture_sha256": "24ea74e0a2c67460060f530a8dc6ddc91ff12b65acd2916e5052d2023159845c",
+      "starter_sha256": "7ca182298936ff8a22c09c7a5b7521a94e8e328b06f9f5e639018aa37306cce0",
+      "image": "/images/chapters/scheduling-v1.png",
+      "images": {
+        "assets/scheduling-v1.png": "4fe6901cd144e404cbb6518e7b7e80539318b91429d80b5da7711a3155ba6aac"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8704de4c6452e1154d872e674e9717ba97690990359f242f1e96c7ec329ba660",
+      "bytes": 2062077,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "storage-network",
+      "source_sha256": "e347e55596128cfc05820d1627798a1e04e650c0cbf6f220ed7bd8fdcc999d83",
+      "author_sha256": "9c868e91b8f7406d6101c99427157da60b017dbf3f7fae265e5a3cce750ffa2e",
+      "fixture_sha256": "0e5cfbef368afb3da5711d0559bb7ed54333891cbdb2f847e7a7275ae770ae62",
+      "starter_sha256": "d40a8c70f159822c54401cdc643e499d4a55a4222a1b1e2d5a7632d2da043543",
+      "image": "/images/chapters/storage-network-v1.png",
+      "images": {
+        "assets/storage-network-v1.png": "ea74b06526b05b9a1f0ff8861ce232b45d27a8cca18ab23a99c7454c73df19e9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ae1451072454b261388e28c3080a154bd60f91d034e111fd93994d14efe1f1d6",
+      "bytes": 2117629,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "gpu-observe",
+      "source_sha256": "be4fdf179dd756e7b33c0b5eb039d0958586c248dd354466391a2a2675b51e7f",
+      "author_sha256": "c99cca859be9a3d58eb5d2e2478b1349dbfcbb34dea84aab632bad0f98792f84",
+      "fixture_sha256": "e71a74ed3bb0e8137cf5d907229aeb9af6e76b2b6a627d6ef98c70b544b23806",
+      "starter_sha256": "d82c3be467c659af959a9748f871361a1692be52904c96bcbd4fdfc3cfa4db4e",
+      "image": "/images/chapters/gpu-observe-v1.png",
+      "images": {
+        "assets/gpu-observe-v1.png": "da1c14dd059cc3d69b670c8dca9d1fc8c0eb8f4f6c50e365bc61b2d0620616c0"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d5e49c0d2e71f6b6582c89afdc05a6ae5d56b10c97eb43663c1e1bf6a929197c",
+      "bytes": 2077174,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "incident-drill",
+      "source_sha256": "b22b167769b03ed0c6a924a8794c97e1bafcd3a3b3193845f197f87dd9e21f28",
+      "author_sha256": "5732f9cb1a46e23bbc8b4edfbcfabc189328adb611f88b5fdbc47a0b97b064e9",
+      "fixture_sha256": "1b7d44c14b34633ac0d37c3e91add8fd259115dc72468796ee83dc8bd5c33393",
+      "starter_sha256": "f8c8adfb7982dd999d9ed5fb557acd5edaea6e976c1631e93ae842c57a79bb1a",
+      "image": "/images/chapters/incident-drill-v1.png",
+      "images": {
+        "assets/incident-drill-v1.png": "3edae975ebe288ecf05b83f0a2d1d9d5803105b6c8c5600c53e6d9252abec07e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "24b9df97c7b0a5858a2e86e612a2900af0082012e300d04d10ad3817bd3eba88",
+      "bytes": 2074592,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "training-memory",
+      "source_sha256": "ccb1162a25967bc734310dd6ece11e546998673196bfa9c9a6fa51e94da6204b",
+      "author_sha256": "d4e334d08300ffdb9526f56b54e67c74728a1ad41382f655f495b3e6defbfffe",
+      "fixture_sha256": "511c261411ace0479c6dbd731a645b387396377580760c540f6cd21de52b9c44",
+      "starter_sha256": "73ad2cf34451b2e285204e12a5344708bbcbbce4a4ac429a86b16a135d9fa63b",
+      "image": "/images/chapters/training-memory-v1.png",
+      "images": {
+        "assets/training-memory-v1.png": "77758bdccb61614b81db047da083fc6f0a65f85b81f79c4388be035bd0200e2c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8dae03ade57313de0e9e07932b0258e88b1129af1a4c0b5ece93caa8795075cd",
+      "bytes": 2026187,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "distributed-training",
+      "source_sha256": "9fbe1bf88224f759f8595487f5ed8425282a37d93252b4af8b27bcc2e89af860",
+      "author_sha256": "8865e33cf7c34ee6f769e4fb32e0d5fcb9b29d547a7168ee1fa6c17ae7852e55",
+      "fixture_sha256": "c822d4d2d11d279d52e4c27f4459b9de1f82784d579f7adeff4010d48a3e473f",
+      "starter_sha256": "b8d4c72d46d6939e93c104363ed35bca79cc96c2c50cfa54d76ce503230b01d7",
+      "image": "/images/chapters/distributed-training-v1.png",
+      "images": {
+        "assets/distributed-training-v1.png": "41a59250261688bbd93e500f17f845961d1cd8eaf68f8fa77aa21e4f5a27fd3f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "3a3213d990cab1dd9a1a753cdda84bf31fc50613d768de368b5c818d8a1857cd",
+      "bytes": 2018149,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "collectives",
+      "source_sha256": "33bff3c50424238cd0bcf0b54b91f10fc0bd4d0a03b8fb0a6a9980c127fe6b70",
+      "author_sha256": "34b625e7f60de3d66b7f147587c6ba6b9b9d9bc79890f14b44847fe2a41b454b",
+      "fixture_sha256": "bedf9d82cb6319dcb218d2322dc0deecaaba1d8227925a358e4716cd65445d88",
+      "starter_sha256": "98218cb59d7e230a68ff70caebfb9557e283652760dc6a81cb80fe1295db360a",
+      "image": "/images/chapters/collectives-v1.png",
+      "images": {
+        "assets/collectives-v1.png": "d8e0b0fb215463ffe00b85d24a72639f31ab9466c3f164f808099519906b456f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "78b42eac3a1a6ff2943c3a562cc5f16ec9589a9e21d604925a94b2c3857ae4c7",
+      "bytes": 2086646,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "checkpoint",
+      "source_sha256": "7827134972f2a6d8a223040e389eda99cdbcb65568dff0400dc3c35429003d23",
+      "author_sha256": "e2d31f53bb7f1f389b2c831a0cc2a2b1f9d5da589cfd77af1094e0a8f8ae3b3c",
+      "fixture_sha256": "60af3b65f75d0178eb6712ee0cfa3f8fae24a45023973a010f3bf86c1a46eaf8",
+      "starter_sha256": "96ac41b30415cbecbf35060ca77521f8d012f7b86a2e0b006971ca2bbff33ab9",
+      "image": "/images/chapters/checkpoint-v1.png",
+      "images": {
+        "assets/checkpoint-v1.png": "b2e97da9d27f0fea10c474d70dc403ced38ed05f2a64f1e17be45f367d44fe10"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "eb7791b416774cad4d21b75e2554a70a318fb5a44ae1f661795581ea4c4177e0",
+      "bytes": 2087815,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "profiling",
+      "source_sha256": "b973020f1aea6e8fbe938433890d59ac882837f5474d1a560bb8093ea3d4434e",
+      "author_sha256": "016ec7c625b4722bad513694b0aacc7a68c5d42e85c62b9f30a2850a74b03de1",
+      "fixture_sha256": "8ada499e07472584e0b61a957e2fc130f92cc34ef7161d55f1198b77e9b2cb5e",
+      "starter_sha256": "f4f0af650b80506b8345c67af574285c557e2a2f09398f7d0263f45054b7c2c7",
+      "image": "/images/chapters/profiling-v1.png",
+      "images": {
+        "assets/profiling-v1.png": "29e349a4ced4deed70190590410548c50283d3bbf12e0e2b7a1203ea53eb2a6b"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "b0adb35d6d9120fb058df6a1d5b85d518d882f59998c47c8bfd627d6e0149355",
+      "bytes": 2046995,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rl-pipeline",
+      "source_sha256": "bfd3362fed0dd5abc91da60a0074c7edefda11e5f5de043ac9f72cb8e5d240b5",
+      "author_sha256": "7a5c8e8b65911c38de9af874267984cc581dfe45a3986a0f023d2b585f9a1b65",
+      "fixture_sha256": "5abc6e576914f4d8520691d31fa00391582b432cab460c9f1ad07725381ea475",
+      "starter_sha256": "deeee973484b5abdd65c8a6e64405121c8e8284f921ad45f6c634ef8749e2306",
+      "image": "/images/chapters/rl-pipeline-v1.png",
+      "images": {
+        "assets/rl-pipeline-v1.png": "40d9f35f5f2870726ecd53c9d7e54b36af769d8a73ad52fa53879bcdf9d07f49"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "070632c8663a69380f9ceee78cbc2d9670fc51e0a3dc8d6a46d9fd815bac9fbd",
+      "bytes": 2090591,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "agent-boundary",
+      "source_sha256": "2ef95bc3724fd27b47245320cd23216eb668c33187ca14d8ac8863029c0f6fd5",
+      "author_sha256": "fa05bcab6dfb9718ef79d1adbf140aafad8de31b353e4c5608b5274863eaaf69",
+      "fixture_sha256": "531db856ff4080b09cbce7296f4e302350a3f09dfcfcbcc868a11d5c333a9133",
+      "starter_sha256": "23ffcd9eb64c896571e0cbcd958e1d5d2da363f4b1b2411b0c385c8cd36f47cf",
+      "image": "/images/chapters/agent-boundary-v1.png",
+      "images": {
+        "assets/agent-boundary-v1.png": "5fb0466c55d91dc314aa95a624b563ddd5b524e6b432b9c90c3b741d2bb48ef8"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "40b7058b5ad884f79fde31612fa6f1332f89f78d1af088de7899daba90955814",
+      "bytes": 2034195,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "capstone",
+      "source_sha256": "392ce31db892ae45c2730291c6d0e901e563882afa14e93e009ad2cbf55a9889",
+      "author_sha256": "743527693fe284f2ccfe45564bd05b187fc9849b80abb44a387fd2fb778b6fab",
+      "fixture_sha256": "b20978aece3972ae56a4eadab9a3176bd207b7f0c318d0363b1e8485191ed538",
+      "starter_sha256": "5a2ebea89e5cf89d877786cbe8463c235bb56535efe53d7b03a4598a52c4e6d1",
+      "image": "/images/chapters/capstone-v1.png",
+      "images": {
+        "assets/capstone-v1.png": "a24666a86c7cdab6d9811e043fee60103e510500437703d8538bceb9bdd807c5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a565948be3884a718b64914a144da72c68d0612611b6b489003ce06257a85b88",
+      "bytes": 2003844,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "architecture-defense",
+      "source_sha256": "10dee062eb6661f3d78c9062d7f6a467d763f3592f549c492f6e045846e402e2",
+      "author_sha256": "10364fa8192680ae5807bfd5e5492313d10d2bdb63f595afbe072a2efd462da5",
+      "fixture_sha256": "967f06a88bdea3fc6f94d82c1d45d6887d8d84ddb5603eb836a921b40ebc1c3e",
+      "starter_sha256": "4d4c73f4569582cd407c5a2bc34a6ee908d877650f32735a134dbeb8b048cc99",
+      "image": "/images/chapters/architecture-defense-v1.png",
+      "images": {
+        "assets/architecture-defense-v1.png": "aba4c9e3e49552f6f701324b8528cefc3d6f435f485db64a0232eade3e4a3530"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "26d56af2277936a1b99df7a2fe36b0ca1bd3db43cd62c1bbab4c1211c8aa220d",
+      "bytes": 2015045,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "direction-map",
+      "source_sha256": "650fa3a0a9322aacbf7b5e9129cb1e93df302cc786c1540b6b4e7064e9601aac",
+      "author_sha256": "19c1b0a98250f1bcc523ba57292f8a076e0b6f5cc1906c47b56195e72a377231",
+      "fixture_sha256": "663409b673d6ccaabd4cf6acdc8bdcd1b989d8d743c879a2bfff8d5a497ea7a6",
+      "starter_sha256": "c56cb4d31441cc120b59615e34efc2a193f2322e7551187f92907cce82c0b188",
+      "image": "/images/chapters/direction-map-v1.png",
+      "images": {
+        "assets/direction-map-v1.png": "87f84e4585c5af60a8ce4317b609915925ff58cfe8b234e040004f710637aece"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "79f6828149df19b1073b739c739177cab671be7d8e2351d38fb6c59ef7e598e8",
+      "bytes": 2079480,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "learning-plan",
+      "source_sha256": "86740abe382136cadbafb44be0e51aa9729223569b42ba6a7811203e6e413870",
+      "author_sha256": "cd51d8c876e59cf63a54a65d8984f71e54ca1cf18a2670305472700c68db78fb",
+      "fixture_sha256": "b7cfc6a72f59ec18b43fb26250cefc8e3b03f2b0df44aa80d0f6430cf7c43b26",
+      "starter_sha256": "abb62a197c28d9690f5dc5a34f584f313b34fe055d6ea56fc48a31fc46142f86",
+      "image": "/images/chapters/learning-plan-v1.png",
+      "images": {
+        "assets/learning-plan-v1.png": "448251b19c53cbd3a7871d9b8e23709dd2d70fc5033bf3352e10e6b1dc15f640"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "460910bd3802edf30490ce830531206d5560197a3b7b99f23af1218099a37563",
+      "bytes": 2132869,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "enterprise-discovery",
+      "source_sha256": "2bb301527cff0ee36a4cc8c3b88b63db91a80f2ae467ea31c53b33126f917537",
+      "author_sha256": "0a28adde735e575e8a8df5059009bf265d5895fc0027d2b294346c0fa9201f59",
+      "fixture_sha256": "9c9d9d8bb0ba23974cb40218227d75567197e2c7735a85c23a3ac9ae8b9befa1",
+      "starter_sha256": "f5ea59b2c027b013251d1140288aafa73616649af1a98831343aa12c92f802e3",
+      "image": "/images/chapters/enterprise-discovery-v1.png",
+      "images": {
+        "assets/enterprise-discovery-v1.png": "4789d90765d9b83d944d3bb600df4ce045cc15912ba09b0c88a4a7df57818271"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "cd76de033dcbcf9afcd89f8a00476277b9a0997610fa27dab1866d5fee63c683",
+      "bytes": 2015444,
+      "files": 35,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "heterogeneous-deployment",
+      "source_sha256": "21683e048233e7cf9bd90b443451f44d941c3808b6bf91c221d39ea8accd59ba",
+      "author_sha256": "15f025920469f00e62675f5aa96e2b71dbfad159422198195fb51638678db6a5",
+      "fixture_sha256": "eb4284a511abe5bc4b3718468c2fb05d2296955c1f22cfd13f035932137efd39",
+      "starter_sha256": "a5fa686749ef02a9dd39fd420237924e3a1d715785f8076b20a8983a7c943a54",
+      "image": "/images/chapters/heterogeneous-deployment-v1.png",
+      "images": {
+        "assets/heterogeneous-deployment-v1.png": "e40bc9940fa8d6664ccf1eeb26a5e44784341c508a30e91b2db42aba174b9334"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "aedd900094f7fcef662a3125fdff6b9a57b82075438348298dd31cc15b30bda3",
+      "bytes": 2118063,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-01",
+      "source_sha256": "0a1c2554abeb6008b04481735c8bcc202aaa70e746b56c25688d2889c99c8e41",
+      "author_sha256": "ddf75eced08ffff3ea50b8160b9ef1dbfa459e9187e22b176ffce080096bbc0f",
+      "fixture_sha256": "36d884438db98bc59bf44dc03795ab71513d98f7b4c659feaacc2859e3740d34",
+      "starter_sha256": "b0aa2a84de5513d737d1b22c16672957988a3c5f82887e2b78de1dfd95378d79",
+      "image": "/images/chapters/rag-01-v1.png",
+      "images": {
+        "assets/rag-01-v1.png": "bcd9937379318222142e63e7d81a35f0ebae8eb45ebc6267f6b785d0bbdee23b"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8095f7e26bb844abc6ef17dfcfbeb5292bf03d051af194bd817aad655478d1f1",
+      "bytes": 2020929,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-02",
+      "source_sha256": "cbeaf4120bc6def8c42c849e21623e2a3545d6d2721b35730c02e3c8da59cedd",
+      "author_sha256": "64935c6fc651bbc0fe2aa949286f9b0bc067eecfdf4ea3729880fd3940949fc6",
+      "fixture_sha256": "0fd492f108e1deef9e14d320058255125f8aa46ce67d9c0fb5b623be73263d7f",
+      "starter_sha256": "1aab0c7a60c392e78b4f893f2260ff78ef709a3a816dd200133423af7bb7a388",
+      "image": "/images/chapters/rag-02-v1.png",
+      "images": {
+        "assets/rag-02-v1.png": "81b54480439ee71e384de931c579ffb4166bdc4cea443052efdcf53948dc42e2"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "49e5922db5bc93e3f5e21554ddbff56275ccf38e7f7c2a5ef090df7066e80fb6",
+      "bytes": 2060485,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-03",
+      "source_sha256": "d0bc9cbb1324bb064e9b2cec644c2936000d5348fcd8421cf85399c8bceddf32",
+      "author_sha256": "fd177996e1b24a90be12acf8c50b798cadc33e6d54db1d468d001eb987bb40b0",
+      "fixture_sha256": "08356d1f34e0539fa696f33a3702aff81fd46e48b010628336b298e54219cc7d",
+      "starter_sha256": "2699ced630b3587b13e1d2d636ca9e6cc0972f9bc54099e490e6f401f40a20da",
+      "image": "/images/chapters/rag-03-v1.png",
+      "images": {
+        "assets/rag-03-v1.png": "8bf7f2bfd7e5592c45532ee25c2cd35e318c7c8afb407162920646e307955dad"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "54c2c5f0a0fc2b429a4aa110162ee58b8e5b7c26587e9c5d8044b544861061c6",
+      "bytes": 2106419,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-04",
+      "source_sha256": "1059c727576f4065dc81b2f40cc8bb4c81700565dce9ed876c8250cf3f919d52",
+      "author_sha256": "490583562e86a771bef2c33497e1d5983efd6730b0b43e7711baa0e0264eaaad",
+      "fixture_sha256": "6d5d1107ab912d9ea0a18a221738d63e8b95c84c62e04243c74b6f84f037739d",
+      "starter_sha256": "07afe93ebd466b541bd62adc9ba155c5f852c2d75d5e50e3038230b12d486ee3",
+      "image": "/images/chapters/rag-04-v1.png",
+      "images": {
+        "assets/rag-04-v1.png": "030bb81380d6e2d9b079b888967265f9a7f86ea4d5b441849f8b22c83a724d46"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "7a1a57c1f912bde1b46c1e0ae26f98d0bbfad5cf7ba2d185a088a435a97f5218",
+      "bytes": 1985741,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-05",
+      "source_sha256": "e3ca95f7bd102a25f5b51ca9e338b4bd001cd00f851e804f53148e47d23c55c7",
+      "author_sha256": "0b9cd2dcaac9c61f0ba6707ed13d61a15c98852014d05dad3a6e9098c448f532",
+      "fixture_sha256": "701a3cb6468f6276da067d96fd98090131e569197939d025aa6f7a742dc65b1b",
+      "starter_sha256": "6ce9ed89253206cb7d4ef1a17ce2d3d7983820378e37e7e60cc485202ae34237",
+      "image": "/images/chapters/rag-05-v1.png",
+      "images": {
+        "assets/rag-05-v1.png": "992b57d60d4e6f4d12ae104f04c5cba666e2d22c6e883e38ba557dccb93a99ce"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fd51d71bf9f98b28f4514c389603b93047d2cf8aa7c87a276c7fa312800b7c30",
+      "bytes": 2081358,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-06",
+      "source_sha256": "f2a093263150f39448a13e7a54b293a60373e763cc286b9b40f158e0bddda8a9",
+      "author_sha256": "07f5cd8b5dbe0a4bb1039b849b94cb71449b8edcc011af9f139167063f7e9473",
+      "fixture_sha256": "5c91de89a0e49bc50d6c10c278852a57f94e63c2feebc7c8f4ce885791bfbed9",
+      "starter_sha256": "980e7d411e31e7a20c97e55798f2e6f9545a303b0cba76948d65b969c6e72582",
+      "image": "/images/chapters/rag-06-v1.png",
+      "images": {
+        "assets/rag-06-v1.png": "1d5f9c331d9bc1270b5e24cd757cec937bff41af58aa487c3fbfbe115385c591"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "28870cc958602bc65b298335c1c6cb352f128de8c627f0122a3edfd5f6101d42",
+      "bytes": 2223873,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-07",
+      "source_sha256": "4123d6cefa44e8744d374831356e309e5e7693d5c5bee48fda2e415f3d047eea",
+      "author_sha256": "eab4b55f5a5399a8cd4b749eaf6d001c1186625b26e469ba683b51160e58f3db",
+      "fixture_sha256": "57f917c1d7101db19e27040e5dd808da402720de1a1d6c72accafa6d67e13906",
+      "starter_sha256": "fd3be8a6a49f1724ac63dd8362a62279e2ba2b308f0ab93f94914c5be9bebe4d",
+      "image": "/images/chapters/rag-07-v1.png",
+      "images": {
+        "assets/rag-07-v1.png": "fe428b714493047db789a9ac406f5dd2ce1f3d294452fe736f55daa8543d2b74"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "30587f7dd32f53e143c86db73cc5c8d9d8eda45b3a285f6204a67a2c52c0055c",
+      "bytes": 2139233,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-08",
+      "source_sha256": "b5bea4a4605915297dbc349cfce6adfb2772adb3784ce9572e61900170e32f32",
+      "author_sha256": "0daddc72d128e8a5d8f581191739ec9043af789a86309f8c955fa3edea3c5676",
+      "fixture_sha256": "ae8dbd488cb88dd46322964e9db1a31ece2702fad4331fd0d7bcb6f9f34ce8dc",
+      "starter_sha256": "5b490c28c733607947ff858e739b1d50cc85365d048c1d2db290443e13be164e",
+      "image": "/images/chapters/rag-08-v1.png",
+      "images": {
+        "assets/rag-08-v1.png": "1aa6fcad5a919f2ec8cf1b79d7f3aa7870f8de9a37fccb010518597bdec7e296"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "3a80c8ee797682522a8db18dff0e0417eb8052e5ea5bd107e1251da88667aa59",
+      "bytes": 2000199,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-09",
+      "source_sha256": "b8ab359c89786ca259608cb5003f241c3e520ccaef70abb180996a9d3020749d",
+      "author_sha256": "cdf75606709ac6f49cd1e9dc517cbb371d2048473009f87c772f50b8cc36a3aa",
+      "fixture_sha256": "d30f36ed11cf9b4fa506c9256eae30165592bb8b1ec4f6f71f3c9da7357154ce",
+      "starter_sha256": "a2b708bf673d6bdc31299d6f75bcdd718bc632a845e96246addd1ba97468c5d4",
+      "image": "/images/chapters/rag-09-v1.png",
+      "images": {
+        "assets/rag-09-v1.png": "389b5310d7ab74fed313d6b633c2938b8b80a781e7585db6b927d200c910ac8f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "1cd070a2a6ebb291e41a302c37796092c16b6b58113dbbbfcba752aeb50c3c7c",
+      "bytes": 2012811,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-10",
+      "source_sha256": "d59b9f91b9e2d405d1a4942fc1df7167c1ad4598762df0df7a4e82fef7263f4b",
+      "author_sha256": "b0e0ba10bdcea851e3d6c78ed271395e15059139877af2b55274d601e42bf50e",
+      "fixture_sha256": "807ef8d1c94100a50217e1987d4e47a898d70a7326992067ca2699638d30ac20",
+      "starter_sha256": "1f2e6b9233638a852014274a766a221ca0ce1f4ac8d5e23e78bc2d98e91144a8",
+      "image": "/images/chapters/rag-10-v1.png",
+      "images": {
+        "assets/rag-10-v1.png": "9b95bca1c7f10cf8c643f593240b7b6e8e72990177f35e2c78ed6b935f2befed"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6b0bb045071feea8169fc455f3329e4fc62ebf3c00cbac0da319fcd12a7ab46e",
+      "bytes": 1983697,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-11",
+      "source_sha256": "d109a3efebe205c5fc4b33d492d585a2460720ac2e5b1d8696a511e80fb1b101",
+      "author_sha256": "1d87096f4f8a1226d24c51e81cd937bc23f88f44951fe3d9f993ee8ebee547e1",
+      "fixture_sha256": "bb48fe296ba36bf22f90905895f4aedc5bbdc387fd044cae74a80529980fc712",
+      "starter_sha256": "dffaabe4ac5ca5f0fd422375255700c46f887b1563cc1ac1de70bea5c36d6fd6",
+      "image": "/images/chapters/rag-11-v1.png",
+      "images": {
+        "assets/rag-11-v1.png": "eb4ee90a2d496ea4bc99f0e0af6aefbc0d86fb07a209f00889376358963cf09a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "3bed17c3f3e736fcfdbe43635f248becee03c86495cb02d2f5b28c71e95957a0",
+      "bytes": 2226183,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-12",
+      "source_sha256": "7bab36bd0636d74dd5d65e412f8041a6f4a7cce2bb7803fa942ce5e490d1f116",
+      "author_sha256": "9a34863e7b3788de2aa39ada5653aa67d82d7532ea7a80b26d2546c5ef4fbd21",
+      "fixture_sha256": "6dac33e2b7f04e868d33508767ba55df25240753aae29accc5f75958fd152c9f",
+      "starter_sha256": "ccd25abc0deacef4312ec689df876dcd301d1d6fd1ae70de526fb2a05f9141d2",
+      "image": "/images/chapters/rag-12-v1.png",
+      "images": {
+        "assets/rag-12-v1.png": "09dda45081dac73f9d9bc2a6f7bd3471a3b55c49a14def8044c5662f05878e11"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "aae4d0cca3a49c1401fb68fdd7430c9266742c268358da6bb73d4467a1ad585e",
+      "bytes": 2116841,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "rag-13",
+      "source_sha256": "39c3000869a6a920284f9b5042ea45ae383ea3dda805249513c2696b0760c03f",
+      "author_sha256": "0e3bdc05f4bc63911a544c6981b612749cbdf6978cdd40d7549ce5d6a5b3e0fd",
+      "fixture_sha256": "3729c06449283b0cab4ae2041ebbf773d80823362a6ea287f050803359528f8e",
+      "starter_sha256": "546b904fc9ea459379642e7676bd54d5968bc38d6f8b266dccaa0560b5ccef83",
+      "image": "/images/chapters/rag-13-v1.png",
+      "images": {
+        "assets/rag-13-v1.png": "d033f79636c87b4a56ae4300f7b5c8e830c2e6c940c6218a0ac2d6824b90afc6"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "94aa8911a4c10d52c6fa3c98d764864f3adc81c4f58b5cb40947690ed33e53e5",
+      "bytes": 2160438,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "fieldguide-reading-map",
+      "source_sha256": "7733598d8d02df8bb0e280608a8d13570d47f296fc5978a056b817290306373d",
+      "author_sha256": "a1e17581e14d62fbec9eacdde2b175cd98d69693cb301f1d2ef8acd394bb48bd",
+      "fixture_sha256": "58e2fe0012e8f259b4c6babf4acc17ad6eec8a7e1618d4afcc8829eb04f942cd",
+      "starter_sha256": "3db89162dea88969cc2b8e7bd4be5cda52c0c5602239d23025eec0cc4f1ef91e",
+      "image": "/images/chapters/fieldguide-reading-map-v1.png",
+      "images": {
+        "assets/fieldguide-reading-map-v1.png": "487516a97e2cb457492c9afe95363de5a10666de08dcd32efb2061251d2708e9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e7bb658fc1314dd741b63bb95048adaafc3322e8ec7cc9fe6e57c31b8f797cbc",
+      "bytes": 2210707,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-u2-handbook",
+      "source_sha256": "c5e5d6bb26ab7665f5605ed595c0ec114f2d8d4522f3dd1f8b6f5475adea485f",
+      "author_sha256": "ee156b3718400fb64e2ab4298139c84897b7e6ffee5376046c8eb1f7263c1ac9",
+      "fixture_sha256": "a3c13bcc747b3562c9a731dddf3d3b52b78cb3ca65581b99e3ae6b766ea7bc00",
+      "starter_sha256": "c7cfbcc4b1f824d4d9c57662c09b1200dca4837a1c6bba971c13aad34f9afa1f",
+      "image": "/images/chapters/source-u2-handbook-v1.png",
+      "images": {
+        "assets/source-u2-handbook-v1.png": "d234a579524c576a718fa2ee92ea7ead9fa03fe233e185d5c864318ff759b51b",
+        "assets/revised-u2-step-01-v2.png": "7e9092c55efe87bf2c599106fd54953a3b1a90399fd060d2d176b23532a9d748",
+        "assets/revised-u2-step-02-v2.png": "65f51d4437cd3501a157e9d4a339e1c247fc31f6887c08293554cd3e7a55f831",
+        "assets/revised-u2-step-03-v4.png": "47ec827894bc0a70593997f8e2bdfb23b310222d1e7097244f35c5aabe002223",
+        "assets/revised-u2-step-04-v2.png": "53481dea30a0d868e50ab36b80a644ee04405cb22919bc41a6d5aa662db497a5",
+        "assets/revised-u2-step-05-v1.png": "1d8ff53c24aa091c7481fe1380a0dd09e97b6de3acd1ee5a78ff4d9925c77613",
+        "assets/revised-u2-step-06-v1.png": "db0e658779da84cd99d0a61901f371e6e0601ec511ffc1c0b09421a5b6ac56fa",
+        "assets/revised-u2-step-07-v1.png": "34e74ec932c9f7ecf0703c58708cfd6c51b978e816fa5e514d2966f0e9977828"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6bad2eb7ceddac38a6b36b1c63d55a2bde3c66a60da05ab1c333a03f5cd14a36",
+      "bytes": 16455561,
+      "files": 56,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-p1-handbook",
+      "source_sha256": "924507bc56fcbde15b593dbdf0fc526421bdc788fe69a289140c9d38bfa8cd9b",
+      "author_sha256": "6e1b5b6228a6a4645e941e5fdd3584d2c024cc6a86230f70b3b41b31e5a496cd",
+      "fixture_sha256": "a87c2b19e6c7cfdb57ffad05c4c03da0c7f5e16eb0d46ec432e5ee3b96b3ebe1",
+      "starter_sha256": "3f09b36f48a25b54a71af16feb9d3be8cdaf003a38af77141e5c822bc6e7cfa7",
+      "image": "/images/chapters/source-p1-handbook-v1.png",
+      "images": {
+        "assets/source-p1-handbook-v1.png": "c268f2ef981ed0cff40c447453ffabbeb5d2bdfb4a756f3f01ab85885633519b",
+        "assets/revised-p1-step-01-v2.png": "fa605135faea797b55525aef7a82ba1fd09ac10d789674d42163eddc8ac6454f",
+        "assets/revised-p1-step-02-v3.png": "ba807749541d5edd410db0c1f12ef12829bc6c6c55584594a44c8e7410c0f6a9",
+        "assets/revised-p1-step-03-v3.png": "d5329a4b33907b784f0c58838d3907f0bd0ca36654bac5deb0ccd4157afef31c",
+        "assets/revised-p1-step-04-v2.png": "2187340e7374ffceb82003f2733fc49f17b0ba12277efb0c68af49001f61bccc",
+        "assets/revised-p1-step-05-v2.png": "df49a1af5a2028aeeb596c604566c5a0c4c132224de6bfb2a6d9636e15656820",
+        "assets/revised-p1-step-06-v5.png": "5712f0065f695ea4151fe9b965bb1e0eba58fba51d26d9d8330cd95dca5797c7",
+        "assets/revised-p1-step-07-v2.png": "ab8ce796c8b73ba1781daf49abee0ae8d0fcbc54c2eaddc1f8789230485e5cb7",
+        "assets/revised-p1-step-08-v3.png": "6a77f3358086ddc333fe30b484fab0a73cbb9f5d39d41acd920393ef14b19258",
+        "assets/01-system-ascend-v2.png": "a752d626dd33ea21e81aa6bdc8e56f758d179551b74ff5d2b38195b1b22591dc",
+        "assets/02-stream.png": "cf39d42c807a98d39f1e437d29750a0ac0d92fd7849f202bd42eff61379ff411",
+        "assets/03-timing.png": "e6d5acac86e0d016329871df467a29a61a39e2a910a5999dd267538487356f86",
+        "assets/04-contract-ascend-v2.png": "d250340249344592e1ae880e0ab4afdde9e6ed8351a262c8806f4b000201e1ff",
+        "assets/05-baseline.png": "98edc64ef644cf292c82a50d8f952f8162a162459791e6d207664e44b0241440",
+        "assets/06-decision.png": "eed9f1aeffe87ffc9d134de3d110c2d39ec5ffeb4c246ac31e55d690f06fef3f",
+        "assets/07-cost.png": "cb7a1911b2ddc5eccb73139fc8a760e665aed362fff301c185176f38a7eddc8c",
+        "assets/08-evidence-ascend-v2.png": "dd75180fce7c9437a642237228edf676f0b567353f58bb871d933c6d1aeeb83e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d2778ceb4de2bf6072f7b2087f994daae48e1f910d90393d46b1fdee74fe4d76",
+      "bytes": 35267276,
+      "files": 89,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-p3-handbook",
+      "source_sha256": "aefaa60214aa2ecd652d212c07a888ff936eb1d6fdd339582eb2016eb5c07918",
+      "author_sha256": "e84da872c7aef0289fdad6903b2228262a388b008f01719286e02ee479f73474",
+      "fixture_sha256": "d0d5f4c9ef200db286b3a0dbb46f9739d937db946c61a4e760138ccf6cc940d0",
+      "starter_sha256": "89fefebfc25386f551fad436da126672f8cdc2dc0af0ff7e952bd0fb5b7e3738",
+      "image": "/images/chapters/source-p3-handbook-v1.png",
+      "images": {
+        "assets/source-p3-handbook-v1.png": "487f64df45e5e2017450f9d7f96836edf7c925ebd2e688b59726a178ee634eb9",
+        "assets/revised-p3-step-01-v1.png": "57d72ad842e61a1fab19d934303b143b8df78e0ef476bc9771fe8a89ad009ad0",
+        "assets/revised-p3-step-02-v1.png": "dedd964f8e6759e11d31f6957c676bb0cf9d562501d42f12cbd546d7add52caa",
+        "assets/revised-p3-step-03-v1.png": "b3e912c3a879fc91981f1ba779047fce2f2c341b0b446352989a84b1f05ce848",
+        "assets/revised-p3-step-04-v1.png": "0366374482771f901be00fff918f9d3b5e8b4d0f2ba27d2a26ea4f89fca996ea",
+        "assets/revised-p3-step-05-v1.png": "8efb7d726bd43046590fa514bffb70441488ab945a595b2cbd27476a775d12e1",
+        "assets/revised-p3-step-06-v1.png": "6ab92cf30aa038bdb3076b5150f2572f0a20ccc28ea5d3cf8a27da490bbae3e5",
+        "assets/revised-p3-step-07-v1.png": "f14356d2cd6c6e6f69bd0102e96a3d7bb120266b08dec4f77cce492965bd0601"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "b5b022feab54d99bec4012f68fd3730afa92277275d789091856c8d271c1b81e",
+      "bytes": 15849016,
+      "files": 53,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-u3-handbook",
+      "source_sha256": "529f78bbf6dbc11b7fba664ddee17991db67f93c93f01849ae14d6e0669546ad",
+      "author_sha256": "a3a1ad48ba7b54c41c3852ae09944116f234e3e552f5634ad9bd46b538580263",
+      "fixture_sha256": "4c5e7090956b43f03107a33a63879622e1a5e730c8ed119f611a031137c12566",
+      "starter_sha256": "6f60e9ee804f7d36e8f532c8e554c2c7f17a3858c013aef312019cfcb51071b3",
+      "image": "/images/chapters/source-u3-handbook-v1.png",
+      "images": {
+        "assets/source-u3-handbook-v1.png": "b8d2ffd05cedea647f69c1fa060dee6a7aad484cfe658b035c9db545a3ed3c62",
+        "assets/revised-u3-step-01-v1.png": "b4747b99795d6acea462a59811c7f36094af27bf545696cccb1e311349323c4a",
+        "assets/revised-u3-step-02-v1.png": "a3938b98b5ef99c2a7a392d20838a678b0befd699dc1489d3cc80247911c33b6",
+        "assets/revised-u3-step-03-v1.png": "4e77a2c563fd32a4418cd80727e393fd3efa541b533abc8fb1fc3439a0d26d9f",
+        "assets/revised-u3-step-04-v1.png": "2ba6c1ec574ef65ab321a48c97b721c54289ce791f51776eb1b84a147f9de5b3",
+        "assets/revised-u3-step-05-v1.png": "9bfca05b72aa261b6b938262bc7aa91f9988eb876a251e3df30f899ee62032cb",
+        "assets/revised-u3-step-06-v1.png": "9e9b7db66fc6fe24c6501e8fdcc467a293335d5a5cdaf504e35de83e66fb70fe",
+        "assets/revised-u3-step-07-v1.png": "4ac82e42f39f567182b5b09f4f18f4cbae0c4a10ab6b78e6965b796a9a12a82a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "7bc7a7c7f8a07c51bb0559b453630d1442323e83a89279de09af7ffff92af1cd",
+      "bytes": 15838581,
+      "files": 53,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-p2-handbook",
+      "source_sha256": "328f6089ec6aef97d254e5892cff6c3659a0e5f0c7d8f071522eabe1afac355a",
+      "author_sha256": "1d02a871cb23ebf11a2b36262ce63a4ba04cb821a6c2d05b9c5b6fd3f55e6d7a",
+      "fixture_sha256": "df997b13cac9c3d075fb87ba5c74508d70f3ac216b7d28ec7c96ab3dce7be1ab",
+      "starter_sha256": "e8daaa98e96fe7dc88d562f03464287a010665798d74b7c4430fe028ce04b755",
+      "image": "/images/chapters/source-p2-handbook-v1.png",
+      "images": {
+        "assets/source-p2-handbook-v1.png": "7294f8e6106c68c2161adbe7cbfabab9daac51134d79fbbc9f46c0c09794443b",
+        "assets/revised-p2-step-01-v1.png": "c73cc4c6c3df14e1324a42af6033990c17510492a5b3d2738b28597107786ed9",
+        "assets/revised-p2-step-02-v1.png": "760bbe97c62280fd1e05bd318cb04e39c103ad3f47d21902cbd66928d5a0ccd6",
+        "assets/revised-p2-step-03-v1.png": "c7b83666502716a2a62e321a2dd33132c834d61a33a52954003d38bb3adfb54e",
+        "assets/revised-p2-step-04-v1.png": "8b2a0471bde0f62654bf6177e6bf8baf39fafc97cdc2ed04a92ebe7c02f215fe",
+        "assets/revised-p2-step-05-v1.png": "b15689f3a6c8ec26e99d61dcb5d81097a4ec6d5103eac5d7b2e2c0a4ee13c861",
+        "assets/revised-p2-step-06-v1.png": "90326b5e4ac525bfbb2ca568c66bba2bd7e3c4f9845d44cbb24d1a023f2d4103",
+        "assets/revised-p2-step-07-v1.png": "43e6d4160c8cd7e2f2e260de7a6cc2609ea66b0d7358a46646787799f052312d"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "f91b6008f04c0bede93f1769779eb3a074e5e8e6529d63907037f4b0fd9e8474",
+      "bytes": 16106223,
+      "files": 53,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-u4-handbook",
+      "source_sha256": "c2e24a3b9f8b3700ba8acf602b605a378dc1586b6301d52112ad1f8583820b91",
+      "author_sha256": "1f3aa5ed631eb30ecd2dcf30cf9cfa81c495bcdd54ed19f709e55901a84544f5",
+      "fixture_sha256": "35870047f339c5a3937d894c915aab4d9f9537732c2fe16e98606b4e4980f2c2",
+      "starter_sha256": "3df3c52bd96caaacc5d9c9fc62eebd3dec327f42df0040252db80e076f95ee49",
+      "image": "/images/chapters/source-u4-handbook-v1.png",
+      "images": {
+        "assets/source-u4-handbook-v1.png": "c77441d0bb43c815d0a8c938aefa6cd546918705d22f10c399f4e742b77314e8",
+        "assets/revised-u4-step-01-v1.png": "c1f269a173ec2bbe25ee983e5c5f9aaa25b7e5fefcbaeca72be03425464ba845",
+        "assets/revised-u4-step-02-v1.png": "0f185a1904da5322ec8cc9c0a0053726eb7305cec555bc91a6551cdd4072b5e1",
+        "assets/revised-u4-step-03-v2.png": "0bce96c5f29d4b8ac512b9b1b9173c9424867bebf9d0230ca9a561ac004822a0",
+        "assets/revised-u4-step-04-v1.png": "0c928f898a26c55033c6123d1da33d9dd4f7116628eee3e1ce19e1b7ba7ebf7c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fb4e70b3459f51c488bab98bcb87098658ef2ca5807bddb706db900664452cce",
+      "bytes": 10202580,
+      "files": 44,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-p4-handbook",
+      "source_sha256": "71466ba13ff75af2d7d3a14811afb9da939371ecd5e9fe07b181819f03ff0fc6",
+      "author_sha256": "1ba5bb4a7469d1acce406e2f4bf622888f24a887043b2018c5786f5098fd3e1e",
+      "fixture_sha256": "ffa20f6c274548b12b3fa925883990f364565fc1ecac549bd30165353753b7bf",
+      "starter_sha256": "37bc97280f86b8901c43c68ae09b7e36c2f5780f882ef743bea53fdbed73059a",
+      "image": "/images/chapters/source-p4-handbook-v1.png",
+      "images": {
+        "assets/source-p4-handbook-v1.png": "5a6e0acbe9d857748e9a0986d1fcf0e9aa726c3643954d143bf13a1897ba7115",
+        "assets/revised-p4-step-01-v1.png": "ac953e387d2fc3896ef70e039affb50c5aeba2194e34db9c33071cb3a3bee887",
+        "assets/revised-p4-step-02-v1.png": "b33585fb892f873b0db67449e7f85a7b70b7e0244d8d4227852b0946fd57af6e",
+        "assets/revised-p4-step-03-v1.png": "55ac23fabb23e085f18fe1500dbc258ff741d23267aa4a90873b734c5d0195d1",
+        "assets/revised-p4-step-04-v1.png": "2da61ff9d56ae66fecdbdb6a4723fdb0e7e38a7bb3a04690ce3e32008592d145",
+        "assets/revised-p4-step-05-v1.png": "ba388993571b400538024caec748da85d501d21d431503fed1ad27e1f231ecdd",
+        "assets/revised-p4-step-06-v3.png": "d1bc3b85be6659623d8698755290cc5c8bd5b31b28ff89869c68e32c2bd58614",
+        "assets/revised-p4-step-07-v1.png": "3578b737da7bed5804584fe934e2fd10a7751055f632e7f4ed3353243fa80df5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ccdfc4c0ae77019d2bb52cf2cd1f80cf9e4c903eb2c00a3050f58d5838eb5766",
+      "bytes": 16581060,
+      "files": 56,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-g1-handbook",
+      "source_sha256": "7310270ccc286f4da86ac5476ab37cc7c571d03839872662ff73c1ee81b23503",
+      "author_sha256": "4208eca01e34855f5c79acd49a5098630f0c8bc86502ebfe6e4e88218a32c546",
+      "fixture_sha256": "0138aa8d302b640bc763ad4f066c354f11b9f87e558665c51ae4f44d41cb390a",
+      "starter_sha256": "6018284275aeb044b1000f15d0b4b2e688a4a58f8b351a635e0863d691b19d24",
+      "image": "/images/chapters/source-g1-handbook-v1.png",
+      "images": {
+        "assets/source-g1-handbook-v1.png": "a37711b4d1bf35903588f7ab18c3c61daf00af64ecb8d463b72e98440c4d9485",
+        "assets/revised-g1-step-01-v1.png": "b172988867c74525ee587f94974524da751edb7543f9eb1a3a929645818f2629",
+        "assets/revised-g1-step-02-v1.png": "49bab94a9e7723b80a1f6eeb3e65d284468e40a2fddb5c6e03f4656e70f13781",
+        "assets/revised-g1-step-03-v1.png": "5689879f57a9a3608a493e078a81e874bc2af4efb0d372667d98a61f81f1206a",
+        "assets/revised-g1-step-04-v1.png": "50a860a921160af6c3d1a351c360718c1426ffa1e7883c98997d1ffe8df8292e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "7b3f1fe3888859f3751ba341583fc9ab4bf2c3387082bbe17854d2d53e72c77c",
+      "bytes": 10188805,
+      "files": 44,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-g2-handbook",
+      "source_sha256": "14fe8fd1290502dbd64658dcfe8b94150d83f7004d013cca1bd844ad48a67822",
+      "author_sha256": "44a42c187883bc2994f0fed33fee3fd3eff7d3616f82247f99126f4238ad83cf",
+      "fixture_sha256": "fb26553946860ba4a90f10cadecf84c5ac7072b18beb00487c15c699e37ef5df",
+      "starter_sha256": "29d10a9518b45e2bf688c79ce4587e2e62a8d4371a6159d839e15e50e01cafdd",
+      "image": "/images/chapters/source-g2-handbook-v1.png",
+      "images": {
+        "assets/source-g2-handbook-v1.png": "93d4ea91e2cd572838f3d91d4b2471026aca34116d13659c0b70150a6b4854d1",
+        "assets/revised-g2-step-01-v1.png": "c99780d38f6ea691290de314346a73aa757642f0ddeeb0654bfcac51c706b71d",
+        "assets/revised-g2-step-02-v1.png": "9e1c92e9fe6663eba435c037eea5af4ea4902c2dd10ea8c1b8b0500a9134b7ce",
+        "assets/revised-g2-step-03-v1.png": "694b6c401b352bb51a10346c084327a162851b764b1ca591a6394808b64b9aab",
+        "assets/revised-g2-step-04-v1.png": "fdd5bb54587d157a21db4d22b2146695b9a2d959b6414a2c356977eed738013a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "589a7128c6bf5a6513c58881e5b85a066ee5977fcd806fe8b6e74f4710a02cf4",
+      "bytes": 9802014,
+      "files": 44,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-u1-handbook",
+      "source_sha256": "96c46ed8c6a7671517806e6da5e5c3afeade68685326688e16288fc60afade3b",
+      "author_sha256": "950bc06f80594b9fcc7fc913c8d70d1f308e9dc4a76b4e206dc1f04a0ea95b05",
+      "fixture_sha256": "148a49e84db81bd90911c9d16eaaa28e7c364ce6e54422b927559aa514b27cbe",
+      "starter_sha256": "f7ed9c1335e1d4d57bf3b76da38cd9d0456eb70737eae97eae0f095e4d3df7bc",
+      "image": "/images/chapters/source-u1-handbook-v1.png",
+      "images": {
+        "assets/source-u1-handbook-v1.png": "3ed033ff9cb0fa761a6f5d200892c59f883214bafedaa66e3b504c97fb9831ff",
+        "assets/revised-u1-step-01-v1.png": "05310da4ca31ceeba5b399e1f9ffc0e30c1457bd338cadd0e6861f6843edcedd",
+        "assets/revised-u1-step-02-v1.png": "3af924acce654b4644024536920af32d0a46f9d4a170914b1e8bb058effccdaa",
+        "assets/revised-u1-step-03-v1.png": "48dd5c0f42e490873799f6e192592d898e5bedf5f2f5979e637a9e4de85d0d2b",
+        "assets/revised-u1-step-04-v1.png": "ae94ec5cd863572b78949fc92c2149f3681d03fd8d855d1bced1fd9f794518c9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "37364d45e4433130cad303307307830c3da78982add6c9e94da55c4c79d15023",
+      "bytes": 10166024,
+      "files": 44,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-b1-handbook",
+      "source_sha256": "9b436a4e12faf66bf23149f5c18a78919717cfb81c753b70e649b36bc52afb1d",
+      "author_sha256": "349ac0e19422ec882c73534ae578c76b3886afa6753b4dcc2fe9dc4f5a7976e6",
+      "fixture_sha256": "f436d107bfff5e125a4b091071e78d86e570058332bbc6a971f1154540beed32",
+      "starter_sha256": "7d39fe333a811f7261d9f74d5127a8adeb9b5bdb524e3437e1d05b036a4ec9a0",
+      "image": "/images/chapters/source-b1-handbook-v1.png",
+      "images": {
+        "assets/source-b1-handbook-v1.png": "7b6f8a90e659794b1cb0bf561643fdc47cd697a5f20b1fcd4501f49c301dee98",
+        "assets/revised-b1-step-01-v1.png": "8053335912d17d6ea4a2dd9ce37765b3c0eb10dd96dbcc3f0a889c1a89c5bc2a",
+        "assets/revised-b1-step-02-v1.png": "ab1abb25a5f4f22afc042139f3c0d033c48614a67988d3b4b59828c3ce319682",
+        "assets/revised-b1-step-03-v1.png": "e15ef3d6208a949fc8452a9e3d20adeec51d34df07750451ca09a623e51bf53c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "afc78fb6862de2f32b558316739f4af35faab6d0563792e696ea7f5e52eec3f8",
+      "bytes": 8120942,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "source-rag-handbook",
+      "source_sha256": "77c2f3f73099797003e7c29ba4f5b2aad474e43bc70ed67aae10d4d9870d23b2",
+      "author_sha256": "90c769fb2adf6f1418ab77fea524f2ae8686b9549dda97927049923ccfe3215f",
+      "fixture_sha256": "ef875d606340d1e649ba1870102d1ddf70d49d1ab34c7750a5d47c119efef016",
+      "starter_sha256": "c2ba5777a75d5300fac76a8a893e13b75ccdfe7aa5de008eb3178bbe82e3b2d3",
+      "image": "/images/chapters/source-rag-handbook-v1.png",
+      "images": {
+        "assets/source-rag-handbook-v1.png": "a9641c7bade07d957d03953c0f18ce5169dde72ab8e070e89c79c916e88a5a94",
+        "assets/revised-rag-step-01-v3.png": "bcb60b729b9688e405b56a39bed92f5c65cacece9a9fc96477b8889209af831a",
+        "assets/revised-rag-step-02-v3.png": "2d2c4580014d00b7b003239e90e6ffa612c4736d38f38b237a5ff22adbe73ea8",
+        "assets/revised-rag-step-03-v3.png": "f54abca1260d26bc7bc8d53a6b939984d494f49090d8aef3061f3f8ee0defc85",
+        "assets/revised-rag-step-04-v3.png": "587a7fb8843ec96b4367c2e4be7e97dab1c23e9a1f521e7b48eff88db777cf19",
+        "assets/revised-rag-step-05-v1.png": "0549ce998289bb32d6bfc4fb6dc77c9f97f5c77b25191aa6d5611b7c1a8606bd",
+        "assets/revised-rag-step-06-v1.png": "fdc8358c8ac05d3e2882f83bae8157ba2f9587009f0c252b4691e318213b633e",
+        "assets/revised-rag-step-07-v1.png": "6ba86114a0a0eba3080d5084b9c6d0a352efcefaa5354c68ed442cd53d4db9df",
+        "assets/revised-rag-step-08-v1.png": "c84653862d4a1cc814a5120669c4882da3f653f492f7e453799a9a5952098981"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "82d99ea71d2b572471ba386838f6e4b411867aba4f933ce250f9ddaf378c85f4",
+      "bytes": 18364349,
+      "files": 56,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-overview",
+      "source_sha256": "9d86b4965c4585916658c3c48d9edcf6576cc6c18cc57e7e14c62e6959a25728",
+      "author_sha256": "e63178c7f750190d00895ed92fbd3565954a9a5f470e6bcf3a60656af4b429d6",
+      "fixture_sha256": "94f36a48f717f8eda31236bf7e32ad6d33a0616f27983933c85265d98c52861f",
+      "starter_sha256": "b356b45e32c6f18c37124eb2c11c74ca70beba0f46d5db99a4df9d5119ab744f",
+      "image": "/images/course-standard/fieldguide-standard-v1.png",
+      "images": {
+        "assets/fieldguide-standard-v1.png": "f3b923da73e8e7413d01069d60a2d9f1accb52ac426872a4df9d1afa0af5da06"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "9e8514a6c698fdd2c7b9be41afbe85c8f21dcb18feedc81987fe2e9bf029acdc",
+      "bytes": 2192680,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-01",
+      "source_sha256": "b23c6fe3c33446b13e7d447fe6db308922a6b3b7e91e86ab107cf067e7771902",
+      "author_sha256": "a6bb2b14bb997fccb241a4e87d9260792c18acedca930ed8766bfa8a96e4cd7c",
+      "fixture_sha256": "7940163f82e552c92b33e4c3328d61eedd9fab53ea7168acdd0304b73213b1eb",
+      "starter_sha256": "487e4f591b523a24d2a88932dcb293349de24d45188b347140569ec63ee4d71a",
+      "image": "/images/chapters/revised-fieldguide-step-01-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-01-v1.png": "910706f6a80917d66efc2869149715b9f517716e791b8e0bd09d29ad0c8e117c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "b6ea11bd27af2ed31d67ea059b7f4795bd14bbd9e5a4a8b9f44b31c7f19071b1",
+      "bytes": 1927901,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-02",
+      "source_sha256": "0a7be4d1629fd95099d945840f395516002674f428af3a0550463ed662a2a0b6",
+      "author_sha256": "8883266fdfb194e2f0e470014de5710e0af146f498ea5fdcf05ab4f0ce1b8ea6",
+      "fixture_sha256": "d386b24e4dcc24f57c91fa58ad10a4de41f1a56bc690a4020d7f8a53c41bddaa",
+      "starter_sha256": "b265e2085abf97c4acc94251fd3b151067dd2b26847ca09d6a6c1e9d87aadf6c",
+      "image": "/images/chapters/revised-fieldguide-step-02-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-02-v1.png": "da3c45d25102a02c1ba942ea3e0ea648d2ab5dab39b374f25075a1feb31b1748"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "bd79c92a35df250330ed05a3468f7a46d661943978ccdc56175ebe4e633f28e2",
+      "bytes": 1943889,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-03",
+      "source_sha256": "cb01377f94b68c547b1b41937a85d3eaaf4f53120be88e3e296c60f0a51d6254",
+      "author_sha256": "a9ec96facbe22f059d76e3d16048b8a34402ca53b168718293a64de17c132845",
+      "fixture_sha256": "7e5222a6ad6343dc74821e0e51ab10eeca23d4f197036dd661152b2e0190236b",
+      "starter_sha256": "4a4377867f43262cc2f56df500ca60325c7393ae324d1ae618402ab9e053dc46",
+      "image": "/images/chapters/revised-fieldguide-step-03-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-03-v1.png": "268fed0e2aca6d76da08ed8676b1bb3a3f8b6b1da2bfbebdc92d0c803ce9c711"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6cc119d4dfaa4669d5843739131092d197a86f50373844c395200f9f5ab32ca7",
+      "bytes": 2024116,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-04",
+      "source_sha256": "abf07346139f60e52f8a3515c4022872d41ef68d3a56a5fa54e13837adbe1428",
+      "author_sha256": "1f16503e4c08e4fff02c7b3f9b7b6c9b3372ccd657c7ad9c05a60200a655d419",
+      "fixture_sha256": "ccc1d6d08cb91ea6009e6dc4e39cbb8b34ce973f15d3e41a183611366255f15a",
+      "starter_sha256": "1658c6fd825b78b6a7c7744ac44a63e1a0ee6b0711e5ca2562877e11f1cafec9",
+      "image": "/images/chapters/revised-fieldguide-step-04-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-04-v1.png": "69b50e5ec077beaf33f4a8769cf0b947df21e0acb8e768a5f8656ab21ea4e750"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "083cb249318f9a52d8a233f35ee6648eca0f8b6e666b6039d072bfd723c2174c",
+      "bytes": 1888565,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-05",
+      "source_sha256": "88b647ada9d92428cb2b249eb067e718d6d3d9d08e9d9f2af102ac0193213ad3",
+      "author_sha256": "90693b732885dd577644ffef38af402941deee2192ba054600c174e3a44c5c19",
+      "fixture_sha256": "3eca90461a7d891b28ad45ddde3c3b180ef4f3c10a35636de742278137b822ea",
+      "starter_sha256": "ba73f026e9e7d4b3252be89312f3e641fe8133d3d00e21befef7a36589576b8e",
+      "image": "/images/chapters/revised-fieldguide-step-05-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-05-v1.png": "4aea562c8766123e242a4df07211d11f371d72de3052fdd2a52ea2af24ccfe9f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "1aa1b333c689d60dea0c7e8b2b898fdb67b9615d17542bdf49b51cbcd2e821e4",
+      "bytes": 1922191,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-06",
+      "source_sha256": "37c9a091443fe7c5a7edd16be1982aa8fc72cb13fb78372b28a693000e48cb00",
+      "author_sha256": "b3e7f7712b5b15a48fbf48b8788b90d6f339554b5d6797df624af2c71f6fd9bc",
+      "fixture_sha256": "7517d5918e874a0190f9e1f7a85fb160b4967ca3752892fd7f58ee3582c61458",
+      "starter_sha256": "f3ddddfbee18f3010d82b346e1e9ae8156c68ae56d8056007f3f09929ffd0965",
+      "image": "/images/chapters/revised-fieldguide-step-06-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-06-v1.png": "22e21c15d0844bf50756dae257986271f4993a5f85b0b566795337e4b3b2fe5f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8e62e193bc1f8236d43b1a67ac4c50a5dc242976359f602895a46a30151ec99a",
+      "bytes": 2033185,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-07",
+      "source_sha256": "d55670928d8505ed3b73af2f3bb4327ff2ba29f592da6bb9f8be2b6da5633b0c",
+      "author_sha256": "361d7e36db6935081143c3648667af738d5bc121c827fdc63f956bbc5140c878",
+      "fixture_sha256": "304f9fd40bc5aeef21358b3e5b806441ea539cb9b3b72316ca07152c467d2d12",
+      "starter_sha256": "b35234e52d66651fcd1bf72f2606ccc3609e9857340e6c826378454e83ce471d",
+      "image": "/images/chapters/revised-fieldguide-step-07-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-07-v1.png": "b60d2f53f6f31bb608ec20f79b00fa46bf0ce159f38d6c3bfb242e61abd78898"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "73056c2a03c788d44cf748d867dbe242274588573f51811a7e2d4e34f3635719",
+      "bytes": 2046460,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-08",
+      "source_sha256": "32942fe4076f5cae2fd73732e3b4863a67b57195f48e29bd8b9199881f591fb0",
+      "author_sha256": "aff120af76807a674e8e842b9d104f668d841021c3bfd32cee40d17c3342567d",
+      "fixture_sha256": "0df2b7d642ff1ca246001fc576100cf0ba2c15cba3ca391107ecc4a31bc3d388",
+      "starter_sha256": "85c94d5bceddb054caec22a6d67972479bbcdde40f862fbc2906c8e870c8d526",
+      "image": "/images/chapters/revised-fieldguide-step-08-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-08-v1.png": "9c95d8940dc27a4bcc99692df639cc9c4fc5d53a4b18f4d5d0d54d29125cdb7f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "32de72e9ab5c5d2d6fd0246073098019636ff2cd164be336ae1bf7bb492904bf",
+      "bytes": 2152434,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-09",
+      "source_sha256": "928bf49b3311e291f5bb1a67eaf8884677c0e84f770dae0408fcf5491fecbd57",
+      "author_sha256": "bf9ffecf9b6aea277446e0303a161d0a1d2933cd06a6aade7eb99464b3e6e794",
+      "fixture_sha256": "aa973a735fbfa5dc4b3f0858e42d90c881f0c064604e5cb949dd25682055432d",
+      "starter_sha256": "e337a460d87b42e474c3f1db911efcea937c49aec321359e90165610082e798f",
+      "image": "/images/chapters/revised-fieldguide-step-09-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-09-v1.png": "8379308f5f218f4404698bf066d3c689fad7ca916d11bf666163fc05ded66b93"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "0579a3b9b80c81f1a723d10cb8bdb984faabfef07ca2bdd95769f20bb0a5c836",
+      "bytes": 2024436,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-step-10",
+      "source_sha256": "7ac3d638c6b26203d1534cd9512e4a9b11d7b756862d671941aab25288eda4fe",
+      "author_sha256": "f451492d703c1bb9a4b1c1bb9b1ed38663d930120b98be5dac5d73d89ea34930",
+      "fixture_sha256": "94950239199e9bbf916d25e3a5f4746f5d01b11a60f51beb289247b30d7bb4d2",
+      "starter_sha256": "e0d086374250f0c327567c87b215b34b27fa75cc0c8719336f2a80c30a6c7fad",
+      "image": "/images/chapters/revised-fieldguide-step-10-v1.png",
+      "images": {
+        "assets/revised-fieldguide-step-10-v1.png": "b7a6c4689b4f663485c69e0273b3390eee033df7d4899f78553261206cabd067"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5c729f0c2bec3e63f1e2ba36a5c78af64a87f64a8df4fa9142dff722f4d376e4",
+      "bytes": 2080289,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-fieldguide-review",
+      "source_sha256": "053b847e6368bfa6a4e7f89f2a62709fe6af21d8404a17ab00b75d14c6f40d64",
+      "author_sha256": "fc7495afc30a904d119c3055e1df536d61f117d9d8fbe3992edf37f6d0fe966b",
+      "fixture_sha256": "b62e71a2a87b8e121ddf8e003e2f398358091736e8b775c894286b585181e253",
+      "starter_sha256": "864962340610ce12de9e8264e8b303d45c679cfca2f896b5d9e89311b194639f",
+      "image": "/images/chapters/revised-fieldguide-review-v1.png",
+      "images": {
+        "assets/revised-fieldguide-review-v1.png": "045e09cc35827d315c5d58d80cb0f98155a83c3661ccb68ae97589d2a18d0e48"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e3bc18a71aa63943212fff51c4c1acbce0e656c7d9f4a22967da8ac5593e332d",
+      "bytes": 2074425,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-overview",
+      "source_sha256": "14f23973de3f944734e01a74f7dfdbcf1256cdd71de984369caf37d9b3ea6bd6",
+      "author_sha256": "7adf1a577165beacd3c0a5f41ab7d1757e0f2a1d556306b5a4f1493ed2b0c9a7",
+      "fixture_sha256": "334b9bb4864caf9b30c984a80b2d9198e28cec18100b9f2fe58c70952d0c9a2f",
+      "starter_sha256": "65d583fccd15f60077043372f2baa97cede363c5d62da3f1433da0a14f242682",
+      "image": "/images/course-standard/rag-standard-v1.png",
+      "images": {
+        "assets/rag-standard-v1.png": "0c980f7e05b12f804f31615b5870602e4458de95f2a2e78605749233d965e479"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "3b3c4d299b76a25df554dbc37c957b322049830c76d7f669de1e22efec923e34",
+      "bytes": 1918175,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-01",
+      "source_sha256": "c8bd90c8f23402d608410d6d83fa3f9b86b4a2a1e3e7b6bd7b2d17e1894db608",
+      "author_sha256": "c2389fec88d0ba64a1567173d7eb43a2c336e58765a13350e6276aac76fad826",
+      "fixture_sha256": "82372a2c0daf32e2f180c2025b563aa6df7949335be8912247678811075100bd",
+      "starter_sha256": "59bc311e5a50efd2c8300d9766498f12a44e7d44f8a8da3686ef88629ce3e5c9",
+      "image": "/images/chapters/revised-rag-step-01-v3.png",
+      "images": {
+        "assets/revised-rag-step-01-v3.png": "bcb60b729b9688e405b56a39bed92f5c65cacece9a9fc96477b8889209af831a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "423166a7c6105f816f95f61d33bc6cd1cbf7180592952f74f65faa0da34c3896",
+      "bytes": 2152220,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-02",
+      "source_sha256": "d3c3b725efd6e3ee3910fe7ca24b2e36d99758bad1c3c16293ca4d3fe7ea2a3f",
+      "author_sha256": "e8ca7c65ac0e837cca01d94afe19aa583196fd31b5f2c6eaa04dd0e86163c6f3",
+      "fixture_sha256": "15e1406a6c0f0904eac0fd5d269118332d70f1b0ff3a031d6c3042262e91ddfc",
+      "starter_sha256": "0848315dd97df3cf52ea878e34a9379a0a720e41ef0816c1892d8cb97bc452b7",
+      "image": "/images/chapters/revised-rag-step-02-v3.png",
+      "images": {
+        "assets/revised-rag-step-02-v3.png": "2d2c4580014d00b7b003239e90e6ffa612c4736d38f38b237a5ff22adbe73ea8"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "751274f1a7ce1cf67f56001a8f8447eba088eebbce787b58814102c9d694e047",
+      "bytes": 2195874,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-03",
+      "source_sha256": "6a25a1c411f9b03b2339f4e32ae7f7d78aad785b5525ec22b1fffb614fd501ff",
+      "author_sha256": "0fd51869448bd35237d32b2f89f9eebda690807edbc634a70b6c170e0d5826b0",
+      "fixture_sha256": "760c63902e02096ec19a5462eaa23c6e38a6c27d795827088ae2bcfea7e0cc79",
+      "starter_sha256": "3df71be6686db9dcabc4f815ba4eb625903addb60d6583b4db4765bbe9c348b1",
+      "image": "/images/chapters/revised-rag-step-03-v4.png",
+      "images": {
+        "assets/revised-rag-step-03-v4.png": "421c2e9f22ea97a1d12a2d6eae4521b3b2777e1e8d79174fdb0553034a60bd46"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "1b94a68cd2d308cce358d70de6463198043a624efb94bdc98078d476510f012a",
+      "bytes": 2165036,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-04",
+      "source_sha256": "a827d11254064ad074f2f29819cd610734bc8b2eef242ab1003e162ba04be6da",
+      "author_sha256": "a27c607c0ee07124b7af3f415ab6c4ae7ecddbb3bab487ca7fef98442c76fc75",
+      "fixture_sha256": "19dc2c4c5014b2771044b1c2d168932dffed9137059d5f8f09d98b5ecddff720",
+      "starter_sha256": "ff624106fe17a2851dea870a23baf25d7d22a56a9321fd0fd44e5a969811e914",
+      "image": "/images/chapters/revised-rag-step-04-v3.png",
+      "images": {
+        "assets/revised-rag-step-04-v3.png": "587a7fb8843ec96b4367c2e4be7e97dab1c23e9a1f521e7b48eff88db777cf19"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "582d90d436ae9834268eb01ec0389cbb3011c477c39c264ad275383954c0f1cb",
+      "bytes": 2222090,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-05",
+      "source_sha256": "76813c20f8ed86b860a287e6e39a7fc1f764ad1c8370b58769b9ab0757b82b0d",
+      "author_sha256": "e80359ff7a3781f2b6bf2dd05092db7209b9f4130a7715cae429ccfafc9c55cb",
+      "fixture_sha256": "7877ff0f36321b7f84eaadd19bbcd9ba12d4ff9c2c5d6b69bd43d8bd9835b6bf",
+      "starter_sha256": "170365ab21c3b8e414a89d027171e6abe10341deef2e0b837551497400acc4ad",
+      "image": "/images/chapters/revised-rag-step-05-v1.png",
+      "images": {
+        "assets/revised-rag-step-05-v1.png": "0549ce998289bb32d6bfc4fb6dc77c9f97f5c77b25191aa6d5611b7c1a8606bd"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a6b58b474d06dc8afff526c010eced9804c30b96cae4c843bc71c613658a88da",
+      "bytes": 2074773,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-06",
+      "source_sha256": "504d83b2aa86f402247d96cd6f5b60a4e346dfcd3911cd71d472150bf33790d3",
+      "author_sha256": "73fbdfebfdca5cf43d08a4292428ea2a957e0bb11cad5c58a4d895513fe362a3",
+      "fixture_sha256": "5010d430d32324f0084050becb11d9f4ccc6173d995a9f8e699139f0444d4bca",
+      "starter_sha256": "4de1ef980582737e41a83386b5caaa30559e1a8896a5245914cac6eb3bbfa34c",
+      "image": "/images/chapters/revised-rag-step-06-v1.png",
+      "images": {
+        "assets/revised-rag-step-06-v1.png": "fdc8358c8ac05d3e2882f83bae8157ba2f9587009f0c252b4691e318213b633e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "f612778c29477ac49d8064f883eead35ce4f1347241e0a2eaac518d9f375e979",
+      "bytes": 2039556,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-07",
+      "source_sha256": "68c0b5063717f76ca993796a63b0e82a2493e2d7c6d200dfaeeb4b412dd98ed7",
+      "author_sha256": "7423dfce873be31707859170776452e7eb5e521a97723ab7eb16e31dc1798afc",
+      "fixture_sha256": "ad6cf715cee4c51908ec3c0fa588f5722ebeedff32ae41c9d8c22803f5b1d3fe",
+      "starter_sha256": "99184d147ec79363579cad8a0f5c4f095474de1376d56d0ae05d6f3d4b352bb3",
+      "image": "/images/chapters/revised-rag-step-07-v1.png",
+      "images": {
+        "assets/revised-rag-step-07-v1.png": "6ba86114a0a0eba3080d5084b9c6d0a352efcefaa5354c68ed442cd53d4db9df"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "0d92a59a12fe75cde30d7a6b8f3341281f342e332ea8284a1102d1e5cf50ec6b",
+      "bytes": 2141031,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-step-08",
+      "source_sha256": "8f2b9282a315d936b893a11e05b2cd9b19c826b1c6581f79dc2f2d57dbd80555",
+      "author_sha256": "2f53a66d347ea4a59ec17118f594471505dd5bff33189190da737338fbf0fb8a",
+      "fixture_sha256": "848b5d42084bbdbdf70a4429c244b010f6ec52d6ab957b4f404401c4750b203c",
+      "starter_sha256": "04e74c7da737dc370d0dc69afb62c5cb547772af6dd5a32ef2cfb83867e018c0",
+      "image": "/images/chapters/revised-rag-step-08-v1.png",
+      "images": {
+        "assets/revised-rag-step-08-v1.png": "c84653862d4a1cc814a5120669c4882da3f653f492f7e453799a9a5952098981"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e4af25e1a2ccef74a58f0512b4e0b486f7a498045cb5b874496b9c4c83536c93",
+      "bytes": 2120334,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-rag-review",
+      "source_sha256": "cf2e73771e8ee0e988293fe8d818a709e1601d1349a1e7b804199e9f20c2a882",
+      "author_sha256": "f9987aaaaaed128f7087a6f9d032cfe02273f5da10ed3c11729a72729e10b0a7",
+      "fixture_sha256": "44b8ea9e0ced5f937a0ac4ba4ad9ebd75c22c596278169054f9b2b47f85ec095",
+      "starter_sha256": "583ce60dc58580f6f658bdf10a1787cf90051d9f4770ecc33e0cca6b0e8e8f9a",
+      "image": "/images/chapters/revised-rag-review-v1.png",
+      "images": {
+        "assets/revised-rag-review-v1.png": "dbf1a125a6d16acc787af395f41af074c13800ef335a19328f71ffafdca19fd8"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c704fb6d115971d8bdf405fbb4d0b96bb1d71121599ab5e3b7a0ca67739e63fc",
+      "bytes": 2088389,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-overview",
+      "source_sha256": "4a86aacd4214c85289e19185c031e94d372a04e32fd0c8fcaf635eeefcc8236c",
+      "author_sha256": "2b250c78a2b467c95edf4155cc1d2d25521102aab46729bb72bd12b330274371",
+      "fixture_sha256": "a0344d617c93be95e38744ba36776eefb4760a4689aad8353e36cce9cb8b8749",
+      "starter_sha256": "4c0ee0c5092597035c0d3ecfd6dba18c0c54a108d30db3f735d9df7561c9f667",
+      "image": "/images/course-standard/u2-standard-v1.png",
+      "images": {
+        "assets/u2-standard-v1.png": "737a8f2649700e81758e532695a90f2868bf148b8762ef6b2b029da7d5d7e2ed"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "10c4ebcbe83dfe739362b78d9e846f0663b9edcf52e52a3cdd62807bb6c22b84",
+      "bytes": 1965011,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-01",
+      "source_sha256": "e9aecc3e931393a51a5b5501a0440f696159d9b3ecb4eb6ae4146a2539ad5ab2",
+      "author_sha256": "07b6a5e33864b752114e0b5377422dc23754bb077650b8dc3c9133901f5422d5",
+      "fixture_sha256": "3a3fdcc0e4c76e4989ebcf52ae3c0c71a35f4054f17933517de7306e41528cba",
+      "starter_sha256": "0b1ef21bea5bf9383bd96c93324b6e12294525c3acb6eb20589a395c87ad3fe3",
+      "image": "/images/chapters/revised-u2-step-01-v2.png",
+      "images": {
+        "assets/revised-u2-step-01-v2.png": "7e9092c55efe87bf2c599106fd54953a3b1a90399fd060d2d176b23532a9d748"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a4fddf9f84c1f4b8dc1f3554145f52470a51e81f58a7b387b5cb1c732b947f1b",
+      "bytes": 2125689,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-02",
+      "source_sha256": "b2262c556e58762d20308789f78da9def2b13d54ccde16bb14d19c7282c1c66b",
+      "author_sha256": "1d7430040a1c736a81bc6047647009a84f1745cbb9c7d4c47198db7915b8c56b",
+      "fixture_sha256": "ec9bd67dce36bbd2e46b46c5c8c77295ccf2f2747392068c6529df41381e9965",
+      "starter_sha256": "03de57198781acd8bd3ff815ff49a4222ffad2029a15abd0d93b7a49cddd6da3",
+      "image": "/images/chapters/revised-u2-step-02-v2.png",
+      "images": {
+        "assets/revised-u2-step-02-v2.png": "65f51d4437cd3501a157e9d4a339e1c247fc31f6887c08293554cd3e7a55f831"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "030615f5a10a53e7c3ca1f0d13ffcdb9e1710d3b30494d974e3d599be126435d",
+      "bytes": 2229702,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-03",
+      "source_sha256": "fd88c8335cfe9fcebffeed1dcaf267131dd41a557bf05c527b4bfdf0f9c9f298",
+      "author_sha256": "2f6e71230e061555d2ae9f20b93f765744bc1ff6329ddb1d38462085e7c5c287",
+      "fixture_sha256": "295e040a2daad9414177ffe621b5ade7da6ab1cfd94d062f5602a667af8e3635",
+      "starter_sha256": "f3d67ae2d71c62881ef1204dd734dfc23a5e971a589a3de856e595fa80ff3c61",
+      "image": "/images/chapters/revised-u2-step-03-v4.png",
+      "images": {
+        "assets/revised-u2-step-03-v4.png": "47ec827894bc0a70593997f8e2bdfb23b310222d1e7097244f35c5aabe002223"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ff3d5a9050edd01c9c6b6e2c4c9054e346335bb2a5d8289486e84fadefe33aef",
+      "bytes": 2192629,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-04",
+      "source_sha256": "1e00732b9b9df663064f28ae36d9496544d3ea4991bc0b0d88aee8fd780e1c3d",
+      "author_sha256": "2de7a305a0d4658548fed50e170d77030214aa8a64b1a000bcffb57bca23c527",
+      "fixture_sha256": "8546eb31d1bedbcd500982beb77a29273c3565f5ac9aeef5fd54d67a6a1bfef1",
+      "starter_sha256": "b26cf5526484fcbed0ff8873fc18f0568257aaf0daabae9bd9c2a5b037cdf480",
+      "image": "/images/chapters/revised-u2-step-04-v2.png",
+      "images": {
+        "assets/revised-u2-step-04-v2.png": "53481dea30a0d868e50ab36b80a644ee04405cb22919bc41a6d5aa662db497a5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "3e9b4732ae60dad9fa5e55f9c76ab1d0dee99805cb700bf6bbe0ce245913160c",
+      "bytes": 2176141,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-05",
+      "source_sha256": "d4e834c26d354d1fb994813f8c290159e5c7cce87a42cae3b27e4d920dae74e1",
+      "author_sha256": "58d0402f41bfa4e38ee95a28b3fd3cdefe124d8625ce866e552446ea52ec3fc7",
+      "fixture_sha256": "3aca7491c82d21dad4973b6935b2edf41656fe7da87188f6722d1830b30763ca",
+      "starter_sha256": "3635e812205a1986db503749cbdd197e7b76094e0488e015a00f800f5cb3dfa7",
+      "image": "/images/chapters/revised-u2-step-05-v1.png",
+      "images": {
+        "assets/revised-u2-step-05-v1.png": "1d8ff53c24aa091c7481fe1380a0dd09e97b6de3acd1ee5a78ff4d9925c77613"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ca8c00a22ee6628a0a405a81caf1aed8b8287cec40698549d740c57355f6d8ee",
+      "bytes": 2091318,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-06",
+      "source_sha256": "3c6bdee6d599e59a5395d226f437aa39d311d2cbaa1930250a675c07331d68b7",
+      "author_sha256": "42f401f15aea9af1b30b2bf3143ac8837e50886d81b9f2fdafa2ccee2db79628",
+      "fixture_sha256": "b4c3ba83c869c8467a8b5e47d56eb7dd34457ea28a6df64865f642af1b6c25e2",
+      "starter_sha256": "503c4097b361cbb54a19e928b92eba18fd5af2a59272d6603106f28d5f201ec4",
+      "image": "/images/chapters/revised-u2-step-06-v1.png",
+      "images": {
+        "assets/revised-u2-step-06-v1.png": "db0e658779da84cd99d0a61901f371e6e0601ec511ffc1c0b09421a5b6ac56fa"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "54ca70620b106319f4b4782c51a6a15f76d8fab8ba3ef31a1f990c3cb79cd980",
+      "bytes": 2012592,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-step-07",
+      "source_sha256": "526d92830237ea01ba80016fc1ed355dc17ff0e4f69c4c1868dd49be10273b62",
+      "author_sha256": "bb2fe2ee7b438d2c9817ae58140646b33a1d66d8902812fb0a6634ac2fdd8b22",
+      "fixture_sha256": "c785b7a95c0fbd18910b4523fd46eee3d9527ac10bff6d98dec4b8574c55fbe7",
+      "starter_sha256": "00bec07974c65f03902465fe5fd68ad2568fd4ee45a93da0304dc15da0f9505f",
+      "image": "/images/chapters/revised-u2-step-07-v1.png",
+      "images": {
+        "assets/revised-u2-step-07-v1.png": "34e74ec932c9f7ecf0703c58708cfd6c51b978e816fa5e514d2966f0e9977828"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "bad85fe69ef431033e40b44ce8e32c5673e153a5014cfc46d55d6e9f502ef780",
+      "bytes": 2215585,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u2-review",
+      "source_sha256": "7167240926107a8c5aba70eb46ccf7e0cbac56c27073798a41ae5aec3471e1d7",
+      "author_sha256": "c2c0dfc39518849108127952302cb4c025c310acd0a288687110d830d9423ca8",
+      "fixture_sha256": "88edbb51ce36dd53f4a1bb7ce599960c3b025608ad09747d85dd02022eecedc8",
+      "starter_sha256": "af56ffc285482880a78c12997cd621cf3b9a0bc0f096323c922be14044798760",
+      "image": "/images/chapters/revised-u2-review-v1.png",
+      "images": {
+        "assets/revised-u2-review-v1.png": "aece4d1f15136a2a9f7bf1520730379c91dffb51e4cc532d2f6f7dc0bcbe1d88"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "aae62969c357b1751744a7ce2fa1a05a2ad48e14d690d2027d00414406593961",
+      "bytes": 2097893,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-overview",
+      "source_sha256": "5c4f4a097f17973f59839f2d16080a1b264f78891e5118090e3a77c8c33e1628",
+      "author_sha256": "0cf7e71c5c3f58690d3020d7ec0e5ed96ddad340636482496e4cb63affa29d2d",
+      "fixture_sha256": "a4b5010e7aa2e8058a978c4acecbc238194d06b880dbbe320f2262d3c8579410",
+      "starter_sha256": "d9518b93a5a295a79270020f69701ef56e23ffa3f071ba46b5e7bb81cfe25fe8",
+      "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
+      "images": {
+        "assets/01-system-ascend-v2.png": "a752d626dd33ea21e81aa6bdc8e56f758d179551b74ff5d2b38195b1b22591dc"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "4f2838522f1ff6edb9ba7a26f639746623897f0ec8aa473085e976aa94887d9b",
+      "bytes": 2052543,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-01",
+      "source_sha256": "3b158d3fb46fc9cf21e72a4770719c0a66f86f7b02bb13804e7b95d2571f7649",
+      "author_sha256": "37964efbe2199e27b562a1ba1df86b65d73c1126eb23cb9f6b56a164ce7411d3",
+      "fixture_sha256": "54589ac8684f66c8f76b3165bfec29a6864fd0897ef7af370d0a116f93259266",
+      "starter_sha256": "077d52fd45d2d812e79816d86be400965249acc2ee91bd8d1383fa274c722633",
+      "image": "/images/chapters/revised-p1-step-01-v2.png",
+      "images": {
+        "assets/revised-p1-step-01-v2.png": "fa605135faea797b55525aef7a82ba1fd09ac10d789674d42163eddc8ac6454f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "cb1a25fa8ad84219fdce830d77443028e8c35c94d99601ffef9c3a3d7d39a159",
+      "bytes": 2239270,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-02",
+      "source_sha256": "4383964f03941a7f6cf418223522742e2b30d0fcfaa92345d54dbfcf620d26f4",
+      "author_sha256": "b8cedbb91697ae2d15bd37ae02b16b97d2cddc4eef4357ae3378f7f6cda51003",
+      "fixture_sha256": "5175a43f1fb9ba0929339887b4b52623631eef031164b581db680ef0d2556856",
+      "starter_sha256": "cf46a5e653be13099be9001f7b32f87f58556ee2d4847c8b9635152622a184af",
+      "image": "/images/chapters/revised-p1-step-02-v3.png",
+      "images": {
+        "assets/revised-p1-step-02-v3.png": "ba807749541d5edd410db0c1f12ef12829bc6c6c55584594a44c8e7410c0f6a9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8a24a2d2d0023f64d30a7344461e7173f7331096bd4baa0fd296c9bc23ad1ec4",
+      "bytes": 2356767,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-03",
+      "source_sha256": "6514aa8b39088aeac74b4300d0b64b0372b621d80295f8de20c921bf9fbf4bbc",
+      "author_sha256": "9bb7664cdf47e3fd6373fcd75c1ebf6b3c8f73b72c113634b284097115eb30cc",
+      "fixture_sha256": "60fb4c0becefcc1a83541a1eab8a4689791d8dcd1cba26277be7e850a20806e8",
+      "starter_sha256": "719d268817836a9a6ce3f03395305d27362d47d18c4e53d026cdd865ce37762d",
+      "image": "/images/chapters/revised-p1-step-03-v3.png",
+      "images": {
+        "assets/revised-p1-step-03-v3.png": "d5329a4b33907b784f0c58838d3907f0bd0ca36654bac5deb0ccd4157afef31c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "23e6b576795cb53f09706006667df237659256529b27d76aa4f0e63afacaadc2",
+      "bytes": 2392463,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-04",
+      "source_sha256": "2fadc24d9d1e2a93a3a1fd1688adbccd74980a39db786abeac539756bff219e4",
+      "author_sha256": "5ab8ca4d396b770e8c5aa2ff630359f5b6cfc849bdc69b34ce08d50692a29297",
+      "fixture_sha256": "7ad81a433d77f4f88a574d52e1e30eadc8b1fceca18421789fe5b4cc03316166",
+      "starter_sha256": "ad1b0ed0d29506ac1e737b4b60ef58ad8fd55e70dc898a211d6cd0066b461c22",
+      "image": "/images/chapters/revised-p1-step-04-v2.png",
+      "images": {
+        "assets/revised-p1-step-04-v2.png": "2187340e7374ffceb82003f2733fc49f17b0ba12277efb0c68af49001f61bccc"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "4b96ac004c12b07cb986c292c0779888bc06aaf3d94898954eb6518588830445",
+      "bytes": 2104436,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-05",
+      "source_sha256": "1dce4b9d77bdb26d3183673318d8cf7f175164a33fe3248142f22be9a9338e2c",
+      "author_sha256": "c74bf6e72505d9718e19457e104f62aef2bfcfc1462387d5c59ddd329b67b58d",
+      "fixture_sha256": "fde0eff785ce7edc6fbd4ae57c8f67ee4cc4c462cfb17ec53e23ba21b0cebeeb",
+      "starter_sha256": "8ecb9e414010bc377ddd101c5ac69ef54ee0f73a8bc286a2274dba884fc89909",
+      "image": "/images/chapters/revised-p1-step-05-v2.png",
+      "images": {
+        "assets/revised-p1-step-05-v2.png": "df49a1af5a2028aeeb596c604566c5a0c4c132224de6bfb2a6d9636e15656820"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fd16c3989dd11c5e505f941df69164d48748faa60d41769197ede23d47c1736c",
+      "bytes": 2277052,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-06",
+      "source_sha256": "4ea857cb314c1ad7910756a7bab875c5a9d88c0f774703eddabdae5b0b0a66af",
+      "author_sha256": "c6c9718ff777e1f6d466b6790b09b36e93b0759ebe3cf742fea26133e6a031e9",
+      "fixture_sha256": "25a32fdc65635bf1a7b9ad310fc8679fbfa338df1533879c2bd00de72981b6a7",
+      "starter_sha256": "e59b1d3167360462b58b547a07364ce19d5892fc332448d7a0c3b871fc54be78",
+      "image": "/images/chapters/revised-p1-step-06-v5.png",
+      "images": {
+        "assets/revised-p1-step-06-v5.png": "5712f0065f695ea4151fe9b965bb1e0eba58fba51d26d9d8330cd95dca5797c7"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "2ee04ddbfe1671c1df69824d1b8f1308b0dd069feaa5d3fe9f97419ce06b5074",
+      "bytes": 1654299,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-07",
+      "source_sha256": "c5314b0de7cfcc56e3ae2f232c31c27d19b7e47b8f2e753c8c54d4c35ea7aa57",
+      "author_sha256": "6062c4fc7349a516afa68332e9d2cb4e53ecf1973c51cb4d4da164981cac41a7",
+      "fixture_sha256": "5d3ff9e7ecd0b2a8d2b150cba32c6100048d9cc47a998e162bf5a0a7e025ecfc",
+      "starter_sha256": "e7c7c593c147560eaec5c8d0baab72f0ad468c7b3dace5f391c60d84d2bc5244",
+      "image": "/images/chapters/revised-p1-step-07-v2.png",
+      "images": {
+        "assets/revised-p1-step-07-v2.png": "ab8ce796c8b73ba1781daf49abee0ae8d0fcbc54c2eaddc1f8789230485e5cb7"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6c9874e5f96e1bebc68eca2e8732616e86c524ecfabe942bb40079bb3584c6f2",
+      "bytes": 2106602,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-step-08",
+      "source_sha256": "fd3df10a6012a0a03d23ae847ef9c2dd53dbf97a4e322610ec89cb23eb308be6",
+      "author_sha256": "0fc773ea4d5b1f24958d1e8e47f3e4b10d94124ee51a4a8491d00395ea66ec46",
+      "fixture_sha256": "9f907f319a1cce2137a428ff6c629df588b2e68cc934f057fa23bbd87d93c398",
+      "starter_sha256": "97df35a03b45eb2a9b1768bc39960cbeb7836c73d17b5c18e81d8caf737a6391",
+      "image": "/images/chapters/revised-p1-step-08-v3.png",
+      "images": {
+        "assets/revised-p1-step-08-v3.png": "6a77f3358086ddc333fe30b484fab0a73cbb9f5d39d41acd920393ef14b19258"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d8b12bf4e1465aacbebad6d7cd2365ce4f38790e133fcfd451cfc801436a14a5",
+      "bytes": 2348912,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p1-review",
+      "source_sha256": "66edb28bd11af936ffaea4d0aa4e19e9d48aa17ad871ee674c2e7bfdf738deec",
+      "author_sha256": "31061f715f1c71a82a2e7a31e1156e0f70efbc81c1326fc3dc884214058ffebb",
+      "fixture_sha256": "01dea6b852cd3b091b588791a8510082ead718d14df5538f46d9e25b2acfc03e",
+      "starter_sha256": "c84739e766d8ecbc1bc7f07d430ff4a1e26b6e819802db0b7efb62261c45cd9f",
+      "image": "/images/chapters/revised-p1-review-v1.png",
+      "images": {
+        "assets/revised-p1-review-v1.png": "f4d2e6d0b815835c539538283ea3067c688b80b2cd96558d41a2c570c3c246a1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "56318164553367f630b1a82abe41879dc898bf47bc90c7b4294d49c143777704",
+      "bytes": 2032056,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-overview",
+      "source_sha256": "7c6e09d0aa4ba372422dfaf172e73d7be2a88274f94801ef100de7928062f58d",
+      "author_sha256": "3ce97d82b6c21664a700b6cebdca33ddd741b9eba2b5ec9d0e398e566be49111",
+      "fixture_sha256": "4e947b195fddc2ec251f6c44eb344ba806adb310a123bad9aa174a22ae2765ca",
+      "starter_sha256": "8a0dfe558d6ecf3524ccaabfef3e1799fad221b4fc1d7ce984b3cb238e0acb5f",
+      "image": "/images/course-standard/p3-standard-v1.png",
+      "images": {
+        "assets/p3-standard-v1.png": "c1afe7ceae75ca65ba06aa5e1c34a1e7163d9696467640a0672063ec51ec64b4"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "7b6002b72bcb675ed8867c0a691714ed4229f4b1dfb5d542971e2c266b680b20",
+      "bytes": 2062216,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-01",
+      "source_sha256": "abb9d5d67797520abe7311bd08c90c29134572a7bbd89911a696dc75b194f3de",
+      "author_sha256": "171c31f5000d84d3c780fc784cf0648c3758d89fbfcabc776229ae332afe978e",
+      "fixture_sha256": "d49e265d1008302760367cef47707cae493829dbf6c7a4bc84acc3cb5c6e5365",
+      "starter_sha256": "c71f80a52b741cbb1b97e470884ab896ddc0f519872a7d9ffb22e9eee8f0eb68",
+      "image": "/images/chapters/revised-p3-step-01-v1.png",
+      "images": {
+        "assets/revised-p3-step-01-v1.png": "57d72ad842e61a1fab19d934303b143b8df78e0ef476bc9771fe8a89ad009ad0"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d91ace67c08525bbf4498f0e71018dd30f265cc116946b60febee05c5bdebb3a",
+      "bytes": 2009527,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-02",
+      "source_sha256": "68e51a23b0f2bfcb975679f90962030949eb77ed694729b713cef5bd189c796b",
+      "author_sha256": "1df1d647eefd6b39e703813fbfd3d07d4db3bc1c47143203a65e7896564f93ff",
+      "fixture_sha256": "084e3f887934528ea0c030b82e0c3813cff1fe7540524a4508e4459b85b3d87a",
+      "starter_sha256": "9d1d69d40cb54ba1bdf6df8954b375a029b7ce8a8448721fc3e60491fa4caa6f",
+      "image": "/images/chapters/revised-p3-step-02-v1.png",
+      "images": {
+        "assets/revised-p3-step-02-v1.png": "dedd964f8e6759e11d31f6957c676bb0cf9d562501d42f12cbd546d7add52caa"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fb84cfcd92eb0a312c3449195cb393295b521eb612b4df8d22f11bdf54b6a242",
+      "bytes": 2110502,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-03",
+      "source_sha256": "e0d306594b32b1b9f03621d34cab7acfd7873bb0b6f5ca1fd73cf93172443c09",
+      "author_sha256": "7d01c1f9f15cd685bdf93f6d77ef704ea158effe40ec3e9b10506bfc525d0efa",
+      "fixture_sha256": "6141b56117c84524878a68bcea0156a94cefd57d6b6ad691df9e91c355b61354",
+      "starter_sha256": "10ca387e240e1575f4fe5635d8fe32987618bf5aadc697793c997e35e8bf74f9",
+      "image": "/images/chapters/revised-p3-step-03-v1.png",
+      "images": {
+        "assets/revised-p3-step-03-v1.png": "b3e912c3a879fc91981f1ba779047fce2f2c341b0b446352989a84b1f05ce848"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "4b0bc903378a8eba433082902e187c756606308607c744d8e34495b0fde2d4d1",
+      "bytes": 1988967,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-04",
+      "source_sha256": "fa60c460eb0e12faf41a74ea52093561999a601b9a4ed484b9e702d8b20301cc",
+      "author_sha256": "2a679c2713cf12af1de29700051fad512419f877741b0d38c5f0d67e90f0b4fb",
+      "fixture_sha256": "a0ae9d3e9cfe382cb8b85807b70700b922133a5253784927b87d16694034fe5b",
+      "starter_sha256": "76aeceb4e4d357cf2cd8f6827bc9d5b1f295817fa5083ca32ca133948b142d22",
+      "image": "/images/chapters/revised-p3-step-04-v1.png",
+      "images": {
+        "assets/revised-p3-step-04-v1.png": "0366374482771f901be00fff918f9d3b5e8b4d0f2ba27d2a26ea4f89fca996ea"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c61fe1c64791644467866e47910cc488ecc56e08ee9644d6879d8bc060fa3f07",
+      "bytes": 2036044,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-05",
+      "source_sha256": "ef7d0e1a5a470b73854dc3071401985364783e2d88976be7b61e7b6ee3bfc19e",
+      "author_sha256": "7221532838b1c0e1f5e52ca9b1dfe22c3404b24129dd44475281052e6e97b5af",
+      "fixture_sha256": "c07561df5d5648141b7e73b6e084bd391abe9946c11677ef6892bcd30fb70702",
+      "starter_sha256": "82e55ed1d9e90308b80d5be21cb906c0e56377d342bb2b4e33ebc9be171bd7e3",
+      "image": "/images/chapters/revised-p3-step-05-v1.png",
+      "images": {
+        "assets/revised-p3-step-05-v1.png": "8efb7d726bd43046590fa514bffb70441488ab945a595b2cbd27476a775d12e1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "29aa838e77728091949365e64802de636b90e223ef3e7c68bb7a4e7a6fd95d5c",
+      "bytes": 2057580,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-06",
+      "source_sha256": "0d047e56e8e5fe44c9633d2f6f1a11c6b28b514376386fea2f43d59b577329ff",
+      "author_sha256": "c5f9ff61ac0bd884a7821024fc6a7c4a78c01fa640639f4000f51bfbd781b687",
+      "fixture_sha256": "d5f74293d6444ff2e2d3a93456b1cf13579c42eae4c4d2cf914552686c6ced26",
+      "starter_sha256": "97d0160704937eed15a52abd7898830bd3f4b9ffe8658cf13c0b7506b60e736f",
+      "image": "/images/chapters/revised-p3-step-06-v1.png",
+      "images": {
+        "assets/revised-p3-step-06-v1.png": "6ab92cf30aa038bdb3076b5150f2572f0a20ccc28ea5d3cf8a27da490bbae3e5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "40ebbc443bff2c44e66c727e1c07504ab2928a40943f688da694356b28658483",
+      "bytes": 1949995,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-step-07",
+      "source_sha256": "a91865ba64d0afcc9dfdc1c0097042d3dfa19929909e08bf63c28715ce6f1a51",
+      "author_sha256": "8b14142c4e39266558aa65026a7d601e67784ac362951b7f8cc2a8d390c97a9a",
+      "fixture_sha256": "b76a19e8a2c505b972e02e907c2b963909549488f83b235db7eb69fbca01a2a4",
+      "starter_sha256": "af3b6ae7a8ac6639225dd35045b36c1b69bcd7d4813255da160aaefdcea722f2",
+      "image": "/images/chapters/revised-p3-step-07-v1.png",
+      "images": {
+        "assets/revised-p3-step-07-v1.png": "f14356d2cd6c6e6f69bd0102e96a3d7bb120266b08dec4f77cce492965bd0601"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "703447e1a91fc607bc4d46ca93a3613467f2e04c8ee600d0bd6f411767039f26",
+      "bytes": 1878922,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p3-review",
+      "source_sha256": "17f1326c884ca0f50d8725c2b8421dde805ce07b23198b9a574dd3b2486804f1",
+      "author_sha256": "290f8badae9f1c789328a1b4b2deced95d2eae21a53bff179acd357b3ded176d",
+      "fixture_sha256": "e174d83307278fc9691317ac6b6f8d0d45bd1949c257aab458fc2da63d9323d6",
+      "starter_sha256": "b33b2d11d65d229c166a62ae4d062b14ced3a4fffe9db057e61c8fc7ec3a9734",
+      "image": "/images/chapters/revised-p3-review-v1.png",
+      "images": {
+        "assets/revised-p3-review-v1.png": "088acda3e0f3fcc8f066f968b79c249687ede15b4e413e7d0b5cd8c65f7bfc26"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8caad72da448c6b6dcdf65c02def63d0344e9159b0973ddd8dc6592634f4e1b3",
+      "bytes": 2110432,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-overview",
+      "source_sha256": "17c84954e37cf79a9db750e2967508db53da8c14fd07e161af52225ad981b0ee",
+      "author_sha256": "64bf740f41aac5b10abf78218278bd41d4354246b355be8f627f3481c778ada8",
+      "fixture_sha256": "b581f01c3059dc82ce7ad4f3d6cb88bfe398d1f5fddfe2d31a2a3e96489d61a6",
+      "starter_sha256": "69d18afc2ed8c0bd53f534f75bbe9ed2ff88ae9784384559c4e4159b8593941f",
+      "image": "/images/course-standard/u3-standard-v1.png",
+      "images": {
+        "assets/u3-standard-v1.png": "11654e8547afd802bdf801ec0c51b49fb9d5a23976d21db9b4bc343913c1d0ba"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "929ae4bd7ad8b8ba06cd4099f3d6ecb568db957e79a19cd7a801e114c25dfd5b",
+      "bytes": 2119493,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-01",
+      "source_sha256": "87998766470a58f3331c06372f5f1fb1de4fa25ba4d2626fe20314294dfd4fe1",
+      "author_sha256": "c187bcbe26fa6043ba4a52865e5c79f39e5a8d813b1e36bfa4c85245909a6b32",
+      "fixture_sha256": "9b6372448386d7bde41db5cd5adad46d9d631fa9c4e55cc4c9198b12af3d37d0",
+      "starter_sha256": "5f5615f61d8fb1abcfd9f758f1d8a05cdfd596a3b8a193492c396c173cfa3b69",
+      "image": "/images/chapters/revised-u3-step-01-v1.png",
+      "images": {
+        "assets/revised-u3-step-01-v1.png": "b4747b99795d6acea462a59811c7f36094af27bf545696cccb1e311349323c4a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "efeb5f47fe539d53e4df95e4ea2074e3e9fb501c429a650556bae5740922c97c",
+      "bytes": 2049965,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-02",
+      "source_sha256": "4cbcf552cdbfb5d1278aabad7c4db8b79e09e73eac8b21d69c8f099fdd996417",
+      "author_sha256": "f4151fb659d19e5db662a9026ed989e1e48e9f5d06f39e44497ae86475e4aa73",
+      "fixture_sha256": "5925e764a81994db2c710ece1f8ed28b71cfef8d8ea517f28cfa42a21a4268b5",
+      "starter_sha256": "2823a8c69ac3fdcc6d0495761f6bc40dd49dc10002db07aa212d41fd51ea84a1",
+      "image": "/images/chapters/revised-u3-step-02-v1.png",
+      "images": {
+        "assets/revised-u3-step-02-v1.png": "a3938b98b5ef99c2a7a392d20838a678b0befd699dc1489d3cc80247911c33b6"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "9534962b4edb435e348d1d76a83deaab165a418987b2e411b319c55c7078f446",
+      "bytes": 1984803,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-03",
+      "source_sha256": "9b6574f597394e04c8664a890215ac824f7f2bb68a22ee26019ec888aa5f10ff",
+      "author_sha256": "4940ee8317213db83dcfa98b02137b09c09c55256e3055d99038cb5ffbecda1a",
+      "fixture_sha256": "d606246bbbf823d5d9753e35427128506829afeb383dd147b47caf889702ae97",
+      "starter_sha256": "e60c07dbf90b12ba94a2a890f6e81d380c54997b9e293d64c8a7d0de9f467c18",
+      "image": "/images/chapters/revised-u3-step-03-v1.png",
+      "images": {
+        "assets/revised-u3-step-03-v1.png": "4e77a2c563fd32a4418cd80727e393fd3efa541b533abc8fb1fc3439a0d26d9f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ac8a5662243bfcb56f45f13be2091e18e4e2f960aa1fac14232456b1131abb26",
+      "bytes": 2027765,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-04",
+      "source_sha256": "78e5745321d7e6c81f507ede201e4e5feadb9c07399076a0244d4b455590b163",
+      "author_sha256": "1793360724497745d118be18d8365919769c836b1e7dc8cfcac9b53d9b817776",
+      "fixture_sha256": "1af8ac99bbfcb9e2ac90d27e45659ed238034c13f047fafaad024a50ff482cc2",
+      "starter_sha256": "0b88887722d98631a71fe96853123693d08958c6fc623045d0a9071c3bbd0fda",
+      "image": "/images/chapters/revised-u3-step-04-v1.png",
+      "images": {
+        "assets/revised-u3-step-04-v1.png": "2ba6c1ec574ef65ab321a48c97b721c54289ce791f51776eb1b84a147f9de5b3"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "43e8401a0d46ac77f15a746e5212e3d4311da0250d1c451ed1f79347395e5b25",
+      "bytes": 1987113,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-05",
+      "source_sha256": "8517e9b524db545c6a2025fdad911753f6d52a1daf488019f930987f4da0492b",
+      "author_sha256": "b17340e89336dde65c515c8d1b317880ad6a0a61fcdcae5a8e98fd3b6bcbe6d6",
+      "fixture_sha256": "00d079dfa7d933f16e0e8bde0faeffb3b1edfa42014cd2c9fa61856ac509d93a",
+      "starter_sha256": "0de4df0fa25213261d7cae6a60f47845463d745157a0700338d8c00bb6f171fd",
+      "image": "/images/chapters/revised-u3-step-05-v1.png",
+      "images": {
+        "assets/revised-u3-step-05-v1.png": "9bfca05b72aa261b6b938262bc7aa91f9988eb876a251e3df30f899ee62032cb"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "db3ac64adfc5e2d152ebeabef9befacc8648f1b0a50694b8a4394ee295021679",
+      "bytes": 1950617,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-06",
+      "source_sha256": "f5e7ab5e14bc7dd879e8476ccbd58d4e5ab4f619fce493d951e666796223ba2f",
+      "author_sha256": "b744dc7ab8b94ff8b5d431408d26dc0c94203c26e5fa111f4d661b3fe6ef5d3d",
+      "fixture_sha256": "58d6d00d14481a6f8ffcb007edacc9a87c879fcc3f0762766d43e7cc17c14086",
+      "starter_sha256": "e893eba5782465c67f231f85029c318f9ee9c709a47804eba3985d1e804d3c71",
+      "image": "/images/chapters/revised-u3-step-06-v1.png",
+      "images": {
+        "assets/revised-u3-step-06-v1.png": "9e9b7db66fc6fe24c6501e8fdcc467a293335d5a5cdaf504e35de83e66fb70fe"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c171ab6da74e0672819b9268881ddcd0e5b072733694cd2f8bf5ed5900a7d8b4",
+      "bytes": 1982777,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-step-07",
+      "source_sha256": "c1ed50f3743c2353b837075b69623334cfd51f91393e3f6aab0e71991ea0530b",
+      "author_sha256": "42babf3340cfc8515cfe9ce5dba5bd1e56cea640e7d46fec75d1a8bf3c854106",
+      "fixture_sha256": "5567c3c7093d21cc60b22fe223f0bdbf51717a81455cbe8c0ebc7de026076394",
+      "starter_sha256": "3d6ffd785479a97f78ff20a1ef862ead8f24ca8b3372cecc5f4c0a24150441f2",
+      "image": "/images/chapters/revised-u3-step-07-v1.png",
+      "images": {
+        "assets/revised-u3-step-07-v1.png": "4ac82e42f39f567182b5b09f4f18f4cbae0c4a10ab6b78e6965b796a9a12a82a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "da7c8897417a95225406114d6c9cccfecc2f569d15ac2a3b520472590d9e3abb",
+      "bytes": 2056141,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u3-review",
+      "source_sha256": "4dae473251719075771e6b5d8cb719f4b72650b476e176594a21a693df0ad6cc",
+      "author_sha256": "95e82ef8e2236ad3e483c2c311f543f06c07ef069cb372dc555c01237b095b0e",
+      "fixture_sha256": "125478ac8a170b4de42e6fb96fcf6b7f225bb59cffdfac666b267cb2ba2b0923",
+      "starter_sha256": "c4f5a189001571690e2c4cbf6489e35eb68583335e9f4b68d0c9e7a11271ca65",
+      "image": "/images/chapters/revised-u3-review-v1.png",
+      "images": {
+        "assets/revised-u3-review-v1.png": "bb9b03377425d7cb970e78d6db51e102b2e0d81b187db00c3fd8cdead288e275"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "896b4cd8d5a4db5f5b6f0a767fe087e71fb6074334067be562a405f107480f54",
+      "bytes": 2087407,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-overview",
+      "source_sha256": "589d50f18671d344bbe667c13f3d27cfd84f7116ed4852fc9451fdd40b1e2835",
+      "author_sha256": "8ba9cc8c6c40cb28e6b539c2e71abad663bc1def7d3b8f0f877b03307724ddee",
+      "fixture_sha256": "624f4792d218397e6b366722d61feb9b671d38eff46c06e915c02e841ef202c0",
+      "starter_sha256": "d39c5c56a7f52a6979434ac9c7346607c89ecbd1ff4b2ba1f9380b25641f1cbd",
+      "image": "/images/course-standard/p2-standard-v1.png",
+      "images": {
+        "assets/p2-standard-v1.png": "a4d467d84e08a4d8378c80d8e66a68022cdcb39ac872cbea2312d6ea1e6653dc"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "8dde06f6e9cde64fcd6f3dbdff52390b90547d8973eceb29e39cb9eb61fec3c6",
+      "bytes": 2140825,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-01",
+      "source_sha256": "6c5207f64198fed08f8a9261441d4a1bce936bd6e30bbc105f99e85c0192292e",
+      "author_sha256": "796261abfc377dd525ae718ead5ddc5d7a2bc7af91f751603037f218685f9bce",
+      "fixture_sha256": "fff23b151a46d24996b4a2587001dbf5a34480859f37692f4f241e0f633d4f03",
+      "starter_sha256": "f444a7c9a41f43ef77d579bcd1854f44002dfe1a616495d64378caa12dfb86f0",
+      "image": "/images/chapters/revised-p2-step-01-v1.png",
+      "images": {
+        "assets/revised-p2-step-01-v1.png": "c73cc4c6c3df14e1324a42af6033990c17510492a5b3d2738b28597107786ed9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "cbcd6f85dcd96442a00eb4e0c961fae1632126bd7644d4e9216f1d1b82bbfc3d",
+      "bytes": 2022337,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-02",
+      "source_sha256": "bf979f7bee489eaa644e60b614e5e174775a86ce5da3d71255add688001f95a7",
+      "author_sha256": "6c226d47662afa60b6458decc30cb8c8a16eb8aaec688e703d2fe57980e77104",
+      "fixture_sha256": "f3a904b34759bf4b728c5875031d2526f4818035f1318e829ad28b1d0cb39cab",
+      "starter_sha256": "3863dc38bff9745450b9906383310b0c0b7830c31fc785155aba1c3962426e24",
+      "image": "/images/chapters/revised-p2-step-02-v1.png",
+      "images": {
+        "assets/revised-p2-step-02-v1.png": "760bbe97c62280fd1e05bd318cb04e39c103ad3f47d21902cbd66928d5a0ccd6"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c9c7e0e1573adb812ceaad33fc8f46691ec26a3a3dcd1618e4f52ffc28433cb8",
+      "bytes": 2097180,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-03",
+      "source_sha256": "f9af9caaf3d9fd2cf2e49d2aa8a03c2f05d62ca44ef70230aede4fcae071c489",
+      "author_sha256": "eff870466d103a42f99ff2d758102d285beddac5b2d223b9b61c99f7239f2077",
+      "fixture_sha256": "dc691e59cc81eb9e3e9d942dbb12ff119c97aa6521b0fbfdc005fce69b4e23c2",
+      "starter_sha256": "173b8d15867d12db4565faa1a96c7d2093a4bda6480d655ee80df634c7ed7ab9",
+      "image": "/images/chapters/revised-p2-step-03-v1.png",
+      "images": {
+        "assets/revised-p2-step-03-v1.png": "c7b83666502716a2a62e321a2dd33132c834d61a33a52954003d38bb3adfb54e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "89d3d3c72777a6b3d0949f1942e7dea3fc8bee41396e3394085937b4bb1221f8",
+      "bytes": 2063893,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-04",
+      "source_sha256": "245ec5f7b86a895de1574fdf8975a73293edd1ff181bc8df7f831a466c6aada5",
+      "author_sha256": "308fd9baa99a33daccf23d57fe53283ff77b5083fdf113fe0f07d93860387952",
+      "fixture_sha256": "d90ee6c782d631215f4e06a69e8218be0d44402cd81931900d0132d22efef58b",
+      "starter_sha256": "433eee9a47bd20ba112b8d157e2c9fd5e600d1b904798bd014067577aa6fcbfe",
+      "image": "/images/chapters/revised-p2-step-04-v1.png",
+      "images": {
+        "assets/revised-p2-step-04-v1.png": "8b2a0471bde0f62654bf6177e6bf8baf39fafc97cdc2ed04a92ebe7c02f215fe"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "43166e233950ab96ddec5645521d0b9ad5037b22ce25beae6f0f38c22c4055e0",
+      "bytes": 2025523,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-05",
+      "source_sha256": "f754498e6afeafd1ebf151dc889cd5826e8899c0801c038cbef7931a3a87dc62",
+      "author_sha256": "6c0685677a5d14b67ae4d0c3e6f5c0d95d7b0bbfb1ba77be9166fb712b2aa14d",
+      "fixture_sha256": "91b90c7ff4819837ae0c7a097b91c4c25c40b1794a8a385d20f94fdb7c0b074e",
+      "starter_sha256": "7a3cf6d2037a7d870ffd2fe9915050f0a20314ae021931bae0c469d5a09a461d",
+      "image": "/images/chapters/revised-p2-step-05-v1.png",
+      "images": {
+        "assets/revised-p2-step-05-v1.png": "b15689f3a6c8ec26e99d61dcb5d81097a4ec6d5103eac5d7b2e2c0a4ee13c861"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6e42b936656686d4bcbeefbc4b70507b1337e1ca2c371c3a768f21f226f79b06",
+      "bytes": 2110935,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-06",
+      "source_sha256": "d71dc7fb51094cdc46a66708e0af25a82c61046bb22f7e007d1395dc031b36f0",
+      "author_sha256": "93ebcbb31cee286ad7b1f9f00183481a415f2b563faf43bb5b14241ffd1937d5",
+      "fixture_sha256": "59f8f7fe2b3efe0064c05afbc2a99f7238ba9d7645cd85ca347f09f77da9b7d3",
+      "starter_sha256": "4e2606418149c66866cbcd2b3731a830651d7551bf7cafab6537c61c9c82fb94",
+      "image": "/images/chapters/revised-p2-step-06-v1.png",
+      "images": {
+        "assets/revised-p2-step-06-v1.png": "90326b5e4ac525bfbb2ca568c66bba2bd7e3c4f9845d44cbb24d1a023f2d4103"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "4a49cd64a56f1c35913238ff774705b2604cbbf69013c32a2174dfb14f763719",
+      "bytes": 1983401,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-step-07",
+      "source_sha256": "0e1efa0b30804814132e1e8e9e92a11c706f2b0ae5303bf76839089685d3f6c4",
+      "author_sha256": "298304254d5e15de2a377f8874ccefa212fd0da3175a0c79831554d112e8fe8e",
+      "fixture_sha256": "2fdb558cdb83efc2edad1bab9a352ef0f7a9c603f420acf7cc4c4223a1fdb14f",
+      "starter_sha256": "77510a437d4436ebfe83c818b4d356183918fc767ee17bc4a2734ddee469892e",
+      "image": "/images/chapters/revised-p2-step-07-v1.png",
+      "images": {
+        "assets/revised-p2-step-07-v1.png": "43e6d4160c8cd7e2f2e260de7a6cc2609ea66b0d7358a46646787799f052312d"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "88e1c0eb5117712a85ac8a6331fd1d38225a77d0ef7456f9cb56a79c0deae0b7",
+      "bytes": 2138107,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p2-review",
+      "source_sha256": "5c7dab5f4a5c11e3d2c8eb50155994eec20e9b2715191f489c376c6e6814285c",
+      "author_sha256": "73b234d568f9b202067bad4f190445272f0920fe90a824dadb9c1e9917edc7a3",
+      "fixture_sha256": "08e1be6c24afc184b1c56b936c03b9198a591a84d984c02f4d5c76309a6ef221",
+      "starter_sha256": "0b75007ec43e8f2dd0fb0eab1aa01e31e51af0a69cb97dcf18cde6b352f91b56",
+      "image": "/images/chapters/revised-p2-review-v1.png",
+      "images": {
+        "assets/revised-p2-review-v1.png": "02dff5fb80cc00897a0cddb83ead64157af86daaf3ef20feca23237caf152552"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5bcd63c2e91abc4592532002affa85bf355019e6cae23a75584da8e60d77c612",
+      "bytes": 2238453,
+      "files": 39,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-overview",
+      "source_sha256": "09f0282ae618477e009c5b6a1ea2f1f416b4ff0e116bf0518862c06f0f7b7350",
+      "author_sha256": "17fff0b50cbd18405424fba39491789722291c9336b105f7a6cdcf1d9afd3256",
+      "fixture_sha256": "2569e7376e17a477e08833c2a8c77dd1bd04e527548f92c70a5d7a6571b4cdd7",
+      "starter_sha256": "0fa4677c5a07bf913ba919c2646173e4c6570194e805f4b463b1241cdd0d5e0d",
+      "image": "/images/course-standard/u4-standard-v1.png",
+      "images": {
+        "assets/u4-standard-v1.png": "90ae62ce566354929a8bc0ef4731b33e3c0bdb3fd8f457af0b53de9051eb7a37"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "09955bd49c943d27ea41167226065a8f18f56c2a2ab612dd2417559b2907b1f1",
+      "bytes": 2003778,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-step-01",
+      "source_sha256": "f6dd59af804cd2aa6ffa6fdfb95f5b907177331f92befd0a61d6d6092634cb5b",
+      "author_sha256": "c31f9a2f81366eabbc20112b691fbf5f7f6c1290c1568451ef96236da921cc6b",
+      "fixture_sha256": "c374169fc2b1f9b951adffe45e766b79871957670ea088a64a955c627d39636f",
+      "starter_sha256": "975d8e4de5dd818199e115fc21347abc0dc07d57f745bc3443d3a4febcbe0dfe",
+      "image": "/images/chapters/revised-u4-step-01-v1.png",
+      "images": {
+        "assets/revised-u4-step-01-v1.png": "c1f269a173ec2bbe25ee983e5c5f9aaa25b7e5fefcbaeca72be03425464ba845"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "eaaeeed74e5edb306c88e56ad1aad30880c8245c3a4959a3d7318ce613a24aa2",
+      "bytes": 2083211,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-step-02",
+      "source_sha256": "ca816d3b9ca2269bb0c57924902f57119d676428c4eede099e98360fdb1775e2",
+      "author_sha256": "dc6995171131f7dea33f292c64642300a3db31447aaebc077e3504ae8fa533b8",
+      "fixture_sha256": "04f848ace7e039ea3cf4f29ae41148f5449c9454876de0c0ebf6514f2b81ca60",
+      "starter_sha256": "cc20c1be9706929dd81dd420e8df9c2a80925790ce0739dc9a0022c8a3f2caaf",
+      "image": "/images/chapters/revised-u4-step-02-v1.png",
+      "images": {
+        "assets/revised-u4-step-02-v1.png": "0f185a1904da5322ec8cc9c0a0053726eb7305cec555bc91a6551cdd4072b5e1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e12d646520b74097aca4154d2db724b664de3151fc76a8af19f357c4bbdc898a",
+      "bytes": 2031682,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-step-03",
+      "source_sha256": "ac26f67c3d85edd4093be1407a003eea026b5cdbf29186fc94e8e7e9405b83a0",
+      "author_sha256": "f48000ec7b8295d099f7759eb509b823668634d864f04f3dad87cbfaf313d4b2",
+      "fixture_sha256": "ba689602cc756fa38400b20a8e697e56c26a72fc0c7420f69d6e1b2dd9148874",
+      "starter_sha256": "0ac16dbd5f7a0ada8eb8f4a3a464768cbee72e18be299573c40b2964a547b4cf",
+      "image": "/images/chapters/revised-u4-step-03-v2.png",
+      "images": {
+        "assets/revised-u4-step-03-v2.png": "0bce96c5f29d4b8ac512b9b1b9173c9424867bebf9d0230ca9a561ac004822a0"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "177c95d1a180a245435af089f059e102da169a89fbc23169787b3b8ab4496cc8",
+      "bytes": 2270483,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-step-04",
+      "source_sha256": "b6f6abed41c2c5cf1af3af19c4a458fd9b483c716741ab1f7b5adfa9942daad8",
+      "author_sha256": "263399501ca99913b5882b54d9eb489787c9814ee7a5dfa8a56c01054ac17978",
+      "fixture_sha256": "5dff0fb05ef806d22b892e06afa6d3bc1655cb8c4def4d5519532c7a678fb41e",
+      "starter_sha256": "dc10c4330e21b0314921f6c4573eb685ff2558ebf9bb25f704ecd5f8b5af313c",
+      "image": "/images/chapters/revised-u4-step-04-v1.png",
+      "images": {
+        "assets/revised-u4-step-04-v1.png": "0c928f898a26c55033c6123d1da33d9dd4f7116628eee3e1ce19e1b7ba7ebf7c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "776cace837a0a28c1cccb66e366d7cfd4f31f6c3c4118bb11623e02fe6884dfe",
+      "bytes": 2077781,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u4-review",
+      "source_sha256": "b98bacb0f294d0dabefcd202bc8ecb1d9db7af2acad6383934e8dbca3aa441f3",
+      "author_sha256": "53b09919741110bbd6f6d959457e86225203950bce6c4f2821d5176781dfc8a8",
+      "fixture_sha256": "0ffd16d311c9352fc40d71c737c6f0f5d88cb6fcf17775e037540376996a7675",
+      "starter_sha256": "ccdb77651e19c82e617e71c6a5c1241365dd537718e98303ce4dec26c5995eda",
+      "image": "/images/chapters/revised-u4-review-v2.png",
+      "images": {
+        "assets/revised-u4-review-v2.png": "4d30748055ad14e312ce8e18483794a5524eca2bf636ed3bbc690e46e3bf27c8"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "9cb0eb749639b50a556c7626329f303f5fdfa16bb64f92362d91add51df40d20",
+      "bytes": 2364642,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-overview",
+      "source_sha256": "df00b434504f3184d18312e398c943f6c060299dc5ccecd37030bd42085c8b6a",
+      "author_sha256": "0039dc456649bc6e35cde1fcc8a078fee7149a34746dba41d0a035754bf7ded1",
+      "fixture_sha256": "ec46f2df62133a89644d08e32b2a11bee14a718865d7919c9b01f0d6404d04b0",
+      "starter_sha256": "a4fec42cf996200cbd45ab7e69ba1ec903f26bb63df7a22da371083620d13aa9",
+      "image": "/images/course-standard/p4-standard-v1.png",
+      "images": {
+        "assets/p4-standard-v1.png": "1c9b93049a9ba1510f8dc8da165ddab65bbe673f36e777291bdd1c8a35b8849f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e5856502e016da44c76b69565ddef900145a6ace5ad70ead00be5606b71f79c3",
+      "bytes": 2180934,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-01",
+      "source_sha256": "485c68af65728262c83677748389cb12cb50f84dc78faea6a070355bca868303",
+      "author_sha256": "b76350170a397e929302a8ae92e0f2ce86ffa3695348f1345db74d70a27ec338",
+      "fixture_sha256": "2f62181098e2140b2013e8613930b755402ab965791baa2191e972d410fe82cd",
+      "starter_sha256": "e65c1c3499ef6c958ce38e3b802e22e9b9d323638b124735a3330b29dda16240",
+      "image": "/images/chapters/revised-p4-step-01-v1.png",
+      "images": {
+        "assets/revised-p4-step-01-v1.png": "ac953e387d2fc3896ef70e039affb50c5aeba2194e34db9c33071cb3a3bee887"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ebca08f5f14cfef0fbccb9ae450e12a8b77d12cf2136847ca849ed8bf6095bcb",
+      "bytes": 2038199,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-02",
+      "source_sha256": "812b29cfa69f5342f5657b4662589f7c796a68a8cbff021100bf4b06a531ef36",
+      "author_sha256": "4115eb65ca8e4f8810143f70cb12257ffc2bcc8f8d8df43ac95a13451cef3738",
+      "fixture_sha256": "0d24a824f21aca2037d628d350cd61e3e30fa8602d2f1bbe4891a5d0e83faf70",
+      "starter_sha256": "35ac0ebfb2a3f39633368f29491bde483e5917291d1903a4da9ee5186ea7a4fe",
+      "image": "/images/chapters/revised-p4-step-02-v1.png",
+      "images": {
+        "assets/revised-p4-step-02-v1.png": "b33585fb892f873b0db67449e7f85a7b70b7e0244d8d4227852b0946fd57af6e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5ad70d024383a6970eda134a5d90e90c1310bc45cd4ca47112f39778faaa230b",
+      "bytes": 1976698,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-03",
+      "source_sha256": "bbf0d4cd206af58633a93790227ee0cac1ab0d34a1ced3fff5a8f651b889831f",
+      "author_sha256": "0a83be3c1eab07b9d995474865dd1d266140f9fe15a283bad6cecd8fa0a7bb65",
+      "fixture_sha256": "14aa81699e5f846ea921fbe64bf8ca7b893f5adffba9157de1d2cfa88bf7d27c",
+      "starter_sha256": "9af509a9d73d7ce926c95e52b9690b01e3cafcb209daa583a18f2b02f0fa7686",
+      "image": "/images/chapters/revised-p4-step-03-v1.png",
+      "images": {
+        "assets/revised-p4-step-03-v1.png": "55ac23fabb23e085f18fe1500dbc258ff741d23267aa4a90873b734c5d0195d1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fed4d37965c2dd740f9f31c6d9300dacbb8b5ea381e99be6c6f867f3fbe5eadc",
+      "bytes": 2122372,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-04",
+      "source_sha256": "390f9f5962642f42276e9add89d3284629ea6db95a38bf4fb4baa0a56be63e5d",
+      "author_sha256": "036f308b82ec3fae106b4e5887a934e6c1f568ee644e887fdc7b0066c0746ea2",
+      "fixture_sha256": "65d0c9218587b2128a4047d1d712ee773392da9ac148ec2fc882a80b1e1219f2",
+      "starter_sha256": "7476e4c05ec548e0de65dade879c4dbc86065f2b499f7e84605a70e951fbf1c5",
+      "image": "/images/chapters/revised-p4-step-04-v1.png",
+      "images": {
+        "assets/revised-p4-step-04-v1.png": "2da61ff9d56ae66fecdbdb6a4723fdb0e7e38a7bb3a04690ce3e32008592d145"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a86c6110145c15a1b5170ccdaf923e12128b35a2e06277bd76b09a5fc3fefedd",
+      "bytes": 2028523,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-05",
+      "source_sha256": "d75fa662dd1f2c6a5be041d140e53a91fd8c05c7b2758db78b1ae4fdc90f1a64",
+      "author_sha256": "3b39ea64780154df0a3ad79a02cf62f932448fd3cf5dde7743a380cd7a7f1145",
+      "fixture_sha256": "9a136ee0ff568e54c3299b4358572fb8093786634ec2e848fc4185c381c9201c",
+      "starter_sha256": "f9987b4345d4adf0ec6d9a8edfc5d0c35b9563cc96bebbe3d46ec41ce643aff8",
+      "image": "/images/chapters/revised-p4-step-05-v1.png",
+      "images": {
+        "assets/revised-p4-step-05-v1.png": "ba388993571b400538024caec748da85d501d21d431503fed1ad27e1f231ecdd"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "bc11072ace11e2ed91bf8afba577aa9ebb6981a77051ceadf626332804868335",
+      "bytes": 2044316,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-06",
+      "source_sha256": "5242cb0cd9f106375c0562cc84117331a193c22b4a680086a0829fad38a8ce79",
+      "author_sha256": "08178f7592994b8f4b1d62cac5ddcecdcb28077a862fd1872d67ec8ee7a9e940",
+      "fixture_sha256": "4cc8244cdefff9eef5bdfc280436b0a55da220d9c31260aff86c9ddc4215fc9a",
+      "starter_sha256": "2e449b19027187a1559331ed743c899f3cced0ee545b749681d2aa2d61afcf26",
+      "image": "/images/chapters/revised-p4-step-06-v3.png",
+      "images": {
+        "assets/revised-p4-step-06-v3.png": "d1bc3b85be6659623d8698755290cc5c8bd5b31b28ff89869c68e32c2bd58614"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d28174e81227f2470c44e1a88d8720fe82375a54a5bd2b55dc2b447e912d2eba",
+      "bytes": 2371814,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-step-07",
+      "source_sha256": "f21819f2e3a030f49d198a93c46ec61a6b6339cba5a114acfde5c252dcf709d4",
+      "author_sha256": "c1213c876c6c7269caa4ca8dbf952416de096eabf06300d581d4099484fcd0fc",
+      "fixture_sha256": "3b8770e5e7825b57291c6e9a235c35cfcf62afb47d45855be93a2c3ca598a7f3",
+      "starter_sha256": "364122e510d140dd695897009e761d6c1a1d5ca42c5016c4d54bc66f9a84ed9a",
+      "image": "/images/chapters/revised-p4-step-07-v1.png",
+      "images": {
+        "assets/revised-p4-step-07-v1.png": "3578b737da7bed5804584fe934e2fd10a7751055f632e7f4ed3353243fa80df5"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "52eb2ba85daacb69b2183225623e47807014a0664d5367b7cf0620aff0b8aa92",
+      "bytes": 2079802,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-p4-review",
+      "source_sha256": "3de4cd54a3d2dd70fd14188554b0f6b7acb135a94cab6e8718912d17532510d9",
+      "author_sha256": "3a7090783f2a9e844d8befd630c6e41bc93f03c01cff9ecf4a1d3dd410580c53",
+      "fixture_sha256": "b341714bdcbcf51b5846ddb05143683d76e0ce91abd1c7c9e8f232a7326db806",
+      "starter_sha256": "618f8c596223f294692fe0cab29f798927bfe90dd7c2ea853a6db4d7b56a2a8d",
+      "image": "/images/chapters/revised-p4-review-v1.png",
+      "images": {
+        "assets/revised-p4-review-v1.png": "bc1f2c0be17834bddaa45fec74708e12aab0da9e48e5822324ef664890a1b868"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "197e65a1356b7c34d58f8257c7ccabfebade60ab6c7e44f6c6eec86199bb28d1",
+      "bytes": 2186178,
+      "files": 42,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-overview",
+      "source_sha256": "0e94d28a1be40fabb412cbf2af5943810b5fd82c7ac232736c1559dd9dc81ecc",
+      "author_sha256": "fce06391361aff55b4d37674806bdcb2108bb5c79bb086d868186fc81684659e",
+      "fixture_sha256": "2b3d56d9e61e2a0f93b4cc3812117110e2bc399c8bb7ca7d019712f52d6877ae",
+      "starter_sha256": "53a34674250bd77386536f856d4d44ded38e8d367f9bd78a408a22310ff0e901",
+      "image": "/images/course-standard/g1-standard-v1.png",
+      "images": {
+        "assets/g1-standard-v1.png": "87fdae91547a36a3d09394102cd57ca3a12960c25339748cf244a354fff0a7d8"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "9cc7bd04e434f0776b023754ba459a603900c8e6b94f57e61e8c16cf1806bf28",
+      "bytes": 2014942,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-step-01",
+      "source_sha256": "5104636335cc79c8057c9ae10345566becd08d23c1d3d66bfdb5220f11b695eb",
+      "author_sha256": "7fc41bbe89a558cf963447c1d3e7760a629a67cd375b8a920ec4cf9c773c5dd2",
+      "fixture_sha256": "a9aa2074cf83a4d968370e2b07345951ce9153c8b9a7f67ac8a9162b386ece17",
+      "starter_sha256": "f646a9b96a6f53cc939de79ceeeabfcde6cb27dce07f8925f0e3ac6ac4407335",
+      "image": "/images/chapters/revised-g1-step-01-v1.png",
+      "images": {
+        "assets/revised-g1-step-01-v1.png": "b172988867c74525ee587f94974524da751edb7543f9eb1a3a929645818f2629"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c35b1d85a0967cb81b7a47fa53c4effc00e5ebc53429ee09024240cdc6e5064b",
+      "bytes": 2104191,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-step-02",
+      "source_sha256": "8c917b0c7e10d1cb32f96a8797903b99e10864ff40742745b759ab86d159f3a3",
+      "author_sha256": "78c13ad899f3e9ca20bd50297c1dcf74e353fb4dd87f0c517e31425b049b72de",
+      "fixture_sha256": "947e5ec687e4003d19c4240744bfa0c1251caaefe52140ce1669b16916b35fd9",
+      "starter_sha256": "3255b72c457ea6a12115392f2ccecfbf03fcd082dfdc3ab1ee7a6dc66f4ab056",
+      "image": "/images/chapters/revised-g1-step-02-v1.png",
+      "images": {
+        "assets/revised-g1-step-02-v1.png": "49bab94a9e7723b80a1f6eeb3e65d284468e40a2fddb5c6e03f4656e70f13781"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "fd4b957a7043bad2cb0043fd991c673ff399b47cb7dd01caa030be66c3b03462",
+      "bytes": 2010530,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-step-03",
+      "source_sha256": "6c9e907dd836ee0c367e75efdf669e8c417bca486ee0f46d7706f788784f9135",
+      "author_sha256": "f7a606fb5682664bc79de313abe94eb1f92804624f3d0fafec56df9a512c9565",
+      "fixture_sha256": "84f0d73b0616cf67eb95496112881078eb836983556002bd8e27e6ea5d2fe02a",
+      "starter_sha256": "bf34dd94d48b495c899cc91f8ce14820a192ae1082444e1042ab326ddb456edc",
+      "image": "/images/chapters/revised-g1-step-03-v1.png",
+      "images": {
+        "assets/revised-g1-step-03-v1.png": "5689879f57a9a3608a493e078a81e874bc2af4efb0d372667d98a61f81f1206a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "b58cba1b27ee8fc8247fbd095c66ac4a324503b08d635b5d0591f8e3b5f7d9dd",
+      "bytes": 2093604,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-step-04",
+      "source_sha256": "918e19caa080ebb4643a1ad9224d109bd986cfea1345519659b29b31b0ac367a",
+      "author_sha256": "3dc697b070607e2a12276a8c6fab532f7d7560805b6506665d800d3869ddf9fb",
+      "fixture_sha256": "0f13b7edfdcd71d43b04d993d9c0cc2589e1b0fbeec332e77d5e726a371ae9b8",
+      "starter_sha256": "c6eb6e01b0382650ef8aadbc284c36bc7466047e2a43f3ba9e8f287531ab9517",
+      "image": "/images/chapters/revised-g1-step-04-v1.png",
+      "images": {
+        "assets/revised-g1-step-04-v1.png": "50a860a921160af6c3d1a351c360718c1426ffa1e7883c98997d1ffe8df8292e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "1aa0640f5cc7c5c428c5699c96a0327d9952ed6be133080f362c38e4731d3120",
+      "bytes": 2099808,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g1-review",
+      "source_sha256": "0598f7c8b1766ace562b07c230567d2939dbf482234c3f9a2730a05b07df5bf5",
+      "author_sha256": "c8dc2eb05548e0d828f418652831d3aef4f4f8ba08d85bd075376af04174dd30",
+      "fixture_sha256": "bd7a4d7747010b2b07e490319bc676e6119176ee329c12218e6b056dbb40086e",
+      "starter_sha256": "97706bcbe8bb5f2212620d705a39f39548e00bbf3e80df28ad1faa4f2a9af32e",
+      "image": "/images/chapters/revised-g1-review-v1.png",
+      "images": {
+        "assets/revised-g1-review-v1.png": "067810d865756b9220a34c2cc75ba7f07e99f70242111bb6f15d4c6fea9f4b54"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "1108f1c472f3a3a0711036e47bab8dcb45633c38f658ea96065d899029aae6ce",
+      "bytes": 2046810,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-overview",
+      "source_sha256": "9dd19ad33d142d23d14b3d114ce972c65f3b0bef2c1d501289febb009e8dbe75",
+      "author_sha256": "0aa00f8d5f068684c479ad6a30e053f11ae08a627053b599bef65749f23d16be",
+      "fixture_sha256": "578f095a7cb8d429b1f41cf47e0ab8017b195be1a3655c6a1fade611e54684eb",
+      "starter_sha256": "22e61ee25c6a878286e0e3f8fc32c5b1d0614fd7893db9ad689a19cc18e0afe5",
+      "image": "/images/course-standard/g2-standard-v1.png",
+      "images": {
+        "assets/g2-standard-v1.png": "63e84d10935454acda7756d9783faa66ac32248e61d4dffb750181b590fbb383"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "230292a93b467cec5cfae9e30b823144a1c6bde32646d026d65af9b647513c86",
+      "bytes": 2143766,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-step-01",
+      "source_sha256": "6ce4532b7b8cabbe2400984382f5437bdfc7a9dcd50fede0d6ecdce863c26b16",
+      "author_sha256": "4fbb35802811e87935bef641ca338dfa14870b3227892f55b35638c9cc9701ac",
+      "fixture_sha256": "10ed5233c069117c2ec947c9c06a6a57a1d77370f4f92205c9b5020037f57c4a",
+      "starter_sha256": "82eafc361736f81dbae29de7bb0f397c3f5f7b340364b69d20efcb312c8dd553",
+      "image": "/images/chapters/revised-g2-step-01-v1.png",
+      "images": {
+        "assets/revised-g2-step-01-v1.png": "c99780d38f6ea691290de314346a73aa757642f0ddeeb0654bfcac51c706b71d"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "570da36b8f92a27e6d62b7f88f1958893da8e5c2b0de6fa9577f182ea3d3346b",
+      "bytes": 1990074,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-step-02",
+      "source_sha256": "46c561d4a0074a18dc0184cb3e4a5b297a823a7534bb5ff28a8809fcf7c2c714",
+      "author_sha256": "c2299008d5ac96f43003524fc3a7a8fb2261206bd3a10f1ab5e64ece6e19a397",
+      "fixture_sha256": "997b856e93607349580e768a6d67a7bda268cd3c69e4475fe10148f85721e30c",
+      "starter_sha256": "61456abc0eebcacfa855e53516cef399e02016be2a6cbc912829485f7ba9b45e",
+      "image": "/images/chapters/revised-g2-step-02-v1.png",
+      "images": {
+        "assets/revised-g2-step-02-v1.png": "9e1c92e9fe6663eba435c037eea5af4ea4902c2dd10ea8c1b8b0500a9134b7ce"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d8d106e22e804d6cffbc1c2bd80c2fb18da8df87514364c3e1452230e962e0ef",
+      "bytes": 2126398,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-step-03",
+      "source_sha256": "f049023985514884f50230798636f1f8c60eb393606ebc3dcf55e209398813b9",
+      "author_sha256": "ae934d1e8bc4925f6c2a59b65d05ae589b9835d6def2a13311b103d8e62e6ea7",
+      "fixture_sha256": "4d98906ca103a3d6d1d5411930f75337bdfc3fb46bccd06c824a58cd0b41c63e",
+      "starter_sha256": "6d16f0e3cd98e4dad658e2259951cb9d672771d746c527481db6d7796b87c15b",
+      "image": "/images/chapters/revised-g2-step-03-v1.png",
+      "images": {
+        "assets/revised-g2-step-03-v1.png": "694b6c401b352bb51a10346c084327a162851b764b1ca591a6394808b64b9aab"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "f5cd5ecb3c6fcc9b7f2142cc52dc3ced579c8a7dfcd4a8da80a4f9ab371da3b0",
+      "bytes": 1903555,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-step-04",
+      "source_sha256": "87de97e3af57905dd427f12f17712feb3e0d5fdd63e1df675afd16940441e9f6",
+      "author_sha256": "7dd2785b366054c4d14868f7f3bb56f343bf5c61718885a96e27fbfe9d00969c",
+      "fixture_sha256": "9ef2e4af98802d6fce5a881daf49247f6d0db9b78f1749dbdf3d2836821b35a9",
+      "starter_sha256": "482c66a8d0bb7c45b2f5657d0c4c99a1c055ee61e5117357fcbf1ac728ed6fc6",
+      "image": "/images/chapters/revised-g2-step-04-v1.png",
+      "images": {
+        "assets/revised-g2-step-04-v1.png": "fdd5bb54587d157a21db4d22b2146695b9a2d959b6414a2c356977eed738013a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "239d58ec9fd7f27ca39f8babd1b974afccf80df82afe2cbfb08cd62356fa3c60",
+      "bytes": 2095696,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-g2-review",
+      "source_sha256": "f78c3f4a746974f1c7d9030a3e2e8f703f6465a1d1408e1ac3648f5b1c89c401",
+      "author_sha256": "cdfad29f32552d32b955a922e2877a0889dcb1fff51a11099b321fe870dced5e",
+      "fixture_sha256": "cc388c7d92439de099c54e1f721fc5ef48facfc4d44c5bd417da272b8f28b0a4",
+      "starter_sha256": "3428edb34b995c05ee3764218648925203d9ce6d31ab7ab37e730da2c38c1c5c",
+      "image": "/images/chapters/revised-g2-review-v1.png",
+      "images": {
+        "assets/revised-g2-review-v1.png": "8bcae8b2150f458060dfbf7547bf2cbafa42275d66195824cc415b7a4ebc8f35"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "eeb2d8ee7a0ea954c966ebd88fbebed80fe306c0c38b5a305c8c6a7161aa04cf",
+      "bytes": 1983472,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-overview",
+      "source_sha256": "33346fa1e3f5be6b4d19a7f2f6602cc5fd980dabd956bd34a9944297280ffbe6",
+      "author_sha256": "57276dd7822d3ae12ad7730dbe0c57274c93afd5ca1a5203da0b12c761597562",
+      "fixture_sha256": "670ada86446fc41e0cc0b5246cea5e8941529fcc99e97f26667a0ce59bf0fb66",
+      "starter_sha256": "88c060f00b913494274241e8f7d637a66e9fac4cfe4f17e78d6a1e052981b9ed",
+      "image": "/images/course-standard/u1-standard-v1.png",
+      "images": {
+        "assets/u1-standard-v1.png": "0af68a26cd5c9693e5494a31ec830eeb314a9f71eaccaf8c7ae50a8f78283a05"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e3ad2f7b3040e87f986ce6927139f55f7c4a9d579e79c4b42d2c819622423dc5",
+      "bytes": 1991395,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-step-01",
+      "source_sha256": "64b3683600a3e4226bfe5cdd4c733cfcbdfd058fc990396a7e2faabdb549a8dd",
+      "author_sha256": "2ff655091ca110fab4e372fb097f1b890b86902970af7d22d903f261c889b7ad",
+      "fixture_sha256": "a2f357bc9c9f5d0ce14ce33416b3761d2adbe9fca12bf348ef58793c852f3111",
+      "starter_sha256": "2cd330a7c85ec70ef3eaa53b6f88ef145cacf184add98f9f48713a29f8846943",
+      "image": "/images/chapters/revised-u1-step-01-v1.png",
+      "images": {
+        "assets/revised-u1-step-01-v1.png": "05310da4ca31ceeba5b399e1f9ffc0e30c1457bd338cadd0e6861f6843edcedd"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "25c65a135f7dee732dfcdb2835fde569af9ebad6a8886a1a0cc1060ebe65516f",
+      "bytes": 2031836,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-step-02",
+      "source_sha256": "cc91e3ecc165b41aaf82a7f3bfdec1095052470f312cc89f879678b26fc6f673",
+      "author_sha256": "fba9476b476f080a535bd6cea849ffd21e4acab2b6a1ce88d619744218e85a89",
+      "fixture_sha256": "78f78fd40ae9e50cdaed6f7559118f71318e971186f2a8024354ac507488c966",
+      "starter_sha256": "6ea7c01922dd95594f542be999dee8c59f52aa66fea0b2a4f44f8f4f12c8d422",
+      "image": "/images/chapters/revised-u1-step-02-v1.png",
+      "images": {
+        "assets/revised-u1-step-02-v1.png": "3af924acce654b4644024536920af32d0a46f9d4a170914b1e8bb058effccdaa"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "6f17d5bcfa683344e05fca6c96848658271515d05ef00c8a9a35ddbaadabe4b1",
+      "bytes": 2118465,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-step-03",
+      "source_sha256": "134297d7b037c33d442797b715c7618974c4295d13b564f5362bfadecf410b53",
+      "author_sha256": "d9631fd0ec821b83dd7a163bb900eccc78503587f06c915122d17dc4da8d05b9",
+      "fixture_sha256": "369205dd8e11bb81690f263406f9a5c2c49bb9fc58f60f84a7904ca1eef829f1",
+      "starter_sha256": "51766687c623e0274ea45e29e8e678376b89a6847de9f1738ef3ecadaa7dafb6",
+      "image": "/images/chapters/revised-u1-step-03-v1.png",
+      "images": {
+        "assets/revised-u1-step-03-v1.png": "48dd5c0f42e490873799f6e192592d898e5bedf5f2f5979e637a9e4de85d0d2b"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "a5561c0956effde8d16424f0f21eb89e673e1c64269fa23d2277cbf260d94a89",
+      "bytes": 2124934,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-step-04",
+      "source_sha256": "d1190eee46284c3080ecb9b7e36177bb0056a68af8a18847dd9050b16109cabf",
+      "author_sha256": "50824b69d3417bb04a0bdd4c71653eb80014198b5d0cfc26ecf19565c77daff1",
+      "fixture_sha256": "67527f4b56196e067100a0a97ec79bee8fe4d513b53458770930ede041e78b54",
+      "starter_sha256": "5ae3f4776eca47977527430488251a824d507bcc6bf2fe521c26c4942317e16f",
+      "image": "/images/chapters/revised-u1-step-04-v1.png",
+      "images": {
+        "assets/revised-u1-step-04-v1.png": "ae94ec5cd863572b78949fc92c2149f3681d03fd8d855d1bced1fd9f794518c9"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "b2031f4a6d420d0d416fbb5587db8e7066a7d2bf64bf95ab3387d08f6ad494b2",
+      "bytes": 2093405,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-u1-review",
+      "source_sha256": "bf7f93d405710ce66c8ce1613e18481e04f92a897f6b7305e0c748df51fd2cfe",
+      "author_sha256": "d8a6d6eb669038b369f53adbdafcaa8713f51bd0f0845fdbfd6395f99889d4c3",
+      "fixture_sha256": "7e3d2782c42ac83264a5708c9fc1c8dd9fa98788067ee5951023d76acc0fa321",
+      "starter_sha256": "0aa8de4839bfdd5a9422d2e3d11e129ad5f0a137cdc2e2f71ba5b33343aefbcc",
+      "image": "/images/chapters/revised-u1-review-v1.png",
+      "images": {
+        "assets/revised-u1-review-v1.png": "e7b08b540d4b31674116b7bfeecd7a32a6e656a770a3f43e8cecf7957bb1035f"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "68f7b0d9b46b7b589226b9b5af64a79a366cda0b1554767da3dcdcb6ff0d6456",
+      "bytes": 1985553,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-b1-overview",
+      "source_sha256": "36d466f9a6ba03a26f132665984c1f316b29fe5b43793dc2fb7394b77d269feb",
+      "author_sha256": "5b43da8a3037ecc4abbabb079743f163cf247269aec3898a5835868d1f6e94f7",
+      "fixture_sha256": "c844f0a81c79e8f64c98d400eb7067547e3e9793c7365b2e0102fe341cece533",
+      "starter_sha256": "2a482043f94e2bcce783a4beab28a05860af56ea7cde7ed7b94c9d3493c9895e",
+      "image": "/images/course-standard/b1-standard-v1.png",
+      "images": {
+        "assets/b1-standard-v1.png": "68e8877d57f70a9ba42216d08245086cf6f66944bfb991f9c2c8b9969f40eb78"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "95f38beb0013bbcb844fbb06de54069cc86b32fe8f1b28cac615d202624ed90e",
+      "bytes": 2109094,
+      "files": 35,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-b1-step-01",
+      "source_sha256": "30161ebbebf45e7defa35a61fd51db5b4c805306b1370968dcaadcece7c623be",
+      "author_sha256": "bb902a13930b52bcf9a1ed5cf938e165ed94c4f32ad70925cf43f688946a232f",
+      "fixture_sha256": "79df38d98663fc683a7a15188e6a65edfc5494a7e82cfa16a08fb2ec322aace0",
+      "starter_sha256": "1d4776d651826316ac0ac92dbadfd628667f85027b6705c4d22c38f51202b0bc",
+      "image": "/images/chapters/revised-b1-step-01-v1.png",
+      "images": {
+        "assets/revised-b1-step-01-v1.png": "8053335912d17d6ea4a2dd9ce37765b3c0eb10dd96dbcc3f0a889c1a89c5bc2a"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "112c9673efdc26b20b783c69455cd83c9f9368ed479dc591bed646c471b65769",
+      "bytes": 2138497,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-b1-step-02",
+      "source_sha256": "f52b126199dedd8598d39ca9f63f448d2f16162d68ae96ec35532ff2e4c74abe",
+      "author_sha256": "72645a2579c21db5624916da30f8f8713d76025d08601b556872d2a88c50d72a",
+      "fixture_sha256": "531570b6677e2e88465992a8a86714396eed9fabdfcb34e564240ce87e4a0648",
+      "starter_sha256": "bfe207387b4bab7f5f8285aa23ad41d5b3eb07d950429fbd638f785eb1b77ac2",
+      "image": "/images/chapters/revised-b1-step-02-v1.png",
+      "images": {
+        "assets/revised-b1-step-02-v1.png": "ab1abb25a5f4f22afc042139f3c0d033c48614a67988d3b4b59828c3ce319682"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5395b098d8876215167130801d93ec8584c3369feedd4140ed544ed9978fa500",
+      "bytes": 2042866,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-b1-step-03",
+      "source_sha256": "e08fc92435080bddb563d92cc21dd5e48c9b51cf2f415415624e7068ba3449ea",
+      "author_sha256": "a280148b88426245af5b249b0165069c8b8077f3d7f733e1c67059759f6edf60",
+      "fixture_sha256": "d1a57a4b1e6b82d66011777a316ebd3997bc0daf7f048787ce00ab659055c793",
+      "starter_sha256": "abf5b49073c13796848e192245a35fbf5abc2b73d5f153d4497fca55e115afd7",
+      "image": "/images/chapters/revised-b1-step-03-v1.png",
+      "images": {
+        "assets/revised-b1-step-03-v1.png": "e15ef3d6208a949fc8452a9e3d20adeec51d34df07750451ca09a623e51bf53c"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "380d6d955f79d3c5dde855dd7f9444e86b032d22020eb81a6707a0a418f73e55",
+      "bytes": 2107435,
+      "files": 36,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "revised-b1-review",
+      "source_sha256": "49fee7b20ac56dc124f7e4e3ad2d6a681a44832cc8c0586e776d912c6ece7158",
+      "author_sha256": "4ee0f4b821344ec8ab42a5730c5a9664418aafc81a37500cf52f1891849d6eff",
+      "fixture_sha256": "a04c2a03dbe1d3b277eb86efe53250eb46d57b5db50a74c72c1117883e38fe7b",
+      "starter_sha256": "d3e52036d34234a2586af3b1476bb6d70b15b0445e271f9c0b6013355b285a1e",
+      "image": "/images/chapters/revised-b1-review-v1.png",
+      "images": {
+        "assets/revised-b1-review-v1.png": "30b2792bb93468f88f5f8aeeb5730323e93697e21344632c755a646770b0f074"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e5fd50141de6201f519830fa69819f2fa8ab9562dc5b0ad2caf97eca44204023",
+      "bytes": 2157620,
+      "files": 35,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-fieldguide-project",
+      "source_sha256": "d3f1a19679c48fd9951049adf9f8a594d5efbad118b3def27933d235e022252a",
+      "author_sha256": "781f6ab50abd994ee492651d0dc26daa5ab05e04f7ca42c7a3eb0566c408392f",
+      "fixture_sha256": "fcc09ed90b592267a1bcb6de8e9172254d108a04adaed8b6f538bec1c13ccd69",
+      "starter_sha256": "5b4b039893cf846df187825fa0fd1120994a5f3b6d795909b077f92a705e1522",
+      "image": "/images/chapters/standard-fieldguide-project-v1.png",
+      "images": {
+        "assets/standard-fieldguide-project-v1.png": "cd2d7c5563734a8a84fcc7a2a76ff1ae2fe8125ef4f26f41145612446ce1aae3"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "5b58b0babb39d7884877dfe2543668b4da3f233c54e15bfbd87384056c54bf6b",
+      "bytes": 2118154,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-rag-project",
+      "source_sha256": "3904cf66d8f430d5161e66fd4167deb245eed00e4c11d1d223c3794264b879bf",
+      "author_sha256": "1bf1dbe6d19ac164e47ed2bfffb9464c584c551c6437525ded11dc1e5ef43eb1",
+      "fixture_sha256": "e495c16c57a48eecf0c80fa6154cc4d7cc2463b15a2695f9f1b58ee31baa8090",
+      "starter_sha256": "c9cbd1b87b2076131032756bbaa6f411c3e841ea20a1fca95042683d32f81591",
+      "image": "/images/chapters/standard-rag-project-v1.png",
+      "images": {
+        "assets/standard-rag-project-v1.png": "a85d7d5a1e1f2cf658a6577538a19087a555becbf8a4947e693fbdf15c33a7fa"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c14170f4c94e3f26071c392a54cccac789199ecab39cd1866ccf749cfa9b842f",
+      "bytes": 2050342,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-u2-project",
+      "source_sha256": "5326b8f19e6031e0b2fd544796fc9438a9f0d09dcd282c140e4b03b2142064bd",
+      "author_sha256": "b3b5724b60b8bbdf54808c543fafb087462e67f106bbcf3a1c71c66295c6756f",
+      "fixture_sha256": "dbf8ef3ceeb8b11d9c8112ef4a8acbeca185b287654793bbc93966eec1303857",
+      "starter_sha256": "7f57738e68669b16cae944c78b7568e2ed4c20a51477fa1acbe41155cd37b84f",
+      "image": "/images/chapters/standard-u2-project-v1.png",
+      "images": {
+        "assets/standard-u2-project-v1.png": "cc1825b8771a812a3f9429cd3ddbbb5280bf0fb2a4f2031ba97685a560be366b"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "d3cc020d294ff4d90b4747120de036a4d28bacc2094e738cc43043780d92b447",
+      "bytes": 1991342,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-p1-project",
+      "source_sha256": "080b14299ef3e42a99d806a89add6ef8619a7713399a628961633810ad23e249",
+      "author_sha256": "c79805b3be90741be99f7702af677f8808fde83e9b5d958b82e8eb3c6eebcb7e",
+      "fixture_sha256": "feefb4e9970d0eaf8004f685312214676ebf7f0ede60fe4149bbe2225023b171",
+      "starter_sha256": "cdf8edaf358f2727babe8cd36cf4056f5419b4e2158f10867cb6f26103c3636c",
+      "image": "/images/chapters/standard-p1-project-v1.png",
+      "images": {
+        "assets/standard-p1-project-v1.png": "17fe1156301219db8d5f928c532a0afebcde31db1be366dd2b757225fccc33fd"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "2fb7218afad6748b34c9d103389816539b8105dfe8c0ab9be3dff58ee880fcb2",
+      "bytes": 2095456,
+      "files": 41,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-p3-project",
+      "source_sha256": "009b7ca83d694a11c03205ad439cf5310c68467ad3e6135391e9a8c04923e177",
+      "author_sha256": "c3e638d7678b89c24c1ef77e587d9166861d205bca0a1397fc9686d6a2558344",
+      "fixture_sha256": "04df39ab8c8d56969b891c25cc2b3bead8cae5383200c95360bcac514186e48e",
+      "starter_sha256": "f01ac5df5856b4723c1b1aff19bbccf98e6df428aa95c766e68c7c92e30097bc",
+      "image": "/images/chapters/standard-p3-project-v1.png",
+      "images": {
+        "assets/standard-p3-project-v1.png": "d3e7d26eb9d911ab080becd6876608926d0c8a70427fddc27b8ea03c32c2cee1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "2abcafe664b480dfc972d3dc3bd9a35d5f7b75e0c5b32a5dd3d981186e069821",
+      "bytes": 2026634,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-u3-project",
+      "source_sha256": "07916be4f444b377cf1d84904aac4ea39228041114d2d1f929a781ea8577f7e6",
+      "author_sha256": "74c157d39d29f5db0a1f179d23ccb06cf5be97f0d1a5e66738c967d9b65e4ed9",
+      "fixture_sha256": "ae79d5ee0fda2685d06e1432de5324a824dc18fcee1084942a48476d80049e2e",
+      "starter_sha256": "f020a611d5726ebe4fad8e6e498f61f4c57837bcaca404e6d0ddc15db1b32e9a",
+      "image": "/images/chapters/standard-u3-project-v1.png",
+      "images": {
+        "assets/standard-u3-project-v1.png": "ecb72f75808ea2b434108ab79d46ae7d55ec5880f8c39edaeda83d1158b91975"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "15eace1a0a644bc1c131a31921d3a6095d9be9ed3b277811d6366d8edfe75c87",
+      "bytes": 2131019,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-p2-project",
+      "source_sha256": "71d73aad4d35df64aa91f721860227661bf1c2707db71991ee0dc373b0bf3f10",
+      "author_sha256": "99f0ae5e287239da8fcdbbc36e27c3d64b395866dd5196fd6046620c30df4493",
+      "fixture_sha256": "dc99f76b020f22c778072051050bc1ece176078052433d611922ef096f4a814a",
+      "starter_sha256": "f11e474118fc6258f7109af6b4708beabdcb7ba3567d3222b7dfd07bf88c7cfa",
+      "image": "/images/chapters/standard-p2-project-v1.png",
+      "images": {
+        "assets/standard-p2-project-v1.png": "4dae94a5c5213cf08cc05044f818d8b668817d134b0a11f224162ecc80b47d1e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "c3ee811e87a91493a74c90ca9c0bda636d5000c702f5e6a556d5de5ebc64211c",
+      "bytes": 2109832,
+      "files": 40,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-u4-project",
+      "source_sha256": "87bdf7b410f6997f29b35cd5b4501d94386b8b40a01e0013b9e420b1771aa9d1",
+      "author_sha256": "76ce1d7b88261f26ef88b5b8f90b2fd5e0384b7360cdf4e9cbfb9b2e00ba6af2",
+      "fixture_sha256": "6d09f96003def7a19d24a3df66b1684117acaf68bb36bed1adfacee9254392df",
+      "starter_sha256": "c72ad8f5c9000787f49ec11ba60d9dbff811abc22d51a12ae075cde575bafe75",
+      "image": "/images/chapters/standard-u4-project-v1.png",
+      "images": {
+        "assets/standard-u4-project-v1.png": "a6a23f5052f4ba857fb32fd32d63ecbf78b0c0ce06d8c13ce66a3b2c0cfab7f7"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "f9bc61b793ed928640da689b2d9240c62ecd3ca8becdc7c0397d617b7bf125c8",
+      "bytes": 2011988,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-p4-project",
+      "source_sha256": "e78224414259db454084079b8e706325217f06a8723bc1992ecec4475dc3679b",
+      "author_sha256": "c661d1c58d270ebaa60489d6fbc0853b498348bba2c9504e19039400891c9173",
+      "fixture_sha256": "abd9a1c3bfc1cd342932b921b2dedab6b9fc78f577739893305455934a74bbfe",
+      "starter_sha256": "82003c37bddd8c2ffc158f5d4ece790bb8f23a63862137902ae893fbb3caede0",
+      "image": "/images/chapters/standard-p4-project-v1.png",
+      "images": {
+        "assets/standard-p4-project-v1.png": "fc7d7cddd7668b93fe19666ce2259b306cb2d7c0301aa449c967fa45612c57ab"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "e0a004a1c2665f2c36ce08a83b3e984e4dbe2990f99ecc5caffc70747f9e8e72",
+      "bytes": 2113918,
+      "files": 43,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-g1-project",
+      "source_sha256": "ea48ad847ebd48ace004239f1a0d761b60504630880190e3df25e374cd29a370",
+      "author_sha256": "76a78caf495e94cce6ff3bfdafc758aa456f400f3edac8e36e765ef6947f0571",
+      "fixture_sha256": "9584d79c8ba6a98a627ef9b8bc961005115f9c8bf6960d261bdb27412d2c2e91",
+      "starter_sha256": "2fd324eff539c8a8559b40b47f884e52d341b70b86f63042388694dc26504677",
+      "image": "/images/chapters/standard-g1-project-v1.png",
+      "images": {
+        "assets/standard-g1-project-v1.png": "25640a819ab87d581fc50b64e5dbfb81bd88f30572493314d28033896171ffd1"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "582dc8ea949a8d30e8bbe5550fc9cef2cfff6abcd7d73f4fece1237a14855e39",
+      "bytes": 2009749,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-g2-project",
+      "source_sha256": "0a1fb15aa356b991988fcbcaf2a6c59a98524a2690ae78a578fa0cb140cac182",
+      "author_sha256": "7ecaa577c517bf3ff4769a3e677d50bcf5df25bfce6952856c0c702a71c34ea2",
+      "fixture_sha256": "e8d48035ce8f24f789d72767459dec15a8904bce109893a255f1e18de022ef3c",
+      "starter_sha256": "f0b79d7a224b876fcd95ef6fd90663bcc81b57985ad14d942f482eff74733b36",
+      "image": "/images/chapters/standard-g2-project-v1.png",
+      "images": {
+        "assets/standard-g2-project-v1.png": "4d7ee62122cd6a19d605b54b5bd3e6486cd143c0977e0ea333d8625046e59efc"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ec9e6f270cc001a2160d505a4b732ad4c4fdfb224d947fe7e0021cc3932c8563",
+      "bytes": 2103964,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-u1-project",
+      "source_sha256": "da1836031f6e0968c407ee811bd229d123966cc0fef30ff8fa5ae3df1c7a4cf6",
+      "author_sha256": "596248912247b6afcdd12ee72acd595e3380f9514aabd63b42cfd10738daa431",
+      "fixture_sha256": "b7cf84c440c90fbad3a20f2adede9ec1e1d5cdf0ae29abd3ea22c41d3f365977",
+      "starter_sha256": "a00c548a2354a9458347470f276d2ea293606ef4d3b6e1e0990e6eb3c4081d63",
+      "image": "/images/chapters/standard-u1-project-v1.png",
+      "images": {
+        "assets/standard-u1-project-v1.png": "b5ca86a34c3aeb1f7aa11e741488eabd10353ba134cbc5d97e7410b6a7ac2b5e"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "ca3ac5591a0e57995892d46939a0e355222c20d1d857fd3b5fafd81fdc2714a4",
+      "bytes": 2028726,
+      "files": 37,
+      "status": "verified-offline-archive"
+    },
+    {
+      "uid": "standard-b1-project",
+      "source_sha256": "4b566b86216faa568e943df0249a4b566496596bfdfdf2f0e1fb7ed9bede1b3e",
+      "author_sha256": "02c8a3524895c33c74a1b4b8700a7b5feb7f764567a480b8f68c23a42a12d4ea",
+      "fixture_sha256": "0b2b7ed06ffbf23af9b80f159b1205861e4a80c741d51274bdcc3f518e0c202d",
+      "starter_sha256": "a686e85a0fa5bdc7f60c3f03201166e252b45be0f045f36c05e25e3d170e9ebb",
+      "image": "/images/chapters/standard-b1-project-v1.png",
+      "images": {
+        "assets/standard-b1-project-v1.png": "c32bc4cd8b2d73cf713a6ae483518b793defcef1a5678923b5dbc0d8bb751a4b"
+      },
+      "offline_entry": "lesson.html",
+      "hardware": "not-executed",
+      "expert_review": "pending",
+      "zip_sha256": "671d60a9d03d7f4a05461c197a0973708f528c527e696753cdba79bdea0c6808",
+      "bytes": 2049365,
+      "files": 36,
+      "status": "verified-offline-archive"
+    }
+  ]
+}

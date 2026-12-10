@@ -1,3 +1,5 @@
+import {findEngineeringLab} from "@/lib/engineering-labs";
+import {layersFor, coursePosition} from "@/lib/architecture";
 import Link from "next/link";
 import {curriculumStages,domainCoverage,domainNames,domainNumbers,domainsFor,courseBySku,courseHref,stageFor,pathsFor,plannedCourses,type DomainId} from "@/lib/curriculum";
 import type {Program} from "@/lib/academy";
@@ -16,11 +18,12 @@ export function CurriculumDomainMap(){
 }
 
 export function CoursePosition({program:p}:{program:Program}){
- const stage=stageFor(p.sku),paths=pathsFor(p.sku),domains=domainsFor(p.sku);
- return <section className="cm-course-position" aria-label="本课在课程体系中的位置"><div><p className="ac-eyebrow">YOUR POSITION IN THE CURRICULUM</p><h2>先知道这门课在全局中的位置。</h2></div><div className="cm-position-grid"><div><small>学习阶段</small><Link href={`/courses#stage-${stage.id}`}>{stage.number} · {stage.title} ↗</Link><p>{stage.description}</p></div><div><small>对应 3D 技术领域</small>{domains.map(id=><Link key={id} href={`/curriculum#domain-${id}`}>{domainNumbers[id]} · {domainNames[id]} ↗</Link>)}</div><div><small>建议衔接</small>{paths.length?paths.map(path=><Link href={`/curriculum#path-${path.id}`} key={path.id}>{path.name}完整路径 ↗</Link>):<Link href="/curriculum#paths">核对起点并选择路径 ↗</Link>}<p>前置能力可由已有项目证明；参考资料与咨询服务不构成必修。</p></div></div><Link className="ac-text-link" href="/?demo=1#system-experience">在 3D 业务流中理解技术职责 ↗</Link></section>;
+ const layers=layersFor(p.sku),position=coursePosition(p);
+ return <section className="cm-course-position" aria-label="本课在课程体系中的位置"><p className="ac-eyebrow">THE AI STACK</p><h2>本课在六层架构中的位置</h2><div className="cm-position-grid"><div><small>主要方向</small><Link href={position.href}>{position.label} ↗</Link></div><div><small>相关架构层</small>{layers.length?layers.map(l=><Link key={l.id} href={`/curriculum#${l.id}`}>{l.title} ↗</Link>):<Link href="/curriculum#start">从自己的基础开始 ↗</Link>}</div><div><small>先修要求</small><p>{p.prerequisite}</p></div></div><Link className="ac-text-link" href="/curriculum">查看六层课件与课程对应 ↗</Link></section>;
 }
 
 export function PlannedCoursePanel({slug}:{slug:string}){
  const p=plannedCourses.find(p=>p.slug===slug)!;
- return <><section className="ac-page-hero"><div className="container"><div className="ac-breadcrumb"><Link href="/curriculum">完整课程体系</Link><span>/</span><span>{domainNames[p.domain]}</span></div><p className="ac-eyebrow">CURRICULUM ROADMAP / 待上线</p><h1>{p.title}</h1><p className="ac-muted">{p.why}</p><span className="cm-status">待上线 · 尚未开放报名</span></div></section><section className="container ac-section cm-planned-body"><div><h2>规划中的能力目标</h2><ul>{p.outcomes.map(o=><li key={o}>{o}</li>)}</ul><h2>拟定主题</h2><ol>{p.topics.map(t=><li key={t}>{t}</li>)}</ol><h3>建议先修</h3><p>{p.prerequisite}</p><p className="ac-muted">内容与上线时间尚未确定。本页用于说明体系中的能力缺口，暂不提供付费入口。</p><Link href={`/curriculum#domain-${p.domain}`} className="btn btn-ghost">回到所属技术领域 ↗</Link></div><aside><h2>现在可以先学什么？</h2><p>以下为相关资料或专题，不等同于本门独立课程。</p>{p.existing.map(sku=><Link key={sku} href={courseHref(sku)}>{courseBySku(sku).title} ↗</Link>)}<Link href="/curriculum#paths">查看完整学习路径 ↗</Link></aside></section></>;
+ const lab=findEngineeringLab(slug);
+ return <><section className="ac-page-hero"><div className="container"><div className="ac-breadcrumb"><Link href="/curriculum">完整课程体系</Link><span>/</span><span>{domainNames[p.domain]}</span></div><p className="ac-eyebrow">CURRICULUM ROADMAP / 待上线</p><h1>{p.title}</h1><p className="ac-muted">{p.why}</p><span className="cm-status">待上线 · 尚未开放报名</span></div></section><section className="container ac-section cm-planned-body"><div><h2>规划中的能力目标</h2><ul>{p.outcomes.map(o=><li key={o}>{o}</li>)}</ul><h2>拟定主题</h2><ol>{p.topics.map(t=><li key={t}>{t}</li>)}</ol><h3>建议先修</h3><p>{p.prerequisite}</p><p className="ac-muted">内容与上线时间尚未确定。本页用于说明体系中的能力缺口，暂不提供付费入口。</p><Link href={"/curriculum"} className="btn btn-ghost">回到所属技术领域 ↗</Link></div><aside><h2>现在可以先学什么？</h2>{lab&&<Link href={`/engineering-labs/${lab.slug}`}>打开独立实训 · {lab.title} ↗</Link>}<p>以下为相关资料或专题，不等同于本门独立课程。</p>{p.existing.map(sku=><Link key={sku} href={courseHref(sku)}>{courseBySku(sku).title} ↗</Link>)}<Link href="/curriculum#paths">查看六层课程地图 ↗</Link></aside></section></>;
 }

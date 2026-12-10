@@ -217,6 +217,7 @@ export function Markdown({ source,idPrefix="" }: { source: string;idPrefix?:stri
     while (
       i < lines.length &&
       lines[i].trim() !== "" &&
+      !lines[i].trimStart().startsWith("<!--") &&
       !lines[i].trimStart().startsWith("```") &&
       !/^(#{1,4})\s+/.test(lines[i]) &&
       !lines[i].trimStart().startsWith(">") &&

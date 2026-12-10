@@ -1,0 +1,87 @@
+{
+  "tool": "built-in image_gen",
+  "checked_on": "2026-11-14",
+  "assets": [
+    {
+      "uid": "revised-rag-step-01",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-8be4890d-5f34-44a7-b051-f6c2ee57c07e.png"
+    },
+    {
+      "uid": "revised-rag-step-02",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-7e5c137c-f4d0-43ea-b04f-8110171a4b16.png"
+    },
+    {
+      "uid": "revised-rag-step-03",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-cedbd285-8f67-4300-9dd3-f881008bec6b.png"
+    },
+    {
+      "uid": "revised-rag-step-04",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-cf188457-fa5d-4dfc-a08a-2ea39ea95688.png"
+    },
+    {
+      "uid": "revised-u2-step-03",
+      "version": 4,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-e6e477dc-d166-49e7-a332-dca1098a3d87.png"
+    },
+    {
+      "uid": "revised-u4-step-03",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-82d45a42-2872-4223-89b6-1034bb756409.png"
+    },
+    {
+      "uid": "revised-u4-review",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-6422ac28-1421-492f-a63b-5ee30ab0669c.png"
+    },
+    {
+      "uid": "revised-p4-step-06",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-02ccffe9-039a-4597-a071-beeee9d62b94.png"
+    },
+    {
+      "uid": "revised-p1-step-01",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-490fe972-0220-4dad-8f3e-97edc9a613a9.png"
+    },
+    {
+      "uid": "revised-p1-step-02",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-b1fe5370-590f-40c0-b60f-ad529ecb9a83.png"
+    },
+    {
+      "uid": "revised-p1-step-03",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-82e47a01-9a21-4bc2-a638-ddc2f366c3fc.png"
+    },
+    {
+      "uid": "revised-p1-step-04",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-255c22aa-c382-4fb5-81b5-103d063edf9c.png"
+    },
+    {
+      "uid": "revised-p1-step-05",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-3ae105b4-895f-4b26-97ce-465fa18b0068.png"
+    },
+    {
+      "uid": "revised-p1-step-07",
+      "version": 2,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-69225d7a-9370-4dc2-b96e-fe2bae25b11d.png"
+    },
+    {
+      "uid": "revised-p1-step-08",
+      "version": 3,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-f5c6ebbe-8ea4-420e-adcc-acdf5c0a8c63.png"
+    },
+    {
+      "uid": "revised-p1-step-06",
+      "version": 5,
+      "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-a6da8515-90a8-4e30-9a02-404065bb0e46.png"
+    }
+  ],
+  "note": "Selected project assets; external expert review and actual hardware remain pending."
+}

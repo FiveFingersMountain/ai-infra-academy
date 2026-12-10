@@ -1,4 +1,5 @@
 "use client";
+import {presentCourseData} from "./course-names";
 
 // Browser-side API client (learner app): attaches JWT, stores session.
 
@@ -45,7 +46,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     const detail = typeof body.detail === "string" ? body.detail : `请求失败（${res.status}），请检查输入后重试`;
     throw new Error(detail);
   }
-  return res.json();
+  return presentCourseData(await res.json());
 }
 
 export interface MyCourse {

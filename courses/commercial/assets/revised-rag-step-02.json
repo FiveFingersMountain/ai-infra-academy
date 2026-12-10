@@ -1,6 +1,6 @@
 {
   "uid": "revised-rag-step-02",
-  "status": "generated-awaiting-visual-review",
+  "status": "ai-reviewed-current-version",
   "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-7e5c137c-f4d0-43ea-b04f-8110171a4b16.png",
   "output": "/images/chapters/revised-rag-step-02-v3.png",
   "sha256": "2d2c4580014d00b7b003239e90e6ffa612c4736d38f38b237a5ff22adbe73ea8"

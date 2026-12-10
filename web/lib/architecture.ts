@@ -1,4 +1,36 @@
-﻿export type ArchitectureNode={id:string;role:string;tags:string[];position:[number,number,number];size:[number,number,number];side:"left"|"right";top:number;responsibility:string;connection:string;skills:[string,string][]};
+import {programs, units, type Program} from "./academy";
+
+export type ArchitectureLayer = {
+  id: string; title: string; heading: string; description: string; outcome: string;
+  technologies: string[]; courses: string[]; lessons: {sku: string; uid: string}[]; gap?: string;
+};
+export const architectureLayers: ArchitectureLayer[] = [
+  {id:"hardware",title:"底层硬件",heading:"看懂 AI 背后的算力",description:"从 GPU、昇腾到显存、网络与存储，理解一台机器如何变成可用的算力。",outcome:"画出算力拓扑，定位资源瓶颈。",technologies:["GPU / 昇腾","显存与互联","Kubernetes"],courses:["p3"],lessons:[{sku:"p3",uid:"revised-p3-step-01"},{sku:"p3",uid:"revised-p3-step-04"},{sku:"p3",uid:"heterogeneous-deployment"}]},
+  {id:"operators",title:"算子",heading:"找到模型慢在哪里",description:"从性能剖析、内存访问与数值精度入手，看懂框架底下的计算与开销。",outcome:"读懂性能证据，区分计算、访存和通信瓶颈。",technologies:["Profiling","Attention","混合精度"],courses:["u4"],lessons:[{sku:"p4",uid:"profiling"},{sku:"p1",uid:"revised-p1-step-02"},{sku:"p4",uid:"revised-p4-step-06"}],gap:"当前复用性能分析、Attention 机制与混合精度专题；可在独立实训编写 CUDA / Triton 算子并验证边界输入。"},
+  {id:"inference",title:"推理框架",heading:"让大模型跑得快、用得稳",description:"从单机推理加速，到网关、弹性与可观测性，把模型变成稳定的在线服务。",outcome:"完成推理基准测试与服务上线方案。",technologies:["vLLM / SGLang","KV Cache","服务网关"],courses:["p1","p2"],lessons:[{sku:"p1",uid:"revised-p1-step-03"},{sku:"p1",uid:"revised-p1-step-05"},{sku:"p2",uid:"gateway-routing"}]},
+  {id:"training",title:"训练框架",heading:"把训练任务跑起来",description:"理解训练显存、分布式并行、通信和断点恢复，再进入 RL 训练流水线。",outcome:"设计可恢复的分布式训练实验。",technologies:["PyTorch","DDP / FSDP / ZeRO","RL 流水线"],courses:["p4"],lessons:[{sku:"p4",uid:"revised-p4-step-02"},{sku:"p4",uid:"collectives"},{sku:"p4",uid:"checkpoint"}],gap:"主课面向具备 Python、Linux 与模型基础的学习者；零基础可先学 AI 工程入门。"},
+  {id:"agents",title:"Agent 平台",heading:"让智能体可控地工作",description:"先掌握工具权限、调用边界、检索与评测，建立 Agent 工作流的工程基础。",outcome:"明确工具调用权限与失败回退方案。",technologies:["工具调用","权限与边界","工作流评测"],courses:[],lessons:[{sku:"u2",uid:"agent-boundary"},{sku:"rag",uid:"rag-11"},{sku:"rag",uid:"rag-07"}],gap:"已有相关专题可学习；可在独立实训部署本地双角色工作流并验证状态恢复。"},
+  {id:"applications",title:"应用",heading:"做出真正能用的 AI 产品",description:"从知识库问答到完整工程项目，把前面的能力接到用户问题、质量评测和交付上。",outcome:"交付带引用、评测与运行说明的 AI 应用。",technologies:["RAG","知识库问答","项目交付"],courses:["rag","u3"],lessons:[{sku:"rag",uid:"revised-rag-step-01"},{sku:"rag",uid:"revised-rag-step-07"},{sku:"u3",uid:"capstone"}]},
+];
+export const preparationSkus = ["u2","g2","g1","u1"];
+export const resourceSkus = ["fieldguide","b1"];
+export function layersFor(sku: string) {
+  return architectureLayers.filter(l => l.courses.includes(sku) || l.lessons.some(u => u.sku === sku));
+}
+export function coursePosition(p: Program) {
+  const primary = architectureLayers.find(l => l.courses.includes(p.sku));
+  return primary ? {label:primary.title, href:`/curriculum#${primary.id}`} : {label:preparationSkus.includes(p.sku)?"入门与选课":"资料与企业服务",href:"/courses"};
+}
+export function resolveLesson(ref: {sku:string; uid:string}) {
+  const program=programs.find(p=>p.sku===ref.sku)!;
+  if (!program || !program.modules.some(m=>m.units.includes(ref.uid))) throw new Error(`Invalid architecture lesson: ${ref.sku}/${ref.uid}`);
+  const unit=units[ref.uid];
+  if (!unit) throw new Error(`Missing architecture lesson: ${ref.uid}`);
+  return {program,unit,href:unit.free?`/preview/${program.slug}/${unit.id}`:`/learn/${program.slug}?unit=${unit.id}`};
+}
+
+// Retained exports for existing system illustrations.
+export type ArchitectureNode={id:string;role:string;tags:string[];position:[number,number,number];size:[number,number,number];side:"left"|"right";top:number;responsibility:string;connection:string;skills:[string,string][]};
 // Physical placement expresses support and shared assets. Training and serving
 // are sibling paths; delivery / reliability spans the whole system.
 export const architectureNodes:ArchitectureNode[]=[

@@ -8,7 +8,7 @@ export function MermaidDiagram({source}:{source:string}) {
     import("mermaid").then(async({default:mermaid})=>{
       mermaid.initialize({startOnLoad:false,securityLevel:"strict",suppressErrorRendering:true,
         theme:"base",fontFamily:'"Segoe UI", "Microsoft YaHei", sans-serif',
-        themeVariables:{background:"#111a23",primaryColor:"#1b2c38",primaryTextColor:"#e5ecef",primaryBorderColor:"#6d8c95",lineColor:"#d8a878",secondaryColor:"#17332c",tertiaryColor:"#182634",clusterBkg:"#101c26",clusterBorder:"#38515f",fontSize:"13px"},
+        themeVariables:{background:"#ffffff",primaryColor:"#eaf3f8",primaryTextColor:"#23465d",primaryBorderColor:"#8eb3c6",lineColor:"#437b92",secondaryColor:"#eaf5ee",tertiaryColor:"#f5f0e9",clusterBkg:"#f5f8fa",clusterBorder:"#c5d9e4",fontSize:"13px"},
         flowchart:{htmlLabels:false,useMaxWidth:true},timeline:{useMaxWidth:true}});
       const result=await mermaid.render(`diagram${id}`,source);
       if(active)setSvg(result.svg);

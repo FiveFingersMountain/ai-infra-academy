@@ -1,0 +1,53 @@
+/* CSS 3D capability tower: a rising, tilted deck of six glass layers.
+   Light-theme friendly; flattened to a clean list on narrow screens. */
+.arch3d{position:relative;overflow:hidden;border:1px solid #d5e3eb;border-radius:18px;
+  background:linear-gradient(170deg,#ffffff 8%,#eef6f9 55%,#e9f3f7 100%);
+  box-shadow:0 18px 55px #1b3d570f;padding:30px 28px 24px;margin-bottom:26px}
+.arch3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.arch3d-head h2{font-size:clamp(24px,2.6vw,32px);line-height:1.45;letter-spacing:-.035em;font-weight:650;color:#1e3c50}
+.arch3d-head p:last-of-type{font-size:13px;line-height:1.9;color:#5a7285;margin-top:8px;max-width:560px}
+.arch3d-badge{flex-shrink:0;font-size:11px;letter-spacing:.06em;color:#1f6c88;background:#e2eff5;border:1px solid #c4dce7;border-radius:999px;padding:8px 14px;margin-top:2px}
+.arch3d-viewport{position:relative;perspective:1650px;perspective-origin:64% 30%;
+  transform-style:preserve-3d;transition:transform .45s ease;touch-action:pan-y;margin-top:16px;padding:6px 0 64px}
+.arch3d-viewport{transform:rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg))}
+.arch3d-floor{position:absolute;left:50%;bottom:-36px;width:900px;height:250px;
+  transform:translateX(-50%) rotateX(72deg);transform-origin:50% 0;
+  background:linear-gradient(rgba(23,107,134,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(23,107,134,.14) 1px,transparent 1px);
+  background-size:46px 46px;border-radius:26px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 36%);mask-image:linear-gradient(180deg,transparent,#000 36%)}
+.arch3d-list{list-style:none;display:flex;flex-direction:column;gap:11px;width:80%;margin-left:auto;
+  transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-7deg)}
+.arch3d-layer{margin-left:calc(var(--i)*2.9%);transform-style:preserve-3d}
+.arch3d-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:16px;
+  min-height:78px;padding:12px 20px;border-radius:12px;border:1px solid #c9dde8;
+  background:linear-gradient(150deg,#ffffff,#f0f7fa);box-shadow:0 14px 30px #24465e13;
+  transform:translateZ(calc(var(--i)*26px));transition:transform .3s ease,border-color .2s,box-shadow .2s;
+  color:#1c3c50;will-change:transform;animation:arch3d-float 8s ease-in-out infinite;animation-delay:calc(var(--i)*-0.7s)}
+.arch3d-card:hover,.arch3d-card:focus-visible{outline:none;border-color:#3e8aa6;box-shadow:0 22px 46px #1e4a621f;
+  transform:translateZ(calc(var(--i)*26px + 38px));animation-play-state:paused;translate:0 0}
+.arch3d-no{font:13px/1 Consolas,monospace;color:#2d7d9c;letter-spacing:.06em}
+.arch3d-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.arch3d-body strong{font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.35}
+.arch3d-body span{font-size:11.5px;line-height:1.6;color:#4f6f82;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arch3d-tech{font-size:10.5px;color:#2c5d74;background:#e6f1f6;border:1px solid #cfe3ed;border-radius:999px;padding:5px 10px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arch3d-go{font-size:11px;font-weight:600;color:#176b86;white-space:nowrap;transition:transform .2s}
+.arch3d-card:hover .arch3d-go,.arch3d-card:focus-visible .arch3d-go{transform:translateX(4px)}
+@keyframes arch3d-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.arch3d-hint{font-size:11px;color:#6b8192;margin-top:6px;text-align:center}
+@media(max-width:1120px){.arch3d-list{width:88%}.arch3d-tech{max-width:170px}.arch3d-floor{width:720px}}
+@media(max-width:880px){
+  .arch3d{overflow:visible;background:none;border:0;box-shadow:none;padding:0 0 10px;margin-bottom:20px}
+  .arch3d-head h2{font-size:25px}.arch3d-badge{display:none}
+  .arch3d-viewport{padding:0;perspective:none;transform:none!important;touch-action:auto;margin-top:16px}
+  .arch3d-list{display:flex;flex-direction:column;gap:10px;width:auto;margin-left:0;transform:none!important}
+  .arch3d-layer{margin-left:0;animation:none}
+  .arch3d-card{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;min-height:0;padding:14px 16px;
+    transform:none!important;animation:none;background:#fff;box-shadow:0 4px 14px #1d3b4e0d}
+  .arch3d-card:hover,.arch3d-card:focus-visible{transform:none!important;animation:none}
+  .arch3d-body strong{font-size:16px}
+  .arch3d-body span{white-space:normal}
+  .arch3d-tech{display:none}
+  .arch3d-floor,.arch3d-hint{display:none}
+}
+@media(max-width:560px){.arch3d-body strong{font-size:15px}.arch3d-card{padding:12px 14px;gap:10px}.arch3d-go{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.arch3d-viewport{transition:none}.arch3d-card{animation:none}.arch3d-card:hover,.arch3d-card:focus-visible{transform:translateZ(calc(var(--i)*26px + 16px))}}

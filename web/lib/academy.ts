@@ -1,7 +1,8 @@
 import data from "@/content/academy.json";
+import {presentCourseData} from "./course-names";
 export type Program = (typeof data.courses)[number];
 export type Unit = { id: string; title: string; minutes: number; free: boolean; objective: string };
-export const programs: Program[] = data.courses;
+export const programs: Program[] = presentCourseData(data.courses);
 export const units: Record<string, Unit> = data.units;
 export const featuredPrograms = programs.filter((p) => p.featured);
 export function findProgram(slug: string) { return programs.find((p) => p.slug === slug); }

@@ -7,7 +7,7 @@ import { api, tokenStore, type PlayInfo, localCoursePreviewEnabled } from "@/lib
 import type { CourseDetail } from "@/lib/api";
 import {lesson as referenceLesson} from "@/lib/trustworthy-lesson";
 import {findProgram,units} from "@/lib/academy";
-import {stageFor,domainsFor,domainNames} from "@/lib/curriculum";
+import {layersFor,coursePosition} from "@/lib/architecture";
 import {LegacyCourseContext} from "@/app/components/course-standard";
 import { Markdown } from "@/lib/markdown";
 
@@ -40,6 +40,11 @@ function Player() {
   const [downloadMessage, setDownloadMessage] = useState("");
   const [localPreview,setLocalPreview]=useState<boolean|null>(null);
   useEffect(()=>{let active=true;localCoursePreviewEnabled().then(value=>{if(active)setLocalPreview(value);});return()=>{active=false;};},[]);
+  const [outlineQuery,setOutlineQuery]=useState("");
+  const [readingSize,setReadingSize]=useState("normal");
+  const [focus,setFocus]=useState(false);
+  useEffect(()=>{try{setReadingSize(localStorage.getItem("academy-reading-size")==="large"?"large":"normal");}catch{}},[]);
+  function changeReadingSize(size:string){setReadingSize(size);try{localStorage.setItem("academy-reading-size",size);}catch{}}
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastReport = useRef(0);
 
@@ -146,17 +151,19 @@ function Player() {
   const currentIndex = allLessons.findIndex((l) => l.id === currentLessonId);
   const current = allLessons[currentIndex];
   const program=findProgram(slug);
+  const filteredChapters=course.chapters.map(ch=>({...ch,lessons:ch.lessons.filter(l=>`${ch.title} ${l.title}`.toLowerCase().includes(outlineQuery.trim().toLowerCase()))})).filter(ch=>ch.lessons.length);
   const labChapter=slug===referenceLesson.courseSlug?referenceLesson.chapters.find(ch=>units[`p1-lab-${ch.id}`]?.title===current?.title):undefined;
 
   return (
-    <div className="container player-layout" style={{ padding: "32px 24px" }}>
+    <div className="container player-layout" data-reading-size={readingSize} data-focus={focus} style={{ padding: "32px 24px" }}>
       <div className="player-main">
         <h2 style={{ marginBottom: 4 }}>{course.title}</h2>
         <p style={{ color: "var(--text-dim)", fontSize: 14, marginBottom: 16 }}>
           {current?.chapterTitle} · {current?.title}
         </p>
 
-        <div className="cm-lesson-context"><Link href="/curriculum">全局课程体系 ↗</Link>{program&&<Link href={`/curriculum#course-index`}>{stageFor(program.sku).title}</Link>}{program&&domainsFor(program.sku).map(id=><Link href={`/curriculum#domain-${id}`} key={id}>{domainNames[id]} ↗</Link>)}<span>本课：地图 → 工作流 → 实验 → 验收</span></div>
+        <div className="cm-lesson-context"><Link href="/curriculum">六层课程地图 ↗</Link>{program&&<Link href={coursePosition(program).href}>{coursePosition(program).label}</Link>}{program&&layersFor(program.sku).map(l=><Link href={`/curriculum#${l.id}`} key={l.id}>{l.title} ↗</Link>)}<span>本课：地图 → 工作流 → 实验 → 验收</span></div>
+        {play&&isTextLesson&&<div className="lp-reading-toolbar" aria-label="阅读设置"><span>阅读与练习 · {currentIndex+1} / {allLessons.length} 节</span><div><button aria-pressed={readingSize==="normal"} onClick={()=>changeReadingSize("normal")}>标准字号</button><button aria-pressed={readingSize==="large"} onClick={()=>changeReadingSize("large")}>大字号</button><button aria-pressed={focus} onClick={()=>setFocus(!focus)}>{focus?"退出专注":"专注阅读"}</button></div></div>}
         {play&&!labChapter&&!play.content_md.includes("```course-standard")&&<LegacyCourseContext slug={slug}/>}{labChapter&&<nav className="tl-lesson-nav" aria-label="可信压测实训章节"><Link href={`/courses/${slug}/lab`}>← 完整实训课</Link><span>第 {labChapter.id} / 08 章</span><div>{referenceLesson.chapters.map(ch=><Link href={`/learn/${slug}?unit=p1-lab-${ch.id}`} key={ch.id} aria-current={ch.id===labChapter.id?"step":undefined} title={ch.title}>{ch.id}</Link>)}</div></nav>}
         {error ? (
           <div className="player-blocked">
@@ -238,8 +245,10 @@ function Player() {
         <button className="btn btn-ghost" style={{width:"100%",margin:"16px 0"}} onClick={downloadPack} disabled={downloading}>{downloading ? "准备资料中…" : "下载完整课程资料 ↓"}</button>
         {downloadMessage && <p className="ac-reading-status" role="status">{downloadMessage}</p>}
         <h3 style={{ fontSize: 16, marginBottom: 14 }}>课程目录</h3>
-        {course.chapters.map((chapter) => (
-          <details key={chapter.id} className="cm-chapter-group" open={chapter.lessons.some(l=>l.id===currentLessonId)}>
+        <input className="lp-outline-search" aria-label="搜索本课章节" placeholder="搜索本课章节" value={outlineQuery} onChange={e=>setOutlineQuery(e.target.value)}/>
+        {!filteredChapters.length&&<p className="ac-muted" role="status">没有匹配章节，换个关键词试试。</p>}
+        {filteredChapters.map((chapter) => (
+          <details key={chapter.id} className="cm-chapter-group" open={Boolean(outlineQuery.trim())||chapter.lessons.some(l=>l.id===currentLessonId)}>
             <summary>{chapter.title} · {chapter.lessons.length} 节</summary>
             {chapter.lessons.map((lesson) => (
               <button

@@ -135,7 +135,7 @@ export default function WorkspacesPage() {
           <h1 style={{ fontSize: 30, margin: "0 0 8px" }}>我的实战环境</h1>
           <p style={{ color: "var(--text-dim)", margin: 0 }}>
             浏览器打开 VS Code + 终端，课程代码与数据已预置。GPU 按分钟计费，额度用尽自动暂停；CPU 沙箱免费不限时。
-            　<Link href="/workspaces/guide" style={{ color: "#9cbcff" }}>第一次使用？看 5 分钟指南 →</Link>
+            　<Link href="/workspaces/guide" style={{ color: "var(--accent)" }}>第一次使用？看 5 分钟指南 →</Link>
           </p>
         </div>
         <div className="ws-hub-summary">

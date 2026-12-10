@@ -1,0 +1,40 @@
+/* Instructor & project-origin modules: light-theme strips, step lists and environment cards. */
+.jg-instructor-card{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:30px;border:1px solid #d5e3eb;border-radius:16px;background:linear-gradient(150deg,#ffffff,#eff6f9);box-shadow:0 14px 40px #1b3d570f}
+.jg-instructor-portrait{width:132px;height:150px;border-radius:14px;background:linear-gradient(160deg,#176b86,#2f8aa8);color:#fff;display:grid;place-items:center;font:44px/1 Georgia,serif;align-self:start;box-shadow:inset 0 -18px 30px #0c3d4f59}
+.jg-instructor-main{min-width:0}
+.jg-instructor-main h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;font-weight:650;color:#1e3c50;margin:6px 0 4px}
+.jg-instructor-role{font-size:13px;font-weight:600;color:#176b86;line-height:1.7}
+.jg-instructor-bio{font-size:14px;line-height:2;color:#4f6a7b;margin-top:14px;max-width:720px}
+.jg-profile-note{font-size:11px;color:#7c8e99;margin-top:14px;line-height:1.8}
+.jg-approach-grid article>span{font:11px/1 Consolas,monospace;color:#2d7d9c}
+@media(max-width:720px){.jg-instructor-card{grid-template-columns:1fr;gap:20px}.jg-instructor-portrait{width:96px;height:108px;font-size:34px}}
+.jg-strip-wrap{padding-top:22px;padding-bottom:6px}
+.jg-instructor-strip{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #d7e6ee;border-left:4px solid #2d7d9c;border-radius:12px;background:linear-gradient(120deg,#f2f8fb,#eef5f8)}
+.jg-expert-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#176b86;color:#fff;font-size:16px;font-weight:650;flex-shrink:0;letter-spacing:.02em}
+.jg-instructor-strip b{font-size:15px;color:#21465c;display:block;letter-spacing:-.01em}
+.jg-instructor-strip p{font-size:12px;color:#56717f;margin-top:3px;line-height:1.7}
+.jg-instructor-strip a{margin-left:auto;font-size:12px;font-weight:600;color:#176b86;white-space:nowrap}
+.jg-origin{display:grid;grid-template-columns:1.1fr 1fr;gap:46px;padding:46px 0 40px;border-top:1px solid #dce6ed}
+.jg-origin h2{font-size:clamp(22px,2.4vw,30px);line-height:1.5;letter-spacing:-.03em;font-weight:650;color:#1e3c50;margin:12px 0 14px}
+.jg-origin>div>p:not(.ac-eyebrow):not(.jg-origin-scenario p){font-size:13px;line-height:1.95;color:#56707f}
+.jg-origin-scenario{margin-top:18px;padding:14px 16px;border:1px solid #cfe3ed;border-radius:10px;background:#f2f8fb}
+.jg-origin-scenario b{font-size:11px;color:#2d7d9c;display:block;letter-spacing:.05em;margin-bottom:6px}
+.jg-origin-scenario p{font-size:12.5px;line-height:1.9;color:#3c5b6e}
+.jg-origin ol{list-style:none;display:flex;flex-direction:column;gap:12px}
+.jg-origin ol li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid #dbe6ed;border-radius:10px;background:#fff;box-shadow:0 3px 10px #1d3b4e06}
+.jg-origin ol li>span{font:11px/1 Consolas,monospace;color:#2d7d9c;background:#eaf4f8;border:1px solid #cfe2ec;border-radius:6px;padding:6px 7px;flex-shrink:0}
+.jg-origin ol li b{font-size:13px;color:#245063;display:block}
+.jg-origin ol li p{font-size:11.5px;color:#5a7383;line-height:1.8;margin-top:4px}
+.jg-fine{font-size:10.5px;color:#70818e;line-height:1.8;margin-top:18px;max-width:720px}
+.jg-origin>.ac-text-link,.jg-origin>div>.ac-text-link{margin-top:14px}
+.jg-origin.is-compact{padding-top:38px}
+.jg-environment{border-top:1px solid #dce6ed;padding:44px 0 8px}
+.jg-environment h2{font-size:clamp(22px,2.4vw,30px);line-height:1.5;letter-spacing:-.03em;font-weight:650;color:#1e3c50;margin:12px 0 10px}
+.jg-environment>div>p:not(.ac-eyebrow){font-size:13px;line-height:1.95;color:#56707f;max-width:640px}
+.jg-environment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.jg-environment-grid article{border:1px solid #d9e5ec;border-radius:12px;background:#fff;padding:22px;box-shadow:0 3px 10px #1d3b4e06}
+.jg-environment-grid article b{font-size:15px;color:#21465c;display:block}
+.jg-environment-grid article p{font-size:12px;color:#56707f;margin:8px 0 14px;line-height:1.9}
+.jg-environment-grid article a{font-size:12px;font-weight:600;color:#176b86}
+@media(max-width:900px){.jg-origin{grid-template-columns:1fr;gap:26px}.jg-environment-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.jg-instructor-strip{flex-wrap:wrap}.jg-instructor-strip a{margin-left:0;width:100%}.jg-origin ol li{flex-direction:column;gap:8px}}

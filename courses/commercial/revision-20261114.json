@@ -1,0 +1,58 @@
+{
+  "tool": "built-in image_gen",
+  "scope": "Final P1 figure corrections; files must be reviewed before accepting.",
+  "images": [
+    {
+      "uid": "revised-p1-step-02",
+      "version": 3,
+      "target": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-aa715fdb-d2b3-4074-8f50-06966331c400.png",
+      "prompt": "精确局部文字修正，其他内容不变：左侧“观测与基线准备”框删除“运行 metrics.py”这一不存在于独立课包的命令，改为“真实服务指标：另行接入采集器；当前包不采集设备指标”。保留当前唯一入口python run_chapter.py --case baseline。不要改算例和其余内容。",
+      "selected_output": "/images/chapters/revised-p1-step-02-v3.png",
+      "selected_sha256": "ba807749541d5edd410db0c1f12ef12829bc6c6c55584594a44c8e7410c0f6a9",
+      "selected_version": 3,
+      "status": "ai-reviewed-current-version"
+    },
+    {
+      "uid": "revised-p1-step-03",
+      "version": 3,
+      "target": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-a2694857-7a2a-4d8a-9601-0cdfb4fc30e6.png",
+      "prompt": "精确局部修正所附图底部的动态调度时序，不改变其他内容：基线budget=4，Decode也计入每轮预算。第3、第4、第5轮已有D(1)，所以这三轮蓝色Prefill块必须从P(4)改为P(3)，每轮总工作量3+1=4。第1、第2轮没有Decode，仍为P(4)。这些轮时间均0.06秒不变（4工作单位×0.01秒+0.02秒固定成本）。短请求0.10秒到达，第3轮0.12秒才首次服务，等待0.02秒。只修正第3至第5轮的P标签，不要画预算4却执行5单位。其他文字布局数字不变。",
+      "selected_output": "/images/chapters/revised-p1-step-03-v3.png",
+      "selected_sha256": "d5329a4b33907b784f0c58838d3907f0bd0ca36654bac5deb0ccd4157afef31c",
+      "selected_version": 3,
+      "status": "ai-reviewed-current-version"
+    },
+    {
+      "uid": "revised-p1-step-06",
+      "version": 3,
+      "target": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-5b033de8-fe26-47bc-bb47-8a3c6f5d6d94.png",
+      "prompt": "精确修订所附图的成本公式，与真实程序一致，其他内容不变。当前程序没有单列回退成本；ct实际是target_token_cost，单独串行生成一个目标token的单位成本，本例ct=1，仅用于归一化。左侧“回退成本ct”改“串行目标token成本ct”；“成本模型（含回退）”改“当前简化成本模型”，公式改为 C=k×cd+cv，删掉+ct；下面“回退成本ct”整条改“未单列回退、调度与其他开销，真实环境另计”。加速公式从S=E/C改为S=E×ct/C。表格ct列标题改“串行目标token成本”，都保留1；成本1.4/1.4/5.0，加速2.93/0.79/0.82不变。所有成本为教学归一化假设，不能再把ct解释为回退成本。",
+      "selected_output": "/images/chapters/revised-p1-step-06-v5.png",
+      "selected_sha256": "5712f0065f695ea4151fe9b965bb1e0eba58fba51d26d9d8330cd95dca5797c7",
+      "selected_version": 5,
+      "status": "ai-reviewed-current-version"
+    },
+    {
+      "uid": "revised-p1-step-07",
+      "version": 2,
+      "target": "D:/code/ai-infra-academy/web/public/images/chapters/revised-p1-step-07-v1.png",
+      "prompt": "请按当前作者稿与实际课包重绘所附P1章节架构图。白蓝专业技术信息图，具体部件、实线数据流、虚线配置观测、机制算例和失败分支。16:9高清，中文清楚。唯一命令python run_chapter.py --case baseline，另列fault/transfer参数值。不印内部ID，不编造实验或硬件通过。删除输出长度=最大杠杆、max_tokens缩短必然4倍时长或2倍并发、temperature=0单步耗时几乎不变等未测性能断言。上下文更长增加总KV量，普通KV每token结构大小不因长度自动变大。重点本章实际logits/temperature/top-p概率与熵实验。HTTP多轮验证和真实设备性能均为另验。\n当前作者稿：\n## 本章实战：控制输出分布，也要控制真实输出长度和协议口径\n\n同一问题改了 temperature、停止条件和聊天模板，生成突然更短，报告于是宣称“引擎加速”。本章先实际计算一个有限分布的采样，再把采样配置、输出长度、流式事件和真实模型质量放到不同的证据栏。\n\n实验是透明的有限类别采样器，不执行 LLM。先修包括 softmax、随机种子与 token/文本事件区别。真实服务还要记录 tokenizer、模板、输出上限、实际 usage 和停止原因。\n\n### temperature 不是质量评分\n\n对 logits 做温度缩放会改变采样分布，但不自动让答案更可靠。temperature=0 常作为贪心解码的接口约定，本章直接选择最大 logit；不是把 softmax 除以零。相同 seed 只有在相同实现与条件下才有可比意义，不能保证跨设备/版本逐 bit 一致。\n\n```bash\npython run_chapter.py --case baseline --out sampling-baseline\npython run_chapter.py --case fault --out sampling-fault\npython run_chapter.py --case transfer --out sampling-transfer\n```\n\n基线 logits=[0,1,2] 且 temperature=0，1000 次都选择第三项。故障组温度为负，应被拒绝而不是悄悄修正。迁移组 logits 相等、温度为 1，在固定 seed 下执行 1200 次采样；概率相等不代表三个计数必须恰好都是 400。\n\n检查 probabilities、counts 和 sampled_tokens。不同种子的计数波动是抽样现象，不应被写成设备不稳定；model_quality_tested=false 提醒你本章没有回答任何自然语言问题。\n\n### 多轮与流式输出的三种长度\n\n| 长度 | 用途 | 常见误判 |\n| --- | --- | --- |\n| 输入 token | 包含系统提示、历史和本轮问题 | 只数最后一句用户文字 |\n| 输出上限 | 限制最多生成多少 | 把上限当实际输出数量 |\n| 实际输出 token | usage 或可信 tokenizer 计量 | 把 SSE chunk 数当 token 数 |\n\n多轮历史截断、聊天模板、推理模式或停止序列改变，都可能改变工作量。比较性能时要保存实际输入/输出与结束原因。客户端只看到一个包含多个 token 的文本事件时，也不能重建逐 token ITL。\n\n```answer\n基线验证贪心路径，故障组验证输入契约，迁移组验证分布与有限样本的区别。它们不支持“某温度的模型更准确”。若候选输出更短，需要先检查工作量与质量；短而漏答不是免费性能提升。一个反证是更换 tokenizer 后 usage 改变，旧的 token/s 就不再具有相同计量基础。\n```\n\n独立任务：固定分布改变 seed，再固定 seed 改变 temperature，解释两种变化的区别；随后用原可信压测样板的本机 SSE 服务验证事件分块与 usage。接入真实模型时仅使用已有授权服务，保存模型/template/tokenizer revision与全部失败，重新建立可比基线。\n\n来源：[Transformers 生成策略](https://huggingface.co/docs/transformers/generation_strategies)、[vLLM SamplingParams](https://docs.vllm.ai/en/latest/api/vllm/sampling_params/)。\n\n实际实验输入与预期字段：\n{\"schema\":\"academy.independent-chapter.v1\",\"uid\":\"revised-p1-step-07\",\"operation\":\"sampling\",\"cases\":[{\"id\":\"baseline\",\"input\":{\"logits\":[0,1,2],\"temperature\":0,\"samples\":1000},\"checks\":[{\"path\":\"probabilities\",\"equals\":[0,0,1]},{\"path\":\"counts\",\"equals\":[0,0,1000]},{\"path\":\"model_quality_tested\",\"equals\":false}]},{\"id\":\"fault\",\"input\":{\"logits\":[0,1,2],\"temperature\":-1},\"checks\":[{\"path\":\"status\",\"equals\":\"invalid-temperature\"}]},{\"id\":\"transfer\",\"input\":{\"logits\":[0,0,0],\"temperature\":1,\"seed\":42,\"samples\":1200},\"checks\":[{\"path\":\"sampled_tokens\",\"equals\":1200},{\"path\":\"model_quality_tested\",\"equals\":false}]}],\"source\":\"authored-teaching-input\",\"hardware_acceptance\":\"not-executed\",\"student_decision\":\"required\"}",
+      "selected_output": "/images/chapters/revised-p1-step-07-v2.png",
+      "selected_sha256": "ab8ce796c8b73ba1781daf49abee0ae8d0fcbc54c2eaddc1f8789230485e5cb7",
+      "selected_version": 2,
+      "status": "ai-reviewed-current-version"
+    },
+    {
+      "uid": "revised-p1-step-08",
+      "version": 2,
+      "target": "D:/code/ai-infra-academy/web/public/images/chapters/revised-p1-step-08-v1.png",
+      "prompt": "请按当前作者稿与实际课包重绘所附P1章节架构图。白蓝专业技术信息图，具体部件、实线数据流、虚线配置观测、机制算例和失败分支。16:9高清，中文清楚。唯一命令python run_chapter.py --case baseline，另列fault/transfer参数值。不印内部ID，不编造实验或硬件通过。删除num_preemptions>0直接判数据无效和必须清零再测的错误。计数器同标签同窗口求增量并检查重置，抢占需要解释但不自动让数据无效。删除HF原生每步必重分配显存、通用CUDAgraph性能保证、虚构bench.py等。完全用本章实际教学请求的延迟/质量/Goodput门禁：baseline 4尝试、3达标、2秒窗口，Goodput1.5请求/秒；fault只有1达标，Goodput0.5；transfer改变时延门槛，不能冒充同门槛优化。客户端首文本TTFT不是设备纯计算时间，token事件不是token计数。\n当前作者稿：\n## 本章实战：用一页决定，解释为什么拒绝更高的吞吐\n\n负责人只问一句“这个改动要不要保留”。你需要把同一条件、真实口径、质量、失败和成本连回原始请求，而不是把参数名与性能图堆在一起。本章的最终产物是一页采用/拒绝/补测决定，任何关键数字都应能回查。\n\n本章实际汇总显式构造的请求记录，不是 NPU 压测结果。延迟使用教学秒数，质量标签是教学标注。真实服务的数据采集沿用已确认的可信压测样板；换数据来源时必须在报告中重新标明。\n\n### 先约定达标，而不是先挑一个好看的数\n\n基线四次尝试中三条成功且满足 0.5 秒和质量要求，另一条超时；观察窗口 2 秒，Goodput=3/2=1.5 次达标请求/秒。候选四条都返回，但两条超时延、一条质量失败，只有一条达标，Goodput=0.5。HTTP 完成率提高，没有抵消质量与用户等待的退化。\n\n```bash\npython run_chapter.py --case baseline --out decision-baseline\npython run_chapter.py --case fault --out decision-fault\npython run_chapter.py --case transfer --out decision-transfer\n```\n\n迁移组使用相同候选记录，却把允许时延改为 1.5 秒，Goodput 又变成 1.5。它说明阈值会改变判定，不说明候选被优化了。若业务契约确实变化，应建立新方案比较，不能悄悄改门槛后继续沿用原结论。\n\n核对 all_attempts、failures、latency_denominator、quality_and_latency_passed 和 goodput_requests_s。完成请求的 P95 不包括超时的具体时长时，必须同时报告失败；不能删除失败后把剩下的低 P95 当成全体体验。\n\n### 一页决定的证据结构\n\n| 段落 | 必须回答 |\n| --- | --- |\n| 问题与契约 | 谁的什么请求，要解决哪类等待或成本 |\n| 改变与不变 | 只改了什么，哪些条件被实际核对 |\n| 原始证据 | 输入、环境、全部请求与失败在哪里 |\n| 收益与代价 | 分组时延、达标产出、质量及同窗口费用 |\n| 决定与反证 | 采用/拒绝/补测，什么观察会推翻它 |\n| 局限与下一步 | 没测到什么，最优先补哪一项 |\n\n费用使用与产出相同的时间窗口。设备小时单价未知就写未知；真实资源占用、计费起止、闲置和有效任务不能混成一项“成本”。本章不预填厂商价格或客户收益。\n\n```answer\n按原契约应拒绝只改善完成率却降低 Goodput 的候选，或继续查清退化来源。迁移组改变的是验收规则，因此不能作为同门槛优化成功的证据。一个可推翻决定的观察是：重新核对发现质量标签错误，或两组并非同一工作量；应修订证据后重做比较，而不是保住原报告结论。\n```\n\n独立答辩：三分钟内只展示一张图和三个原始文件入口，回答最强证据、最弱假设、一个反证和下一项补测。验收者随机点一个数字，你应能回到输入与原始记录。没有真实设备数据时，报告明确是教学方法验证，不能冒充生产优化项目。\n\n来源：[Google SRE SLO](https://sre.google/sre-book/service-level-objectives/)、[vLLM 指标口径](https://docs.vllm.ai/en/latest/design/metrics/)。\n\n实际实验输入与预期字段：\n{\"schema\":\"academy.independent-chapter.v1\",\"uid\":\"revised-p1-step-08\",\"operation\":\"slo\",\"cases\":[{\"id\":\"baseline\",\"input\":{\"requests\":[{\"status\":\"ok\",\"latency\":0.2,\"quality\":true},{\"status\":\"ok\",\"latency\":0.3,\"quality\":true},{\"status\":\"ok\",\"latency\":0.4,\"quality\":true},{\"status\":\"timeout\",\"latency\":2,\"quality\":false}],\"latency_limit\":0.5,\"window_s\":2},\"checks\":[{\"path\":\"all_attempts\",\"equals\":4},{\"path\":\"failures\",\"equals\":1},{\"path\":\"goodput_requests_s\",\"equals\":1.5}]},{\"id\":\"fault\",\"input\":{\"requests\":[{\"status\":\"ok\",\"latency\":1.4,\"quality\":true},{\"status\":\"ok\",\"latency\":1.2,\"quality\":true},{\"status\":\"ok\",\"latency\":0.1,\"quality\":false},{\"status\":\"ok\",\"latency\":0.2,\"quality\":true}],\"latency_limit\":0.5,\"window_s\":2},\"checks\":[{\"path\":\"all_attempts\",\"equals\":4},{\"path\":\"failures\",\"equals\":0},{\"path\":\"goodput_requests_s\",\"equals\":0.5}]},{\"id\":\"transfer\",\"input\":{\"requests\":[{\"status\":\"ok\",\"latency\":1.4,\"quality\":true},{\"status\":\"ok\",\"latency\":1.2,\"quality\":true},{\"status\":\"ok\",\"latency\":0.1,\"quality\":false},{\"status\":\"ok\",\"latency\":0.2,\"quality\":true}],\"latency_limit\":1.5,\"window_s\":2},\"checks\":[{\"path\":\"quality_and_latency_passed\",\"equals\":3},{\"path\":\"goodput_requests_s\",\"equals\":1.5}]}],\"source\":\"authored-teaching-input\",\"hardware_acceptance\":\"not-executed\",\"student_decision\":\"required\"}",
+      "selected_output": "/images/chapters/revised-p1-step-08-v3.png",
+      "selected_sha256": "6a77f3358086ddc333fe30b484fab0a73cbb9f5d39d41acd920393ef14b19258",
+      "selected_version": 3,
+      "status": "ai-reviewed-current-version"
+    }
+  ],
+  "final_speculation_prompt": "p1-speculation-final-prompt.txt",
+  "selection": "image-selection-20261114.json"
+}

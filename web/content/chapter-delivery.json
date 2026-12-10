@@ -1785,10 +1785,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-03-v3.png",
+      "image": "/images/chapters/revised-rag-step-03-v4.png",
       "kit": "/labs/chapters/revised-rag-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "RAG 表示与相似度。左下角只示意 a、b 在 xy 平面的方向，长度按表中数值理解。c 沿 z 轴，仅列于表中。",
       "summary": "关键词检索没有找到“holiday entitlement”，而资料写的是“leave policy”。团队因此决定上语义 Embedding，却把旧向量和新模型的向量放进同一个索引。本章先把向量坐标、归一化、相似度和模型身份做透，再讨论引入语义模型的条件。",
       "starterVerified": true
     },
@@ -2091,7 +2091,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-01-v1.png",
+      "image": "/images/chapters/revised-p1-step-01-v2.png",
       "kit": "/labs/chapters/revised-p1-step-01.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2109,7 +2109,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-02-v1.png",
+      "image": "/images/chapters/revised-p1-step-02-v3.png",
       "kit": "/labs/chapters/revised-p1-step-02.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2127,7 +2127,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-03-v1.png",
+      "image": "/images/chapters/revised-p1-step-03-v3.png",
       "kit": "/labs/chapters/revised-p1-step-03.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2145,7 +2145,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-04-v1.png",
+      "image": "/images/chapters/revised-p1-step-04-v2.png",
       "kit": "/labs/chapters/revised-p1-step-04.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2163,7 +2163,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-05-v1.png",
+      "image": "/images/chapters/revised-p1-step-05-v2.png",
       "kit": "/labs/chapters/revised-p1-step-05.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2181,7 +2181,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-06-v1.png",
+      "image": "/images/chapters/revised-p1-step-06-v5.png",
       "kit": "/labs/chapters/revised-p1-step-06.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2199,7 +2199,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-07-v1.png",
+      "image": "/images/chapters/revised-p1-step-07-v2.png",
       "kit": "/labs/chapters/revised-p1-step-07.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
@@ -2217,7 +2217,7 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-08-v1.png",
+      "image": "/images/chapters/revised-p1-step-08-v3.png",
       "kit": "/labs/chapters/revised-p1-step-08.zip",
       "fullKit": true,
       "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",

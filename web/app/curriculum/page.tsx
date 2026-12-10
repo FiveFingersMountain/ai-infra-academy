@@ -1,8 +1,20 @@
 import Link from "next/link";
-import {CurriculumOrientation,CurriculumDomainMap} from "../components/curriculum-map";
-import {PathFinder} from "../components/path-finder";
-import {KnowledgeAtlas} from "../components/curriculum-experience";
-import {curriculumStages,courseBySku,courseHref,plannedCourses} from "@/lib/curriculum";
-
-export const metadata={title:"完整课程体系与学习路径",description:"四个学习阶段、七个 AI 技术领域、四条专业路径。明确 13 个课程与服务的定位、先修、项目验收和待上线内容。"};
-export default function CurriculumPage(){return <><section className="ac-page-hero cm-system-hero"><div className="container"><p className="ac-eyebrow">THE CURRICULUM / FROM A SYSTEM MAP TO A LEARNING PATH</p><h1>看懂全局。选定主线。<br/><em>做出一个完整系统。</em></h1><p className="ac-muted">以同一个知识库 AI 服务为贯穿案例：应用让回答有依据，推理处理计算与调度，平台提供算力，训练更新模型，交付治理连接运行约束。使用现成权重即可走应用与推理路径，训练另设专修。</p><div className="ac-hero-actions"><Link href="/?demo=1#system-experience" className="btn btn-primary">先看 3D 业务流 ↗</Link><a href="#paths" className="btn btn-ghost">直接选择学习路径 ↓</a></div><nav className="cm-page-nav" aria-label="课程体系页目录"><a href="#curriculum-overview">01 学习阶段</a><a href="#domain-map">02 领域与课程</a><a href="#paths">03 专业路径</a><a href="#course-index">04 全部入口</a><a href="#roadmap">05 待上线规划</a><a href="#curriculum-check">06 项目验收</a></nav></div></section><CurriculumOrientation/><CurriculumDomainMap/><PathFinder expanded/><section className="container ac-section" id="course-index"><div className="cm-section-heading"><div><p className="ac-eyebrow">13 OFFERINGS, DISTINCT ROLES</p><h2>现有 13 个入口，各有自己的位置。</h2><p>定位课、工程课、整合项目、资料和企业服务分别承担不同任务。按阶段阅读，不用从产品编号猜顺序。</p></div><Link href="/courses" className="ac-text-link">按阶段比较大纲与价格 ↗</Link></div><div className="cm-course-index">{curriculumStages.map(stage=><div key={stage.id}><header><span>{stage.number}</span><div><h3>{stage.title}</h3><p>{stage.question}</p></div></header><ul>{stage.skus.map(sku=>{const p=courseBySku(sku);return <li key={sku}><Link href={courseHref(sku)}>{p.title} <span>↗</span></Link><small>{sku==="b1"?"定制服务":sku==="fieldguide"?"参考资料":p.prerequisite}</small></li>;})}</ul></div>)}</div></section><section className="container ac-section" id="roadmap"><p className="ac-eyebrow">VISIBLE GAPS, CLEAR BOUNDARIES</p><h2>把能力缺口留清楚，把上线状态讲明白。</h2><p className="ac-muted">这些独立课程正在规划。现有课程中的相关专题会继续可读，独立新课尚未开放购买。</p><div className="cm-roadmap">{plannedCourses.map(p=><Link href={`/courses/${p.slug}`} key={p.slug}><span className="cm-status">待上线</span><h3>{p.title} ↗</h3><p>{p.why}</p><small>查看拟定目标与当前替代入口</small></Link>)}</div></section><KnowledgeAtlas/><section className="container ac-section cm-checkpoint" id="curriculum-check"><p className="ac-eyebrow">RETURN TO THE WHOLE / VERIFY YOUR CAPABILITY</p><h2>最后，回到同一个系统，检查你能交付什么。</h2><ol><li><b>解释</b><span>在七域图中定位职责，说清输入、输出与上下游。</span></li><li><b>实现</b><span>按所选方向完成代码、环境与最小可运行系统。</span></li><li><b>验证</b><span>保留基线、对照实验、失败案例与恢复证据。</span></li><li><b>交付</b><span>提交可复现报告，说明成本、边界与工程取舍。</span></li></ol><Link href="/projects" className="btn btn-primary">查看各方向项目与验收标准 ↗</Link><Link href="/methodology" className="ac-text-link">了解目标、练习与评估如何对齐 ↗</Link></section></>;}
+import {engineeringLabs} from "@/lib/engineering-labs";
+import {architectureLayers} from "@/lib/architecture";
+import {ArchitectureLessons} from "../components/architecture";
+import {Architecture3DTower} from "../components/architecture-3d";
+import {GuidedPath} from "../components/guided-path";
+export const metadata={title:"六层 AI 课程地图",description:"按底层硬件、算子、推理框架、训练框架、Agent 平台与应用组织已有课程和实训专题。"};
+export default function CurriculumPage(){return <div className="ax-page"><section className="container ax-page-heading"><p className="ax-overline">THE AI STACK · 六层课程体系</p><h1>看清整套系统，<br/>找到你的下一课。</h1><p className="ax-lead">从底层硬件走到应用，按技术职责组织学习。<br/>每一层直接连接已有课件、实验与课程。</p></section><div className="container"><Architecture3DTower/></div><div className="container"><GuidedPath/></div><div className="container ax-curriculum-layout"><nav className="ax-layer-nav" aria-label="六层课程导航">{architectureLayers.map((l,i)=><Link key={l.id} href={`#${l.id}`}><span>0{i+1}</span>{l.title}</Link>)}<Link href="#start">入门建议</Link></nav><ArchitectureLessons/></div><EngineeringLabs/><section className="container ax-section" id="start"><div className="ax-section-title"><div><p className="ax-overline">选择你的起点</p><h2>先学哪一层，由你来定。</h2></div></div><div className="ax-start-grid"><article><span>刚开始接触 AI</span><h3>先做一个小作品</h3><p>用免费 WorkBuddy 课程体验 AI 工具，再通过 AI 工程入门补齐代码、容器与部署基础。</p><Link href="/workbuddy">从免费课开始 ↗</Link></article><article><span>已经会写代码</span><h3>围绕问题选一层</h3><p>服务慢，选推理框架；多卡任务难排查，选训练框架；想做知识库，选应用。</p><Link href="/courses">按层筛选课程 ↗</Link></article><article><span>准备深入工程实践</span><h3>用项目连接各层</h3><p>选一个贯穿项目，结合性能分析、监控、评测与交付，验证自己的工程判断。</p><Link href="/projects">看项目与验收 ↗</Link></article></div><p className="ax-footnote">架构层次用于组织知识，各层可以按需学习；训练与推理服务对应不同工作流。已有专题按原课程权限访问。</p></section><span id="paths"/><span id="course-index"/></div>;}
+function EngineeringLabs() {
+  return <section className="container ax-section" id="engineering-labs">
+    <div className="ax-section-title"><h2>独立工程实训</h2></div>
+    <div className="ax-start-grid">
+      {engineeringLabs.map((lab) => <article key={lab.slug}>
+        <h3>{lab.title}</h3>
+        <p>{lab.description}</p>
+        <Link href={`/engineering-labs/${lab.slug}`}>实验步骤与代码 ↗</Link>
+      </article>)}
+    </div>
+  </section>;
+}

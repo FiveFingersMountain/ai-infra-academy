@@ -1,4 +1,5 @@
 "use client";
+import {presentCourseData} from "./course-names";
 
 // Shared API client + types for the workspace environment platform.
 
@@ -60,7 +61,7 @@ export async function wsApi<T = unknown>(
         : `请求失败（${res.status}），请检查后重试`;
     throw new Error(detail);
   }
-  return res.json() as Promise<T>;
+  return presentCourseData(await res.json()) as T;
 }
 
 export const VENDOR_LABEL: Record<string, string> = {

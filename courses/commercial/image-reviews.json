@@ -1,13 +1,293 @@
 {
   "reviewer": "AI editorial and technical review; not external expert certification",
   "chapters": {
-    "revised-rag-step-01": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Replace screenshot-like document/vector counts with the actual six-field contract example", "Do not imply a real execution receipt"]},
-    "revised-rag-step-02": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Expected overlap is not an error", "Model input limits depend on model/tokenizer/version", "Use characters consistently in the arithmetic example"]},
-    "revised-rag-step-03": {"reviewed_version": 1, "status": "needs-revision", "issues": ["TF-IDF is not a BM25 implementation", "No universal semantic-retrieval superiority or score threshold"]},
-    "revised-rag-step-04": {"reviewed_version": 1, "status": "needs-revision", "issues": ["No universal 100000-chunk Flat/HNSW boundary", "Larger k does not guarantee recovery of missing evidence"]},
-    "revised-u2-step-01": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Reproducibility is conditional on a declared environment, not every machine", "Remove invented observed tool versions and real-measurement labels"]},
-    "revised-u2-step-02": {"reviewed_version": 1, "status": "needs-revision", "issues": ["Local success plus remote failure does not prove a security-group root cause", "Check binding, namespace, routes and policy before changes"]},
-    "revised-u2-step-03": {"reviewed_version": 1, "status": "needs-revision", "issues": ["No unmeasured 500MB acceptance limit or build/push speed promise", "Distinguish static definition checks and actual builds"]},
-    "revised-u2-step-04": {"reviewed_version": 1, "status": "needs-revision", "issues": ["A newly unready Pod should not wait for three failed probes before initial traffic exclusion", "Separate readyz and healthz semantics", "Remove zero-failure rollout promise"]}
+    "revised-rag-step-01": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "bcb60b729b9688e405b56a39bed92f5c65cacece9a9fc96477b8889209af831a",
+      "image": "/images/chapters/revised-rag-step-01-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": [],
+      "previous_issues": [
+        "Replace screenshot-like document/vector counts with the actual six-field contract example",
+        "Do not imply a real execution receipt"
+      ]
+    },
+    "revised-rag-step-02": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "2d2c4580014d00b7b003239e90e6ffa612c4736d38f38b237a5ff22adbe73ea8",
+      "image": "/images/chapters/revised-rag-step-02-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": [],
+      "previous_issues": [
+        "Expected overlap is not an error",
+        "Model input limits depend on model/tokenizer/version",
+        "Use characters consistently in the arithmetic example"
+      ]
+    },
+    "revised-rag-step-03": {
+      "reviewed_version": 4,
+      "checked_on": "2026-12-10",
+      "sha256": "421c2e9f22ea97a1d12a2d6eae4521b3b2777e1e8d79174fdb0553034a60bd46",
+      "image": "/images/chapters/revised-rag-step-03-v4.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": [],
+      "previous_issues": [
+        "TF-IDF is not a BM25 implementation",
+        "No universal semantic-retrieval superiority or score threshold",
+        "The numerical cosine table is corrected, but the illustrative axes and the vector coordinate labels still require visual reconciliation."
+      ],
+      "resolution": "Used a schematic xy-plane view to compare directions, with a on +x and b at 45 degrees. The out-of-plane c is only in the table. The table verifies the norms, cos(a,b) ≈ 0.7071 and cos(a,c) = 0."
+    },
+    "revised-rag-step-04": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "587a7fb8843ec96b4367c2e4be7e97dab1c23e9a1f521e7b48eff88db777cf19",
+      "image": "/images/chapters/revised-rag-step-04-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": [],
+      "previous_issues": [
+        "No universal 100000-chunk Flat/HNSW boundary",
+        "Larger k does not guarantee recovery of missing evidence"
+      ]
+    },
+    "revised-u2-step-01": {
+      "reviewed_version": 1,
+      "status": "needs-revision",
+      "issues": [
+        "Reproducibility is conditional on a declared environment, not every machine",
+        "Remove invented observed tool versions and real-measurement labels"
+      ]
+    },
+    "revised-u2-step-02": {
+      "reviewed_version": 1,
+      "status": "needs-revision",
+      "issues": [
+        "Local success plus remote failure does not prove a security-group root cause",
+        "Check binding, namespace, routes and policy before changes"
+      ]
+    },
+    "revised-u2-step-03": {
+      "reviewed_version": 4,
+      "checked_on": "2026-11-14",
+      "sha256": "47ec827894bc0a70593997f8e2bdfb23b310222d1e7097244f35c5aabe002223",
+      "image": "/images/chapters/revised-u2-step-03-v4.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": [],
+      "previous_issues": [
+        "No unmeasured 500MB acceptance limit or build/push speed promise",
+        "Distinguish static definition checks and actual builds"
+      ]
+    },
+    "revised-u2-step-04": {
+      "reviewed_version": 1,
+      "status": "needs-revision",
+      "issues": [
+        "A newly unready Pod should not wait for three failed probes before initial traffic exclusion",
+        "Separate readyz and healthz semantics",
+        "Remove zero-failure rollout promise"
+      ]
+    },
+    "revised-u4-step-03": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "0bce96c5f29d4b8ac512b9b1b9173c9424867bebf9d0230ca9a561ac004822a0",
+      "image": "/images/chapters/revised-u4-step-03-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-u4-review": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "4d30748055ad14e312ce8e18483794a5524eca2bf636ed3bbc690e46e3bf27c8",
+      "image": "/images/chapters/revised-u4-review-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p4-step-06": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "d1bc3b85be6659623d8698755290cc5c8bd5b31b28ff89869c68e32c2bd58614",
+      "image": "/images/chapters/revised-p4-step-06-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-01": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "fa605135faea797b55525aef7a82ba1fd09ac10d789674d42163eddc8ac6454f",
+      "image": "/images/chapters/revised-p1-step-01-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-02": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "ba807749541d5edd410db0c1f12ef12829bc6c6c55584594a44c8e7410c0f6a9",
+      "image": "/images/chapters/revised-p1-step-02-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-03": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "d5329a4b33907b784f0c58838d3907f0bd0ca36654bac5deb0ccd4157afef31c",
+      "image": "/images/chapters/revised-p1-step-03-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-04": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "2187340e7374ffceb82003f2733fc49f17b0ba12277efb0c68af49001f61bccc",
+      "image": "/images/chapters/revised-p1-step-04-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-05": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "df49a1af5a2028aeeb596c604566c5a0c4c132224de6bfb2a6d9636e15656820",
+      "image": "/images/chapters/revised-p1-step-05-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-07": {
+      "reviewed_version": 2,
+      "checked_on": "2026-11-14",
+      "sha256": "ab8ce796c8b73ba1781daf49abee0ae8d0fcbc54c2eaddc1f8789230485e5cb7",
+      "image": "/images/chapters/revised-p1-step-07-v2.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-08": {
+      "reviewed_version": 3,
+      "checked_on": "2026-11-14",
+      "sha256": "6a77f3358086ddc333fe30b484fab0a73cbb9f5d39d41acd920393ef14b19258",
+      "image": "/images/chapters/revised-p1-step-08-v3.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    },
+    "revised-p1-step-06": {
+      "reviewed_version": 5,
+      "checked_on": "2026-11-14",
+      "sha256": "5712f0065f695ea4151fe9b965bb1e0eba58fba51d26d9d8330cd95dca5797c7",
+      "image": "/images/chapters/revised-p1-step-06-v5.png",
+      "status": "reviewed-current-version",
+      "scope": [
+        "visible technical labels and arithmetic",
+        "current chapter fixture and execution scope",
+        "teaching input vs actual hardware",
+        "CLI entry and evidence boundaries"
+      ],
+      "external_expert": "pending",
+      "issues": []
+    }
   }
 }

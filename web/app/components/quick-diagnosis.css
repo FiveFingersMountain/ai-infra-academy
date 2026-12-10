@@ -1,0 +1,51 @@
+/* Quick diagnosis quiz + spaced review queue: light-theme interactive practice. */
+.qd-wrap{padding-top:56px;padding-bottom:10px}
+.qd-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start}
+.qd-card{border:1px solid #d5e3eb;border-radius:14px;background:#fff;box-shadow:0 10px 30px #1b3d570a;padding:24px}
+.qd-card h2{font-size:22px;letter-spacing:-.02em;color:#1e3c50;font-weight:650;line-height:1.5}
+.qd-sub{font-size:12.5px;color:#5a7285;line-height:1.85;margin-top:8px}
+.qd-progress{display:flex;gap:6px;margin:18px 0 6px}
+.qd-progress i{flex:1;height:5px;border-radius:4px;background:#e3edf2}
+.qd-progress i.is-done{background:#2d7d9c}
+.qd-progress i.is-wrong{background:#c96a4a}
+.qd-q{font-size:16px;font-weight:600;color:#203f53;line-height:1.75;margin:12px 0 16px}
+.qd-options{display:flex;flex-direction:column;gap:9px}
+.qd-option{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1px solid #d4e2ea;border-radius:10px;background:#fbfdfe;color:#38586c;font-size:13px;line-height:1.8;cursor:pointer;transition:border-color .15s,background .15s}
+.qd-option:hover:not(:disabled){border-color:#7aa6ba;background:#f0f7fa}
+.qd-option:disabled{cursor:default}
+.qd-option i{font-style:normal;font:11px/1.6 Consolas,monospace;color:#2d7d9c;border:1px solid #cfe2ec;border-radius:6px;padding:4px 6px;background:#eef6f9;flex-shrink:0}
+.qd-option.is-correct{border-color:#2f8a68;background:#eef7f1;color:#1f5a43}
+.qd-option.is-wrong{border-color:#cf7a58;background:#fdf1ec;color:#8f4a30}
+.qd-feedback{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:12.5px;line-height:1.9}
+.qd-feedback.is-right{background:#eef7f1;border:1px solid #c5e2d2;color:#1f5a43}
+.qd-feedback.is-wrong{background:#fdf1ec;border:1px solid #efc9b9;color:#7c4a34}
+.qd-feedback b{display:block;font-size:13px;margin-bottom:4px}
+.qd-next{margin-top:14px;padding:10px 18px;border:0;border-radius:8px;background:#176b86;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.qd-next:hover{background:#11536a}
+.qd-result{margin-top:16px;padding:16px 17px;border:1px solid #d7e6ee;border-radius:12px;background:#f4f9fb}
+.qd-score{font-size:26px;font-weight:700;color:#176b86;letter-spacing:-.02em}
+.qd-score small{font-size:12px;color:#5a7285;font-weight:500}
+.qd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qd-chip{font-size:12px;padding:6px 10px;border-radius:999px;line-height:1.4}
+.qd-chip.is-ok{background:#eef7f1;color:#236c52;border:1px solid #c5e2d2}
+.qd-chip.is-gap{background:#fdf1ec;color:#8f4a30;border:1px solid #efc9b9}
+.qd-reco{border-top:1px dashed #d5e3eb;padding-top:14px;margin-top:14px}
+.qd-reco b{font-size:13px;color:#203f53;display:block;margin-bottom:6px}
+.qd-reco .btn{font-size:12px;padding:9px 14px}
+.qd-note{font-size:10.5px;color:#7b8e99;line-height:1.8;margin-top:14px}
+.qd-replay{display:inline-block;margin-top:12px;font-size:12px;color:#176b86;font-weight:600;cursor:pointer;border:0;background:none;padding:0}
+.qd-replay:hover{color:#0d4359}
+.qd-queue{position:sticky;top:104px}
+.qd-queue h2{display:flex;align-items:center;gap:9px}
+.qd-queue-dot{width:8px;height:8px;border-radius:50%;background:#2f8a68;box-shadow:0 0 0 4px #e3f1ea}
+.qd-queue-count{font-size:12px;color:#5a7285;margin:10px 0 14px}
+.qd-queue-list{display:flex;flex-direction:column;gap:10px}
+.qd-queue-item{border:1px solid #d9e5ec;border-radius:10px;padding:13px 15px;background:#fbfdfe}
+.qd-queue-item.is-due{border-left:4px solid #c96a4a;background:#fff}
+.qd-queue-item b{font-size:13px;color:#203f53;line-height:1.6;display:block}
+.qd-queue-item b a{color:#176b86}
+.qd-queue-item span{font-size:11px;color:#6a8091;display:block;margin-top:5px}
+.qd-queue-empty{border:1px dashed #c7d8e2;border-radius:10px;padding:20px;text-align:center;font-size:12.5px;color:#5a7285;line-height:1.9}
+.qd-queue-empty a{color:#176b86;font-weight:600}
+@media(max-width:960px){.qd-grid{grid-template-columns:1fr}.qd-queue{position:static;margin-top:0}}
+@media(max-width:560px){.qd-card{padding:18px}.qd-option{font-size:12.5px}.qd-q{font-size:15px}}

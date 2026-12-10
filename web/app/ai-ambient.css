@@ -1,0 +1,25 @@
+/* AI ambient backdrop: a fixed overlay that floats behind all page content.
+   The body background itself stays untouched (QA asserts rgb(251,252,253));
+   this layer adds tech-graph grid, soft light blobs and slow drifting orbs. */
+.ai-ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background-image:
+    radial-gradient(44% 36% at 16% 10%, rgba(23,107,134,.10), transparent 62%),
+    radial-gradient(36% 30% at 86% 18%, rgba(25,116,94,.08), transparent 60%),
+    radial-gradient(32% 28% at 74% 82%, rgba(40,95,155,.07), transparent 58%),
+    radial-gradient(26% 22% at 6% 86%, rgba(23,107,134,.06), transparent 62%),
+    radial-gradient(28% 24% at 50% 46%, rgba(23,107,134,.04), transparent 60%),
+    linear-gradient(rgba(23,107,134,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,107,134,.05) 1px, transparent 1px),
+    radial-gradient(rgba(23,107,134,.16) 1.1px, transparent 1.3px);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,46px 46px,46px 46px,92px 92px;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+.ai-ambient::before,.ai-ambient::after{content:"";position:absolute;border-radius:50%;will-change:transform}
+.ai-ambient::before{width:540px;height:540px;left:-160px;top:-140px;
+  background:radial-gradient(circle at 35% 35%,rgba(159,216,232,.55),transparent 66%);
+  filter:blur(70px);opacity:.9;animation:ai-drift-a 28s ease-in-out infinite alternate}
+.ai-ambient::after{width:480px;height:480px;right:-140px;bottom:-160px;
+  background:radial-gradient(circle at 60% 40%,rgba(180,224,201,.55),transparent 64%);
+  filter:blur(72px);opacity:.85;animation:ai-drift-b 34s ease-in-out infinite alternate}
+@keyframes ai-drift-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(130px,90px,0) scale(1.14)}}
+@keyframes ai-drift-b{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-110px,-80px,0) scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.ai-ambient::before,.ai-ambient::after{animation:none}}

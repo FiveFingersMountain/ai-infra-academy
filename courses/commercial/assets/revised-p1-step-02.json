@@ -1,7 +1,7 @@
 {
   "uid": "revised-p1-step-02",
-  "status": "generated-awaiting-visual-review",
-  "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1ce21-c359-7a52-a3ab-a4b2b08b2ef6\\exec-5e793613-ddc9-4a6d-bd2f-648861ae174e.png",
-  "output": "/images/chapters/revised-p1-step-02-v1.png",
-  "sha256": "86c5d6934356ec46f6ce4c2f612c505e60a2c180c4e6cc5303b09c5453d31bd4"
+  "status": "ai-reviewed-current-version",
+  "source": "C:\\Users\\wanghongxin\\.codex\\generated_images\\01a1d7e5-518b-70e0-9cb3-6e7afc7ab18e\\exec-b1fe5370-590f-40c0-b60f-ad529ecb9a83.png",
+  "output": "/images/chapters/revised-p1-step-02-v3.png",
+  "sha256": "ba807749541d5edd410db0c1f12ef12829bc6c6c55584594a44c8e7410c0f6a9"
 }
