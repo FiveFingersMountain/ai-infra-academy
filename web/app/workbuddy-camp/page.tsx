@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./camp.css";
 import campModules from "@/content/workbuddy-camp-modules.json";
 import testimonials from "@/content/workbuddy-camp-testimonials.json";
+import { getAllTemplates } from "@/lib/camp-templates";
 
 export const metadata: Metadata = {
   title: "WorkBuddy 3 天 AI 办公实战营",
@@ -165,17 +166,51 @@ export default function WorkBuddyCampPage() {
       <section className="mb-16">
         <h2 className="text-3xl font-bold text-center mb-8">学完带走什么</h2>
         <div className="grid md:grid-cols-2 gap-4">
-          {campModules.deliverables.map((item, index) => (
-            <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded">
-              <span className="text-blue-600 font-bold">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <p className="font-semibold">{item.name}</p>
-                <p className="text-xs text-gray-500">{item.category}</p>
+          {campModules.deliverables.map((item, index) => {
+            const templateMatch = getAllTemplates().find(
+              (t) => t.name === item.name
+            );
+            const content = (
+              <>
+                <span className="text-blue-600 font-bold">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="font-semibold">{item.name}</p>
+                  <p className="text-xs text-gray-500">{item.category}</p>
+                </div>
+              </>
+            );
+
+            if (templateMatch) {
+              return (
+                <Link
+                  key={index}
+                  href={`/workbuddy-camp/templates/${templateMatch.id}`}
+                  className="flex items-start gap-3 p-3 bg-gray-50 rounded hover:bg-blue-50 hover:shadow-sm transition-colors"
+                >
+                  {content}
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                key={index}
+                className="flex items-start gap-3 p-3 bg-gray-50 rounded"
+              >
+                {content}
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+        <div className="text-center mt-6">
+          <Link
+            href="/workbuddy-camp/templates"
+            className="text-blue-600 font-semibold hover:underline"
+          >
+            查看全部 15 个模板详情 →
+          </Link>
         </div>
       </section>
 
