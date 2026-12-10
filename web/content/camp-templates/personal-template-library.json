@@ -1,0 +1,26 @@
+{
+  "id": "personal-template-library",
+  "name": "个人 AI 模板库结构",
+  "module": "day3-module3",
+  "scenario": "需要建立个人的 AI 模板库，方便复用和迭代。",
+  "prompt_template": "【角色】你是一位资深知识管理专家。\n\n【任务】帮我设计个人 AI 模板库的结构。\n\n【输入】\n{{我的主要工作场景清单}}\n\n【输出要求】\n1. **分类体系**：按场景分类（会议、文档、数据等）\n2. **模板清单**：每个场景需要的模板列表\n3. **存储结构**：文件夹组织方式\n4. **命名规范**：模板命名规则\n5. **版本管理**：模板迭代方式\n6. **质量检查**：定期检查机制\n\n【质量要求】\n- 分类必须清晰\n- 命名必须规范\n- 版本管理必须简单\n- 质量检查必须可操作",
+  "variables": ["我的主要工作场景清单"],
+  "output_structure": [
+    { "section": "分类体系", "format": "bullet_list" },
+    { "section": "模板清单", "format": "table", "columns": ["场景", "模板名称", "用途", "优先级"] },
+    { "section": "存储结构", "format": "tree" },
+    { "section": "命名规范", "format": "bullet_list" },
+    { "section": "版本管理", "format": "numbered_list" },
+    { "section": "质量检查", "format": "bullet_list" }
+  ],
+  "validation_checklist": [
+    "分类是否清晰？",
+    "命名是否规范？",
+    "版本管理是否简单？",
+    "质量检查是否可操作？"
+  ],
+  "common_mistakes": [
+    { "mistake": "分类太细，模板找不到", "fix": "控制在 5-7 个大类" },
+    { "mistake": "没有版本管理，模板混乱", "fix": "每个模板必须有版本号和更新日期" }
+  ]
+}

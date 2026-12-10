@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "course": "WorkBuddy 3 天 AI 办公实战营",
+  "materials": {
+    "day1": {
+      "title": "Day 1 - 建立 AI 工作习惯",
+      "duration": "3 小时",
+      "modules": [
+        {
+          "id": "day1-module1",
+          "name": "AI 办公认知重构",
+          "duration": "45 分钟",
+          "template": "competitive-analysis",
+          "deliverables": ["竞品分析模板", "验证清单"],
+          "exercise": "选 2 个竞品，完成对比分析"
+        },
+        {
+          "id": "day1-module2",
+          "name": "第一个 AI 工作流",
+          "duration": "45 分钟",
+          "template": "weekly-report",
+          "deliverables": ["周报模板", "验证清单"],
+          "exercise": "整理本周工作，生成周报"
+        },
+        {
+          "id": "day1-module3",
+          "name": "质量验证方法",
+          "duration": "45 分钟",
+          "template": "quality-verification",
+          "deliverables": ["质量验证模板", "自检提示词"],
+          "exercise": "验证 Day 1 的前 2 个输出"
+        }
+      ]
+    },
+    "day2": {
+      "title": "Day 2 - 场景化工作流实战",
+      "duration": "3 小时",
+      "modules": [
+        {
+          "id": "day2-module1",
+          "name": "会议场景工作流",
+          "duration": "45 分钟",
+          "templates": ["meeting-notes", "follow-up-email"],
+          "deliverables": ["会议纪要模板", "跟进邮件模板"],
+          "exercise": "整理一场会议，发送跟进邮件"
+        },
+        {
+          "id": "day2-module2",
+          "name": "文档场景工作流",
+          "duration": "45 分钟",
+          "templates": ["proposal-outline", "writing-checklist"],
+          "deliverables": ["方案大纲模板", "写作检查清单"],
+          "exercise": "写一份方案大纲，完成质量检查"
+        },
+        {
+          "id": "day2-module3",
+          "name": "数据场景工作流",
+          "duration": "45 分钟",
+          "templates": ["data-analysis", "insight-generation"],
+          "deliverables": ["数据分析模板", "洞察生成提示词"],
+          "exercise": "分析一份数据，提炼 3 个洞察"
+        }
+      ]
+    },
+    "day3": {
+      "title": "Day 3 - 系统化与自动化",
+      "duration": "3 小时",
+      "modules": [
+        {
+          "id": "day3-module1",
+          "name": "工作流串联",
+          "duration": "45 分钟",
+          "template": "workflow-map",
+          "deliverables": ["个人 AI 工作流地图"],
+          "exercise": "绘制个人工作流地图"
+        },
+        {
+          "id": "day3-module2",
+          "name": "批量处理技巧",
+          "duration": "45 分钟",
+          "templates": ["batch-generation", "variable-replacement"],
+          "deliverables": ["批量生成模板", "变量替换提示词"],
+          "exercise": "批量生成 10 封个性化邮件"
+        },
+        {
+          "id": "day3-module3",
+          "name": "个人 AI 系统搭建",
+          "duration": "45 分钟",
+          "templates": ["template-library", "self-check-prompt", "review-template"],
+          "deliverables": ["个人 AI 模板库结构", "自检提示词", "复盘模板"],
+          "exercise": "建立个人模板库，完成课程复盘"
+        }
+      ]
+    }
+  },
+  "total_templates": 15,
+  "total_exercises": 9,
+  "total_deliverables": 15
+}

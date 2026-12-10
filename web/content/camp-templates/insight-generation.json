@@ -1,0 +1,13 @@
+{
+  "id": "insight-generation",
+  "name": "洞察生成提示词",
+  "description": "从数据中提炼可操作的洞察",
+  "prompt": "请帮我从以下数据中提炼洞察：\n\n【数据背景】\n{{background}}\n\n【数据摘要】\n{{summary}}\n\n请按以下框架生成洞察：\n1. 发生了什么（What）\n2. 为什么发生（Why）\n3. 意味着什么（So What）\n4. 下一步行动（Now What）\n\n每个洞察用 1-2 句话表达，确保可操作。",
+  "example": "从用户行为数据中提炼洞察",
+  "checklist": [
+    "是否回答了 What/Why/So What/Now What",
+    "洞察是否可操作",
+    "是否有数据支撑",
+    "是否简洁明了"
+  ]
+}

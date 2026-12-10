@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import "./camp.css";
 import campModules from "@/content/workbuddy-camp-modules.json";
+import testimonials from "@/content/workbuddy-camp-testimonials.json";
 
 export const metadata: Metadata = {
   title: "WorkBuddy 3 天 AI 办公实战营",
@@ -177,6 +179,58 @@ export default function WorkBuddyCampPage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <section className="mb-16">
+        <h2 className="text-3xl font-bold text-center mb-8">学员反馈</h2>
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          {testimonials.testimonials.map((t) => (
+            <div key={t.id} className="bg-white rounded-lg shadow-sm border p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-4xl">{t.avatar}</span>
+                <div>
+                  <p className="font-semibold">{t.name}</p>
+                  <p className="text-sm text-gray-500">{t.role}</p>
+                </div>
+              </div>
+              <div className="space-y-3 text-sm">
+                <div>
+                  <span className="text-gray-400 text-xs">学习前：</span>
+                  <p className="text-gray-600">{t.before}</p>
+                </div>
+                <div>
+                  <span className="text-gray-400 text-xs">学习后：</span>
+                  <p className="text-gray-600">{t.after}</p>
+                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <p className="text-blue-600 font-bold">{t.highlight}</p>
+                <p className="text-xs text-gray-500 mt-1">使用：{t.template_used}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="bg-blue-50 rounded-lg p-6 text-center">
+          <div className="grid md:grid-cols-4 gap-6">
+            <div>
+              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.avg_time_saved}</p>
+              <p className="text-sm text-gray-600 mt-1">平均节省时间</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.avg_efficiency_gain}</p>
+              <p className="text-sm text-gray-600 mt-1">效率提升</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.satisfaction_rate}</p>
+              <p className="text-sm text-gray-600 mt-1">学员推荐</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.completion_rate}</p>
+              <p className="text-sm text-gray-600 mt-1">完课率</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing */}
       <section id="pricing" className="mb-16">
         <h2 className="text-3xl font-bold text-center mb-8">选择适合你的版本</h2>
@@ -223,6 +277,31 @@ export default function WorkBuddyCampPage() {
               咨询团队版 →
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Email Signup */}
+      <section className="mb-16">
+        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 text-center">
+          <h2 className="text-2xl font-bold mb-3">还有疑问？</h2>
+          <p className="text-gray-600 mb-6">
+            留下邮箱，我们会发送课程详细大纲、学员案例和限时优惠码
+          </p>
+          <form className="flex gap-3 max-w-md mx-auto" action="/api/camp-signup" method="POST">
+            <input
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              required
+              className="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:outline-none"
+            />
+            <button type="submit" className="btn btn-primary">
+              获取资料
+            </button>
+          </form>
+          <p className="text-xs text-gray-500 mt-3">
+            我们尊重你的隐私，不会发送垃圾邮件
+          </p>
         </div>
       </section>
 

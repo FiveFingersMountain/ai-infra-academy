@@ -1,0 +1,76 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "李经理",
+      "role": "互联网公司产品经理",
+      "avatar": "👨‍💼",
+      "before": "每周花 8 小时整理需求和写文档，经常遗漏关键信息",
+      "after": "现在 2 小时搞定，质量反而更高了",
+      "highlight": "效率提升 75%",
+      "template_used": "需求澄清模板 + 文档写作工作流",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "name": "张主管",
+      "role": "制造业运营主管",
+      "avatar": "👩‍💼",
+      "before": "会议纪要总是记不全，行动项经常漏掉",
+      "after": "现在每场会议都有清晰的行动清单和跟进计划",
+      "highlight": "团队执行力提升 60%",
+      "template_used": "会议纪要模板 + 行动跟进系统",
+      "rating": 5
+    },
+    {
+      "id": 3,
+      "name": "王顾问",
+      "role": "咨询公司高级顾问",
+      "avatar": "👨‍💻",
+      "before": "写方案要花一整天，还要反复修改",
+      "after": "3 小时完成初稿，客户满意度提升",
+      "highlight": "方案交付速度提升 3 倍",
+      "template_used": "方案大纲模板 + 数据洞察生成器",
+      "rating": 5
+    },
+    {
+      "id": 4,
+      "name": "陈总监",
+      "role": "市场部总监",
+      "avatar": "👩‍💼",
+      "before": "竞品分析不够深入，经常漏掉关键信息",
+      "after": "现在能快速产出结构化的竞品报告，洞察更精准",
+      "highlight": "决策质量提升 80%",
+      "template_used": "竞品分析模板 + 数据验证清单",
+      "rating": 5
+    },
+    {
+      "id": 5,
+      "name": "赵经理",
+      "role": "人力资源经理",
+      "avatar": "👨‍💼",
+      "before": "面试反馈整理耗时，经常忘记关键细节",
+      "after": "结构化记录让招聘决策更准确，团队协作更顺畅",
+      "highlight": "招聘效率提升 50%",
+      "template_used": "面试记录模板 + 决策评估系统",
+      "rating": 5
+    },
+    {
+      "id": 6,
+      "name": "刘主管",
+      "role": "客户服务主管",
+      "avatar": "👩‍💻",
+      "before": "客户投诉处理不及时，跟进混乱",
+      "after": "自动化的跟进系统让客户满意度大幅提升",
+      "highlight": "客户满意度提升 45%",
+      "template_used": "客户跟进模板 + 自动化提醒系统",
+      "rating": 5
+    }
+  ],
+  "stats": {
+    "avg_time_saved": "每周节省 6-10 小时",
+    "avg_efficiency_gain": "效率提升 50-80%",
+    "satisfaction_rate": "95% 学员推荐",
+    "completion_rate": "89% 完课率"
+  }
+}
