@@ -31,11 +31,11 @@ export default function CoursesPage() {
         </div>
         <div className="paths-grid paths-grid-two">
           <article className="paths-card paths-practice-card" data-track="beginner">
-            <p className="paths-course-meta">免费课程 · 3 天学习路线</p>
+            <p className="paths-course-meta">初级课程 · 3 天学习路线</p>
             <h3>WorkBuddy 办公入门</h3>
             <p>用真实办公案例练习文档、表格和汇报，学会检查 AI 的输出。</p>
             <dl className="paths-card-outcome"><dt>最终成果</dt><dd>周报、数据表和汇报提纲</dd></dl>
-            <Link href="/workbuddy" className="paths-link">免费学 WorkBuddy <span aria-hidden="true">→</span></Link>
+            <Link href="/workbuddy" className="paths-link">进入课程 <span aria-hidden="true">→</span></Link>
           </article>
           {guidedPractices.filter((practice) => practice.level === "beginner").map((practice) => <PracticeCard key={practice.slug} practice={practice} />)}
         </div>

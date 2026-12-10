@@ -1,15 +1,15 @@
 {
   "slug": "workbuddy-3day",
   "title": "WorkBuddy 办公入门",
-  "kicker": "FREE / 3 DAYS TO PRO",
+  "kicker": "BEGINNER COURSE / 3 DAYS TO PRO",
   "subtitle": "会用浏览器和 Office 就能学。3 天 12 章案例，带你做出周报 + 数据表 + 汇报 PPT 三件套。",
-  "heroEyebrow": "入门级 · 免费课程",
+  "heroEyebrow": "入门级 · 初级课程",
   "heroHeadlineA": "用 WorkBuddy 完成",
   "heroHeadlineB": "你的第一个办公任务。",
   "heroLede": "会用浏览器和 Office 就能学。从给出一份材料开始，练习写周报、整理表格和准备汇报，再逐项核对 AI 的输出。课程按 3 天、12 章安排，也可以按自己的节奏学习。",
   "ctaPrimary": {
-    "label": "免费下载讲义包",
-    "href": "/downloads/workbuddy-3day-kit.zip"
+    "label": "报名 WorkBuddy 实战营",
+    "href": "/workbuddy-camp#pricing"
   },
   "ctaSecondary": {
     "label": "开始第一课",
@@ -29,8 +29,8 @@
       "v": "个办公场景"
     },
     {
-      "k": "0",
-      "v": "元 · 免费下载"
+      "k": "¥2,980",
+      "v": "实战营 · 初级课程"
     }
   ],
   "valueProps": [
@@ -300,8 +300,8 @@
       "指令里写明「只使用我提供的材料，没有出处就写未提及」；要求关键结论附来源位置；对数字、引用、人名公司名抽查；网络信息列出来源交叉验证。"
     ],
     [
-      "免费和付费的边界是什么？",
-      "不同版本在可用模型、任务额度、文件处理、连接器、团队管理上可能有差异，具体权益与价格请以官方说明为准；建议先用免费额度跑通一个高频小场景再评估。"
+      "这门课收费吗？怎么报名？",
+      "这门课是 JINBEI 初级课程体系的一课，不是免费公开课。报名 WorkBuddy 实战营（¥2,980）后解锁全部 12 章讲义、模板、验证清单与作业批改；页面上的章节可以试读，确认适合自己再报名。"
     ],
     [
       "做完的东西怎么验收？",

@@ -20,7 +20,7 @@ export default function HomePage() {
           <h1>从会用 AI，<br />到能交付项目。</h1>
           <p>用 WorkBuddy 完成第一个办公任务，练会可复用的工作流，再按方向学习 AI 工程。</p>
           <div className="paths-actions">
-            <Link href="/workbuddy" className="btn btn-primary">免费学 WorkBuddy <span aria-hidden="true">→</span></Link>
+            <Link href="/workbuddy-camp" className="btn btn-primary">WorkBuddy 实战营 <span aria-hidden="true">→</span></Link>
             <Link href="#learning-levels" className="btn btn-ghost">查看三级课程</Link>
           </div>
         </div>

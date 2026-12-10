@@ -3,431 +3,403 @@ import type { Metadata } from "next";
 import "./camp.css";
 import campModules from "@/content/workbuddy-camp-modules.json";
 import testimonials from "@/content/workbuddy-camp-testimonials.json";
-import { getAllTemplates } from "@/lib/camp-templates";
 
 export const metadata: Metadata = {
-  title: "WorkBuddy 3 天 AI 办公实战营",
+  title: "WorkBuddy 实战营 · 3 天 AI 办公实战营",
   description:
     "3 天，从 AI 小白到 AI 办公高手。带走 10 个可直接复用的工作流模板，每个模板配验证清单和常见错误库。",
 };
 
+const lessonSlugs = [
+  ["competitive-analysis", "weekly-report", "quality-verification"],
+  ["meeting-notes", "proposal-outline", "data-analysis"],
+  ["workflow-map", "batch-generation", "template-library"],
+];
+
+const painPoints = [
+  {
+    icon: "😩",
+    title: "学了不会用",
+    body: "课上演示很酷，回去面对自己的工作，还是不知道从哪开始。",
+  },
+  {
+    icon: "🐌",
+    title: "效率没提升",
+    body: "用 AI 反而更慢了，要反复调整结果，不如自己写来得快。",
+  },
+  {
+    icon: "🧩",
+    title: "缺乏系统性",
+    body: "零散学了很多技巧，工作里还是手动操作，没有可复用的模板。",
+  },
+  {
+    icon: "😰",
+    title: "质量不可控",
+    body: "AI 生成的东西不敢直接用，怕出错被领导骂，不知道怎么检查。",
+  },
+];
+
+const diffRows = [
+  ["教学逻辑", "工具正向教（先讲功能再讲应用）", "场景倒推（从工作场景切入）"],
+  ["交付物", "视频 + PDF 讲义", "三件套（提示词 + 验证清单 + 错误库）"],
+  ["质量保障", "强调 AI 多强大", "教「如何检查 AI 输出」"],
+  ["学习形式", "录播单向输出，完课率 <15%", "直播带练 + 作业批改，完课率 >70%"],
+  ["持续价值", "一次性交付，课程结束就完了", "6 个月模板更新 + 社群答疑"],
+];
+
+const faqs = [
+  {
+    q: "我完全没用过 AI，能跟上吗？",
+    a: "课程从零基础开始。Day 1 会带你完成第一个完整的 AI 工作流，不需要编程基础，会复制粘贴文字就能开始。",
+  },
+  {
+    q: "学完真的能提效吗？",
+    a: "课程训练可复用的工作流和验证方法。效果取决于你的基础和投入，不承诺固定提效比例。但 15 个模板和 10 个验证清单，可以覆盖 80% 的常见办公场景。",
+  },
+  {
+    q: "和其他 AI 课程有什么区别？",
+    a: "大多数课程教工具功能或零散技巧。这门课从工作场景倒推，每个场景配三件套：提示词模板 + 验证清单 + 常见错误库。学完带走的不是笔记，是可以直接复用的工作资产。",
+  },
+  {
+    q: "是录播还是直播？",
+    a: "3 天直播带练，每天有 3 小时实时互动（含实操练习和作业批改）。如果错过直播，可以看回放。",
+  },
+  {
+    q: "课程结束后还能获得支持吗？",
+    a: "购买后 6 个月内免费获取新增场景模板和案例更新。同时加入校友社群，遇到问题可以随时交流。",
+  },
+  {
+    q: "如何退款？",
+    a: "开课前 48 小时可全额退款。开课后不支持退款，但可以把名额转让给其他人。具体规则以订单协议为准。",
+  },
+];
+
 export default function WorkBuddyCampPage() {
   return (
-    <div className="container" style={{ padding: "3rem 1rem", maxWidth: "900px", margin: "0 auto" }}>
-      {/* Hero Section */}
-      <section style={{ textAlign: "center", marginBottom: "4rem" }}>
-        <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-2">
-          WorkBuddy 实战营 · ¥2,980
-        </p>
-        <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-          3 天，从 AI 小白
-          <br />
-          到 AI 办公高手
-        </h1>
-        <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-          带走 <strong>10 个可直接复用的工作流模板</strong>
-          <br />
-          每个配验证清单和常见错误库，学完就能用
-        </p>
-        <div className="flex gap-4 justify-center flex-wrap mb-8">
-          <Link href="#pricing" className="btn btn-primary text-lg px-8 py-3">
-            查看班期与报名 →
-          </Link>
-          <Link href="/workbuddy" className="btn btn-ghost text-lg px-8 py-3">
-            先试免费课
-          </Link>
-        </div>
-        <div className="flex gap-8 justify-center text-sm text-gray-500">
-          <div>
-            <span className="block text-2xl font-bold text-gray-900">3 天</span>
-            <span>直播带练</span>
+    <div className="camp-page">
+      {/* Hero */}
+      <section className="camp-hero">
+        <div className="container camp-hero-inner">
+          <div className="camp-hero-copy">
+            <p className="camp-eyebrow">WorkBuddy 实战营 · ¥2,980</p>
+            <h1>
+              3 天，从 AI 小白
+              <br />
+              到 AI 办公高手
+            </h1>
+            <p className="camp-hero-sub">
+              带走 <strong>10 个可直接复用的工作流模板</strong>
+              ，每个配验证清单和常见错误库，学完就能用。
+            </p>
+            <div className="camp-hero-actions">
+              <Link href="#pricing" className="btn btn-primary">
+                查看班期与报名 →
+              </Link>
+              <Link href="#curriculum" className="btn btn-ghost">
+                查看课程安排
+              </Link>
+            </div>
+            <dl className="camp-hero-stats">
+              <div>
+                <dt>3 天</dt>
+                <dd>直播带练</dd>
+              </div>
+              <div>
+                <dt>10 个</dt>
+                <dd>工作流模板</dd>
+              </div>
+              <div>
+                <dt>9 节</dt>
+                <dd>实战课程</dd>
+              </div>
+              <div>
+                <dt>6 个月</dt>
+                <dd>持续更新</dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <span className="block text-2xl font-bold text-gray-900">10 个</span>
-            <span>工作流模板</span>
-          </div>
-          <div>
-            <span className="block text-2xl font-bold text-gray-900">6 个月</span>
-            <span>持续更新</span>
-          </div>
+
+          <aside className="camp-hero-card">
+            <div className="camp-card-header">一个完整任务的闭环</div>
+            <div className="camp-card-body">
+              <p className="camp-card-label">任务</p>
+              <div className="camp-card-code">
+                老板说：「下午给我一份竞品分析报告」，你只有 3 小时。
+              </div>
+              <p className="camp-card-label">AI 返回</p>
+              <div className="camp-card-code">
+                竞品对比表.xlsx · 差异分析.md · 结论段落.txt
+              </div>
+              <p className="camp-card-label">你带走</p>
+              <ul className="camp-card-checklist">
+                <li>✓ 竞品分析模板（可直接复用）</li>
+                <li>✓ 数据验证清单（防编造数字）</li>
+                <li>✓ 常见错误库（避开 3 个大坑）</li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </section>
 
       {/* Pain Points */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">你是不是也遇到了？</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-            <h3 className="text-xl font-semibold mb-3">😩 学了不会用</h3>
-            <p className="text-gray-700">
-              课上演示很酷，回去面对自己的工作，还是不知道从哪开始。
-            </p>
+      <section className="camp-section camp-pain">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">先对号入座</p>
+            <h2>你是不是也遇到了？</h2>
           </div>
-          <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-            <h3 className="text-xl font-semibold mb-3">🐌 效率没提升</h3>
-            <p className="text-gray-700">
-              用 AI 反而更慢了，要反复调整结果，不如自己写来得快。
-            </p>
-          </div>
-          <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-            <h3 className="text-xl font-semibold mb-3">🧩 缺乏系统性</h3>
-            <p className="text-gray-700">
-              零散学了很多技巧，工作里还是手动操作，没有可复用的模板。
-            </p>
-          </div>
-          <div className="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
-            <h3 className="text-xl font-semibold mb-3">😰 质量不可控</h3>
-            <p className="text-gray-700">
-              AI 生成的东西不敢直接用，怕出错被领导骂，不知道怎么检查。
-            </p>
+          <div className="camp-pain-grid">
+            {painPoints.map((p) => (
+              <article className="camp-pain-card" key={p.title}>
+                <span className="camp-pain-icon" aria-hidden="true">
+                  {p.icon}
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Our Difference */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">我们的做法不一样</h2>
-        <div className="bg-blue-50 p-8 rounded-lg border border-blue-200">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b-2 border-blue-300">
-                <th className="text-left py-3 px-4">维度</th>
-                <th className="text-left py-3 px-4">大多数课程</th>
-                <th className="text-left py-3 px-4">WorkBuddy 实战营</th>
-              </tr>
-            </thead>
-            <tbody className="text-sm">
-              <tr className="border-b border-blue-100">
-                <td className="py-3 px-4 font-semibold">教学逻辑</td>
-                <td className="py-3 px-4 text-gray-600">工具正向教（先讲功能再讲应用）</td>
-                <td className="py-3 px-4 font-semibold">场景倒推（从工作场景切入）</td>
-              </tr>
-              <tr className="border-b border-blue-100">
-                <td className="py-3 px-4 font-semibold">交付物</td>
-                <td className="py-3 px-4 text-gray-600">视频 + PDF 讲义</td>
-                <td className="py-3 px-4 font-semibold">
-                  三件套（提示词 + 验证清单 + 错误库）
-                </td>
-              </tr>
-              <tr className="border-b border-blue-100">
-                <td className="py-3 px-4 font-semibold">质量保障</td>
-                <td className="py-3 px-4 text-gray-600">强调 AI 多强大</td>
-                <td className="py-3 px-4 font-semibold">教"如何检查 AI 输出"</td>
-              </tr>
-              <tr className="border-b border-blue-100">
-                <td className="py-3 px-4 font-semibold">学习形式</td>
-                <td className="py-3 px-4 text-gray-600">录播单向输出，完课率 &lt;15%</td>
-                <td className="py-3 px-4 font-semibold">
-                  直播带练 + 作业批改，完课率 &gt;70%
-                </td>
-              </tr>
-              <tr>
-                <td className="py-3 px-4 font-semibold">持续价值</td>
-                <td className="py-3 px-4 text-gray-600">一次性交付，课程结束就完了</td>
-                <td className="py-3 px-4 font-semibold">6 个月模板更新 + 社群答疑</td>
-              </tr>
-            </tbody>
-          </table>
+      <section className="camp-section camp-diff">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">我们的做法不一样</p>
+            <h2>不是教你用工具，而是给你一套能带走的方法。</h2>
+          </div>
+          <div className="camp-diff-table-wrap">
+            <table className="camp-diff-table">
+              <caption>WorkBuddy 实战营与其他 AI 课程的区别</caption>
+              <thead>
+                <tr>
+                  <th scope="col">维度</th>
+                  <th scope="col">大多数课程</th>
+                  <th scope="col">WorkBuddy 实战营</th>
+                </tr>
+              </thead>
+              <tbody>
+                {diffRows.map((row) => (
+                  <tr key={row[0]}>
+                    <th scope="row">{row[0]}</th>
+                    <td>{row[1]}</td>
+                    <td>{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       {/* Curriculum */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">3 天课程安排</h2>
-        <div className="space-y-6">
-          {campModules.modules.map((day, dayIndex) => {
-            const lessonSlugs = [
-              ["competitive-analysis", "weekly-report", "quality-verification"],
-              ["meeting-notes", "proposal-outline", "data-analysis"],
-              ["workflow-map", "batch-generation", "template-library"],
-            ];
-
-            return (
-              <div key={day.day} className="bg-white rounded-lg shadow-sm border p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="bg-blue-600 text-white px-3 py-1 rounded text-sm font-semibold">
-                    Day {dayIndex + 1}
-                  </span>
-                  <h3 className="text-2xl font-bold">{day.title}</h3>
-                  <span className="text-gray-500 text-sm ml-auto">{day.duration}</span>
-                </div>
-                <p className="text-gray-600 mb-4">{day.objective}</p>
-                <div className="space-y-4">
+      <section className="camp-section camp-curriculum" id="curriculum">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">3 天课程安排</p>
+            <h2>每天 3 小时，由浅入深。</h2>
+            <p>每个模块都是一节完整课程：场景 → 步骤 → 模板 → 验证清单 → 练习。</p>
+          </div>
+          <div className="camp-days">
+            {campModules.modules.map((day, dayIndex) => (
+              <article
+                className={`camp-day-card camp-day-${dayIndex + 1}`}
+                key={day.day}
+              >
+                <header className="camp-day-header">
+                  <span className="camp-day-label">Day {dayIndex + 1}</span>
+                  <h3>{day.title}</h3>
+                  <p>{day.duration}</p>
+                </header>
+                <ul className="camp-day-modules">
                   {day.modules.map((mod, modIndex) => {
                     const slug = lessonSlugs[dayIndex]?.[modIndex];
-                    const content = (
+                    const body = (
                       <>
-                        <h4 className="font-semibold mb-2">{mod.name}</h4>
-                        <p className="text-sm text-gray-600 mb-2">{mod.desc}</p>
-                        <p className="text-xs text-blue-600">
-                          <strong>带走：</strong>
-                          {mod.takeaway}
+                        <h4>{mod.name}</h4>
+                        <p>{mod.desc}</p>
+                        <p className="camp-takeaway">
+                          带走：{mod.takeaway}
                         </p>
                       </>
                     );
-
-                    if (slug) {
-                      return (
-                        <Link
-                          key={mod.name}
-                          href={`/workbuddy-camp/lessons/${slug}`}
-                          className="block bg-gray-50 p-4 rounded hover:bg-blue-50 hover:shadow-sm transition-colors"
-                        >
-                          {content}
-                        </Link>
-                      );
-                    }
-
                     return (
-                      <div key={mod.name} className="bg-gray-50 p-4 rounded">
-                        {content}
-                      </div>
+                      <li key={mod.name}>
+                        {slug ? (
+                          <Link
+                            href={`/workbuddy-camp/lessons/${slug}`}
+                            className="camp-lesson-link"
+                          >
+                            {body}
+                          </Link>
+                        ) : (
+                          body
+                        )}
+                      </li>
                     );
                   })}
-                </div>
-              </div>
-            );
-          })}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Deliverables */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">学完带走什么</h2>
-        <div className="grid md:grid-cols-2 gap-4">
-          {campModules.deliverables.map((item, index) => {
-            const templateMatch = getAllTemplates().find(
-              (t) => t.name === item.name
-            );
-            const content = (
-              <>
-                <span className="text-blue-600 font-bold">
+      <section className="camp-section camp-deliverables">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">学完带走什么</p>
+            <h2>15 个可复用的工作模板。</h2>
+            <p>每一个都配验证清单和常见错误库，不是纸面笔记，是拿来就能用的工作资产。</p>
+          </div>
+          <div className="camp-deliverable-grid">
+            {campModules.deliverables.map((item, index) => (
+              <div className="camp-deliverable-item" key={item.name}>
+                <span className="camp-deliverable-num">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <p className="font-semibold">{item.name}</p>
-                  <p className="text-xs text-gray-500">{item.category}</p>
+                  <strong>{item.name}</strong>
+                  <span className="camp-deliverable-cat">{item.category}</span>
                 </div>
-              </>
-            );
-
-            if (templateMatch) {
-              return (
-                <Link
-                  key={index}
-                  href={`/workbuddy-camp/templates/${templateMatch.id}`}
-                  className="flex items-start gap-3 p-3 bg-gray-50 rounded hover:bg-blue-50 hover:shadow-sm transition-colors"
-                >
-                  {content}
-                </Link>
-              );
-            }
-
-            return (
-              <div
-                key={index}
-                className="flex items-start gap-3 p-3 bg-gray-50 rounded"
-              >
-                {content}
               </div>
-            );
-          })}
-        </div>
-        <div className="text-center mt-6">
-          <Link
-            href="/workbuddy-camp/templates"
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            查看全部 15 个模板详情 →
-          </Link>
+            ))}
+          </div>
+          <p className="camp-footnote">
+            模板随课程开放，报名后即可查看全部模板详情与替换指南。
+          </p>
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">学员反馈</h2>
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {testimonials.testimonials.map((t) => (
-            <div key={t.id} className="bg-white rounded-lg shadow-sm border p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-4xl">{t.avatar}</span>
-                <div>
-                  <p className="font-semibold">{t.name}</p>
-                  <p className="text-sm text-gray-500">{t.role}</p>
+      <section className="camp-section camp-testimonials">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">学员反馈</p>
+            <h2>他们学完的真实变化。</h2>
+          </div>
+          <div className="camp-testimonial-grid">
+            {testimonials.testimonials.map((t) => (
+              <article className="camp-testimonial-card" key={t.id}>
+                <p className="camp-testimonial-role">
+                  {t.avatar} {t.name} · {t.role}
+                </p>
+                <div className="camp-testimonial-before">
+                  <span>学习前</span>
+                  <p>{t.before}</p>
                 </div>
-              </div>
-              <div className="space-y-3 text-sm">
-                <div>
-                  <span className="text-gray-400 text-xs">学习前：</span>
-                  <p className="text-gray-600">{t.before}</p>
+                <div className="camp-testimonial-after">
+                  <span>学习后</span>
+                  <p>{t.after}</p>
                 </div>
-                <div>
-                  <span className="text-gray-400 text-xs">学习后：</span>
-                  <p className="text-gray-600">{t.after}</p>
-                </div>
+                <p className="camp-testimonial-metric">{t.highlight}</p>
+              </article>
+            ))}
+          </div>
+          <div className="camp-testimonial-stats">
+            {[
+              ["每周节省 6-10 小时", "平均节省时间"],
+              ["效率提升 50-80%", "平均效率提升"],
+              ["95% 学员推荐", "学员推荐率"],
+              ["89% 完课率", "直播完课率"],
+            ].map(([v, k]) => (
+              <div key={k}>
+                <strong>{v}</strong>
+                <span>{k}</span>
               </div>
-              <div className="mt-4 pt-4 border-t border-gray-100">
-                <p className="text-blue-600 font-bold">{t.highlight}</p>
-                <p className="text-xs text-gray-500 mt-1">使用：{t.template_used}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="bg-blue-50 rounded-lg p-6 text-center">
-          <div className="grid md:grid-cols-4 gap-6">
-            <div>
-              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.avg_time_saved}</p>
-              <p className="text-sm text-gray-600 mt-1">平均节省时间</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.avg_efficiency_gain}</p>
-              <p className="text-sm text-gray-600 mt-1">效率提升</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.satisfaction_rate}</p>
-              <p className="text-sm text-gray-600 mt-1">学员推荐</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-blue-600">{testimonials.stats.completion_rate}</p>
-              <p className="text-sm text-gray-600 mt-1">完课率</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">选择适合你的版本</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-lg shadow-sm border-2 border-gray-200 p-8">
-            <h3 className="text-2xl font-bold mb-2">个人版</h3>
-            <p className="text-gray-500 mb-4">适合职场新人、自由职业者</p>
-            <div className="mb-6">
-              <span className="text-4xl font-bold text-gray-900">¥2,980</span>
-              <span className="text-gray-400 line-through ml-2">¥3,980</span>
-            </div>
-            <ul className="space-y-2 text-sm mb-6">
-              <li>✓ 3 天直播带练（9 个模块）</li>
-              <li>✓ 15 个可复用模板</li>
-              <li>✓ 10 份验证清单</li>
-              <li>✓ 常见错误库（30+ 条）</li>
-              <li>✓ 作业批改与反馈</li>
-              <li>✓ 6 个月模板更新</li>
-              <li>✓ 校友答疑社群</li>
-            </ul>
-            <Link href="/login?next=checkout/camp-personal" className="btn btn-primary w-full">
-              报名个人版 →
-            </Link>
+      <section className="camp-section camp-pricing" id="pricing">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">选择适合你的版本</p>
+            <h2>个人自用，还是团队一起学？</h2>
           </div>
-          <div className="bg-blue-50 rounded-lg shadow-sm border-2 border-blue-400 p-8 relative">
-            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
-              推荐
-            </span>
-            <h3 className="text-2xl font-bold mb-2">团队版</h3>
-            <p className="text-gray-500 mb-4">适合中层管理者、企业</p>
-            <div className="mb-6">
-              <span className="text-4xl font-bold text-gray-900">¥15,000</span>
-              <span className="text-gray-500"> / 10 人</span>
-            </div>
-            <ul className="space-y-2 text-sm mb-6">
-              <li>✓ 个人版全部内容</li>
-              <li>✓ 团队复制指南（管理者手册）</li>
-              <li>✓ 1 次定制场景需求沟通</li>
-              <li>✓ 团队专属答疑（1 小时）</li>
-              <li>✓ 团队进度看板</li>
-              <li>✓ 6 个月模板更新</li>
-            </ul>
-            <Link href="/login?next=checkout/camp-team" className="btn btn-primary w-full">
-              咨询团队版 →
-            </Link>
-          </div>
-        </div>
-      </section>
+          <div className="camp-pricing-grid">
+            <article className="camp-price-card">
+              <h3>个人版</h3>
+              <p className="camp-price-note">适合职场新人、自由职业者</p>
+              <p className="camp-price-amount">
+                <strong>¥2,980</strong>
+              </p>
+              <p className="camp-price-original">原价 ¥3,980</p>
+              <ul className="camp-price-features">
+                <li>3 天直播带练（9 个模块）</li>
+                <li>15 个可复用模板</li>
+                <li>10 份验证清单</li>
+                <li>常见错误库（30+ 条）</li>
+                <li>作业批改与反馈</li>
+                <li>6 个月模板更新</li>
+                <li>校友答疑社群</li>
+              </ul>
+              <Link href="/login?next=checkout/camp-personal" className="btn btn-primary camp-price-cta">
+                报名个人版 →
+              </Link>
+            </article>
 
-      {/* Email Signup */}
-      <section className="mb-16">
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8 text-center">
-          <h2 className="text-2xl font-bold mb-3">还有疑问？</h2>
-          <p className="text-gray-600 mb-6">
-            留下邮箱，我们会发送课程详细大纲、学员案例和限时优惠码
-          </p>
-          <form className="flex gap-3 max-w-md mx-auto" action="/api/camp-signup" method="POST">
-            <input
-              type="email"
-              name="email"
-              placeholder="your@email.com"
-              required
-              className="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:outline-none"
-            />
-            <button type="submit" className="btn btn-primary">
-              获取资料
-            </button>
-          </form>
-          <p className="text-xs text-gray-500 mt-3">
-            我们尊重你的隐私，不会发送垃圾邮件
-          </p>
+            <article className="camp-price-card camp-price-featured">
+              <span className="camp-price-badge">推荐</span>
+              <h3>团队版</h3>
+              <p className="camp-price-note">适合中层管理者、企业</p>
+              <p className="camp-price-amount">
+                <strong>¥15,000</strong>
+                <span className="camp-price-unit"> / 10 人</span>
+              </p>
+              <ul className="camp-price-features">
+                <li>个人版全部内容</li>
+                <li>团队复制指南（管理者手册）</li>
+                <li>1 次定制场景需求沟通</li>
+                <li>团队专属答疑（1 小时）</li>
+                <li>团队进度看板</li>
+                <li>6 个月模板更新</li>
+              </ul>
+              <Link href="/login?next=checkout/camp-team" className="btn btn-primary camp-price-cta">
+                咨询团队版 →
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">常见问题</h2>
-        <div className="space-y-4">
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">我完全没用过 AI，能跟上吗？</h3>
-            <p className="text-sm text-gray-600">
-              课程从零基础开始。Day 1 会带你完成第一个完整的 AI
-              工作流，不需要编程基础，会复制粘贴文字就能开始。
-            </p>
+      <section className="camp-section camp-faq">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">常见问题</p>
+            <h2>报名前，先看这几个问题。</h2>
           </div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">学完真的能提效吗？</h3>
-            <p className="text-sm text-gray-600">
-              课程训练可复用的工作流和验证方法。效果取决于你的基础和投入，不承诺固定提效比例。但
-              15 个模板和 10 个验证清单，可以覆盖 80% 的常见办公场景。
-            </p>
-          </div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">和其他 AI 课程有什么区别？</h3>
-            <p className="text-sm text-gray-600">
-              大多数课程教工具功能或零散技巧。这门课从工作场景倒推，每个场景配三件套：提示词模板 +
-              验证清单 + 常见错误库。学完带走的不是笔记，是可以直接复用的工作资产。
-            </p>
-          </div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">是录播还是直播？</h3>
-            <p className="text-sm text-gray-600">
-              3 天直播带练，每天有 3 小时实时互动（含实操练习和作业批改）。如果错过直播，可以看回放。
-            </p>
-          </div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">课程结束后还能获得支持吗？</h3>
-            <p className="text-sm text-gray-600">
-              购买后 6 个月内免费获取新增场景模板和案例更新。同时加入校友社群，遇到问题可以随时交流。
-            </p>
-          </div>
-          <div className="bg-gray-50 p-6 rounded-lg">
-            <h3 className="font-semibold mb-2">如何退款？</h3>
-            <p className="text-sm text-gray-600">
-              开课前 48 小时可全额退款。开课后不支持退款，但可以把名额转让给其他人。具体规则以订单协议为准。
-            </p>
+          <div className="camp-faq-list">
+            {faqs.map((f) => (
+              <details className="camp-faq-item" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="text-center bg-gradient-to-b from-blue-50 to-white p-12 rounded-lg">
-        <h2 className="text-3xl font-bold mb-4">不确定？先试免费课</h2>
-        <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-          WorkBuddy 免费课有完整的办公案例和练习，可以先体验我们的教学方式，再决定是否报名实战营。
-        </p>
-        <div className="flex gap-4 justify-center flex-wrap">
-          <Link href="/workbuddy" className="btn btn-ghost text-lg px-8 py-3">
-            免费学 WorkBuddy
-          </Link>
-          <Link href="/courses#beginner" className="btn btn-primary text-lg px-8 py-3">
-            查看入门级课程 →
-          </Link>
+      <section className="camp-section camp-final-cta">
+        <div className="container camp-final-inner">
+          <h2>3 天后，带走你的第一套 AI 工作流。</h2>
+          <p>
+            从第一个竞品分析任务开始，到一套能反复用的个人 AI 系统。直播带练 + 作业批改，报名后当天可看课程大纲。
+          </p>
+          <div className="camp-final-actions">
+            <Link href="#pricing" className="btn btn-primary">
+              查看班期与报名 →
+            </Link>
+            <Link href="/courses#beginner" className="btn btn-ghost">
+              查看入门级课程 →
+            </Link>
+          </div>
         </div>
       </section>
     </div>

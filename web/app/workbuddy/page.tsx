@@ -206,12 +206,12 @@ export default function WorkBuddyPage() {
             </h1>
             <p className="wb-lede">{wb.heroLede}</p>
             <div className="wb-hero-actions">
-              <Link className="btn btn-primary btn-lg" href={wb.ctaSecondary.href}>
-                {wb.ctaSecondary.label} →
+              <Link className="btn btn-primary btn-lg" href={wb.ctaPrimary.href}>
+                {wb.ctaPrimary.label} →
               </Link>
-              <a className="btn btn-ghost btn-lg" href={wb.ctaPrimary.href} download>
-                {wb.ctaPrimary.label} ↓
-              </a>
+              <Link className="btn btn-ghost btn-lg" href={wb.ctaSecondary.href}>
+                {wb.ctaSecondary.label}
+              </Link>
             </div>
             <ul className="wb-hero-proof">
               {wb.outcomes.map((o) => (
@@ -464,10 +464,10 @@ export default function WorkBuddyPage() {
       <section className="wb-download" id="download">
         <div className="container">
           <div>
-            <p className="ac-eyebrow">FREE DOWNLOAD KIT</p>
-            <h2>整套讲义，打包带走。</h2>
+            <p className="ac-eyebrow">COURSE KIT · 报名后获取</p>
+            <h2>整套讲义，报名后打包带走。</h2>
             <p className="ac-muted">
-              12 章书式讲义（每章含样例 + 自测）+ 讲师指南 + 12 张场景卡 + 模板库 + 指令话术手册 + 验收清单，一次下载，离线可用。
+              报名 WorkBuddy 实战营后，随课获取 12 章书式讲义（每章含样例 + 自测）+ 讲师指南 + 12 张场景卡 + 模板库 + 指令话术手册 + 验收清单，一次下载，离线可用。
             </p>
             <ul className="wb-download-files">
               {wb.download.files.map((f) => (
@@ -477,9 +477,9 @@ export default function WorkBuddyPage() {
                 </li>
               ))}
             </ul>
-            <a className="btn btn-primary btn-lg" href={wb.download.zip} download>
-              下载 WorkBuddy 三天讲义包（{wb.download.sizeMB}）↓
-            </a>
+            <Link className="btn btn-primary btn-lg" href="/workbuddy-camp#pricing">
+              报名实战营，获取全部讲义 →
+            </Link>
           </div>
           <div className="wb-kit-visual" aria-hidden="true">
             <div>

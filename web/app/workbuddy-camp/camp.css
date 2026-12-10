@@ -348,6 +348,17 @@
   color: var(--camp-accent) !important;
 }
 
+.camp-lesson-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.camp-lesson-link:hover {
+  background: var(--camp-accent-soft);
+}
+
 /* ===== Deliverables ===== */
 .camp-deliverables {
   background: var(--camp-bg);
@@ -462,6 +473,37 @@
   font-size: 0.75rem;
   color: var(--camp-muted);
   margin-top: 1.5rem;
+}
+
+/* ===== Testimonials Stats ===== */
+.camp-testimonial-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--camp-accent-soft);
+  border: 1px solid var(--camp-border);
+  border-radius: var(--camp-radius);
+  text-align: center;
+}
+
+.camp-testimonial-stats strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--camp-accent);
+}
+
+.camp-testimonial-stats span {
+  font-size: 0.8rem;
+  color: var(--camp-muted);
+}
+
+@media (max-width: 640px) {
+  .camp-testimonial-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ===== Pricing ===== */
