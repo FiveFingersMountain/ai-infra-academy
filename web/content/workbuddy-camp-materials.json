@@ -86,7 +86,7 @@
           "id": "day3-module3",
           "name": "个人 AI 系统搭建",
           "duration": "45 分钟",
-          "templates": ["template-library", "self-check-prompt", "review-template"],
+          "templates": ["personal-template-library", "self-check-prompt", "review-template"],
           "deliverables": ["个人 AI 模板库结构", "自检提示词", "复盘模板"],
           "exercise": "建立个人模板库，完成课程复盘"
         }
