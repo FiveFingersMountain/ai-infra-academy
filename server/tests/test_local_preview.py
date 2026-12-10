@@ -39,6 +39,31 @@ def test_local_review_reads_without_creating_a_user_or_grant(local_review):
     assert http.post('/learning/progress',json={'lesson_id':lesson.id,'position_s':1,'duration_s':1}).status_code==401
     assert all(db.query(model).count()==0 for model in [User,Order,Entitlement,LessonProgress])
 
+def test_local_preview_course_id_can_be_used_for_sandbox_checkout(local_review):
+    db, _, _ = local_review
+    course = Course(slug='g1-major-map', title='Sandbox course', price_cents=9900, published=True)
+    db.add(course)
+    db.commit()
+    http = TestClient(app, client=('127.0.0.1', 54000))
+
+    detail = http.get('/courses/g1-major-map').json()
+    assert detail['id'] == course.id
+    assert detail['chapters'][0]['lessons'][0]['id'] < 0
+    assert http.get('/courses/b1-enterprise').json()['id'] < 0
+    phone = '13800000086'
+    code = http.post('/auth/sms-code', json={'phone': phone}).json()['debug_code']
+    token = http.post('/auth/login', json={'phone': phone, 'code': code}).json()['access_token']
+    headers = {'Authorization': f'Bearer {token}'}
+    response = http.post('/payments/orders', headers=headers,
+                         json={'course_id': detail['id'], 'channel': 'wechat'})
+    assert response.status_code == 200
+    order = response.json()
+    assert order['pay_payload']['mode'] == 'mock'
+    assert http.post('/payments/mock/pay', headers=headers,
+                     json={'order_no': order['order_no']}).status_code == 200
+    assert db.query(Entitlement).filter_by(course_id=course.id).count() == 1
+
+
 @pytest.mark.parametrize('environment,flag,host',[('prod',True,'127.0.0.1'),('staging',True,'127.0.0.1'),('dev',False,'127.0.0.1'),('dev',True,'203.0.113.10')])
 def test_local_review_is_disabled_outside_explicit_local_development(local_review,environment,flag,host):
     _,lesson,monkeypatch=local_review
