@@ -35,7 +35,7 @@ jobs:
         run: npx next build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          NEXT_PUBLIC_BASE_PATH: "/academy"
+          NEXT_PUBLIC_BASE_PATH: "/ai-infra-academy"
       - name: Fix static paths
         run: node scripts/fix-static-paths.mjs
       - name: Upload artifact
