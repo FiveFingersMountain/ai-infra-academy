@@ -54,9 +54,9 @@ const learningPath = [
 ];
 
 const samplePreviews = [
-  { label: "实战课例 01", title: "一份周报，从素材到交付", image: "/workbuddy-camp/weekly-report-preview.png", alt: "WorkBuddy 周报实战课程页面预览", detail: "收集工作记录 → 生成结构化周报 → 对照日历验收" },
-  { label: "实战课例 02", title: "会议纪要，落到行动清单", image: "/workbuddy-camp/meeting-notes-preview.png", alt: "WorkBuddy 会议纪要实战课程页面预览", detail: "整理会议内容 → 提取负责人和期限 → 写跟进邮件" },
-  { label: "实战课例 03", title: "AI 输出，先核验再提交", image: "/workbuddy-camp/quality-check-preview.png", alt: "WorkBuddy AI 结果验收课程页面预览", detail: "核对事实、逻辑和完整性，把质量关留在人手里" },
+  { label: "实战课例 01", title: "一份周报，从素材到交付", image: "/workbuddy-camp/weekly-report-preview.webp", alt: "WorkBuddy 周报实战课程页面预览", detail: "收集工作记录 → 生成结构化周报 → 对照日历验收" },
+  { label: "实战课例 02", title: "会议纪要，落到行动清单", image: "/workbuddy-camp/meeting-notes-preview.webp", alt: "WorkBuddy 会议纪要实战课程页面预览", detail: "整理会议内容 → 提取负责人和期限 → 写跟进邮件" },
+  { label: "实战课例 03", title: "AI 输出，先核验再提交", image: "/workbuddy-camp/quality-check-preview.webp", alt: "WorkBuddy AI 结果验收课程页面预览", detail: "核对事实、逻辑和完整性，把质量关留在人手里" },
 ];
 
 const faqs = [
@@ -167,13 +167,13 @@ export default function WorkBuddyCampPage() {
           <div className="camp-brand-gallery-grid">
             <figure className="camp-brand-poster">
               <Link href="#pricing" aria-label="查看 WorkBuddy 训战营课程与报名信息">
-                <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="HoBel WorkBuddy 训战营介绍：3 天全封闭实战，每天 10 小时，华为退休金牌讲师线下带练" width={941} height={1672} sizes="(max-width: 720px) 88vw, 380px" />
+                <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="HoBel WorkBuddy 训战营介绍：3 天全封闭实战，每天 10 小时，华为退休金牌讲师线下带练" width={720} height={1279} sizes="(max-width: 720px) 88vw, 380px" />
               </Link>
               <figcaption>3 天全封闭实战 · 每天 10 小时 · 讲师线下带练</figcaption>
             </figure>
             <figure className="camp-brand-poster">
               <Link href="#pricing" aria-label="查看三天成长路径与训战营报名信息">
-                <Image src="/workbuddy-camp/hobel-campaign-02.webp" alt="HoBel WorkBuddy 训战营学习路径：从完成第一项任务到沉淀可复用工作流" width={941} height={1672} sizes="(max-width: 720px) 88vw, 380px" />
+                <Image src="/workbuddy-camp/hobel-campaign-02.webp" alt="HoBel WorkBuddy 训战营学习路径：从完成第一项任务到沉淀可复用工作流" width={720} height={1279} sizes="(max-width: 720px) 88vw, 380px" />
               </Link>
               <figcaption>从第一项任务，走到个人 AI 工作流</figcaption>
             </figure>
