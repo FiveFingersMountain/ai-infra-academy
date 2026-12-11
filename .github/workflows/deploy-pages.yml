@@ -56,3 +56,9 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # GitHub Pages 服务端在高峰期可能长时间停留在 syncing_files/deployment_queued
+          # （见 actions/deploy-pages#406），默认 600s 容易误杀，放宽到 30 分钟。
+          timeout: 1800000
+          # 遇到状态查询的瞬时错误或长时间无进展时自动重试。
+          error_count: 20
