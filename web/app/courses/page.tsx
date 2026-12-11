@@ -5,6 +5,42 @@ import { PracticeCard } from "../components/learning-paths";
 import { programs } from "@/lib/academy";
 import { guidedPractices, learningPaths } from "@/lib/learning-paths";
 
+const professionalTracks = [
+  {
+    id: "professional-inference",
+    number: "01",
+    title: "推理工程",
+    summary: "先用实验找到有效优化，再把服务扩展为多卡、多租户的生产系统。",
+    route: "大模型推理加速 → 大模型服务上线",
+    courses: [
+      { sku: "p1", poster: "inference-optimization.webp" },
+      { sku: "p2", poster: "production-inference.webp" },
+    ],
+  },
+  {
+    id: "professional-platform-training",
+    number: "02",
+    title: "算力平台与训练",
+    summary: "面向 GPU 资源调度、分布式训练、故障恢复与后训练流水线。",
+    route: "GPU 与昇腾实战 · 大模型训练实战",
+    courses: [
+      { sku: "p3", poster: "gpu-platform.webp" },
+      { sku: "p4", poster: "distributed-training.webp" },
+    ],
+  },
+  {
+    id: "professional-projects",
+    number: "03",
+    title: "项目交付与研究进阶",
+    summary: "把知识落到可复查的工程作品，再围绕真实问题完成研究式交付。",
+    route: "AI 项目实战 → AI 性能研究",
+    courses: [
+      { sku: "u3", poster: "portfolio-camp.webp" },
+      { sku: "u4", poster: "engineering-research.webp" },
+    ],
+  },
+];
+
 export const metadata = {
   title: "按入门、应用和专业级选课",
   description: "从 WorkBuddy 办公入门开始，也可直接练习应用项目，或按系统架构筛选专业级 AI 工程课程。",
@@ -68,22 +104,69 @@ export default function CoursesPage() {
           <Link href="/curriculum" className="paths-link">查看六层工程地图 →</Link>
         </div>
         <div className="container professional-poster-area">
-          <p className="professional-poster-eyebrow">HoBel AI Academy · 专业级工程实战</p>
-          <h3>从理解原理，到拿出能验证的工程结果。</h3>
-          <div className="professional-poster-grid">
-            <figure className="professional-poster professional-poster-primary">
-              <Link href="/courses/p1-inference-specialty" aria-label="查看 vLLM / SGLang 推理优化课程">
-                <Image src="/images/professional-courses/inference-systems.webp" alt="推理系统工程：从单卡优化到生产级高并发，覆盖延迟、吞吐、质量和成本" width={941} height={1672} sizes="(max-width: 720px) 92vw, 380px" />
-              </Link>
-              <figcaption><strong>推理系统工程</strong><span>vLLM / SGLang · 优化与生产部署</span></figcaption>
+          <p className="professional-poster-eyebrow">HoBel AI Academy · 专业级课程总览</p>
+          <div className="professional-overview">
+            <figure className="professional-overview-poster">
+              <a href="#professional-subcourses" aria-label="从课程体系总览前往各方向课程海报">
+                <Image src="/images/professional-courses/overview.webp" alt="AI Infra 专业级课程体系总览：推理、平台、训练和项目进阶四个方向" width={941} height={1672} sizes="(max-width: 760px) 86vw, 360px" />
+              </a>
+              <figcaption>先看专业级课程地图，再按方向选课</figcaption>
             </figure>
-            <figure className="professional-poster professional-poster-secondary">
-              <Link href="/courses/u3-employment-camp" aria-label="查看 AI Infra 作品集实战营课程">
-                <Image src="/images/professional-courses/ai-infra-fullstack.webp" alt="AI Infra 全链路实战：推理、GPU 平台与分布式训练，从实验复现到工程交付" width={941} height={1672} sizes="(max-width: 720px) 92vw, 380px" />
-              </Link>
-              <figcaption><strong>AI Infra 全链路</strong><span>推理 · GPU 平台 · 分布式训练</span></figcaption>
-            </figure>
+            <div className="professional-overview-copy">
+              <h3>六门课程，三条工程路线。</h3>
+              <p>从推理优化、GPU 平台与分布式训练，到作品交付和工程研究。每门课有独立先修要求，可以按当前经验和目标选择。</p>
+              <nav className="professional-route-list" aria-label="专业级课程方向">
+                {professionalTracks.map((track) => (
+                  <a href={`#${track.id}`} className="professional-route" key={track.id}>
+                    <span>方向 {track.number}</span>
+                    <strong>{track.title}</strong>
+                    <small>{track.route}</small>
+                  </a>
+                ))}
+              </nav>
+              <p className="professional-route-note">课程方向可选，不要求按同一顺序全部修读。进入课程详情查看先修要求与适合对象。</p>
+            </div>
           </div>
+
+          <div className="professional-subcourses" id="professional-subcourses">
+            <div className="professional-subcourses-heading">
+              <p className="professional-poster-eyebrow">分课程海报 · 逐门了解</p>
+              <h3>先选方向，再看每门课具体练什么。</h3>
+            </div>
+            {professionalTracks.map((track) => (
+              <section className="professional-track" id={track.id} key={track.id} aria-labelledby={`${track.id}-title`}>
+                <header className="professional-track-heading">
+                  <span>方向 {track.number}</span>
+                  <div>
+                    <h4 id={`${track.id}-title`}>{track.title}</h4>
+                    <p>{track.summary}</p>
+                  </div>
+                </header>
+                <div className="professional-course-grid">
+                  {track.courses.map(({ sku, poster }) => {
+                    const course = programs.find((item) => item.sku === sku)!;
+                    return (
+                      <article className="professional-course-poster" key={sku}>
+                        <Link className="professional-course-image" href={`/courses/${course.slug}`} aria-label={`查看${course.title}课程详情`}>
+                          <Image src={`/images/professional-courses/${poster}`} alt={`${course.title}课程介绍海报`} width={941} height={1672} sizes="(max-width: 650px) 110px, (max-width: 1100px) 150px, 190px" />
+                        </Link>
+                        <div className="professional-course-copy">
+                          <p className="professional-course-index">HoBel Professional · {track.number}</p>
+                          <h5><Link href={`/courses/${course.slug}`}>{course.title}</Link></h5>
+                          <p>{course.subtitle}</p>
+                          <Link className="professional-course-link" href={`/courses/${course.slug}`}>查看课程与先修要求 <span aria-hidden="true">→</span></Link>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+        <div className="container professional-catalog-intro">
+          <h3>需要进一步比较？</h3>
+          <p>继续筛选课程难度、先修要求和价格，或将课程加入对比。</p>
         </div>
         <Catalog programs={programs} />
       </section>
