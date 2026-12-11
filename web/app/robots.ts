@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "./sitemap";
+import { siteBaseUrl } from "./sitemap";
+
+export const revalidate = 86400;
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${siteUrl()}/sitemap.xml`,
+    sitemap: `${siteBaseUrl()}/sitemap.xml`,
   };
 }

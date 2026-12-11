@@ -3,12 +3,25 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { formatPrice, getCourse } from "@/lib/api";
-import { findProgram } from "@/lib/academy";
+import { findProgram, programs } from "@/lib/academy";
+import { standardCourses } from "@/lib/course-standard";
+import { lesson as referenceLesson } from "@/lib/trustworthy-lesson";
 import { ProgramDetail } from "@/app/components/program-detail";
 import { WorkspaceLaunchSection } from "@/app/components/workspace-launch";
-import {findPlanned} from "@/lib/curriculum";
+import {findPlanned, plannedCourses} from "@/lib/curriculum";
 import {PlannedCoursePanel} from "@/app/components/curriculum-map";
 import { FieldguidePage } from "@/app/components/fieldguide-page";
+
+// 静态导出要求动态路由声明全部合法 slug：
+// 站内课程（academy.json 程序）+ 标准课程目录 + 可信压测实训课 + 待上线规划课。
+export function generateStaticParams() {
+  const slugs = new Set<string>();
+  for (const p of programs) slugs.add(p.slug);
+  for (const c of standardCourses) slugs.add(c.slug);
+  slugs.add(referenceLesson.courseSlug);
+  for (const p of plannedCourses) slugs.add(p.slug);
+  return [...slugs].map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,

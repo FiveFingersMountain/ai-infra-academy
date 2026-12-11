@@ -23,6 +23,11 @@ type Pack = {
 
 const ALL = packs.packs as Record<string, Pack>;
 
+// 静态导出要求动态路由声明全部合法 slug：代码包清单里的每个 slug。
+export function generateStaticParams() {
+  return Object.keys(ALL).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = ALL[slug];

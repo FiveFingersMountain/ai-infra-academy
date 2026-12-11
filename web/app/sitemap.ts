@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { guidedPractices, practiceHref } from "@/lib/learning-paths";
 
+export const revalidate = 86400;
+
 /**
  * 动态生成 sitemap.xml：站点域名来自构建时环境变量
  *   SITE_URL（如 https://academy.yourdomain.com）
@@ -11,6 +13,13 @@ export function siteUrl(): string {
   const raw =
     process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://academy.example.com";
   return raw.replace(/\/+$/, "");
+}
+
+// 站点部署在 GitHub Pages 的 /academy 子路径（与淘淘作业辅导共仓库），
+// sitemap/robots 里的 URL 需要带上 basePath，否则搜索引擎会爬到 404。
+export function siteBaseUrl(): string {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  return `${siteUrl()}${base}`.replace(/\/+$/, "");
 }
 
 type Row = [string, "weekly" | "monthly" | "yearly", number];
@@ -59,7 +68,7 @@ const CODE_PAGES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteUrl();
+  const base = siteBaseUrl();
   const rows: Row[] = [
     ...STATIC,
     ...guidedPractices.map((practice) => [practiceHref(practice.slug), "monthly", 0.7] as Row),
