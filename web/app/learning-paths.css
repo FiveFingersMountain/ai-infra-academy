@@ -263,3 +263,41 @@
   .wb-intermediate-poster { min-height: 200px; }
   .paths-catalog-promise { display: grid; gap: 4px; }
 }
+
+.beginner-course-map { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 52px); margin-block: 24px 34px; padding: clamp(18px, 3vw, 30px); border: 1px solid #d7e3eb; border-radius: 15px; background: linear-gradient(120deg, #eff8fb 0%, #fff 65%, #fff7e9 100%); }
+.beginner-course-map-poster { overflow: hidden; border-radius: 10px; box-shadow: 0 14px 34px #1531491c; }
+.beginner-course-map-poster img { display: block; width: 100%; height: auto; }
+.beginner-course-map-copy h3 { margin: 0; color: var(--paths-ink); font-size: clamp(24px, 3vw, 34px); line-height: 1.3; }
+.beginner-course-map-copy > p:not(.professional-poster-eyebrow) { max-width: 650px; color: var(--paths-muted); line-height: 1.8; }
+.beginner-course-map-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 17px; }
+.beginner-course-map-tags span { padding: 7px 10px; border: 1px solid #d8e5e8; border-radius: 99px; background: #fff; color: #286a75; font-size: 12px; font-weight: 650; }
+.beginner-course-map-copy .beginner-course-map-note { margin-bottom: 0; color: #5e7180; font-size: 12px; }
+.beginner-course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.beginner-course-card { min-width: 0; overflow: hidden; border: 1px solid #d7e3eb; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px #1531490a; }
+.beginner-course-poster { display: block; overflow: hidden; background: #edf2f4; }
+.beginner-course-poster img { display: block; width: 100%; height: auto; transition: transform .25s ease; }
+.beginner-course-poster:hover img { transform: scale(1.025); }
+.beginner-course-copy { display: flex; min-height: 155px; flex-direction: column; align-items: flex-start; padding: 16px 17px 18px; }
+.beginner-course-copy > p { margin: 0 0 5px; color: #287b83; font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+.beginner-course-copy h4 { margin: 0; color: var(--paths-ink); font-size: 18px; line-height: 1.45; }
+.beginner-course-copy h4 a { color: inherit; }
+.beginner-course-copy > span { margin-top: 5px; color: var(--paths-muted); font-size: 12px; line-height: 1.6; }
+.beginner-course-copy .professional-course-link { margin-top: auto; padding-top: 12px; }
+.beginner-course-office { border-top: 3px solid #2893a0; }
+.beginner-course-creator { border-top: 3px solid #d84362; }
+.beginner-course-decision { border-top: 3px solid #5b8b43; }
+.beginner-course-coding { border-top: 3px solid #5752c7; }
+.beginner-course-brand { border-top: 3px solid #e07853; }
+
+@media (max-width: 1100px) {
+  .beginner-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .beginner-course-map { grid-template-columns: minmax(0, 1fr); max-width: 540px; margin-inline: auto; }
+  .beginner-course-map-poster { width: min(82%, 320px); margin-inline: auto; }
+  .beginner-course-grid { grid-template-columns: 1fr; }
+  .beginner-course-card { display: grid; grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); }
+  .beginner-course-copy { min-height: 0; padding: 13px; }
+  .beginner-course-poster { min-height: 200px; }
+  .beginner-course-poster img { height: auto; object-fit: initial; object-position: initial; }
+}

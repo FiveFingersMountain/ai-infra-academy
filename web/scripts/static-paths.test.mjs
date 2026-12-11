@@ -85,6 +85,13 @@ function createValidOut(outDir, basePath = "/ai-infra-academy") {
   for (const img of imgFiles) {
     writeFile(outDir, `images/intermediate-courses/${img}`, "fake-image-data");
   }
+  const beginnerFiles = [
+    "overview.webp", "workbuddy-basics.webp", "content-creator.webp",
+    "data-decision.webp", "code-starter.webp", "personal-brand.webp",
+  ];
+  for (const img of beginnerFiles) {
+    writeFile(outDir, `images/beginner-courses/${img}`, "fake-image-data");
+  }
   // _next 目录 + CSS（包含正确的图片尺寸规则）
   mkdirSync(join(outDir, "_next", "static", "chunks"), { recursive: true });
   writeFileSync(join(outDir, "_next", "static", "chunks", "main.js"), "// main");
@@ -93,6 +100,10 @@ function createValidOut(outDir, basePath = "/ai-infra-academy") {
     .wb-intermediate-poster img{display:block;width:100%;height:auto}
     .wb-intermediate-map{overflow:hidden;border-radius:10px}
     .wb-intermediate-map img{display:block;width:100%;height:auto}
+    .beginner-course-poster{display:block;overflow:hidden;background:#edf2f4}
+    .beginner-course-poster img{display:block;width:100%;height:auto}
+    .beginner-course-map-poster{overflow:hidden;border-radius:10px}
+    .beginner-course-map-poster img{display:block;width:100%;height:auto}
     .professional-course-image{align-self:stretch;overflow:hidden;background:#eff7f9}
     .professional-course-image img{display:block;width:100%;height:100%;object-fit:cover}
     .professional-overview-poster{overflow:hidden;margin:0;border:1px solid #d6e7eb}

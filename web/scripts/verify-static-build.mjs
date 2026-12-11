@@ -36,6 +36,12 @@ const REQUIRED_IMAGES = [
   "images/intermediate-courses/wb-ppt.webp",
   "images/intermediate-courses/wb-writing.webp",
   "images/intermediate-courses/wb-agents.webp",
+  "images/beginner-courses/overview.webp",
+  "images/beginner-courses/workbuddy-basics.webp",
+  "images/beginner-courses/content-creator.webp",
+  "images/beginner-courses/data-decision.webp",
+  "images/beginner-courses/code-starter.webp",
+  "images/beginner-courses/personal-brand.webp",
 ];
 
 // 期望的最少 HTML 文件数量（防止构建意外丢失页面）
@@ -179,6 +185,8 @@ if (existsSync(nextDir)) walkCss(nextDir);
 const CRITICAL_IMG_CONTAINERS = [
   "wb-intermediate-poster",
   "wb-intermediate-map",
+  "beginner-course-poster",
+  "beginner-course-map-poster",
   "professional-course-image",
   "professional-overview-poster",
   "home-beginner-poster",

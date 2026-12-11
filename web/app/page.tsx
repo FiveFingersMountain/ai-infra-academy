@@ -44,11 +44,11 @@ export default function HomePage() {
           </div>
         </div>
         <div className="home-beginner-posters">
-          <Link href="/workbuddy-camp" className="home-beginner-poster home-beginner-poster-main" aria-label="查看 WorkBuddy 三天线下训战营">
-            <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="WorkBuddy 三天全封闭线下训战营介绍海报" width={720} height={1279} sizes="(max-width: 700px) 42vw, 270px" />
+          <Link href="/courses#beginner" className="home-beginner-poster home-beginner-poster-main" aria-label="查看 AI 入门级课程地图和五个学习方向">
+            <Image src="/images/beginner-courses/overview.webp" alt="AI 入门课程地图：办公、内容创作、数据决策、编程和个人品牌" width={900} height={1599} sizes="(max-width: 700px) 42vw, 270px" />
           </Link>
-          <Link href="/workbuddy-camp#roadmap" className="home-beginner-poster home-beginner-poster-path" aria-label="查看训战营三天成长路径">
-            <Image src="/workbuddy-camp/hobel-campaign-02.webp" alt="WorkBuddy 训战营三天成长路径海报" width={720} height={1279} sizes="(max-width: 700px) 38vw, 240px" />
+          <Link href="/workbuddy-camp" className="home-beginner-poster home-beginner-poster-path" aria-label="查看 WorkBuddy 三天线下训战营">
+            <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="WorkBuddy 三天全封闭线下训战营介绍海报" width={720} height={1279} sizes="(max-width: 700px) 38vw, 240px" />
           </Link>
         </div>
       </section>

@@ -13,8 +13,8 @@ const professionalTracks = [
     summary: "先用实验找到有效优化，再把服务扩展为多卡、多租户的生产系统。",
     route: "大模型推理加速 → 大模型服务上线",
     courses: [
-      { sku: "p1", poster: "inference-optimization.webp" },
-      { sku: "p2", poster: "production-inference.webp" },
+      { sku: "p1", poster: "inference-optimization.webp", w: 900, h: 1599 },
+      { sku: "p2", poster: "production-inference.webp", w: 900, h: 1599 },
     ],
   },
   {
@@ -24,8 +24,8 @@ const professionalTracks = [
     summary: "面向 GPU 资源调度、分布式训练、故障恢复与后训练流水线。",
     route: "GPU 与昇腾实战 · 大模型训练实战",
     courses: [
-      { sku: "p3", poster: "gpu-platform.webp" },
-      { sku: "p4", poster: "distributed-training.webp" },
+      { sku: "p3", poster: "gpu-platform.webp", w: 900, h: 1599 },
+      { sku: "p4", poster: "distributed-training.webp", w: 900, h: 1200 },
     ],
   },
   {
@@ -35,18 +35,26 @@ const professionalTracks = [
     summary: "把知识落到可复查的工程作品，再围绕真实问题完成研究式交付。",
     route: "AI 项目实战 → AI 性能研究",
     courses: [
-      { sku: "u3", poster: "portfolio-camp.webp" },
-      { sku: "u4", poster: "engineering-research.webp" },
+      { sku: "u3", poster: "portfolio-camp.webp", w: 900, h: 1200 },
+      { sku: "u4", poster: "engineering-research.webp", w: 900, h: 1599 },
     ],
   },
 ];
 
 const intermediateCourses = [
-  { slug: "workbuddy-analytics", title: "数据分析实战", outcome: "从原始表格走到可核对的业务结论", poster: "wb-analytics.webp", accent: "analytics" },
-  { slug: "workbuddy-automation", title: "自动化工作流", outcome: "把重复任务整理成可复用流程", poster: "wb-automation.webp", accent: "automation" },
-  { slug: "workbuddy-ppt", title: "汇报 PPT 高手", outcome: "从听众和结论出发完成汇报", poster: "wb-ppt.webp", accent: "presentation" },
-  { slug: "workbuddy-writing", title: "商务写作进阶", outcome: "把零散信息组织成专业文档", poster: "wb-writing.webp", accent: "writing" },
-  { slug: "workbuddy-agents", title: "智能体搭建", outcome: "把经验沉淀为可复用 AI 助手", poster: "wb-agents.webp", accent: "agents" },
+  { slug: "workbuddy-analytics", title: "数据分析实战", outcome: "从原始表格走到可核对的业务结论", poster: "wb-analytics.webp", accent: "analytics", w: 900, h: 1599 },
+  { slug: "workbuddy-automation", title: "自动化工作流", outcome: "把重复任务整理成可复用流程", poster: "wb-automation.webp", accent: "automation", w: 900, h: 1350 },
+  { slug: "workbuddy-ppt", title: "汇报 PPT 高手", outcome: "从听众和结论出发完成汇报", poster: "wb-ppt.webp", accent: "presentation", w: 900, h: 1200 },
+  { slug: "workbuddy-writing", title: "商务写作进阶", outcome: "把零散信息组织成专业文档", poster: "wb-writing.webp", accent: "writing", w: 900, h: 1599 },
+  { slug: "workbuddy-agents", title: "智能体搭建", outcome: "把经验沉淀为可复用 AI 助手", poster: "wb-agents.webp", accent: "agents", w: 900, h: 1599 },
+];
+
+const beginnerCourses = [
+  { slug: "workbuddy-camp", title: "WorkBuddy 办公入门", outcome: "用 AI 做好周报、文档、表格与汇报", poster: "workbuddy-basics.webp", accent: "office", w: 900, h: 1599 },
+  { slug: "content-creator-camp", title: "AI 内容创作训战营", outcome: "从选题、文案到短视频内容 SOP", poster: "content-creator.webp", accent: "creator", w: 900, h: 1200 },
+  { slug: "data-decision-camp", title: "AI 数据决策训战营", outcome: "从业务表格走到核验过的决策汇报", poster: "data-decision.webp", accent: "decision", w: 900, h: 1200 },
+  { slug: "code-starter-camp", title: "AI 编程入门训战营", outcome: "做出个人网站、自动化脚本和小工具", poster: "code-starter.webp", accent: "coding", w: 900, h: 1200 },
+  { slug: "personal-brand-camp", title: "AI 个人品牌训战营", outcome: "从专业定位到内容矩阵和获客路径", poster: "personal-brand.webp", accent: "brand", w: 900, h: 1599 },
 ];
 
 export const metadata = {
@@ -78,6 +86,18 @@ export default function CoursesPage() {
           <h2 id="beginner-title">入门级</h2>
           <p>没有编程基础也能开始，从写清一个请求到独立完成第一个办公任务。</p>
         </div>
+        <div className="beginner-course-map">
+          <div className="beginner-course-map-poster">
+            <Image src="/images/beginner-courses/overview.webp" alt="AI 入门级课程地图：WorkBuddy 办公、内容创作、数据决策、编程入门与个人品牌五个方向" width={900} height={1599} sizes="(max-width: 760px) 88vw, 300px" />
+          </div>
+          <div className="beginner-course-map-copy">
+            <p className="professional-poster-eyebrow">零基础 · 按工作目标选方向</p>
+            <h3>第一次学 AI，从完成一件真实任务开始。</h3>
+            <p>不需要 AI 或编程基础。先选你最想解决的事：做好日常办公、持续创作内容、用数据支持决策、制作小工具，或搭建个人品牌。</p>
+            <div className="beginner-course-map-tags"><span>华为退休金牌讲师带练</span><span>3 天线下实战</span><span>边学边做出成果</span></div>
+            <p className="beginner-course-map-note">五个方向各自独立，按目标报名；训战营的具体安排和成果以对应课程页为准。</p>
+          </div>
+        </div>
         <div className="paths-grid paths-grid-two">
           <article className="paths-card paths-practice-card" data-track="beginner">
             <p className="paths-course-meta">初级课程 · 3 天学习路线</p>
@@ -98,38 +118,23 @@ export default function CoursesPage() {
         </div>
 
         <div className="paths-section-heading" style={{ marginTop: "3rem" }}>
-          <h3>更多初级训战营</h3>
-          <p>按方向选择，每门课 3 天全封闭实战，金牌讲师带练，学完带走可复用模板与 SOP。</p>
+          <h3>五个方向，逐门看课程</h3>
+          <p>从办公提效到编程、内容和品牌运营，点开海报查看课程安排、适合对象与可带走成果。</p>
         </div>
-        <div className="paths-grid paths-grid-two">
-          <article className="paths-card paths-practice-card" data-track="beginner-cc">
-            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
-            <h3>AI 内容创作训战营</h3>
-            <p>面向新媒体 / 运营 / 自由职业者。3 天产出 10 条爆款文案 + 5 条短视频脚本 + 1 套个人内容 SOP。</p>
-            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>爆款文案库、短视频脚本、多平台内容矩阵</dd></dl>
-            <Link href="/content-creator-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
-          </article>
-          <article className="paths-card paths-practice-card" data-track="beginner-dd">
-            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
-            <h3>AI 数据决策训战营</h3>
-            <p>面向销售 / 运营 / 管理者。3 天产出客户跟进表 + 销售漏斗分析 + 季度汇报数据看板。</p>
-            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>客户跟进表、漏斗分析、数据看板</dd></dl>
-            <Link href="/data-decision-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
-          </article>
-          <article className="paths-card paths-practice-card" data-track="beginner-cs">
-            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
-            <h3>AI 编程入门训战营</h3>
-            <p>面向非技术人员。3 天零基础做出个人网站 + 自动化脚本 + 实用小工具，AI 帮你写 80% 代码。</p>
-            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>个人网站、自动化脚本、小工具</dd></dl>
-            <Link href="/code-starter-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
-          </article>
-          <article className="paths-card paths-practice-card" data-track="beginner-pb">
-            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
-            <h3>AI 个人品牌训战营</h3>
-            <p>面向创业者 / 自由职业者。3 天打造公众号 + 小红书 + 短视频内容矩阵，建立 AI 获客 SOP。</p>
-            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>内容矩阵、获客漏斗、品牌运营 SOP</dd></dl>
-            <Link href="/personal-brand-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
-          </article>
+        <div className="beginner-course-grid" aria-label="入门级课程海报">
+          {beginnerCourses.map((course, index) => (
+            <article className={`beginner-course-card beginner-course-${course.accent}`} key={course.slug}>
+              <Link className="beginner-course-poster" href={`/${course.slug}`} aria-label={`查看${course.title}`}>
+                <Image src={`/images/beginner-courses/${course.poster}`} alt={`${course.title}课程宣传海报`} width={course.w} height={course.h} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
+              </Link>
+              <div className="beginner-course-copy">
+                <p>入门级训战 · 0{index + 1}</p>
+                <h4><Link href={`/${course.slug}`}>{course.title}</Link></h4>
+                <span>{course.outcome}</span>
+                <Link className="professional-course-link" href={`/${course.slug}`}>了解课程 <span aria-hidden="true">→</span></Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -144,7 +149,7 @@ export default function CoursesPage() {
           </div>
           <div className="wb-intermediate-intro">
             <div className="wb-intermediate-map">
-              <Image src="/images/intermediate-courses/overview.webp" alt="WorkBuddy 应用级课程地图：数据分析、自动化、汇报 PPT、商务写作和智能体搭建" width={1024} height={1536} sizes="(max-width: 760px) 88vw, 290px" />
+              <Image src="/images/intermediate-courses/overview.webp" alt="WorkBuddy 应用级课程地图：数据分析、自动化、汇报 PPT、商务写作和智能体搭建" width={900} height={1599} sizes="(max-width: 760px) 88vw, 290px" />
             </div>
             <div className="wb-intermediate-copy">
               <p className="professional-poster-eyebrow">应用级 · WorkBuddy 岗位实战</p>
@@ -160,7 +165,7 @@ export default function CoursesPage() {
             {intermediateCourses.map((course, index) => (
               <article className={`wb-intermediate-card wb-intermediate-${course.accent}`} key={course.slug}>
                 <Link className="wb-intermediate-poster" href={`/${course.slug}`} aria-label={`查看${course.title}`}>
-                  <Image src={`/images/intermediate-courses/${course.poster}`} alt={`${course.title}课程宣传海报`} width={1024} height={1536} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
+                  <Image src={`/images/intermediate-courses/${course.poster}`} alt={`${course.title}课程宣传海报`} width={course.w} height={course.h} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
                 </Link>
                 <div className="wb-intermediate-card-copy">
                   <p>WorkBuddy 应用级实战 · 0{index + 1}</p>
@@ -219,12 +224,12 @@ export default function CoursesPage() {
                   </div>
                 </header>
                 <div className="professional-course-grid">
-                  {track.courses.map(({ sku, poster }) => {
+                  {track.courses.map(({ sku, poster, w, h }) => {
                     const course = programs.find((item) => item.sku === sku)!;
                     return (
                       <article className="professional-course-poster" key={sku}>
                         <Link className="professional-course-image" href={`/courses/${course.slug}`} aria-label={`查看${course.title}课程详情`}>
-                          <Image src={`/images/professional-courses/${poster}`} alt={`${course.title}课程介绍海报`} width={1024} height={1536} sizes="(max-width: 650px) 148px, (max-width: 1100px) 175px, 235px" />
+                          <Image src={`/images/professional-courses/${poster}`} alt={`${course.title}课程介绍海报`} width={w} height={h} sizes="(max-width: 650px) 148px, (max-width: 1100px) 175px, 235px" />
                         </Link>
                         <div className="professional-course-copy">
                           <p className="professional-course-index">HoBel Professional · {track.number}</p>
