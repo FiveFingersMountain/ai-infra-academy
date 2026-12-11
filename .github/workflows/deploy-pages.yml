@@ -19,6 +19,9 @@ jobs:
   build:
     name: Build static export
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_BASE_PATH: "/ai-infra-academy"
     defaults:
       run:
         working-directory: web
@@ -31,11 +34,8 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install
         run: npm ci
-      - name: Build static export (basePath=/academy)
+      - name: Build static export
         run: npx next build
-        env:
-          NEXT_TELEMETRY_DISABLED: "1"
-          NEXT_PUBLIC_BASE_PATH: "/ai-infra-academy"
       - name: Fix static paths
         run: node scripts/fix-static-paths.mjs
       - name: Upload artifact
