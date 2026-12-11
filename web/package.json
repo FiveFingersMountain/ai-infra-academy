@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "build:pages": "next build && node scripts/build-pages.mjs",
+    "test": "node --test scripts/static-paths.test.mjs",
+    "verify": "node scripts/verify-static-build.mjs"
   },
   "dependencies": {
     "mermaid": "^12.3.0",

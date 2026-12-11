@@ -33,8 +33,11 @@ jobs:
         run: uv run pytest -q
 
   web:
-    name: Web (next build)
+    name: Web (next build + verify)
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_BASE_PATH: "/ai-infra-academy"
     defaults:
       run:
         working-directory: web
@@ -47,7 +50,11 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install
         run: npm ci
+      - name: Unit tests (static path scripts)
+        run: node --test scripts/static-paths.test.mjs
       - name: Production build（含 TypeScript 类型检查）
         run: npx next build
-        env:
-          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Fix static paths
+        run: node scripts/fix-static-paths.mjs
+      - name: Verify build output
+        run: node scripts/verify-static-build.mjs
