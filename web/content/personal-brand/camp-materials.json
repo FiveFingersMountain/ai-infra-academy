@@ -38,10 +38,10 @@
       "modules": [
         {
           "id": "day2-module1",
-          "name": "小红书爆款笔记工作流",
+          "name": "小红书笔记工作流",
           "duration": "45 分钟",
           "templates": ["xiaohongshu-note", "viral-titles"],
-          "deliverables": ["小红书笔记模板", "爆款标题库"],
+          "deliverables": ["小红书笔记模板", "标题备选库"],
           "exercise": "用 AI 工作流生成一篇完整的小红书笔记（标题+封面+正文+标签）"
         },
         {

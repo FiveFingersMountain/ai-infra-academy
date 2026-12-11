@@ -3,7 +3,7 @@
   "course": "AI 内容创作 3 天训战营",
   "materials": {
     "day1": {
-      "title": "Day 1 - AI 写作基础与爆款文案",
+      "title": "Day 1 - AI 写作基础与内容表达",
       "duration": "10 小时",
       "modules": [
         {
@@ -16,10 +16,10 @@
         },
         {
           "id": "day1-module2",
-          "name": "爆款标题与文案公式",
+          "name": "标题与文案结构",
           "duration": "45 分钟",
           "template": "viral-copywriting",
-          "deliverables": ["标题公式卡", "爆款文案模板"],
+          "deliverables": ["标题公式卡", "内容结构模板"],
           "exercise": "用 5 种标题公式，为同一选题写出 10 个标题"
         },
         {
