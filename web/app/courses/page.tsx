@@ -41,9 +41,17 @@ const professionalTracks = [
   },
 ];
 
+const intermediateCourses = [
+  { slug: "workbuddy-analytics", title: "数据分析实战", outcome: "从原始表格走到可核对的业务结论", poster: "wb-analytics.webp", accent: "analytics" },
+  { slug: "workbuddy-automation", title: "自动化工作流", outcome: "把重复任务整理成可复用流程", poster: "wb-automation.webp", accent: "automation" },
+  { slug: "workbuddy-ppt", title: "汇报 PPT 高手", outcome: "从听众和结论出发完成汇报", poster: "wb-ppt.webp", accent: "presentation" },
+  { slug: "workbuddy-writing", title: "商务写作进阶", outcome: "把零散信息组织成专业文档", poster: "wb-writing.webp", accent: "writing" },
+  { slug: "workbuddy-agents", title: "智能体搭建", outcome: "把经验沉淀为可复用 AI 助手", poster: "wb-agents.webp", accent: "agents" },
+];
+
 export const metadata = {
   title: "按入门、应用和专业级选课",
-  description: "从 WorkBuddy 办公入门开始，也可直接练习应用项目，或按系统架构筛选专业级 AI 工程课程。",
+  description: "从 WorkBuddy 办公入门、岗位实战，到 AI Infra 专业工程课程，按真实任务、可复用成果和工程路线选择学习路径。",
 };
 
 export default function CoursesPage() {
@@ -59,6 +67,10 @@ export default function CoursesPage() {
             </Link>
           ))}
         </nav>
+        <div className="paths-catalog-promise">
+          <strong>把 AI 从“会用”，练到“能交付、会核验、可复用”。</strong>
+          <span>从真实任务出发，按你的目标选择办公入门、岗位应用或专业工程路线。</span>
+        </div>
       </header>
 
       <section className="container paths-section" id="beginner" aria-labelledby="beginner-title">
@@ -130,6 +142,35 @@ export default function CoursesPage() {
           <div className="paths-grid paths-grid-two">
             {guidedPractices.filter((practice) => practice.level === "applied").map((practice) => <PracticeCard key={practice.slug} practice={practice} />)}
           </div>
+          <div className="wb-intermediate-intro">
+            <div className="wb-intermediate-map">
+              <Image src="/images/intermediate-courses/overview.webp" alt="WorkBuddy 应用级课程地图：数据分析、自动化、汇报 PPT、商务写作和智能体搭建" width={1024} height={1536} sizes="(max-width: 760px) 88vw, 290px" />
+            </div>
+            <div className="wb-intermediate-copy">
+              <p className="professional-poster-eyebrow">应用级 · WorkBuddy 岗位实战</p>
+              <h3>五个高频工作目标，选一门练出成果。</h3>
+              <p>面向已经会使用 AI 的职场人。围绕自己的工作任务，完成数据分析、自动化、汇报、写作或智能体搭建；把做通的方法整理成下次还能用的流程。</p>
+              <div className="wb-intermediate-tags" aria-label="课程目标">
+                <span>真实工作任务</span><span>分步骤练习</span><span>交付后自查</span><span>方法可复用</span>
+              </div>
+              <p className="wb-intermediate-note">适合运营、销售、管理支持及业务岗位；课程各有侧重，可按工作目标单独选择。</p>
+            </div>
+          </div>
+          <div className="wb-intermediate-grid" aria-label="WorkBuddy 应用级实战课程">
+            {intermediateCourses.map((course, index) => (
+              <article className={`wb-intermediate-card wb-intermediate-${course.accent}`} key={course.slug}>
+                <Link className="wb-intermediate-poster" href={`/${course.slug}`} aria-label={`查看${course.title}`}>
+                  <Image src={`/images/intermediate-courses/${course.poster}`} alt={`${course.title}课程宣传海报`} width={1024} height={1536} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
+                </Link>
+                <div className="wb-intermediate-card-copy">
+                  <p>WorkBuddy 应用级实战 · 0{index + 1}</p>
+                  <h4><Link href={`/${course.slug}`}>{course.title}</Link></h4>
+                  <span>{course.outcome}</span>
+                  <Link className="professional-course-link" href={`/${course.slug}`}>查看课程详情 <span aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       </div>
 
@@ -183,7 +224,7 @@ export default function CoursesPage() {
                     return (
                       <article className="professional-course-poster" key={sku}>
                         <Link className="professional-course-image" href={`/courses/${course.slug}`} aria-label={`查看${course.title}课程详情`}>
-                          <Image src={`/images/professional-courses/${poster}`} alt={`${course.title}课程介绍海报`} width={941} height={1672} sizes="(max-width: 650px) 110px, (max-width: 1100px) 150px, 190px" />
+                          <Image src={`/images/professional-courses/${poster}`} alt={`${course.title}课程介绍海报`} width={1024} height={1536} sizes="(max-width: 650px) 148px, (max-width: 1100px) 175px, 235px" />
                         </Link>
                         <div className="professional-course-copy">
                           <p className="professional-course-index">HoBel Professional · {track.number}</p>

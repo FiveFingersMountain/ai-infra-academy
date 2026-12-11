@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { programs } from "@/lib/academy";
 import { guidedPractices } from "@/lib/learning-paths";
 import { ArchitectureCourseCard } from "./components/architecture";
@@ -27,6 +28,30 @@ export default function HomePage() {
         <MeetingWorkSample />
       </section>
 
+      <section className="container home-beginner-feature" aria-labelledby="home-beginner-title">
+        <div className="home-beginner-copy">
+          <p className="professional-poster-eyebrow">入门级 · 线下 WorkBuddy 训战营</p>
+          <h2 id="home-beginner-title">三天，从第一次使用 AI 到做出能复用的工作流程。</h2>
+          <p>华为退休金牌讲师线下带练，连续三天、每天十小时。拿真实办公任务练习，现场核验成果，带走模板、检查清单和自己的工作流。</p>
+          <div className="home-beginner-proof">
+            <span><strong>30 小时</strong>连续实战</span>
+            <span><strong>15 份</strong>课程模板</span>
+            <span><strong>6 个月</strong>案例模板更新</span>
+          </div>
+          <div className="paths-actions">
+            <Link href="/workbuddy-camp" className="btn btn-primary">查看训战营与真实课例 <span aria-hidden="true">→</span></Link>
+            <Link href="/courses#beginner" className="btn btn-ghost">浏览入门课程</Link>
+          </div>
+        </div>
+        <div className="home-beginner-posters">
+          <Link href="/workbuddy-camp" className="home-beginner-poster home-beginner-poster-main" aria-label="查看 WorkBuddy 三天线下训战营">
+            <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="WorkBuddy 三天全封闭线下训战营介绍海报" width={720} height={1279} sizes="(max-width: 700px) 42vw, 270px" />
+          </Link>
+          <Link href="/workbuddy-camp#roadmap" className="home-beginner-poster home-beginner-poster-path" aria-label="查看训战营三天成长路径">
+            <Image src="/workbuddy-camp/hobel-campaign-02.webp" alt="WorkBuddy 训战营三天成长路径海报" width={720} height={1279} sizes="(max-width: 700px) 38vw, 240px" />
+          </Link>
+        </div>
+      </section>
       <LearningPathCards />
       <StudyAdvisor />
 

@@ -40,11 +40,10 @@ const painPoints = [
 ];
 
 const diffRows = [
-  ["从哪里开始", "先记功能和提示词", "先拿一件真实工作，边做边学"],
-  ["课堂怎么学", "看演示、记步骤", "讲师拆解 → 学员跟练 → 当场验收"],
-  ["AI 结果怎么用", "生成后自己摸索", "核事实、查逻辑、补业务判断"],
-  ["学完留下什么", "听过的知识点", "提示词、模板、核对清单和自己的工作流"],
-  ["以后怎么复用", "遇到同类任务重新问", "把做通的流程整理成可复用资产"],
+  ["专家带练", "华为退休金牌讲师", "讲清工程方法，也带着学员现场做"],
+  ["集中训练", "线下全封闭，连续 3 天、每天 10 小时", "讲师拆解 → 学员跟练 → 当场验收"],
+  ["可带走成果", "15 个模板、10 份核对清单及流程资料", "围绕真实办公任务练习并形成自己的工作流"],
+  ["课后延续", "6 个月内更新新增场景模板和案例", "加入校友社群交流，继续把方法用到工作里"],
 ];
 
 const learningPath = [
@@ -78,7 +77,7 @@ const faqs = [
   },
   {
     q: "课程结束后还能获得支持吗？",
-    a: "购买后 6 个月内免费获取新增场景模板和案例更新。同时加入校友社群，遇到问题可以随时交流。",
+    a: "购买后 6 个月内可免费获取新增场景模板和案例更新，并加入校友社群交流。当前服务以课程资料更新和社群交流为主。",
   },
   {
     q: "如何退款？",
@@ -103,9 +102,10 @@ export default function WorkBuddyCampPage() {
               线下连续 30 小时沉浸训练。零基础也能跟上：讲师现场拆解，学员拿真实办公任务动手练，当面验收与复盘，练出一套自己的 AI 工作方法。
             </p>
             <div className="camp-hero-points" aria-label="课程特点">
-              <span>华为退休金牌讲师全程带练</span>
-              <span>全封闭连续训练，三天集中突破</span>
-              <span>提示词、模板、SOP 学完带走</span>
+              <span>华为退休金牌讲师线下带练</span>
+              <span>30 小时连续训练，三天集中突破</span>
+              <span>模板、核对清单和工作流带走复用</span>
+              <span>6 个月新增模板与案例更新</span>
             </div>
             <div className="camp-hero-actions">
               <Link href="#pricing" className="btn btn-primary">
@@ -267,12 +267,12 @@ export default function WorkBuddyCampPage() {
           </div>
           <div className="camp-diff-table-wrap">
             <table className="camp-diff-table">
-              <caption>WorkBuddy 实战营与其他 AI 课程的区别</caption>
+              <caption>WorkBuddy 实战营的四项可交付优势</caption>
               <thead>
                 <tr>
-                  <th scope="col">维度</th>
-                  <th scope="col">大多数课程</th>
-                  <th scope="col">WorkBuddy 实战营</th>
+                  <th scope="col">核心卖点</th>
+                  <th scope="col">课程安排</th>
+                  <th scope="col">学员收获</th>
                 </tr>
               </thead>
               <tbody>
