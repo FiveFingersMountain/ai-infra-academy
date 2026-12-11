@@ -270,7 +270,7 @@
         "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
         "https://huggingface.co/Qwen/Qwen3-0.6B"
       ],
-      "image": "/images/course-standard/rag-standard-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -463,7 +463,8 @@
         }
       ],
       "kit": "/labs/standard/rag-production.zip",
-      "practice": "/courses/rag-production/practice"
+      "practice": "/courses/rag-production/practice",
+      "advancedKit": "/downloads/advanced-courses/rag-production-advanced-kit.zip"
     },
     {
       "sku": "u2",
@@ -694,7 +695,7 @@
         "https://docs.vllm.ai/en/latest/design/metrics/",
         "https://arxiv.org/abs/2309.06180"
       ],
-      "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -887,7 +888,8 @@
         }
       ],
       "kit": "/labs/standard/p1-inference-specialty.zip",
-      "practice": "/courses/p1-inference-specialty/practice"
+      "practice": "/courses/p1-inference-specialty/practice",
+      "advancedKit": "/downloads/advanced-courses/p1-inference-specialty-advanced-kit.zip"
     },
     {
       "sku": "p3",
@@ -913,7 +915,7 @@
         "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
         "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
       ],
-      "image": "/images/course-standard/p3-standard-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -1093,7 +1095,8 @@
         }
       ],
       "kit": "/labs/standard/p3-platform-system.zip",
-      "practice": "/courses/p3-platform-system/practice"
+      "practice": "/courses/p3-platform-system/practice",
+      "advancedKit": "/downloads/advanced-courses/p3-platform-system-advanced-kit.zip"
     },
     {
       "sku": "u3",
@@ -1118,7 +1121,7 @@
         "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
         "https://sre.google/sre-book/service-level-objectives/"
       ],
-      "image": "/images/course-standard/u3-standard-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -1298,7 +1301,8 @@
         }
       ],
       "kit": "/labs/standard/u3-employment-camp.zip",
-      "practice": "/courses/u3-employment-camp/practice"
+      "practice": "/courses/u3-employment-camp/practice",
+      "advancedKit": "/downloads/advanced-courses/u3-employment-camp-advanced-kit.zip"
     },
     {
       "sku": "p2",
@@ -1324,7 +1328,7 @@
         "https://sre.google/sre-book/addressing-cascading-failures/",
         "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/"
       ],
-      "image": "/images/course-standard/p2-standard-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -1504,7 +1508,8 @@
         }
       ],
       "kit": "/labs/standard/p2-inference-system.zip",
-      "practice": "/courses/p2-inference-system/practice"
+      "practice": "/courses/p2-inference-system/practice",
+      "advancedKit": "/downloads/advanced-courses/p2-inference-system-advanced-kit.zip"
     },
     {
       "sku": "u4",
@@ -1529,7 +1534,7 @@
         "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
         "https://www.cmu.edu/teaching/assessment/basics/alignment.html"
       ],
-      "image": "/images/course-standard/u4-standard-v1.png",
+      "image": "/images/advanced-courses/u4/revised-u4-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -1670,7 +1675,8 @@
         }
       ],
       "kit": "/labs/standard/u4-advanced-track.zip",
-      "practice": "/courses/u4-advanced-track/practice"
+      "practice": "/courses/u4-advanced-track/practice",
+      "advancedKit": "/downloads/advanced-courses/u4-advanced-track-advanced-kit.zip"
     },
     {
       "sku": "p4",
@@ -1696,7 +1702,7 @@
         "https://docs.pytorch.org/tutorials/recipes/recipes/saving_and_loading_a_general_checkpoint.html",
         "https://github.com/Ascend/pytorch"
       ],
-      "image": "/images/course-standard/p4-standard-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -1876,7 +1882,8 @@
         }
       ],
       "kit": "/labs/standard/p4-training-rl-infra.zip",
-      "practice": "/courses/p4-training-rl-infra/practice"
+      "practice": "/courses/p4-training-rl-infra/practice",
+      "advancedKit": "/downloads/advanced-courses/p4-training-rl-infra-advanced-kit.zip"
     },
     {
       "sku": "g1",
@@ -2400,7 +2407,7 @@
         "https://www.cmu.edu/teaching/assessment/basics/alignment.html",
         "https://sre.google/sre-book/service-level-objectives/"
       ],
-      "image": "/images/course-standard/b1-standard-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-overview.svg",
       "status": {
         "content": "authored",
         "offline": "pending",
@@ -2528,7 +2535,8 @@
         }
       ],
       "kit": "/labs/standard/b1-enterprise.zip",
-      "practice": "/courses/b1-enterprise/practice"
+      "practice": "/courses/b1-enterprise/practice",
+      "advancedKit": "/downloads/advanced-courses/b1-enterprise-advanced-kit.zip"
     }
   ]
 }

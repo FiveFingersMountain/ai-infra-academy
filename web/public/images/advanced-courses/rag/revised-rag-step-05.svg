@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="844" viewBox="0 0 1500 844" role="img" aria-labelledby="title desc">
+<title id="title">RAG 从入门到生产｜步骤⑤ 做增量：增量索引（墙：答案永远过期）</title>
+<desc id="desc">文档身份与租户 → 更新或删除 → 新索引快照 → 检索与版本核对。本节提交：更新前后内容哈希、文档与租户ID、删除清单、检索结果、回退快照</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7" fill="none" stroke="#56636D" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="844" fill="#FFFFFF"/>
+<text x="54" y="44" class="small" fill="#287A68">RAG 从入门到生产 · 课程机制图</text>
+<text x="54" y="104" class="title" style="font-size:39.0px">步骤⑤ 做增量：增量索引（墙：答案永远过期）</text>
+<text x="56" y="150" class="body"><tspan x="56" dy="0">增量更新必须处理旧分块、旧向量和删除；本机代码实际执行按租户与文档ID替换及删除的内存快照，不冒充生产数据库事务。</tspan></text>
+<text x="58" y="216" class="label">主流程 · 按编号顺序检查输入、处理和产物</text>
+<path d="M 394 296 H 409" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 739 296 H 754" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 1084 296 H 1099" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="88" y="272" class="small" fill="#287A68">01</text><rect x="415" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="433" y="272" class="small" fill="#287A68">02</text><rect x="760" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="778" y="272" class="small" fill="#287A68">03</text><rect x="1105" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1123" y="272" class="small" fill="#287A68">04</text>
+<text x="232" y="321" text-anchor="middle" class="node"><tspan x="232" dy="0">文档身份与租户</tspan></text><text x="577" y="321" text-anchor="middle" class="node"><tspan x="577" dy="0">更新或删除</tspan></text><text x="922" y="321" text-anchor="middle" class="node"><tspan x="922" dy="0">新索引快照</tspan></text><text x="1267" y="321" text-anchor="middle" class="node"><tspan x="1267" dy="0">检索与版本核对</tspan></text>
+<rect x="70" y="398" width="1360" height="2" fill="#DCE3EA"/>
+<text x="74" y="444" class="label">本节要解决的问题</text>
+<text x="74" y="484" class="body"><tspan x="74" dy="0">将当前年假从10改为12并删除报销文档，比较更新前后哈希、事实和检索；确认另一租户材料未被改动，原快照仍保留</tspan><tspan x="74" dy="34">。</tspan></text>
+<rect x="70" y="548" width="660" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="92" y="584" class="small" fill="#287A68">判断原则</text>
+<text x="92" y="628" class="body"><tspan x="92" dy="0">只增加新版本而不屏蔽旧版会返回冲突事实。更新应绑定</tspan><tspan x="92" dy="34">文档身份、租户与版本；删除必须使原分块不可检索。生</tspan><tspan x="92" dy="34">产环境还需验证并发写、向量重建与原子切换。</tspan></text>
+<rect x="750" y="548" width="680" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="772" y="584" class="small" fill="#287A68">迁移与边界</text>
+<text x="772" y="628" class="body"><tspan x="772" dy="0">在实际索引执行一次更新与删除，保留切换前后查询及旧c</tspan><tspan x="772" dy="34">hunk清理证据；禁止用清空全库替代增量验证。</tspan></text>
+<rect x="70" y="746" width="1360" height="64" rx="5" fill="#F1F1F1"/>
+<text x="90" y="786" class="small" fill="#287A68">提交证据</text>
+<text x="225" y="787" class="body">更新前后内容哈希、文档与租户ID、删除清单、检索结果、回退快照</text>
+<style>.title{font:700 39px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#C00000}.body{font:23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}.node{font:600 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172B3A}.small{font:600 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}.label{font:700 20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}</style>
+</svg>

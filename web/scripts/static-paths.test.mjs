@@ -74,6 +74,11 @@ function createValidOut(outDir, basePath = "/ai-infra-academy") {
   writeHtml(outDir, "workbuddy.html", `<p>WorkBuddy</p>`);
   writeHtml(outDir, "workbuddy-camp.html", `<p>Camp</p>`);
   writeHtml(outDir, "about.html", `<p>关于</p>`);
+  for (const track of ["analytics", "automation", "ppt", "writing", "agents"]) {
+    const archive = `downloads/wb-${track}-kit.zip`;
+    writeHtml(outDir, `workbuddy-${track}.html`, `<a href="${basePath}/${archive}" download>工具包</a>`);
+    writeFile(outDir, archive, "mock archive");
+  }
   // 必须图片
   const imgDirs = [
     "images/intermediate-courses",
@@ -197,6 +202,20 @@ describe("fix-static-paths 核心修复", () => {
     const out = runFix(outDir, { NEXT_PUBLIC_BASE_PATH: BASE });
     assert.match(out, /fixed 3 paths in 3\/3 files/);
   });
+});
+
+test("中级课程工具包缺失时阻止发布", () => {
+  const outDir = createFakeOut();
+  const basePath = "/academy";
+  try {
+    createValidOut(outDir, basePath);
+    rmSync(join(outDir, "downloads", "wb-analytics-kit.zip"));
+    const result = runVerify(outDir, { NEXT_PUBLIC_BASE_PATH: basePath });
+    assert.equal(result.code, 1);
+    assert.match(result.stdout, /wb-analytics-kit\.zip: 课程工具包缺失/);
+  } finally {
+    cleanup(outDir);
+  }
 });
 
 // ── 测试：fix-static-paths 环境变量缺失 ──────────────────

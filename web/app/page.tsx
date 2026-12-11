@@ -29,6 +29,44 @@ export default function HomePage() {
         <MeetingWorkSample />
       </section>
 
+      <section className="container home-audience-paths" aria-labelledby="home-audience-title">
+        <div className="home-audience-heading">
+          <p className="professional-poster-eyebrow">选择适合自己的学习方式</p>
+          <h2 id="home-audience-title">你想解决一个岗位问题，还是深入 AI 工程？</h2>
+          <p>从真实任务开始，根据工作目标和技术基础进入不同的学习路径。</p>
+        </div>
+        <div className="home-audience-grid">
+          <article className="home-audience-card home-audience-business">
+            <span>企业团队 · 职场学习者</span>
+            <h3>把 AI 用进日常工作流程</h3>
+            <p>用办公、内容、数据和岗位实战练习，完成任务并检查结果，再沉淀可复用的模板与流程。</p>
+            <ul>
+              <li>适合业务岗位与团队培训</li>
+              <li>零基础可从免费任务开始</li>
+              <li>需要企业培训时，可先整理团队需求</li>
+            </ul>
+            <div className="home-audience-actions">
+              <Link href="/courses#beginner" className="btn btn-primary">按岗位目标选课 <span aria-hidden="true">→</span></Link>
+              <Link href="/about#contact" className="paths-link">了解团队培训咨询方式 ↗</Link>
+            </div>
+          </article>
+          <article className="home-audience-card home-audience-engineering">
+            <span>开发者 · AI 工程学习者</span>
+            <h3>构建并验证 AI 工程项目</h3>
+            <p>从先修和系统基础进入推理、算力平台或训练方向，通过实验、故障诊断与项目交付检验自己的方案。</p>
+            <ul>
+              <li>先读免费技术样课，确认内容深度</li>
+              <li>选择推理、平台或训练主线</li>
+              <li>课程先修和实训环境逐项说明</li>
+            </ul>
+            <div className="home-audience-actions">
+              <Link href="/courses#professional" className="btn btn-primary">浏览工程课程 <span aria-hidden="true">→</span></Link>
+              <Link href="/curriculum" className="paths-link">查看工程学习路线 ↗</Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="container home-beginner-feature" aria-labelledby="home-beginner-title">
         <div className="home-beginner-copy">
           <p className="professional-poster-eyebrow">入门级 · 线下 WorkBuddy 训战营</p>

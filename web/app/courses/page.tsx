@@ -5,6 +5,7 @@ import { PracticeCard } from "../components/learning-paths";
 import { programs } from "@/lib/academy";
 import { guidedPractices, learningPaths } from "@/lib/learning-paths";
 import { TeachingEdge } from "@/app/components/teaching-edge";
+import { intermediateCourses } from "@/lib/intermediate-courses";
 
 const professionalTracks = [
   {
@@ -42,13 +43,13 @@ const professionalTracks = [
   },
 ];
 
-const intermediateCourses = [
-  { slug: "workbuddy-analytics", title: "数据分析实战", outcome: "从原始表格走到可核对的业务结论", poster: "wb-analytics.webp", accent: "analytics", w: 900, h: 1599 },
-  { slug: "workbuddy-automation", title: "自动化工作流", outcome: "把重复任务整理成可复用流程", poster: "wb-automation.webp", accent: "automation", w: 900, h: 1350 },
-  { slug: "workbuddy-ppt", title: "汇报 PPT 高手", outcome: "从听众和结论出发完成汇报", poster: "wb-ppt.webp", accent: "presentation", w: 900, h: 1200 },
-  { slug: "workbuddy-writing", title: "商务写作进阶", outcome: "把零散信息组织成专业文档", poster: "wb-writing.webp", accent: "writing", w: 900, h: 1599 },
-  { slug: "workbuddy-agents", title: "智能体搭建", outcome: "把经验沉淀为可复用 AI 助手", poster: "wb-agents.webp", accent: "agents", w: 900, h: 1599 },
-];
+const intermediatePosters: Record<string, { accent: string; height: number }> = {
+  analytics: { accent: "analytics", height: 1599 },
+  automation: { accent: "automation", height: 1350 },
+  ppt: { accent: "presentation", height: 1200 },
+  writing: { accent: "writing", height: 1599 },
+  agents: { accent: "agents", height: 1599 },
+};
 
 const beginnerCourses = [
   { slug: "workbuddy-camp", title: "WorkBuddy 办公入门", outcome: "用 AI 做好周报、文档、表格与汇报", poster: "workbuddy-basics.webp", accent: "office", w: 900, h: 1599 },
@@ -69,6 +70,7 @@ export default function CoursesPage() {
       <header className="container paths-catalog-heading">
         <h1>选一门适合现在的课</h1>
         <p>第一次用 AI、想做完整项目，或准备深入工程，都可以从对应级别开始。</p>
+        <p className="paths-catalog-guidance">按岗位解决工作问题，选择入门或应用课程。已经会使用 AI、希望构建和运营 AI 系统，选择专业课程。</p>
         <nav className="paths-catalog-nav" aria-label="课程级别">
           {learningPaths.map((level) => (
             <Link key={level.id} href={`#${level.id}`} data-track={level.id}>
@@ -155,28 +157,30 @@ export default function CoursesPage() {
             </div>
             <div className="wb-intermediate-copy">
               <p className="professional-poster-eyebrow">应用级 · WorkBuddy 岗位实战</p>
-              <h3>五个高频工作目标，选一门练出成果。</h3>
-              <p>面向已经会使用 AI 的职场人。围绕自己的工作任务，完成数据分析、自动化、汇报、写作或智能体搭建；把做通的方法整理成下次还能用的流程。</p>
+              <h3>选一个工作目标，完成一个可验收项目。</h3>
+              <p>面向已经会使用 AI 助手的职场人。每门课分五天、十章，使用可下载样例完成阶段练习，最后提交作品、核验记录和交接说明。</p>
               <div className="wb-intermediate-tags" aria-label="课程目标">
-                <span>真实工作任务</span><span>分步骤练习</span><span>交付后自查</span><span>方法可复用</span>
+                <span>章节导学图</span><span>离线工具包</span><span>毕业项目验收</span>
               </div>
               <p className="wb-intermediate-note">适合运营、销售、管理支持及业务岗位；课程各有侧重，可按工作目标单独选择。</p>
             </div>
           </div>
           <div className="wb-intermediate-grid" aria-label="WorkBuddy 应用级实战课程">
-            {intermediateCourses.map((course, index) => (
-              <article className={`wb-intermediate-card wb-intermediate-${course.accent}`} key={course.slug}>
-                <Link className="wb-intermediate-poster" href={`/${course.slug}`} aria-label={`查看${course.title}`}>
-                  <Image src={`/images/intermediate-courses/${course.poster}`} alt={`${course.title}课程宣传海报`} width={course.w} height={course.h} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
-                </Link>
-                <div className="wb-intermediate-card-copy">
-                  <p>WorkBuddy 应用级实战 · 0{index + 1}</p>
-                  <h4><Link href={`/${course.slug}`}>{course.title}</Link></h4>
-                  <span>{course.outcome}</span>
-                  <Link className="professional-course-link" href={`/${course.slug}`}>查看课程详情 <span aria-hidden="true">→</span></Link>
-                </div>
-              </article>
-            ))}
+            {intermediateCourses.map((course) => {
+              const poster = intermediatePosters[course.key];
+              return (
+                <article className={`wb-intermediate-card wb-intermediate-${poster.accent}`} key={course.slug}>
+                  <Link className="wb-intermediate-poster" href={`/${course.slug}`} aria-label={`查看${course.title}`}>
+                    <Image src={`/images/intermediate-courses/wb-${course.key}.webp`} alt={`${course.title}课程海报`} width={900} height={poster.height} sizes="(max-width: 650px) 38vw, (max-width: 1000px) 28vw, 250px" />
+                  </Link>
+                  <div className="wb-intermediate-card-copy">
+                    <h4><Link href={`/${course.slug}`}>{course.title}</Link></h4>
+                    <span>毕业项目 · {course.project}</span>
+                    <Link className="professional-course-link" href={`/${course.slug}`}>查看课程详情 <span aria-hidden="true">→</span></Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </div>

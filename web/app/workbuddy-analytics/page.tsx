@@ -4,9 +4,9 @@ import { IntermediateCoursePage } from "@/app/components/intermediate-course-pag
 
 export const metadata: Metadata = {
   title: data.title,
-  description: data.subtitle,
+  description: data.goal,
 };
 
 export default function Page() {
-  return <IntermediateCoursePage data={data as any} />;
+  return <IntermediateCoursePage course={data} />;
 }

@@ -1731,10 +1731,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/course-standard/rag-standard-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-overview.svg",
       "kit": "/labs/chapters/revised-rag-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "内部制度助手对正常问题可回答，对未知资料要拒答，对其他租户资料必须不可见。主线贯穿离线更新与在线问答。",
       "starterVerified": true
     },
@@ -1749,10 +1749,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-01-v3.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-01.svg",
       "kit": "/labs/chapters/revised-rag-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一个内部制度助手要回答年假和报销问题。演示时“说得像真的”很容易，真正的交付要求是：当前资料支持什么、用户有权看到什么、缺少依据时怎样拒答。你需要先交出任务契约，才能解释后续检索与生成是否有用。",
       "starterVerified": true
     },
@@ -1767,10 +1767,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-02-v3.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-02.svg",
       "kit": "/labs/chapters/revised-rag-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "制度原文中有“年假为十天”，检索器却只返回“年假为”，另一个块里只剩“十天”。增加 Top-k 可能暂时把两块捞回来，但它没有解释分块为何破坏了事实。你要提交切分结果、原文定位、跨边界反例和两种策略的对照。",
       "starterVerified": true
     },
@@ -1785,10 +1785,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-03-v4.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-03.svg",
       "kit": "/labs/chapters/revised-rag-step-03.zip",
       "fullKit": true,
-      "caption": "RAG 表示与相似度。左下角只示意 a、b 在 xy 平面的方向，长度按表中数值理解。c 沿 z 轴，仅列于表中。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "关键词检索没有找到“holiday entitlement”，而资料写的是“leave policy”。团队因此决定上语义 Embedding，却把旧向量和新模型的向量放进同一个索引。本章先把向量坐标、归一化、相似度和模型身份做透，再讨论引入语义模型的条件。",
       "starterVerified": true
     },
@@ -1803,10 +1803,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-04-v3.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-04.svg",
       "kit": "/labs/chapters/revised-rag-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "租户 A 查询年假，租户 B 的文档因为重复了更多关键词，可能得到更高分。先在全库取 Top-1、再删掉无权限材料，会让 A 得到空结果；更糟的是，无权材料可能已进入重排、模型上下文或调试日志。本章要验证过滤的位置，而不只是界面最终有没有显示租户名。",
       "starterVerified": true
     },
@@ -1821,10 +1821,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-05-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-05.svg",
       "kit": "/labs/chapters/revised-rag-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "制度从年假 10 天改为 12 天，团队追加了新文档，却没有清理旧块和旧向量。检索器现在能返回两个互相冲突的答案。本章要求你交付一次可复查的更新、一次删除和一次回退检查，而不是仅证明数据库记录数增加了。",
       "starterVerified": true
     },
@@ -1839,10 +1839,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-06-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-06.svg",
       "kit": "/labs/chapters/revised-rag-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "型号问题适合精确词项匹配，口语问题可能更依赖语义表示。团队将 BM25 分数与向量相似度各乘 0.5 后相加，发现“权重相同”却总由一路决定结果。本章让你手算并运行排名融合，再把真正的重排器作为独立阶段验收。",
       "starterVerified": true
     },
@@ -1857,10 +1857,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-07-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-07.svg",
       "kit": "/labs/chapters/revised-rag-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "助手回答“年假为 20 天”，并给出一个确实存在的文档编号。但这份文档属于另一租户；另一个回答引用了本租户材料，却把材料中未出现的固件版本写了进去。本章要把引用存在、用户有权、证据支持事实和输出可采用分开检查。",
       "starterVerified": true
     },
@@ -1875,10 +1875,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-step-08-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-step-08.svg",
       "kit": "/labs/chapters/revised-rag-step-08.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "优化后的系统在常见问题上答得更好，却在一条权限题中泄漏资料，还把两个超时请求从统计表删除了。你需要给负责人一份可以复查的采用或拒绝决定，说明改善、退化、分母和硬性边界。",
       "starterVerified": true
     },
@@ -1893,10 +1893,10 @@
           "title": "RAG 从入门到生产"
         }
       ],
-      "image": "/images/chapters/revised-rag-review-v1.png",
+      "image": "/images/advanced-courses/rag/revised-rag-review.svg",
       "kit": "/labs/chapters/revised-rag-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "内部制度助手对正常问题可回答，对未知资料要拒答，对其他租户资料必须不可见。主线贯穿离线更新与在线问答。",
       "starterVerified": true
     },
@@ -2073,10 +2073,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/lessons/p1-trustworthy/01-system-ascend-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-overview.svg",
       "kit": "/labs/chapters/revised-p1-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "在相同质量和交互门槛下比较显存、调度、缓存、量化与投机策略，最终写一份可拒绝候选的优化报告。",
       "starterVerified": true
     },
@@ -2091,10 +2091,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-01-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-01.svg",
       "kit": "/labs/chapters/revised-p1-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一次长文请求没有 OOM，不代表八个长文并发也能放下。你要为一组已声明形状建立权重、KV、运行时余量的独立账本，再指出公式没有覆盖的峰值，而不是直接用“参数量乘两字节”宣告可以部署。",
       "starterVerified": true
     },
@@ -2109,10 +2109,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-02-v3.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-02.svg",
       "kit": "/labs/chapters/revised-p1-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "你算出了三条请求总共只需要 51 个 token 的 KV，却发现按 16-token 块分配要占 96 个 token 的空间。本章把逻辑长度、物理块、尾块浪费和块表开销分开解释；CPU 代码执行块分配算术，不执行设备上的 PagedAttention kernel。",
       "starterVerified": true
     },
@@ -2127,10 +2127,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-03-v3.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-03.svg",
       "kit": "/labs/chapters/revised-p1-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一条长输入占住一大轮 Prefill，短请求在这轮开始后到达，只能等待。把批次预算放大可能减少轮次开销，却增加不可抢占区间。本章用公开成本模型拆出这两种影响，再说明哪些结论必须回到真实引擎验证。",
       "starterVerified": true
     },
@@ -2145,10 +2145,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-04-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-04.svg",
       "kit": "/labs/chapters/revised-p1-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "两个请求显示相同文本，但模板或 tokenizer 不同，得到的 token 前缀并不一致。另两个请求后半句不同，却有一段完全相同的系统前缀。本章把语义接近、文本一致、token 一致和可重用 KV 状态分开解释。",
       "starterVerified": true
     },
@@ -2163,10 +2163,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-05-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-05.svg",
       "kit": "/labs/chapters/revised-p1-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "你准备把模型从 16 位改为 4 位，希望腾出更多空间处理长文本。但量化不是把文件长度除以四那么简单：尺度、零点、分组、打包、运行时工作区和算子支持都会影响实际结果。即使容量改善，关键业务题也可能退化。",
       "starterVerified": true
     },
@@ -2181,10 +2181,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-06-v5.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-06.svg",
       "kit": "/labs/chapters/revised-p1-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "小草稿模型一次提出多个 token，目标模型批量验证。听起来少跑目标模型就会更快，但草稿计算、验证和额外调度都要付成本。本章用公开假设建立一个可被推翻的采用条件，不把简单收益模型当成完整的无损采样算法。",
       "starterVerified": true
     },
@@ -2199,10 +2199,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-07-v2.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-07.svg",
       "kit": "/labs/chapters/revised-p1-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "同一问题改了 temperature、停止条件和聊天模板，生成突然更短，报告于是宣称“引擎加速”。本章先实际计算一个有限分布的采样，再把采样配置、输出长度、流式事件和真实模型质量放到不同的证据栏。",
       "starterVerified": true
     },
@@ -2217,10 +2217,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-step-08-v3.png",
+      "image": "/images/advanced-courses/p1/revised-p1-step-08.svg",
       "kit": "/labs/chapters/revised-p1-step-08.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "负责人只问一句“这个改动要不要保留”。你需要把同一条件、真实口径、质量、失败和成本连回原始请求，而不是把参数名与性能图堆在一起。本章的最终产物是一页采用/拒绝/补测决定，任何关键数字都应能回查。",
       "starterVerified": true
     },
@@ -2235,10 +2235,10 @@
           "title": "vLLM / SGLang 推理优化"
         }
       ],
-      "image": "/images/chapters/revised-p1-review-v1.png",
+      "image": "/images/advanced-courses/p1/revised-p1-review.svg",
       "kit": "/labs/chapters/revised-p1-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "在相同质量和交互门槛下比较显存、调度、缓存、量化与投机策略，最终写一份可拒绝候选的优化报告。",
       "starterVerified": true
     },
@@ -2253,10 +2253,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/course-standard/p3-standard-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-overview.svg",
       "kit": "/labs/chapters/revised-p3-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "将昇腾设备接成可声明、可分配、可观测的资源，服务多个租户，同时核对安全与资源核算的边界。",
       "starterVerified": true
     },
@@ -2271,10 +2271,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-01-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-01.svg",
       "kit": "/labs/chapters/revised-p3-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "接到一台昇腾服务器，`npu-smi` 能显示设备，只能证明当前宿主机层可枚举，不能证明容器可访问、设备插件已注册、调度器能分配或模型能正确运行。先画五层链路：宿主机设备与驱动 → 运行时与库 → 容器设备映射 → Kubernetes 插件与可分配资源 → 获得设备的业务 Pod。每层分别保存命令、版本、输出和时间。",
       "starterVerified": true
     },
@@ -2289,10 +2289,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-02-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-02.svg",
       "kit": "/labs/chapters/revised-p3-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "集群有两台节点，每台两张卡，A、B 租户各提交一个两卡任务。两个任务可以各占一台节点。如果改成两台单卡节点，集群卡数仍然是二，但要求单节点两卡的任务无法运行。课程中必须把总容量、节点局部可满足性和租户配额分开，避免把碎片都归因于“调度器不好”。",
       "starterVerified": true
     },
@@ -2307,10 +2307,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-03-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-03.svg",
       "kit": "/labs/chapters/revised-p3-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一张截图显示利用率98%，负责人据此认定整天设备都被有效使用。你需要核对指标的定义、内部测量窗口、采集间隔、覆盖范围和同窗口业务产出。本章直接修订原稿中“GPU_UTIL是瞬时SM快照”的错误解释，不沿用那项口径。",
       "starterVerified": true
     },
@@ -2325,10 +2325,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-04-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-04.svg",
       "kit": "/labs/chapters/revised-p3-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "TCP 连通、带宽充足和集合通信高效是三种不同主张。先划分路径：发送进程 → 套接字/通信库 → 主机网络栈与网卡 → 交换网络 → 接收端；真实 RDMA 还涉及设备直通、注册内存、队列、拓扑和对应传输栈。不能用一次 ping 或本机 TCP 速率证明 HCCL 的端到端效率。",
       "starterVerified": true
     },
@@ -2343,10 +2343,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-05-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-05.svg",
       "kit": "/labs/chapters/revised-p3-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "模型启动慢可能发生在下载、存储读取、反序列化、传到设备、图编译或就绪之前。另一个更隐蔽的问题是文件读取成功却内容不完整。本章先实际验证写入、读取、哈希与替换，再设计真实冷启动阶段的观测边界。",
       "starterVerified": true
     },
@@ -2361,10 +2361,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-06-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-06.svg",
       "kit": "/labs/chapters/revised-p3-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "租户A的配额只有一个设备单位，节点仍有空闲时第二个请求被拒绝；另一种配置按优先级让B先占资源，A开始排队。你需要同时解释额度、公平、共享与数据边界，而不是把Namespace画成一个万能安全盒。",
       "starterVerified": true
     },
@@ -2379,10 +2379,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-step-07-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-step-07.svg",
       "kit": "/labs/chapters/revised-p3-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一份平台报告显示资源时间下降，于是宣称成本优化成功。但有些任务根本没有获得资源，另一些缺少结束时间。你要把设备时间、实际计费、业务产出和记录完整性分开核对，再决定是否可以谈“更省”。",
       "starterVerified": true
     },
@@ -2397,10 +2397,10 @@
           "title": "GPU 算力平台与调度"
         }
       ],
-      "image": "/images/chapters/revised-p3-review-v1.png",
+      "image": "/images/advanced-courses/p3/revised-p3-review.svg",
       "kit": "/labs/chapters/revised-p3-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "将昇腾设备接成可声明、可分配、可观测的资源，服务多个租户，同时核对安全与资源核算的边界。",
       "starterVerified": true
     },
@@ -2415,10 +2415,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/course-standard/u3-standard-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-overview.svg",
       "kit": "/labs/chapters/revised-u3-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "求职作品把资料助手、容量、性能取舍、故障与成本连成一个可被追问的工程决定。课程代码可复用，但个人贡献要说清。",
       "starterVerified": true
     },
@@ -2433,10 +2433,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-01-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-01.svg",
       "kit": "/labs/chapters/revised-u3-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "面试中的“吞吐提升 40%”至少需要回答：同一工作负载吗？模型和质量约束相同吗？失败请求算了吗？预热与正式窗口如何区分？本节将作品从宣传数字改为可复核实验。岗位能力不是记住一个最佳参数，而是能解释结论的适用范围，并接受反例。",
       "starterVerified": true
     },
@@ -2451,10 +2451,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-02-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-02.svg",
       "kit": "/labs/chapters/revised-u3-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "对 decoder-only 普通全注意力模型，未压缩 KV 的理论字节量可写成 `2 × 层数 × KV头数 × 每头维度 × 每元素字节 × 活跃token数`。这里的 2 是 Key 与 Value，GQA 应使用 KV 头数；不能拿 Query 头数替代。模型采用滑窗、混合注意力、MLA 或压缩缓存时需使用对应布局，不能机械套公式。",
       "starterVerified": true
     },
@@ -2469,10 +2469,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-03-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-03.svg",
       "kit": "/labs/chapters/revised-u3-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "连续批处理将已完成序列移出，把新请求加入后续调度轮次；chunked prefill 将长输入拆到多轮。两者相关但不是同一件事。更大的每轮 token 预算可能降低某个长请求的轮次数，却让同时到达的短请求等待更久。作品应展示吞吐与交互延迟的取舍，而不是只背名词。",
       "starterVerified": true
     },
@@ -2487,10 +2487,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-04-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-04.svg",
       "kit": "/labs/chapters/revised-u3-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "本节用一个可手算的对称整数权重量化器理解离群值。4 bit 教学约定采用范围 -7 到 7，scale=max(abs(x))/7；这只是其中一种编码约定，不代表所有 INT4 内核。对 `[-1,-0.2,0,0.2,1]` 得 `[-7,-1,0,1,7]`。换成 `[-20,-0.2,0,0.2,20]`，同一量化尺度让两个小值都变成 0。位宽相同，数据分布仍会改变误差。",
       "starterVerified": true
     },
@@ -2505,10 +2505,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-05-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-05.svg",
       "kit": "/labs/chapters/revised-u3-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "草稿模型提出 token，目标模型验证，拒绝时回退。收益由草稿成本、验证成本、接受长度和额外调度共同决定；接受率不是加速比。将这句话落实成可执行成本模型，才能回答“为什么为这个业务启用或关闭投机”。",
       "starterVerified": true
     },
@@ -2523,10 +2523,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-06-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-06.svg",
       "kit": "/labs/chapters/revised-u3-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "TP 分张量计算，PP 分层/阶段，DP 复制模型处理不同请求，EP 分专家。这些切分对象不同，收益约束也不同。多卡让模型装得下，不保证同一个请求更快；面试答辩应先给设备拓扑与业务目标，再选择并行策略。",
       "starterVerified": true
     },
@@ -2541,10 +2541,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-step-07-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-step-07.svg",
       "kit": "/labs/chapters/revised-u3-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "租户 A 分配1卡10秒，B分配2卡20秒，已分配资源时间为50卡秒。这不是50秒墙钟，也不是设备实际忙碌50秒，更不是费用50元。若 B 缺少持续时间，报告只能给已知部分并标为不完整；不得把缺失时长补成0来美化成本。",
       "starterVerified": true
     },
@@ -2559,10 +2559,10 @@
           "title": "AI Infra 作品集实战营"
         }
       ],
-      "image": "/images/chapters/revised-u3-review-v1.png",
+      "image": "/images/advanced-courses/u3/revised-u3-review.svg",
       "kit": "/labs/chapters/revised-u3-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "求职作品把资料助手、容量、性能取舍、故障与成本连成一个可被追问的工程决定。课程代码可复用，但个人贡献要说清。",
       "starterVerified": true
     },
@@ -2577,10 +2577,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/course-standard/p2-standard-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-overview.svg",
       "kit": "/labs/chapters/revised-p2-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "短问答、长资料和复杂推理共用服务池，要求在过载与部分故障下仍有明确的准入、deadline与降级行为。",
       "starterVerified": true
     },
@@ -2595,10 +2595,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-01-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-01.svg",
       "kit": "/labs/chapters/revised-p2-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "负责人看到平均等待 0.29 秒，认为 0.5 秒的目标已经满足。但二十条教学记录里有十八条 0.1 秒、一条 1 秒、一条 3 秒。平均值掩盖了尾部；直接删除超时再算分位数，又会掩盖失败。本章要交付一份明确分母与计算规则的 SLO 表。",
       "starterVerified": true
     },
@@ -2613,10 +2613,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-02-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-02.svg",
       "kit": "/labs/chapters/revised-p2-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "系统一次最多保留两条在途请求。突发时拒绝了一半，团队准备把上限调成四。你要说明这样改变的是拒绝与等待之间的取舍，不是凭空增加服务能力。本章执行透明的 FIFO 服务时间模型，不把它画成真实引擎压测。",
       "starterVerified": true
     },
@@ -2631,10 +2631,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-03-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-03.svg",
       "kit": "/labs/chapters/revised-p2-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "网关只按请求个数限流，没有区分上下文长度。十六条短问答稳定，十六条长材料却让服务内存紧张。本章将资源约束映射回请求工作量，并说明 KV 治理、抢占和重算需要额外测量。",
       "starterVerified": true
     },
@@ -2649,10 +2649,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-04-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-04.svg",
       "kit": "/labs/chapters/revised-p2-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "“八张卡比两张卡快”不是架构结论。TP 拆张量并引入层内通信，PP 拆阶段并出现流水气泡，EP 按专家路由产生不同的数据交换与负载不均。你需要先指出模型如何分、数据在哪里流，再选择最小验证。",
       "starterVerified": true
     },
@@ -2667,10 +2667,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-05-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-05.svg",
       "kit": "/labs/chapters/revised-p2-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "候选引擎的介绍页写着支持量化，团队便准备直接迁移。实际模型产物的格式、目标 NPU、所选版本和流式 usage 却没有逐项核对。本章要求你先审清能力缺项，再谈性能与费用。",
       "starterVerified": true
     },
@@ -2685,10 +2685,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-06-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-06.svg",
       "kit": "/labs/chapters/revised-p2-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "主模型临时失败，网关尝试备用模型；但重试把总 deadline 用完，另一个租户又超过了 token 额度。本章把路由、准入、尝试次数、超时与质量放在同一条可回查轨迹中。",
       "starterVerified": true
     },
@@ -2703,10 +2703,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-step-07-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-step-07.svg",
       "kit": "/labs/chapters/revised-p2-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "控制器看见队列上升便增加副本，但模型加载需要时间。新副本尚未就绪，控制器又重复申请；流量短暂下降时再立刻缩容，形成震荡。本章用明确的状态机验证在途副本和缩容稳定窗口，不把教学控制器当成 Kubernetes HPA 的完整实现。",
       "starterVerified": true
     },
@@ -2721,10 +2721,10 @@
           "title": "生产级推理系统设计"
         }
       ],
-      "image": "/images/chapters/revised-p2-review-v1.png",
+      "image": "/images/advanced-courses/p2/revised-p2-review.svg",
       "kit": "/labs/chapters/revised-p2-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "短问答、长资料和复杂推理共用服务池，要求在过载与部分故障下仍有明确的准入、deadline与降级行为。",
       "starterVerified": true
     },
@@ -2739,10 +2739,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/course-standard/u4-standard-v1.png",
+      "image": "/images/advanced-courses/u4/revised-u4-overview.svg",
       "kit": "/labs/chapters/revised-u4-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "围绕一个工程研究问题提出可反证假设，复现基线、受控改动、消融、留出与复验，允许交付负结果。",
       "starterVerified": true
     },
@@ -2757,10 +2757,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/chapters/revised-u4-step-01-v1.png",
+      "image": "/images/advanced-courses/u4/revised-u4-step-01.svg",
       "kit": "/labs/chapters/revised-u4-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一个求职作品最常见的缺陷，是展示了聊天窗口，却说不清服务对象、数据边界与验收方式。本节使用“校内规章问答”作为可复核案例：用户为本校学生，资料为公开教务文件；回答须引用文件版本和条款；未检索到依据则拒答；不得接入个人成绩。目标不是训练一个百科模型，而是交付一个边界明确的服务。",
       "starterVerified": true
     },
@@ -2775,10 +2775,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/chapters/revised-u4-step-02-v1.png",
+      "image": "/images/advanced-courses/u4/revised-u4-step-02.svg",
       "kit": "/labs/chapters/revised-u4-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "研究项目顺序为问题与来源→可复现基线→受控改动→消融与反例→复验与报告。时间表应依据依赖、算力与人力制定，而不是默认每项一周。每个里程碑写输入、产物、判定、负责人和阻断条件；基线无法复现时，不得跳到“优化成功”。",
       "starterVerified": true
     },
@@ -2793,10 +2793,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/chapters/revised-u4-step-03-v2.png",
+      "image": "/images/advanced-courses/u4/revised-u4-step-03.svg",
       "kit": "/labs/chapters/revised-u4-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "“环境可能有问题”不是可执行风险。写成：设备未在约定日期可用→负责人确认可用窗口→先交协议与统计验证→硬件吞吐结论仍待验；模型格式不受支持→保存错误与版本→选择受支持候选或缩小范围→不声称原模型已运行；质量退化→冻结失败题→撤回性能收益决策→重新校准或拒绝方案。",
       "starterVerified": true
     },
@@ -2811,10 +2811,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/chapters/revised-u4-step-04-v1.png",
+      "image": "/images/advanced-courses/u4/revised-u4-step-04.svg",
       "kit": "/labs/chapters/revised-u4-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "第一个30秒讲问题、已有工作和可反证假设；接下来60秒讲冻结基线、唯一改动及样本；再60秒讲收益、退化、失败和不确定性；最后30秒给采用、拒绝或补测决定。讲稿不是结果真实性证明，所有关键结论都应能定位到产物。",
       "starterVerified": true
     },
@@ -2829,10 +2829,10 @@
           "title": "高阶方向：工程研究项目"
         }
       ],
-      "image": "/images/chapters/revised-u4-review-v2.png",
+      "image": "/images/advanced-courses/u4/revised-u4-review.svg",
       "kit": "/labs/chapters/revised-u4-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "围绕一个工程研究问题提出可反证假设，复现基线、受控改动、消融、留出与复验，允许交付负结果。",
       "starterVerified": true
     },
@@ -2847,10 +2847,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/course-standard/p4-standard-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-overview.svg",
       "kit": "/labs/chapters/revised-p4-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "用训练状态、加权梯度、通信匹配与恢复对照解释分布式训练，再把rollout、reward和learner放进版本受控的数据流。",
       "starterVerified": true
     },
@@ -2865,10 +2865,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-01-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-01.svg",
       "kit": "/labs/chapters/revised-p4-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "同一个模型能推理却不能训练，因为训练还需要梯度、优化器状态、可能存在的主权重，以及反向所需激活。分片降低某些常驻状态，不会让所有开销都自动除以卡数。本章先建立显式假设的状态表，再解释它为什么只是峰值预算的一部分。",
       "starterVerified": true
     },
@@ -2883,10 +2883,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-02-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-02.svg",
       "kit": "/labs/chapters/revised-p4-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "一个rank处理1个样本，另一个处理2个，训练代码各自对本地loss取均值后直接平均两rank。它看起来像正常DDP，却与全局三个样本的平均不一致。本章把数据分片、loss归一化与状态分片放回各自的位置。",
       "starterVerified": true
     },
@@ -2901,10 +2901,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-03-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-03.svg",
       "kit": "/labs/chapters/revised-p4-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "八卡训练比两卡慢，团队准备继续增加卡数。你要先核对数据并行组、梯度payload、通信算法假设与有效链路，再说明计算/通信重叠和等待为什么需要单独观察。",
       "starterVerified": true
     },
@@ -2919,10 +2919,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-04-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-04.svg",
       "kit": "/labs/chapters/revised-p4-step-04.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "保存了权重，恢复后loss却走向另一条轨迹。训练不只由当前权重决定，还依赖优化器动量、学习率/调度、数据位置、随机状态和分布式布局。本章让你实际中断、写文件、读取和恢复，先在可复查的CPU模型上验证状态契约。",
       "starterVerified": true
     },
@@ -2937,10 +2937,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-05-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-05.svg",
       "kit": "/labs/chapters/revised-p4-step-05.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "rank0报告通信超时，其他rank还在等待。直接重启可以清空现场，却不能解释是数据加载落后、某rank先异常退出，还是集合通信的组、顺序、形状或dtype不一致。本章先检查可观察的匹配条件，再设计区分根因的下一项检查。",
       "starterVerified": true
     },
@@ -2955,10 +2955,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-06-v3.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-06.svg",
       "kit": "/labs/chapters/revised-p4-step-06.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "原稿把FP16最小正规数以下的值都写成零，并把其动态范围称为“约三个数量级”，这两点不准确。本章用实际编码与反编码验证正常值、非正规值、舍入与溢出，再把它们和训练中的梯度/损失问题分开。",
       "starterVerified": true
     },
@@ -2973,10 +2973,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-step-07-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-step-07.svg",
       "kit": "/labs/chapters/revised-p4-step-07.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "Rollout生成速度提高，Learner却在处理旧策略样本；另一个奖励组所有分数相同，归一化时出现除零。本章让你实际检查策略身份、奖励组与更新入口，同时保留吞吐、有效样本和训练质量之间的边界。",
       "starterVerified": true
     },
@@ -2991,10 +2991,10 @@
           "title": "分布式训练与 RL Infra"
         }
       ],
-      "image": "/images/chapters/revised-p4-review-v1.png",
+      "image": "/images/advanced-courses/p4/revised-p4-review.svg",
       "kit": "/labs/chapters/revised-p4-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "用训练状态、加权梯度、通信匹配与恢复对照解释分布式训练，再把rollout、reward和learner放进版本受控的数据流。",
       "starterVerified": true
     },
@@ -3333,10 +3333,10 @@
           "title": "企业内训与工程方案评审"
         }
       ],
-      "image": "/images/course-standard/b1-standard-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-overview.svg",
       "kit": "/labs/chapters/revised-b1-overview.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "将企业提效愿望拆成授权明确的试点，确认业务、技术、运维三类门槛及责任，再分阶段验收。",
       "starterVerified": true
     },
@@ -3351,10 +3351,10 @@
           "title": "企业内训与工程方案评审"
         }
       ],
-      "image": "/images/chapters/revised-b1-step-01-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-step-01.svg",
       "kit": "/labs/chapters/revised-b1-step-01.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "客户说“AI服务慢且成本高”，先询问慢在哪个任务、哪些用户、什么时段、成功与失败如何计量，成本包含设备预留还是实际消耗。没有原始记录时先做诊断，不承诺统一百分比收益。企业案例为教学构造，不暗示真实客户、厂商认证或已发生的项目业绩。",
       "starterVerified": true
     },
@@ -3369,10 +3369,10 @@
           "title": "企业内训与工程方案评审"
         }
       ],
-      "image": "/images/chapters/revised-b1-step-02-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-step-02.svg",
       "kit": "/labs/chapters/revised-b1-step-02.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "第一个窗口确认授权、环境、需求与基线；第二个窗口完成受控试点、故障与回滚；第三个窗口完成复验、运维交接与范围内验收。窗口长度需双方依据资源与复杂度确认，不因日期到了就自动通过。任何范围变化都记录其对时间、成本与可声称结果的影响。",
       "starterVerified": true
     },
@@ -3387,10 +3387,10 @@
           "title": "企业内训与工程方案评审"
         }
       ],
-      "image": "/images/chapters/revised-b1-step-03-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-step-03.svg",
       "kit": "/labs/chapters/revised-b1-step-03.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "技术验收包含受支持版本、接口、容量与失败行为；业务质量验收包含可回答、拒答、越权与关键事实；运维验收包含监控、告警、备份、回滚、权限与交接。某一项性能通过不能抵消数据越权，也不能用材料齐全替代真实执行。",
       "starterVerified": true
     },
@@ -3405,10 +3405,10 @@
           "title": "企业内训与工程方案评审"
         }
       ],
-      "image": "/images/chapters/revised-b1-review-v1.png",
+      "image": "/images/advanced-courses/b1/revised-b1-review.svg",
       "kit": "/labs/chapters/revised-b1-review.zip",
       "fullKit": true,
-      "caption": "本章部件、主流程与失败分支。图中算例为教学设定；以独立实验输入、实际输出及所选环境为准。",
+      "caption": "工程机制图，按编号检查主流程，并结合原始证据核验适用条件。",
       "summary": "将企业提效愿望拆成授权明确的试点，确认业务、技术、运维三类门槛及责任，再分阶段验收。",
       "starterVerified": true
     },

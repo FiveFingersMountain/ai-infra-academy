@@ -6,7 +6,8 @@ import {courseStandard,standardCourses,standardUnitHref} from "@/lib/course-stan
 
 export function CourseStandardCard({sku}:{sku:string}){
  const c=courseStandard(sku);if(!c)return null;
- return <section className="cs-course-card"><Link href={c.practice} className="cs-card-image"><Image unoptimized src={c.image} alt={c.title+"系统架构与主流程"} width={1672} height={941}/></Link><div><p className="ac-eyebrow">PRACTICE → EVIDENCE → DECISION</p><h2>这门课的实战主线与交付。</h2><p>{c.scenario}</p><div className="cs-tags"><span>{c.steps.length} 项分步任务</span><span>3 组故障诊断</span><span>{c.observed.offline==="verified-extracted-kit"?"本机方法与起始包已验证":"方法验证待完成"}</span></div><Link className="btn btn-primary" href={c.practice}>查看实训、环境与验收 ↗</Link></div></section>;
+ const advancedKit=(c as typeof c&{advancedKit?:string}).advancedKit;
+ return <section className="cs-course-card"><Link href={c.practice} className="cs-card-image"><Image unoptimized src={c.image} alt={c.title+"课程工程机制图与主流程"} width={1672} height={941}/></Link><div><p className="ac-eyebrow">PRACTICE → EVIDENCE → DECISION</p><h2>这门课的实战主线与交付。</h2><p>{c.scenario}</p><div className="cs-tags"><span>{c.steps.length} 项分步任务</span><span>3 组故障诊断</span><span>{c.observed.offline==="verified-extracted-kit"?"本机方法与起始包已验证":"方法验证待完成"}</span></div><div className="cs-context-links"><Link className="btn btn-primary" href={c.practice}>查看实训、环境与验收 ↗</Link>{advancedKit&&<a className="btn btn-ghost" href={advancedKit} download>下载课程工具包 ↓</a>}</div></div></section>;
 }
 
 export function CourseStandardHeader({sku,task}:{sku:string;task:string}){

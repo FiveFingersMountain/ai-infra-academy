@@ -32,7 +32,7 @@ if (!basePath) {
 }
 
 // ── 扫描 HTML 文件 ────────────────────────────────────────
-const PUBLIC_DIRS = ["images", "code", "labs", "downloads", "fieldguide", "uploads", "workbuddy-camp"];
+const PUBLIC_DIRS = ["images", "code", "labs", "downloads", "fieldguide", "uploads", "workbuddy-camp", "code-starter-camp", "content-creator-camp", "data-decision-camp", "personal-brand-camp"];
 
 const files = [];
 function walk(dir) {

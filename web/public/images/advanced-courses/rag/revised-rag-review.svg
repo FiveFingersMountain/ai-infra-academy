@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="844" viewBox="0 0 1500 844" role="img" aria-labelledby="title desc">
+<title id="title">RAG 从入门到生产｜毕业项目与复盘验收</title>
+<desc id="desc">资料与版本 → 分块索引 → 权限过滤 → 检索与融合 → 证据回答 → 逐题评测。本节提交：切分索引、逐题检索结果、权限检查、引用与失败分类</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7" fill="none" stroke="#56636D" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="844" fill="#FFFFFF"/>
+<text x="54" y="44" class="small" fill="#287A68">RAG 从入门到生产 · 课程机制图</text>
+<text x="54" y="104" class="title" style="font-size:39.0px">毕业项目与复盘验收</text>
+<text x="56" y="150" class="body"><tspan x="56" dy="0">CPU 词项检索与抽取式回答实际执行；Embedding、重排和模型生成按所选服务另验。</tspan></text>
+<text x="58" y="216" class="label">主流程 · 按编号顺序检查输入、处理和产物</text>
+<path d="M 279 296 H 294" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 509 296 H 524" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 739 296 H 754" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 969 296 H 984" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 1199 296 H 1214" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="88" y="272" class="small" fill="#287A68">01</text><rect x="300" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="318" y="272" class="small" fill="#287A68">02</text><rect x="530" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="548" y="272" class="small" fill="#287A68">03</text><rect x="760" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="778" y="272" class="small" fill="#287A68">04</text><rect x="990" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1008" y="272" class="small" fill="#287A68">05</text><rect x="1220" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1238" y="272" class="small" fill="#287A68">06</text>
+<text x="174" y="321" text-anchor="middle" class="node"><tspan x="174" dy="0">资料与版本</tspan></text><text x="404" y="321" text-anchor="middle" class="node"><tspan x="404" dy="0">分块索引</tspan></text><text x="634" y="321" text-anchor="middle" class="node"><tspan x="634" dy="0">权限过滤</tspan></text><text x="864" y="321" text-anchor="middle" class="node"><tspan x="864" dy="0">检索与融合</tspan></text><text x="1094" y="321" text-anchor="middle" class="node"><tspan x="1094" dy="0">证据回答</tspan></text><text x="1324" y="321" text-anchor="middle" class="node"><tspan x="1324" dy="0">逐题评测</tspan></text>
+<rect x="70" y="398" width="1360" height="2" fill="#DCE3EA"/>
+<text x="74" y="444" class="label">本节要解决的问题</text>
+<text x="74" y="484" class="body"><tspan x="74" dy="0">企业知识库问答原型，配检索质量评测与失败案例分析。</tspan></text>
+<rect x="70" y="548" width="660" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="92" y="584" class="small" fill="#287A68">判断原则</text>
+<text x="92" y="628" class="body"><tspan x="92" dy="0">先过滤再截断；只有检索命中还不能证明生成答案有依据</tspan><tspan x="92" dy="34">。</tspan></text>
+<rect x="750" y="548" width="680" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="772" y="584" class="small" fill="#287A68">迁移与边界</text>
+<text x="772" y="628" class="body"><tspan x="772" dy="0">基础 Python、文件操作与 HTTP 概念</tspan></text>
+<rect x="70" y="746" width="1360" height="64" rx="5" fill="#F1F1F1"/>
+<text x="90" y="786" class="small" fill="#287A68">提交证据</text>
+<text x="225" y="787" class="body">切分索引、逐题检索结果、权限检查、引用与失败分类</text>
+<style>.title{font:700 39px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#C00000}.body{font:23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}.node{font:600 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172B3A}.small{font:600 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}.label{font:700 20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}</style>
+</svg>

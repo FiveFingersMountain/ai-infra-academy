@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { guidedPractices, practiceHref } from "@/lib/learning-paths";
+import { intermediateCourses } from "@/lib/intermediate-courses";
 
 export const revalidate = 86400;
 
@@ -31,11 +32,6 @@ const STATIC: Row[] = [
   ["/methodology", "monthly", 0.8],
   ["/fieldguide", "monthly", 0.8],
   ["/workbuddy", "weekly", 0.9],
-  ["/workbuddy-analytics", "weekly", 0.85],
-  ["/workbuddy-automation", "weekly", 0.85],
-  ["/workbuddy-ppt", "weekly", 0.85],
-  ["/workbuddy-writing", "weekly", 0.85],
-  ["/workbuddy-agents", "weekly", 0.85],
   ["/content-creator-camp", "weekly", 0.9],
   ["/data-decision-camp", "weekly", 0.9],
   ["/code-starter-camp", "weekly", 0.9],
@@ -80,6 +76,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteBaseUrl();
   const rows: Row[] = [
     ...STATIC,
+    ...intermediateCourses.flatMap((course): Row[] => [
+      [`/${course.slug}`, "weekly", 0.85],
+      ...course.lessons.map((lesson): Row => [lesson.route, "monthly", 0.7]),
+    ]),
     ...guidedPractices.map((practice) => [practiceHref(practice.slug), "monthly", 0.7] as Row),
     ...COURSES.map((slug) => [`/courses/${slug}`, "weekly", 0.9] as Row),
     ...COURSES.map((slug) => [`/courses/${slug}/practice`, "weekly", 0.8] as Row),

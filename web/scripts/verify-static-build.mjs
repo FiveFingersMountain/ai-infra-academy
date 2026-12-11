@@ -18,6 +18,7 @@ import { join, relative } from "node:path";
 const outDir = process.argv[2] || new URL("../out", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const PUBLIC_DIRS = ["images", "code", "labs", "downloads", "fieldguide", "uploads", "workbuddy-camp"];
+const INTERMEDIATE_TRACKS = ["analytics", "automation", "ppt", "writing", "agents"];
 
 // 必须存在的页面（相对于 outDir）
 const REQUIRED_PAGES = [
@@ -26,6 +27,7 @@ const REQUIRED_PAGES = [
   "workbuddy.html",
   "workbuddy-camp.html",
   "about.html",
+  ...INTERMEDIATE_TRACKS.map((track) => `workbuddy-${track}.html`),
 ];
 
 // 必须存在的图片资源（相对于 outDir 下的 public 目录）
@@ -72,6 +74,19 @@ for (const page of REQUIRED_PAGES) {
   const full = join(outDir, page);
   if (!existsSync(full)) {
     report("error", full, `页面缺失`);
+  }
+}
+
+console.log("\n📥 检查中级课程工具包...");
+for (const track of INTERMEDIATE_TRACKS) {
+  const archive = `/downloads/wb-${track}-kit.zip`;
+  const fullArchive = join(outDir, archive);
+  const overview = join(outDir, `workbuddy-${track}.html`);
+  if (!existsSync(fullArchive)) {
+    report("error", fullArchive, "课程工具包缺失");
+  }
+  if (existsSync(overview) && !readFileSync(overview, "utf8").includes(`href="${basePath}${archive}"`)) {
+    report("error", overview, "课程页缺少可用的工具包链接");
   }
 }
 
