@@ -42,6 +42,10 @@
   margin-bottom: 1rem;
 }
 
+.camp-hero-copy h1 span {
+  color: var(--camp-accent);
+}
+
 .camp-hero-sub {
   font-size: 1.125rem;
   line-height: 1.6;
@@ -51,6 +55,28 @@
 
 .camp-hero-sub strong {
   color: var(--camp-text);
+}
+
+.camp-hero-points {
+  display: grid;
+  gap: 0.55rem;
+  margin: -0.35rem 0 1.5rem;
+  color: var(--camp-text);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.camp-hero-points span::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--camp-accent);
+  font-size: 0.75rem;
 }
 
 .camp-hero-actions {
@@ -135,6 +161,241 @@
   font-size: 0.85rem;
   line-height: 1.8;
   color: var(--camp-muted);
+}
+
+/* ===== Course proof and learning path ===== */
+.camp-brand-gallery {
+  position: relative;
+  overflow: hidden;
+  color: #17364c;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(61, 161, 184, 0.11), transparent 36%),
+    linear-gradient(145deg, #f0f6f8 0%, #ffffff 54%, #eaf3f5 100%);
+}
+
+.camp-brand-gallery .camp-section-heading {
+  max-width: 1000px;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.camp-brand-gallery .camp-section-heading h2 {
+  max-width: 780px;
+  color: #17364c;
+  font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+}
+
+.camp-brand-gallery .camp-section-heading p:last-child {
+  color: #526b7b;
+}
+
+.camp-brand-gallery .camp-overline {
+  color: #176b86;
+}
+
+.camp-brand-gallery-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  justify-content: center;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.5rem 0 2rem;
+}
+
+.camp-brand-poster {
+  position: relative;
+  margin: 0;
+  padding: 0.55rem;
+  background: #fff;
+  border: 1px solid rgba(23, 107, 134, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 26px 64px rgba(23, 54, 76, 0.16), 0 3px 12px rgba(23, 54, 76, 0.07);
+}
+
+.camp-brand-poster:first-child {
+  z-index: 2;
+  width: min(100%, 500px);
+  transform: rotate(-1deg);
+}
+
+.camp-brand-poster:nth-child(2) {
+  z-index: 1;
+  width: min(100%, 410px);
+  margin: 5.25rem 0 0 -2.4rem;
+  transform: rotate(1.3deg);
+}
+
+.camp-brand-poster a,
+.camp-brand-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+
+.camp-brand-poster img {
+  transition: transform 0.2s ease;
+}
+
+.camp-brand-poster a:hover img {
+  transform: scale(1.012);
+}
+
+.camp-brand-poster figcaption {
+  padding: 0.85rem 0.45rem 0.3rem;
+  color: #31556b;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.camp-samples {
+  background: #f4f7fc;
+}
+
+.camp-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.camp-sample-card {
+  overflow: hidden;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--camp-border);
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(20, 42, 80, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.camp-sample-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(20, 42, 80, 0.12);
+}
+
+.camp-sample-image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #e8eef8;
+}
+
+.camp-sample-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.camp-sample-open {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.4rem 0.65rem;
+  color: #fff;
+  background: rgba(18, 31, 54, 0.86);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.camp-sample-copy {
+  padding: 1rem 1.15rem 1.2rem;
+}
+
+.camp-sample-copy > span,
+.camp-roadmap-day {
+  color: var(--camp-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.camp-sample-copy h3 {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+
+.camp-sample-copy p {
+  margin: 0;
+  color: var(--camp-muted);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.camp-roadmap {
+  background: #fff;
+}
+
+.camp-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: roadmap;
+}
+
+.camp-roadmap-card {
+  position: relative;
+  min-height: 195px;
+  padding: 1.45rem;
+  background: linear-gradient(145deg, #f7f9ff, #fff);
+  border: 1px solid var(--camp-border);
+  border-radius: 14px;
+}
+
+.camp-roadmap-card:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -1.05rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--camp-accent);
+  background: #fff;
+  border: 1px solid var(--camp-border);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.camp-roadmap-card h3 {
+  margin: 0.7rem 0 0.3rem;
+  font-size: 1.08rem;
+}
+
+.camp-roadmap-card strong {
+  color: var(--camp-accent);
+  font-size: 0.88rem;
+}
+
+.camp-roadmap-card p {
+  margin: 0.8rem 0 0;
+  color: var(--camp-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.camp-roadmap-takeaway {
+  max-width: 800px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.25rem;
+  color: #1243a3;
+  background: var(--camp-accent-soft);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 /* ===== Sections ===== */
@@ -690,6 +951,37 @@
 
   .camp-days {
     grid-template-columns: 1fr;
+  }
+
+  .camp-sample-grid,
+  .camp-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-brand-gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+    padding-bottom: 0;
+  }
+
+  .camp-brand-poster:first-child {
+    width: min(94%, 360px);
+  }
+
+  .camp-brand-poster:nth-child(2) {
+    width: min(82%, 320px);
+    margin: 1.75rem 0 0 auto;
+  }
+
+  .camp-roadmap-card {
+    min-height: auto;
+  }
+
+  .camp-roadmap-card:not(:last-child)::after {
+    top: auto;
+    right: 50%;
+    bottom: -1.05rem;
+    transform: translateX(50%) rotate(90deg);
   }
 
   .camp-deliverable-grid {

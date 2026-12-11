@@ -1,13 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import "./camp.css";
 import campModules from "@/content/workbuddy-camp-modules.json";
-import testimonials from "@/content/workbuddy-camp-testimonials.json";
 
 export const metadata: Metadata = {
-  title: "WorkBuddy 实战营 · 3 天 AI 办公实战营",
+  title: "WorkBuddy AI 办公训战营｜3 天做出可复用的 AI 工作流",
   description:
-    "3 天，从 AI 小白到 AI 办公高手。带走 10 个可直接复用的工作流模板，每个模板配验证清单和常见错误库。",
+    "华为退休金牌讲师带练，零基础从真实办公任务出发，3 天练会 WorkBuddy 工作流、质量验收和复用方法，带走提示词、模板与流程资料。",
 };
 
 const lessonSlugs = [
@@ -40,11 +40,23 @@ const painPoints = [
 ];
 
 const diffRows = [
-  ["教学逻辑", "工具正向教（先讲功能再讲应用）", "场景倒推（从工作场景切入）"],
-  ["交付物", "视频 + PDF 讲义", "三件套（提示词 + 验证清单 + 错误库）"],
-  ["质量保障", "强调 AI 多强大", "教「如何检查 AI 输出」"],
-  ["学习形式", "录播单向输出，完课率 <15%", "直播带练 + 作业批改，完课率 >70%"],
-  ["持续价值", "一次性交付，课程结束就完了", "6 个月模板更新 + 社群答疑"],
+  ["从哪里开始", "先记功能和提示词", "先拿一件真实工作，边做边学"],
+  ["课堂怎么学", "看演示、记步骤", "讲师拆解 → 学员跟练 → 当场验收"],
+  ["AI 结果怎么用", "生成后自己摸索", "核事实、查逻辑、补业务判断"],
+  ["学完留下什么", "听过的知识点", "提示词、模板、核对清单和自己的工作流"],
+  ["以后怎么复用", "遇到同类任务重新问", "把做通的流程整理成可复用资产"],
+];
+
+const learningPath = [
+  { day: "01", title: "先做成一件事", result: "周报与竞品分析", detail: "把任务说清楚，给足材料，让 WorkBuddy 先做出初稿。" },
+  { day: "02", title: "把常见工作做稳", result: "纪要、方案与数据分析", detail: "练习高频办公场景，加入事实核对和交付检查。" },
+  { day: "03", title: "让好方法能复用", result: "个人 AI 工作流", detail: "把步骤沉淀为模板、SOP 和个人 AI 工具箱。" },
+];
+
+const samplePreviews = [
+  { label: "实战课例 01", title: "一份周报，从素材到交付", image: "/workbuddy-camp/weekly-report-preview.png", alt: "WorkBuddy 周报实战课程页面预览", detail: "收集工作记录 → 生成结构化周报 → 对照日历验收" },
+  { label: "实战课例 02", title: "会议纪要，落到行动清单", image: "/workbuddy-camp/meeting-notes-preview.png", alt: "WorkBuddy 会议纪要实战课程页面预览", detail: "整理会议内容 → 提取负责人和期限 → 写跟进邮件" },
+  { label: "实战课例 03", title: "AI 输出，先核验再提交", image: "/workbuddy-camp/quality-check-preview.png", alt: "WorkBuddy AI 结果验收课程页面预览", detail: "核对事实、逻辑和完整性，把质量关留在人手里" },
 ];
 
 const faqs = [
@@ -53,16 +65,16 @@ const faqs = [
     a: "课程从零基础开始。Day 1 会带你完成第一个完整的 AI 工作流，不需要编程基础，会复制粘贴文字就能开始。",
   },
   {
-    q: "学完真的能提效吗？",
-    a: "课程训练可复用的工作流和验证方法。效果取决于你的基础和投入，不承诺固定提效比例。但 15 个模板和 10 个验证清单，可以覆盖 80% 的常见办公场景。",
+    q: "学完能带走什么？",
+    a: "课程资料包含 15 个模板、10 份核对清单和可复用的提示词与流程示例。你可以按自己的岗位替换材料、修改步骤，再用于相似任务。",
   },
   {
     q: "和其他 AI 课程有什么区别？",
     a: "大多数课程教工具功能或零散技巧。这门课从工作场景倒推，每个场景配三件套：提示词模板 + 验证清单 + 常见错误库。学完带走的不是笔记，是可以直接复用的工作资产。",
   },
   {
-    q: "是录播还是直播？",
-    a: "3 天直播带练，每天有 3 小时实时互动（含实操练习和作业批改）。如果错过直播，可以看回放。",
+    q: "课程怎么上？",
+    a: "线下全封闭训练，连续 3 天、每天 10 小时。讲师现场拆解和示范，学员当场动手练，练习反馈与阶段复盘贯穿全程。具体班期和地点以报名页面说明为准。",
   },
   {
     q: "课程结束后还能获得支持吗？",
@@ -81,32 +93,36 @@ export default function WorkBuddyCampPage() {
       <section className="camp-hero">
         <div className="container camp-hero-inner">
           <div className="camp-hero-copy">
-            <p className="camp-eyebrow">WorkBuddy 实战营 · ¥2,980</p>
+            <p className="camp-eyebrow">线下集训 · 华为退休金牌讲师 · 3 天全封闭训战</p>
             <h1>
-              3 天，从 AI 小白
+              3 天全封闭实战，
               <br />
-              到 AI 办公高手
+              <span>每天 10 小时，练到会做。</span>
             </h1>
             <p className="camp-hero-sub">
-              带走 <strong>10 个可直接复用的工作流模板</strong>
-              ，每个配验证清单和常见错误库，学完就能用。
+              线下连续 30 小时沉浸训练。零基础也能跟上：讲师现场拆解，学员拿真实办公任务动手练，当面验收与复盘，练出一套自己的 AI 工作方法。
             </p>
+            <div className="camp-hero-points" aria-label="课程特点">
+              <span>华为退休金牌讲师全程带练</span>
+              <span>全封闭连续训练，三天集中突破</span>
+              <span>提示词、模板、SOP 学完带走</span>
+            </div>
             <div className="camp-hero-actions">
               <Link href="#pricing" className="btn btn-primary">
-                查看班期与报名 →
+                查看课程与报名 →
               </Link>
-              <Link href="#curriculum" className="btn btn-ghost">
-                查看课程安排
+              <Link href="#samples" className="btn btn-ghost">
+                先看真实课例 ↓
               </Link>
             </div>
             <dl className="camp-hero-stats">
               <div>
-                <dt>3 天</dt>
-                <dd>直播带练</dd>
+                <dt>30 小时</dt>
+                <dd>沉浸式训战</dd>
               </div>
               <div>
-                <dt>10 个</dt>
-                <dd>工作流模板</dd>
+                <dt>15 份</dt>
+                <dd>可复用模板</dd>
               </div>
               <div>
                 <dt>9 节</dt>
@@ -120,24 +136,104 @@ export default function WorkBuddyCampPage() {
           </div>
 
           <aside className="camp-hero-card">
-            <div className="camp-card-header">一个完整任务的闭环</div>
+              <div className="camp-card-header">带着任务来，带着流程走</div>
             <div className="camp-card-body">
               <p className="camp-card-label">任务</p>
               <div className="camp-card-code">
-                老板说：「下午给我一份竞品分析报告」，你只有 3 小时。
+                任务：把本周零散记录整理成一份周报。
               </div>
               <p className="camp-card-label">AI 返回</p>
               <div className="camp-card-code">
-                竞品对比表.xlsx · 差异分析.md · 结论段落.txt
+                周报初稿 · 待补充信息 · 可核对的工作成果
               </div>
               <p className="camp-card-label">你带走</p>
               <ul className="camp-card-checklist">
-                <li>✓ 竞品分析模板（可直接复用）</li>
-                <li>✓ 数据验证清单（防编造数字）</li>
-                <li>✓ 常见错误库（避开 3 个大坑）</li>
+                <li>✓ 一套清楚、可复用的任务提示词</li>
+                <li>✓ 一份检查事实和完整性的清单</li>
+                <li>✓ 一条下次能照着走的工作流程</li>
               </ul>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="camp-section camp-brand-gallery" aria-labelledby="camp-brand-gallery-title">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">HoBel · 宏贝智创科技有限公司</p>
+            <h2 id="camp-brand-gallery-title">先看懂这三天，再决定是否适合你。</h2>
+            <p>线下全封闭实战、金牌讲师带练、从办公任务到可复用工作流。</p>
+          </div>
+          <div className="camp-brand-gallery-grid">
+            <figure className="camp-brand-poster">
+              <Link href="#pricing" aria-label="查看 WorkBuddy 训战营课程与报名信息">
+                <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="HoBel WorkBuddy 训战营介绍：3 天全封闭实战，每天 10 小时，华为退休金牌讲师线下带练" width={941} height={1672} sizes="(max-width: 720px) 88vw, 380px" />
+              </Link>
+              <figcaption>3 天全封闭实战 · 每天 10 小时 · 讲师线下带练</figcaption>
+            </figure>
+            <figure className="camp-brand-poster">
+              <Link href="#pricing" aria-label="查看三天成长路径与训战营报名信息">
+                <Image src="/workbuddy-camp/hobel-campaign-02.webp" alt="HoBel WorkBuddy 训战营学习路径：从完成第一项任务到沉淀可复用工作流" width={941} height={1672} sizes="(max-width: 720px) 88vw, 380px" />
+              </Link>
+              <figcaption>从第一项任务，走到个人 AI 工作流</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="camp-section camp-samples" id="samples">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">先看真实课例</p>
+            <h2>不是听完就算。每一课都有任务、步骤和验收。</h2>
+            <p>以下预览来自课程讲义页面。点开就能读一段真实课程内容，先判断适不适合自己。</p>
+          </div>
+          <div className="camp-sample-grid">
+            {samplePreviews.map((sample, index) => (
+              <Link
+                className="camp-sample-card"
+                href={`/workbuddy-camp/lessons/${["weekly-report", "meeting-notes", "quality-verification"][index]}`}
+                key={sample.label}
+              >
+                <div className="camp-sample-image-wrap">
+                  <Image
+                    src={sample.image}
+                    alt={sample.alt}
+                    fill
+                    sizes="(max-width: 820px) 100vw, 33vw"
+                    className="camp-sample-image"
+                  />
+                  <span className="camp-sample-open">打开课例 ↗</span>
+                </div>
+                <div className="camp-sample-copy">
+                  <span>{sample.label}</span>
+                  <h3>{sample.title}</h3>
+                  <p>{sample.detail}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="camp-section camp-roadmap" id="roadmap">
+        <div className="container">
+          <div className="camp-section-heading">
+            <p className="camp-overline">从零基础到独立复用</p>
+            <h2>三天三步，学技能，也学怎么把活做成流程。</h2>
+            <p>AI 不只是替你写几段文字。先从一件小事练起，再把稳定的方法留下来，逐步形成 AI 数智化工作习惯。</p>
+          </div>
+          <ol className="camp-roadmap-grid">
+            {learningPath.map((step) => (
+              <li className="camp-roadmap-card" key={step.day}>
+                <span className="camp-roadmap-day">DAY {step.day}</span>
+                <h3>{step.title}</h3>
+                <strong>{step.result}</strong>
+                <p>{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="camp-roadmap-takeaway">最后留下的不是一堆笔记，而是你能继续修改、继续使用的提示词、模板、核对清单和工作流。</p>
         </div>
       </section>
 
@@ -146,7 +242,7 @@ export default function WorkBuddyCampPage() {
         <div className="container">
           <div className="camp-section-heading">
             <p className="camp-overline">先对号入座</p>
-            <h2>你是不是也遇到了？</h2>
+            <h2>如果这些事让你头疼，这门课就从这里开始。</h2>
           </div>
           <div className="camp-pain-grid">
             {painPoints.map((p) => (
@@ -167,7 +263,7 @@ export default function WorkBuddyCampPage() {
         <div className="container">
           <div className="camp-section-heading">
             <p className="camp-overline">我们的做法不一样</p>
-            <h2>不是教你用工具，而是给你一套能带走的方法。</h2>
+            <h2>从会用 WorkBuddy，到会设计自己的 AI 工作流程。</h2>
           </div>
           <div className="camp-diff-table-wrap">
             <table className="camp-diff-table">
@@ -198,8 +294,8 @@ export default function WorkBuddyCampPage() {
         <div className="container">
           <div className="camp-section-heading">
             <p className="camp-overline">3 天课程安排</p>
-            <h2>每天 3 小时，由浅入深。</h2>
-            <p>每个模块都是一节完整课程：场景 → 步骤 → 模板 → 验证清单 → 练习。</p>
+            <h2>每天 10 小时，连续三天沉浸实战。</h2>
+            <p>不是听课打卡。讲师拆解与示范、学员动手练、现场验收和复盘，围绕真实任务把方法练熟。</p>
           </div>
           <div className="camp-days">
             {campModules.modules.map((day, dayIndex) => (
@@ -273,47 +369,6 @@ export default function WorkBuddyCampPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="camp-section camp-testimonials">
-        <div className="container">
-          <div className="camp-section-heading">
-            <p className="camp-overline">学员反馈</p>
-            <h2>他们学完的真实变化。</h2>
-          </div>
-          <div className="camp-testimonial-grid">
-            {testimonials.testimonials.map((t) => (
-              <article className="camp-testimonial-card" key={t.id}>
-                <p className="camp-testimonial-role">
-                  {t.avatar} {t.name} · {t.role}
-                </p>
-                <div className="camp-testimonial-before">
-                  <span>学习前</span>
-                  <p>{t.before}</p>
-                </div>
-                <div className="camp-testimonial-after">
-                  <span>学习后</span>
-                  <p>{t.after}</p>
-                </div>
-                <p className="camp-testimonial-metric">{t.highlight}</p>
-              </article>
-            ))}
-          </div>
-          <div className="camp-testimonial-stats">
-            {[
-              ["每周节省 6-10 小时", "平均节省时间"],
-              ["效率提升 50-80%", "平均效率提升"],
-              ["95% 学员推荐", "学员推荐率"],
-              ["89% 完课率", "直播完课率"],
-            ].map(([v, k]) => (
-              <div key={k}>
-                <strong>{v}</strong>
-                <span>{k}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Pricing */}
       <section className="camp-section camp-pricing" id="pricing">
         <div className="container">
@@ -330,7 +385,7 @@ export default function WorkBuddyCampPage() {
               </p>
               <p className="camp-price-original">原价 ¥3,980</p>
               <ul className="camp-price-features">
-                <li>3 天直播带练（9 个模块）</li>
+                <li>3 天全封闭实战训练（每天 10 小时，9 个核心模块）</li>
                 <li>15 个可复用模板</li>
                 <li>10 份验证清单</li>
                 <li>常见错误库（30+ 条）</li>
@@ -388,9 +443,9 @@ export default function WorkBuddyCampPage() {
       {/* Final CTA */}
       <section className="camp-section camp-final-cta">
         <div className="container camp-final-inner">
-          <h2>3 天后，带走你的第一套 AI 工作流。</h2>
+          <h2>30 小时后，带走你的第一套 AI 工作流。</h2>
           <p>
-            从第一个竞品分析任务开始，到一套能反复用的个人 AI 系统。直播带练 + 作业批改，报名后当天可看课程大纲。
+            从第一个办公任务开始，到一套能反复用的个人 AI 系统。讲师全程带练、练习现场验收，报名后当天可看课程大纲。
           </p>
           <div className="camp-final-actions">
             <Link href="#pricing" className="btn btn-primary">

@@ -4,7 +4,7 @@
   "materials": {
     "day1": {
       "title": "Day 1 - 建立 AI 工作习惯",
-      "duration": "3 小时",
+      "duration": "10 小时",
       "modules": [
         {
           "id": "day1-module1",
@@ -34,7 +34,7 @@
     },
     "day2": {
       "title": "Day 2 - 场景化工作流实战",
-      "duration": "3 小时",
+      "duration": "10 小时",
       "modules": [
         {
           "id": "day2-module1",
@@ -64,7 +64,7 @@
     },
     "day3": {
       "title": "Day 3 - 系统化与自动化",
-      "duration": "3 小时",
+      "duration": "10 小时",
       "modules": [
         {
           "id": "day3-module1",

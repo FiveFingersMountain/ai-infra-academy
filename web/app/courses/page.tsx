@@ -43,7 +43,7 @@ export default function CoursesPage() {
           <div>
             <p className="paths-camp-eyebrow">进阶推荐 · ¥2,980</p>
             <h3>WorkBuddy 3 天 AI 办公实战营</h3>
-            <p>带走 15 个可直接复用的工作流模板，每个配验证清单和常见错误库。直播带练，学完就会用。</p>
+            <p>3 天全封闭实战，每天 10 小时连续训练。金牌讲师带练，15 个模板和 10 份核对清单学完带走。</p>
           </div>
           <Link href="/workbuddy-camp" className="btn btn-primary">查看实战营 <span aria-hidden="true">→</span></Link>
         </div>
