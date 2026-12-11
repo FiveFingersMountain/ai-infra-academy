@@ -97,6 +97,18 @@
 .paths-catalog-nav a span { color: var(--paths-muted); font-size: 13px; }
 .paths-catalog-nav a:hover { border-color: var(--paths-accent); }
 .paths-professional { padding-top: clamp(38px, 5vw, 72px); }
+.professional-poster-area { padding-block: 8px clamp(32px, 4vw, 54px); }
+.professional-poster-eyebrow { margin: 0 0 7px; color: #287b83; font-size: 12px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.professional-poster-area > h3 { margin: 0; color: var(--paths-ink); font-size: clamp(22px, 2.5vw, 32px); line-height: 1.35; letter-spacing: -.025em; }
+.professional-poster-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: start; gap: clamp(16px, 3vw, 34px); max-width: 850px; margin: 23px auto 0; }
+.professional-poster { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #d6e7eb; border-radius: 14px; background: #fff; box-shadow: 0 18px 44px #15314914; }
+.professional-poster-secondary { margin-top: 32px; }
+.professional-poster a { display: block; }
+.professional-poster img { display: block; width: 100%; height: auto; }
+.professional-poster figcaption { display: grid; gap: 3px; padding: 13px 16px 15px; border-top: 1px solid #e6eef0; }
+.professional-poster figcaption strong { color: #153149; font-size: 15px; }
+.professional-poster figcaption span { color: #567183; font-size: 12px; }
+.professional-poster a:focus-visible { outline: 3px solid #19a7ae; outline-offset: 3px; }
 #learning-levels, .paths-catalog section[id], .paths-home section[id], .paths-catalog #samples, .wb #lessons { scroll-margin-top: 102px; }
 
 .paths-lesson-heading { padding: clamp(32px, 6vw, 72px) 0; background: #edf5f7; border-bottom: 1px solid var(--paths-border); }
@@ -130,12 +142,17 @@
 .paths-disclosure .paths-feedback { margin-left: 9px; }
 
 @media (max-width: 900px) {
+  .professional-poster-area { padding-top: 0; }
+  .professional-poster-grid { max-width: 610px; }
+  .professional-poster-secondary { margin-top: 22px; }
   .paths-catalog-nav a { grid-template-columns: minmax(0, 1fr) auto; }
   .paths-catalog-nav a strong { grid-column: 1 / -1; }
   .paths-hero { gap: 27px; }
 }
 
 @media (max-width: 650px) {
+  .professional-poster-grid { grid-template-columns: 1fr; max-width: 390px; gap: 18px; }
+  .professional-poster-secondary { margin-top: 0; }
   .paths-hero, .paths-grid, .paths-grid-two, .paths-lesson-grid { grid-template-columns: 1fr; }
   .paths-hero { padding-top: 36px; padding-bottom: 27px; }
   .paths-hero h1 { font-size: clamp(37px, 9.8vw, 50px); }

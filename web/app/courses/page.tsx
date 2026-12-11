@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Catalog } from "../components/catalog";
 import { PracticeCard } from "../components/learning-paths";
 import { programs } from "@/lib/academy";
@@ -65,6 +66,24 @@ export default function CoursesPage() {
         <div className="container paths-section-heading paths-heading-action">
           <div><h2 id="professional-title">专业级</h2><p>沿 AI 工程方向学习原理、实验和系统交付。每门课有独立先修要求。</p></div>
           <Link href="/curriculum" className="paths-link">查看六层工程地图 →</Link>
+        </div>
+        <div className="container professional-poster-area">
+          <p className="professional-poster-eyebrow">HoBel AI Academy · 专业级工程实战</p>
+          <h3>从理解原理，到拿出能验证的工程结果。</h3>
+          <div className="professional-poster-grid">
+            <figure className="professional-poster professional-poster-primary">
+              <Link href="/courses/p1-inference-specialty" aria-label="查看 vLLM / SGLang 推理优化课程">
+                <Image src="/images/professional-courses/inference-systems.webp" alt="推理系统工程：从单卡优化到生产级高并发，覆盖延迟、吞吐、质量和成本" width={941} height={1672} sizes="(max-width: 720px) 92vw, 380px" />
+              </Link>
+              <figcaption><strong>推理系统工程</strong><span>vLLM / SGLang · 优化与生产部署</span></figcaption>
+            </figure>
+            <figure className="professional-poster professional-poster-secondary">
+              <Link href="/courses/u3-employment-camp" aria-label="查看 AI Infra 作品集实战营课程">
+                <Image src="/images/professional-courses/ai-infra-fullstack.webp" alt="AI Infra 全链路实战：推理、GPU 平台与分布式训练，从实验复现到工程交付" width={941} height={1672} sizes="(max-width: 720px) 92vw, 380px" />
+              </Link>
+              <figcaption><strong>AI Infra 全链路</strong><span>推理 · GPU 平台 · 分布式训练</span></figcaption>
+            </figure>
+          </div>
         </div>
         <Catalog programs={programs} />
       </section>
