@@ -1,0 +1,198 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { lessons } from "@/content/code-starter-lessons";
+import "../lesson.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return lessons.map((lesson) => ({ slug: lesson.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const lesson = lessons.find((l) => l.slug === slug);
+  if (!lesson) return { title: "课程未找到" };
+  return {
+    title: `${lesson.title} - AI 编程入门训战营`,
+    description: lesson.objective,
+  };
+}
+
+export default async function LessonPage({ params }: Props) {
+  const { slug } = await params;
+  const lesson = lessons.find((l) => l.slug === slug);
+  if (!lesson) notFound();
+
+  const currentIndex = lessons.findIndex((l) => l.slug === slug);
+  const prev = currentIndex > 0 ? lessons[currentIndex - 1] : null;
+  const next =
+    currentIndex < lessons.length - 1 ? lessons[currentIndex + 1] : null;
+
+  return (
+    <article className="cs-lesson-page">
+      {/* Breadcrumb */}
+      <nav className="cs-lesson-breadcrumb">
+        <Link href="/code-starter-camp">训战营</Link>
+        <span> / </span>
+        <span className="cs-lesson-breadcrumb-current">{lesson.title}</span>
+      </nav>
+
+      {/* Header */}
+      <header className="cs-lesson-header">
+        <div className="cs-lesson-meta">
+          <span className="cs-lesson-day-badge">Day {lesson.day}</span>
+          <span className="cs-lesson-module-tag">{lesson.module}</span>
+          <span className="cs-lesson-duration-tag">{lesson.duration}</span>
+        </div>
+        <h1>{lesson.title}</h1>
+        <p className="cs-lesson-objective">{lesson.objective}</p>
+      </header>
+
+      {/* Scenario */}
+      <div className="cs-lesson-scenario">
+        <span className="cs-lesson-scenario-label">📌 场景</span>
+        <p>{lesson.scenario}</p>
+      </div>
+
+      {/* Content */}
+      <div className="cs-lesson-content">
+        {/* Steps */}
+        <section className="cs-lesson-section">
+          <h2>
+            <span className="cs-lesson-section-icon">🎯</span>
+            学习步骤
+          </h2>
+          <div className="cs-lesson-steps">
+            {lesson.steps.map((step, i) => (
+              <div key={i} className="cs-lesson-step">
+                <h3>{step.title}</h3>
+                <div
+                  className="cs-lesson-step-content"
+                  dangerouslySetInnerHTML={{
+                    __html: step.content
+                      .replace(/\n/g, "<br>")
+                      .replace(
+                        /```text\n([\s\S]*?)```/g,
+                        '<div class="cs-lesson-prompt-box"><pre class="cs-lesson-prompt">$1</pre></div>'
+                      )
+                      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+                      .replace(/`(.*?)`/g, "<code>$1</code>")
+                      .replace(
+                        /- \[ \] (.+?)(?=<br>|$)/g,
+                        '<li class="cs-lesson-checklist-item">$1</li>'
+                      ),
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Template */}
+        <section className="cs-lesson-section">
+          <h2>
+            <span className="cs-lesson-section-icon">📝</span>
+            可复制指令模板
+          </h2>
+          <p className="cs-lesson-section-desc">
+            复制以下模板，把你的实际需求替换进去，直接发给 AI。
+          </p>
+          <div className="cs-lesson-prompt-box">
+            <pre className="cs-lesson-prompt">{lesson.template.prompt}</pre>
+          </div>
+        </section>
+
+        {/* Checklist */}
+        <section className="cs-lesson-section">
+          <h2>
+            <span className="cs-lesson-section-icon">✅</span>
+            验证清单
+          </h2>
+          <p className="cs-lesson-section-desc">
+            代码运行后，逐项检查以下内容。全部通过才能确认完成。
+          </p>
+          <ul className="cs-lesson-checklist">
+            {lesson.exercise.checklist.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Mistakes */}
+        <section className="cs-lesson-section">
+          <h2>
+            <span className="cs-lesson-section-icon">⚠️</span>
+            新手常见错误
+          </h2>
+          <p className="cs-lesson-section-desc">
+            这些是零基础学员最容易踩的坑。提前了解可以节省大量时间。
+          </p>
+          <div className="cs-lesson-mistakes">
+            {lesson.mistakes.map((m, i) => (
+              <div key={i} className="cs-lesson-mistake-card">
+                <div className="cs-lesson-mistake-header">
+                  <span className="cs-lesson-mistake-num">错误 {i + 1}</span>
+                  <span className="cs-lesson-mistake-title">{m.mistake}</span>
+                </div>
+                <div className="cs-lesson-mistake-fix">
+                  <strong>正确做法：</strong>
+                  {m.fix}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Exercise */}
+        <section className="cs-lesson-section">
+          <h2>
+            <span className="cs-lesson-section-icon">🚀</span>
+            练习任务
+          </h2>
+          <div className="cs-lesson-exercise">
+            <span className="cs-lesson-exercise-label">练习</span>
+            <h3>{lesson.exercise.task}</h3>
+            <p>
+              <strong>交付物：</strong>
+              {lesson.exercise.deliverable}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      {/* Navigation */}
+      <nav className="cs-lesson-nav">
+        {prev ? (
+          <Link
+            href={`/code-starter-camp/lessons/${prev.slug}`}
+            className="cs-lesson-nav-link"
+          >
+            <span className="cs-lesson-nav-dir">← 上一课</span>
+            <span className="cs-lesson-nav-title">{prev.title}</span>
+          </Link>
+        ) : (
+          <div />
+        )}
+        {next ? (
+          <Link
+            href={`/code-starter-camp/lessons/${next.slug}`}
+            className="cs-lesson-nav-link cs-lesson-nav-next"
+          >
+            <span className="cs-lesson-nav-dir">下一课 →</span>
+            <span className="cs-lesson-nav-title">{next.title}</span>
+          </Link>
+        ) : (
+          <Link
+            href="/code-starter-camp"
+            className="cs-lesson-nav-link cs-lesson-nav-next"
+          >
+            <span className="cs-lesson-nav-dir">返回课程 →</span>
+            <span className="cs-lesson-nav-title">查看报名详情</span>
+          </Link>
+        )}
+      </nav>
+    </article>
+  );
+}

@@ -1,0 +1,96 @@
+{
+  "modules": [
+    {
+      "day": 1,
+      "title": "AI 编程认知与环境搭建",
+      "duration": "10 小时",
+      "objective": "从「编程很难」到「AI 帮你写代码」，跑通第一个项目",
+      "modules": [
+        {
+          "name": "AI 编程认知重构",
+          "desc": "编程不再需要背语法。AI 写 80%，你改 20%，就能做出可用软件。",
+          "takeaway": "AI 编程思维图 + 常见误区清单"
+        },
+        {
+          "name": "开发环境一键搭建",
+          "desc": "装好 Cursor、终端和 Git，10 分钟内准备好写代码的一切。",
+          "takeaway": "环境搭建清单 + 快捷键卡片"
+        },
+        {
+          "name": "第一个网页上线",
+          "desc": "从 Hello World 到部署上线，30 分钟内让你的第一个网页可以被任何人访问。",
+          "takeaway": "网页模板 + 部署检查清单"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "用 AI 做真实项目",
+      "duration": "10 小时",
+      "objective": "完成个人网站、自动化脚本和实用小工具三个真实项目",
+      "modules": [
+        {
+          "name": "个人网站 / 作品集",
+          "desc": "用 AI 从设计到代码到上线，做出一个专业的个人网站或作品集。",
+          "takeaway": "网站模板 + 自定义指南"
+        },
+        {
+          "name": "自动化脚本实战",
+          "desc": "让程序帮你干活：Excel 批处理、文件自动整理、邮件定时发送。",
+          "takeaway": "脚本模板库 + 自动化清单"
+        },
+        {
+          "name": "实用小工具开发",
+          "desc": "做一个你自己真正会用的小工具：记账、待办、数据转换。",
+          "takeaway": "工具开发模板 + 测试清单"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "进阶与系统化",
+      "duration": "10 小时",
+      "objective": "掌握 API 调用、调试方法，建立个人开发工作流",
+      "modules": [
+        {
+          "name": "API 调用与数据获取",
+          "desc": "让程序帮你从网上抓数据：天气、股价、新闻，自动整理成表格。",
+          "takeaway": "API 调用模板 + 数据获取脚本"
+        },
+        {
+          "name": "AI 辅助调试与代码理解",
+          "desc": "出了 Bug 不慌：用 AI 定位问题、理解报错、修复代码。",
+          "takeaway": "调试话术库 + 常见错误速查"
+        },
+        {
+          "name": "个人开发工作流",
+          "desc": "把 AI 编程变成日常习惯：建立项目模板、代码库和持续学习路径。",
+          "takeaway": "开发 SOP + 学习路线图"
+        }
+      ]
+    }
+  ],
+  "deliverables": [
+    { "name": "AI 编程思维图", "category": "认知" },
+    { "name": "常见误区清单", "category": "认知" },
+    { "name": "环境搭建清单", "category": "环境" },
+    { "name": "快捷键卡片", "category": "环境" },
+    { "name": "网页模板", "category": "网页" },
+    { "name": "部署检查清单", "category": "网页" },
+    { "name": "个人网站模板", "category": "项目" },
+    { "name": "自定义指南", "category": "项目" },
+    { "name": "自动化脚本模板库", "category": "自动化" },
+    { "name": "自动化需求清单", "category": "自动化" },
+    { "name": "小工具开发模板", "category": "工具" },
+    { "name": "测试验证清单", "category": "工具" },
+    { "name": "API 调用模板", "category": "进阶" },
+    { "name": "调试话术库", "category": "进阶" },
+    { "name": "个人开发 SOP", "category": "系统化" }
+  ],
+  "resources": {
+    "total_templates": 15,
+    "total_checklists": 10,
+    "mvp_templates": ["网页模板", "自动化脚本模板库"],
+    "mvp_checklists": ["部署检查清单", "代码质量验证清单"]
+  }
+}

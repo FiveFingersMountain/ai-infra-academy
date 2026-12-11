@@ -1,0 +1,71 @@
+/* Shared lesson page styles — used by all camp courses */
+:root {
+  --lesson-accent: #2563eb;
+  --lesson-accent-hover: #1d4ed8;
+  --lesson-accent-bg: #eff6ff;
+  --lesson-text: #111827;
+  --lesson-text-secondary: #4b5563;
+  --lesson-text-muted: #9ca3af;
+  --lesson-bg: #ffffff;
+  --lesson-bg-alt: #f9fafb;
+  --lesson-border: #e5e7eb;
+  --lesson-border-light: #f3f4f6;
+  --lesson-radius: 12px;
+  --lesson-radius-sm: 8px;
+  --lesson-shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --lesson-mono: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+  --lesson-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --lesson-max-w: 800px;
+}
+.lesson-page { max-width: var(--lesson-max-w); margin: 0 auto; padding: 3rem 1.5rem 5rem; font-family: var(--lesson-sans); color: var(--lesson-text); line-height: 1.65; }
+.lesson-breadcrumb { font-size: 0.875rem; color: var(--lesson-text-muted); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.lesson-breadcrumb a { color: var(--lesson-accent); text-decoration: none; font-weight: 500; }
+.lesson-breadcrumb a:hover { text-decoration: underline; }
+.lesson-breadcrumb-current { font-weight: 600; color: var(--lesson-text-secondary); }
+.lesson-header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--lesson-border); }
+.lesson-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.lesson-day-badge { display: inline-block; font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--lesson-accent); padding: 0.35rem 0.85rem; border-radius: 6px; }
+.lesson-module-tag { font-size: 0.8rem; font-weight: 600; color: var(--lesson-text-secondary); background: var(--lesson-bg-alt); padding: 0.35rem 0.85rem; border-radius: 6px; border: 1px solid var(--lesson-border); }
+.lesson-duration-tag { font-size: 0.8rem; font-weight: 600; color: var(--lesson-text-muted); }
+.lesson-header h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
+.lesson-objective { font-size: 1.1rem; color: var(--lesson-text-secondary); line-height: 1.6; }
+.lesson-scenario { padding: 1.25rem 1.5rem; background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%); border: 1px solid #fde68a; border-radius: var(--lesson-radius-sm); border-left: 4px solid #f59e0b; margin-bottom: 3rem; }
+.lesson-scenario-label { font-size: 0.85rem; font-weight: 700; color: #92400e; display: block; margin-bottom: 0.4rem; }
+.lesson-scenario p { font-size: 1rem; line-height: 1.65; color: #78350f; margin: 0; }
+.lesson-content { display: flex; flex-direction: column; gap: 3rem; }
+.lesson-section { margin-bottom: 2rem; }
+.lesson-section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+.lesson-section-icon { font-size: 1.3rem; flex-shrink: 0; }
+.lesson-section-desc { font-size: 0.95rem; color: var(--lesson-text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+.lesson-steps { counter-reset: step-counter; display: flex; flex-direction: column; gap: 1.5rem; }
+.lesson-step { padding: 1.5rem; padding-left: 4rem; background: var(--lesson-bg-alt); border: 1px solid var(--lesson-border-light); border-radius: var(--lesson-radius); position: relative; }
+.lesson-step::before { counter-increment: step-counter; content: counter(step-counter); position: absolute; left: 1.25rem; top: 1.25rem; width: 2rem; height: 2rem; background: var(--lesson-accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; }
+.lesson-step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+.lesson-step-content { font-size: 0.95rem; line-height: 1.65; color: var(--lesson-text-secondary); }
+.lesson-step-content p { margin-bottom: 0.75rem; }
+.lesson-step-content strong { color: var(--lesson-text); font-weight: 600; }
+.lesson-step-content code { background: #f3f4f6; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85em; font-family: var(--lesson-mono); color: #dc2626; }
+.lesson-prompt-box { background: var(--lesson-bg-alt); border: 1px solid var(--lesson-border); border-radius: var(--lesson-radius-sm); overflow: hidden; position: relative; margin: 1.5rem 0; }
+.lesson-prompt-box::before { content: "PROMPT"; position: absolute; top: 0; left: 0; right: 0; background: #1f2937; color: #9ca3af; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.5rem 1.25rem; }
+.lesson-prompt { padding: 2.75rem 1.5rem 1.5rem; font-size: 0.9rem; line-height: 1.75; font-family: var(--lesson-mono); white-space: pre-wrap; word-break: break-word; color: var(--lesson-text); margin: 0; overflow-x: auto; }
+.lesson-checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.lesson-checklist li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; line-height: 1.55; padding: 0.875rem 1rem; background: var(--lesson-bg-alt); border-radius: var(--lesson-radius-sm); border: 1px solid var(--lesson-border-light); }
+.lesson-checklist li::before { content: "☐"; flex-shrink: 0; width: 1.375rem; height: 1.375rem; border: 2px solid var(--lesson-accent); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--lesson-accent); background: #fff; }
+.lesson-mistakes { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+.lesson-mistake-card { padding: 1.25rem 1.5rem; background: #fff; border: 1px solid #fecaca; border-radius: var(--lesson-radius-sm); border-left: 4px solid #ef4444; box-shadow: var(--lesson-shadow-sm); }
+.lesson-mistake-header { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.6rem; }
+.lesson-mistake-num { font-size: 0.75rem; font-weight: 700; color: #dc2626; text-transform: uppercase; flex-shrink: 0; }
+.lesson-mistake-title { font-size: 1rem; font-weight: 600; color: var(--lesson-text); line-height: 1.4; }
+.lesson-mistake-fix { font-size: 0.9rem; color: #16a34a; line-height: 1.6; padding: 0.5rem 0.75rem; background: #f0fdf4; border-radius: 6px; border-left: 3px solid #16a34a; }
+.lesson-exercise { padding: 1.5rem; background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%); border: 1px solid #93c5fd; border-radius: var(--lesson-radius); margin: 2rem 0; }
+.lesson-exercise-label { font-size: 0.85rem; font-weight: 700; color: #1e40af; display: block; margin-bottom: 0.5rem; }
+.lesson-exercise h3 { font-size: 1.1rem; font-weight: 700; color: #1e3a8a; margin-bottom: 0.75rem; }
+.lesson-exercise p { font-size: 0.95rem; line-height: 1.65; color: #1e40af; margin-bottom: 0.75rem; }
+.lesson-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--lesson-border); }
+.lesson-nav-link { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.5rem; background: var(--lesson-bg-alt); border: 1px solid var(--lesson-border); border-radius: var(--lesson-radius-sm); text-decoration: none; color: var(--lesson-text); transition: border-color 0.2s, box-shadow 0.2s; }
+.lesson-nav-link:hover { border-color: var(--lesson-accent); box-shadow: var(--lesson-shadow-sm); }
+.lesson-nav-next { text-align: right; }
+.lesson-nav-dir { font-size: 0.8rem; font-weight: 600; color: var(--lesson-accent); }
+.lesson-nav-title { font-size: 0.95rem; font-weight: 600; }
+@media (max-width: 768px) { .lesson-page { padding: 2rem 1rem 3rem; } .lesson-nav { grid-template-columns: 1fr; } .lesson-step { padding-left: 3.5rem; } }
+@media (max-width: 480px) { .lesson-header h1 { font-size: 1.5rem; } .lesson-meta { gap: 0.5rem; } }

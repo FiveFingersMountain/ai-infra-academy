@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "course": "AI 个人品牌训战营",
+  "materials": {
+    "day1": {
+      "title": "Day 1 - 个人品牌定位与 AI 人设打造",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day1-module1",
+          "name": "品牌定位三角模型",
+          "duration": "45 分钟",
+          "template": "positioning-canvas",
+          "deliverables": ["定位画布", "用户画像模板"],
+          "exercise": "用三角模型完成个人定位画布，产出 3 个目标用户画像"
+        },
+        {
+          "id": "day1-module2",
+          "name": "AI 人设包快速搭建",
+          "duration": "45 分钟",
+          "template": "persona-kit",
+          "deliverables": ["人设模板", "金句库"],
+          "exercise": "5 分钟内用 AI 生成个人简介、标签体系和 10 条金句"
+        },
+        {
+          "id": "day1-module3",
+          "name": "竞品分析与差异化",
+          "duration": "45 分钟",
+          "template": "competitor-analysis",
+          "deliverables": ["竞品分析模板", "差异化策略卡"],
+          "exercise": "分析 10 个对标账号，找到 3 个内容空白区和你的独特卖点"
+        }
+      ]
+    },
+    "day2": {
+      "title": "Day 2 - 多平台内容矩阵实战",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day2-module1",
+          "name": "小红书爆款笔记工作流",
+          "duration": "45 分钟",
+          "templates": ["xiaohongshu-note", "viral-titles"],
+          "deliverables": ["小红书笔记模板", "爆款标题库"],
+          "exercise": "用 AI 工作流生成一篇完整的小红书笔记（标题+封面+正文+标签）"
+        },
+        {
+          "id": "day2-module2",
+          "name": "公众号深度文章工作流",
+          "duration": "45 分钟",
+          "templates": ["wechat-article", "layout-guide"],
+          "deliverables": ["公众号文章模板", "排版指南"],
+          "exercise": "从选题到排版，用 AI 生成一篇 3000 字深度文章"
+        },
+        {
+          "id": "day2-module3",
+          "name": "短视频脚本一体化",
+          "duration": "45 分钟",
+          "templates": ["video-script", "voiceover-prompts"],
+          "deliverables": ["短视频脚本模板", "配音提示词库"],
+          "exercise": "生成一个 60 秒短视频脚本（含配音提示、字幕和封面文案）"
+        }
+      ]
+    },
+    "day3": {
+      "title": "Day 3 - 获客系统与持续运营",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day3-module1",
+          "name": "AI 获客漏斗搭建",
+          "duration": "45 分钟",
+          "template": "acquisition-funnel",
+          "deliverables": ["获客漏斗模板", "转化话术"],
+          "exercise": "搭建从公域曝光到私域成交的完整获客链路"
+        },
+        {
+          "id": "day3-module2",
+          "name": "私域运营与用户互动",
+          "duration": "45 分钟",
+          "templates": ["private-domain-sop", "auto-reply"],
+          "deliverables": ["私域运营 SOP", "自动回复模板"],
+          "exercise": "建立社群运营 SOP 和 AI 自动回复体系"
+        },
+        {
+          "id": "day3-module3",
+          "name": "品牌 SOP 与数据复盘",
+          "duration": "45 分钟",
+          "templates": ["brand-sop", "review-template", "data-dashboard"],
+          "deliverables": ["品牌运营 SOP", "复盘模板", "数据看板"],
+          "exercise": "建立可复用的内容生产 SOP 和数据驱动的复盘系统"
+        }
+      ]
+    }
+  },
+  "total_templates": 15,
+  "total_exercises": 9,
+  "total_deliverables": 15
+}

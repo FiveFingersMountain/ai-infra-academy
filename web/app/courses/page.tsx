@@ -84,6 +84,41 @@ export default function CoursesPage() {
           </div>
           <Link href="/workbuddy-camp" className="btn btn-primary">查看实战营 <span aria-hidden="true">→</span></Link>
         </div>
+
+        <div className="paths-section-heading" style={{ marginTop: "3rem" }}>
+          <h3>更多初级训战营</h3>
+          <p>按方向选择，每门课 3 天全封闭实战，金牌讲师带练，学完带走可复用模板与 SOP。</p>
+        </div>
+        <div className="paths-grid paths-grid-two">
+          <article className="paths-card paths-practice-card" data-track="beginner-cc">
+            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
+            <h3>AI 内容创作训战营</h3>
+            <p>面向新媒体 / 运营 / 自由职业者。3 天产出 10 条爆款文案 + 5 条短视频脚本 + 1 套个人内容 SOP。</p>
+            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>爆款文案库、短视频脚本、多平台内容矩阵</dd></dl>
+            <Link href="/content-creator-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className="paths-card paths-practice-card" data-track="beginner-dd">
+            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
+            <h3>AI 数据决策训战营</h3>
+            <p>面向销售 / 运营 / 管理者。3 天产出客户跟进表 + 销售漏斗分析 + 季度汇报数据看板。</p>
+            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>客户跟进表、漏斗分析、数据看板</dd></dl>
+            <Link href="/data-decision-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className="paths-card paths-practice-card" data-track="beginner-cs">
+            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
+            <h3>AI 编程入门训战营</h3>
+            <p>面向非技术人员。3 天零基础做出个人网站 + 自动化脚本 + 实用小工具，AI 帮你写 80% 代码。</p>
+            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>个人网站、自动化脚本、小工具</dd></dl>
+            <Link href="/code-starter-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className="paths-card paths-practice-card" data-track="beginner-pb">
+            <p className="paths-course-meta">初级课程 · 3 天训战营 · ¥2,980</p>
+            <h3>AI 个人品牌训战营</h3>
+            <p>面向创业者 / 自由职业者。3 天打造公众号 + 小红书 + 短视频内容矩阵，建立 AI 获客 SOP。</p>
+            <dl className="paths-card-outcome"><dt>最终成果</dt><dd>内容矩阵、获客漏斗、品牌运营 SOP</dd></dl>
+            <Link href="/personal-brand-camp" className="paths-link">查看课程 <span aria-hidden="true">→</span></Link>
+          </article>
+        </div>
       </section>
 
       <div className="paths-band">

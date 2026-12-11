@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "course": "AI 内容创作 3 天训战营",
+  "materials": {
+    "day1": {
+      "title": "Day 1 - AI 写作基础与爆款文案",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day1-module1",
+          "name": "AI 内容创作认知重构",
+          "duration": "45 分钟",
+          "template": "topic-generation",
+          "deliverables": ["选题生成模板", "100 个选题库"],
+          "exercise": "用 AI 生成 50 个选题，筛选出 10 个高潜力选题"
+        },
+        {
+          "id": "day1-module2",
+          "name": "爆款标题与文案公式",
+          "duration": "45 分钟",
+          "template": "viral-copywriting",
+          "deliverables": ["标题公式卡", "爆款文案模板"],
+          "exercise": "用 5 种标题公式，为同一选题写出 10 个标题"
+        },
+        {
+          "id": "day1-module3",
+          "name": "内容质量验证与改写",
+          "duration": "45 分钟",
+          "template": "quality-verification",
+          "deliverables": ["质量验证清单", "改写话术库"],
+          "exercise": "验证 Day 1 前 2 个模块的输出，完成改写"
+        }
+      ]
+    },
+    "day2": {
+      "title": "Day 2 - 短视频脚本与多平台内容",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day2-module1",
+          "name": "短视频脚本 AI 工作流",
+          "duration": "45 分钟",
+          "templates": ["video-script", "storyboard-prompt"],
+          "deliverables": ["短视频脚本模板", "分镜提示词模板"],
+          "exercise": "为一个选题写完整的 60 秒短视频脚本（含分镜）"
+        },
+        {
+          "id": "day2-module2",
+          "name": "多平台内容适配",
+          "duration": "45 分钟",
+          "templates": ["xiaohongshu-note", "wechat-article"],
+          "deliverables": ["小红书笔记模板", "公众号推文模板"],
+          "exercise": "把同一选题改编为小红书笔记 + 公众号推文"
+        },
+        {
+          "id": "day2-module3",
+          "name": "AI 配图提示词与视觉内容",
+          "duration": "45 分钟",
+          "templates": ["ai-image-prompt", "cover-copy"],
+          "deliverables": ["AI 配图提示词库", "封面文案模板"],
+          "exercise": "用 AI 生成 3 张配图，完成 1 个封面设计"
+        }
+      ]
+    },
+    "day3": {
+      "title": "Day 3 - 内容系统化与批量生产",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day3-module1",
+          "name": "个人内容矩阵搭建",
+          "duration": "45 分钟",
+          "template": "content-matrix",
+          "deliverables": ["内容矩阵地图", "选题复用模板"],
+          "exercise": "绘制个人内容矩阵，1 个选题衍生 5 种内容"
+        },
+        {
+          "id": "day3-module2",
+          "name": "批量内容生产技巧",
+          "duration": "45 分钟",
+          "templates": ["batch-generation", "variable-replacement"],
+          "deliverables": ["批量生成模板", "变量替换提示词"],
+          "exercise": "批量生成 10 条个性化朋友圈文案"
+        },
+        {
+          "id": "day3-module3",
+          "name": "内容 SOP 与持续迭代系统",
+          "duration": "45 分钟",
+          "templates": ["content-sop", "self-check-prompt", "review-template"],
+          "deliverables": ["个人内容 SOP", "自检提示词", "复盘模板"],
+          "exercise": "建立个人内容 SOP，完成课程复盘"
+        }
+      ]
+    }
+  },
+  "total_templates": 15,
+  "total_exercises": 9,
+  "total_deliverables": 15
+}

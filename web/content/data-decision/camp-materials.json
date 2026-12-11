@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "course": "AI 数据决策训战营",
+  "materials": {
+    "day1": {
+      "title": "Day 1 - AI 数据分析基础",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day1-module1",
+          "name": "数据决策认知升级",
+          "duration": "45 分钟",
+          "template": "data-mindset",
+          "deliverables": ["决策检查清单", "数据问题模板"],
+          "exercise": "回顾你最近一次「拍脑袋」的决策，用数据问题模板重新分析"
+        },
+        {
+          "id": "day1-module2",
+          "name": "AI 数据清洗实战",
+          "duration": "45 分钟",
+          "template": "data-cleaning",
+          "deliverables": ["数据清洗模板", "清洗验证清单"],
+          "exercise": "拿一份真实 Excel 脏数据，用 AI 完成清洗并验证"
+        },
+        {
+          "id": "day1-module3",
+          "name": "数据质量验证",
+          "duration": "45 分钟",
+          "template": "quality-verification",
+          "deliverables": ["质量验证清单", "异常处理模板"],
+          "exercise": "对 Day 1 模块 2 的清洗结果进行三步核查"
+        }
+      ]
+    },
+    "day2": {
+      "title": "Day 2 - 业务场景数据分析",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day2-module1",
+          "name": "客户数据分析与跟进",
+          "duration": "45 分钟",
+          "templates": ["customer-analysis", "customer-tier-rules"],
+          "deliverables": ["客户跟进表模板", "客户分级规则"],
+          "exercise": "用示例客户数据建立分级跟进表"
+        },
+        {
+          "id": "day2-module2",
+          "name": "销售漏斗与转化分析",
+          "duration": "45 分钟",
+          "templates": ["funnel-analysis", "conversion-diagnosis"],
+          "deliverables": ["漏斗分析模板", "转化诊断清单"],
+          "exercise": "分析示例销售数据，找到漏斗卡点并给出优化建议"
+        },
+        {
+          "id": "day2-module3",
+          "name": "运营数据看板搭建",
+          "duration": "45 分钟",
+          "templates": ["dashboard-builder", "metric-definition"],
+          "deliverables": ["看板搭建模板", "指标定义表"],
+          "exercise": "把 3 张分散数据表汇总成一张运营看板"
+        }
+      ]
+    },
+    "day3": {
+      "title": "Day 3 - 数据驱动决策与汇报",
+      "duration": "10 小时",
+      "modules": [
+        {
+          "id": "day3-module1",
+          "name": "从数据到洞察",
+          "duration": "45 分钟",
+          "templates": ["insight-generation", "attribution-framework"],
+          "deliverables": ["洞察生成模板", "归因分析框架"],
+          "exercise": "分析一份销售下降数据，用归因框架找到 3 个原因"
+        },
+        {
+          "id": "day3-module2",
+          "name": "数据可视化与图表",
+          "duration": "45 分钟",
+          "templates": ["chart-selector", "visualization-template"],
+          "deliverables": ["图表选择指南", "可视化模板"],
+          "exercise": "为 Day 2 的分析结果选对图表并制作可视化"
+        },
+        {
+          "id": "day3-module3",
+          "name": "数据汇报与决策建议",
+          "duration": "45 分钟",
+          "templates": ["data-report-ppt", "decision-proposal"],
+          "deliverables": ["汇报 PPT 模板", "决策建议书模板"],
+          "exercise": "把 3 天分析成果做成 5 页汇报 PPT 和决策建议书"
+        }
+      ]
+    }
+  },
+  "total_templates": 15,
+  "total_exercises": 9,
+  "total_deliverables": 15
+}

@@ -1,0 +1,469 @@
+/* ===== AI 编程入门训战营 Lesson Pages ===== */
+
+:root {
+  --cs-lesson-accent: #0984e3;
+  --cs-lesson-accent-hover: #0770c2;
+  --cs-lesson-accent-bg: #e0f0ff;
+  --cs-lesson-text: #111827;
+  --cs-lesson-text-secondary: #4b5563;
+  --cs-lesson-text-muted: #9ca3af;
+  --cs-lesson-bg: #ffffff;
+  --cs-lesson-bg-alt: #f9fafb;
+  --cs-lesson-border: #e5e7eb;
+  --cs-lesson-border-light: #f3f4f6;
+  --cs-lesson-radius: 12px;
+  --cs-lesson-radius-sm: 8px;
+  --cs-lesson-shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --cs-lesson-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.08);
+  --cs-lesson-mono: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+  --cs-lesson-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --cs-lesson-max-w: 800px;
+}
+
+/* ===== Lesson Page Container ===== */
+.cs-lesson-page {
+  max-width: var(--cs-lesson-max-w);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  font-family: var(--cs-lesson-sans);
+  color: var(--cs-lesson-text);
+  line-height: 1.65;
+}
+
+/* ===== Breadcrumb ===== */
+.cs-lesson-breadcrumb {
+  font-size: 0.875rem;
+  color: var(--cs-lesson-text-muted);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.cs-lesson-breadcrumb a {
+  color: var(--cs-lesson-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cs-lesson-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.cs-lesson-breadcrumb-current {
+  font-weight: 600;
+  color: var(--cs-lesson-text-secondary);
+}
+
+/* ===== Lesson Header ===== */
+.cs-lesson-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--cs-lesson-border);
+}
+
+.cs-lesson-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.cs-lesson-day-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cs-lesson-accent);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.cs-lesson-module-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-lesson-text-secondary);
+  background: var(--cs-lesson-bg-alt);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--cs-lesson-border);
+}
+
+.cs-lesson-duration-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-lesson-text-muted);
+}
+
+.cs-lesson-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cs-lesson-objective {
+  font-size: 1.1rem;
+  color: var(--cs-lesson-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Scenario Callout ===== */
+.cs-lesson-scenario {
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+  border: 1px solid #fde68a;
+  border-radius: var(--cs-lesson-radius-sm);
+  border-left: 4px solid #f59e0b;
+  margin-bottom: 3rem;
+}
+
+.cs-lesson-scenario-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #92400e;
+  display: block;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.cs-lesson-scenario p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #78350f;
+  margin: 0;
+}
+
+/* ===== Lesson Content Sections ===== */
+.cs-lesson-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.cs-lesson-section {
+  margin-bottom: 2rem;
+}
+
+.cs-lesson-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.cs-lesson-section-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.cs-lesson-section-desc {
+  font-size: 0.95rem;
+  color: var(--cs-lesson-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* ===== Steps ===== */
+.cs-lesson-steps {
+  counter-reset: step-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cs-lesson-step {
+  padding: 1.5rem;
+  background: var(--cs-lesson-bg-alt);
+  border: 1px solid var(--cs-lesson-border-light);
+  border-radius: var(--cs-lesson-radius);
+  position: relative;
+  padding-left: 4rem;
+}
+
+.cs-lesson-step::before {
+  counter-increment: step-counter;
+  content: counter(step-counter);
+  position: absolute;
+  left: 1.25rem;
+  top: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+  background: var(--cs-lesson-accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cs-lesson-step h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--cs-lesson-text);
+}
+
+.cs-lesson-step-content {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--cs-lesson-text-secondary);
+}
+
+.cs-lesson-step-content p {
+  margin-bottom: 0.75rem;
+}
+
+.cs-lesson-step-content strong {
+  color: var(--cs-lesson-text);
+  font-weight: 600;
+}
+
+.cs-lesson-step-content code {
+  background: #f3f4f6;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: var(--cs-lesson-mono);
+  color: #0984e3;
+}
+
+/* ===== Prompt Box ===== */
+.cs-lesson-prompt-box {
+  background: var(--cs-lesson-bg-alt);
+  border: 1px solid var(--cs-lesson-border);
+  border-radius: var(--cs-lesson-radius-sm);
+  overflow: hidden;
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.cs-lesson-prompt-box::before {
+  content: "PROMPT";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #1f2937;
+  color: #9ca3af;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--cs-lesson-sans);
+}
+
+.cs-lesson-prompt {
+  padding: 2.75rem 1.5rem 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  font-family: var(--cs-lesson-mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--cs-lesson-text);
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* ===== Checklist ===== */
+.cs-lesson-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cs-lesson-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding: 0.875rem 1rem;
+  background: var(--cs-lesson-bg-alt);
+  border-radius: var(--cs-lesson-radius-sm);
+  border: 1px solid var(--cs-lesson-border-light);
+}
+
+.cs-lesson-checklist li::before {
+  content: "☐";
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--cs-lesson-accent);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--cs-lesson-accent);
+  margin-top: 0.1rem;
+  background: #fff;
+  font-family: var(--cs-lesson-sans);
+}
+
+/* ===== Mistakes ===== */
+.cs-lesson-mistakes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.cs-lesson-mistake-card {
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: var(--cs-lesson-radius-sm);
+  border-left: 4px solid #ef4444;
+  box-shadow: var(--cs-lesson-shadow-sm);
+}
+
+.cs-lesson-mistake-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.cs-lesson-mistake-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.cs-lesson-mistake-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cs-lesson-text);
+  line-height: 1.4;
+}
+
+.cs-lesson-mistake-fix {
+  font-size: 0.9rem;
+  color: #16a34a;
+  line-height: 1.6;
+  padding: 0.5rem 0.75rem;
+  background: #f0fdf4;
+  border-radius: 6px;
+  border-left: 3px solid #16a34a;
+}
+
+.cs-lesson-mistake-fix strong {
+  font-weight: 700;
+}
+
+/* ===== Exercise ===== */
+.cs-lesson-exercise {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #e0f0ff 0%, #d6ecff 100%);
+  border: 1px solid #7ec8f0;
+  border-radius: var(--cs-lesson-radius);
+  margin: 2rem 0;
+}
+
+.cs-lesson-exercise-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0984e3;
+  display: block;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.cs-lesson-exercise h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #065a9e;
+  margin-bottom: 0.75rem;
+}
+
+.cs-lesson-exercise p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #0984e3;
+  margin-bottom: 0.75rem;
+}
+
+/* ===== Navigation ===== */
+.cs-lesson-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--cs-lesson-border);
+}
+
+.cs-lesson-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--cs-lesson-bg-alt);
+  border: 1px solid var(--cs-lesson-border);
+  border-radius: var(--cs-lesson-radius-sm);
+  text-decoration: none;
+  color: var(--cs-lesson-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cs-lesson-nav-link:hover {
+  border-color: var(--cs-lesson-accent);
+  box-shadow: var(--cs-lesson-shadow-sm);
+}
+
+.cs-lesson-nav-next {
+  text-align: right;
+}
+
+.cs-lesson-nav-dir {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-lesson-accent);
+}
+
+.cs-lesson-nav-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .cs-lesson-page {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .cs-lesson-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-lesson-step {
+    padding-left: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-lesson-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .cs-lesson-meta {
+    gap: 0.5rem;
+  }
+}

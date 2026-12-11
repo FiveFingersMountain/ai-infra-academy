@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const lessonSlugs = [
   ["competitive-analysis", "weekly-report", "quality-verification"],
   ["meeting-notes", "proposal-outline", "data-analysis"],
-  ["workflow-map", "batch-generation", "template-library"],
+  ["workflow-map", "batch-generation", "template-library", "capstone-project"],
 ];
 
 const painPoints = [
