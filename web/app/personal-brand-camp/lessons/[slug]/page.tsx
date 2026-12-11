@@ -1,3 +1,4 @@
+import { BeginnerChapterInfographic } from "@/app/components/beginner-chapter-infographic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -56,6 +57,7 @@ export default async function LessonPage({ params }: Props) {
         <p>{lesson.scenario}</p>
       </div>
 
+      <BeginnerChapterInfographic course="personal-brand" slug={slug} title={lesson.title} />
       {/* Content */}
       <div className="pb-lesson-content">
         {/* Steps */}

@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "course": "AI 数据决策",
+  "campRoute": "/data-decision-camp",
+  "lessons": [
+    {
+      "order": 1,
+      "day": 1,
+      "slug": "data-mindset",
+      "title": "数据决策认知升级",
+      "objective": "回顾你最近一次「拍脑袋」的决策，用数据问题模板重新分析",
+      "takeaway": "决策检查清单、数据问题模板",
+      "image": "/images/beginner-chapters/data-decision/data-mindset.webp"
+    },
+    {
+      "order": 2,
+      "day": 1,
+      "slug": "data-cleaning",
+      "title": "AI 数据清洗实战",
+      "objective": "拿一份真实 Excel 脏数据，用 AI 完成清洗并验证",
+      "takeaway": "数据清洗模板、清洗验证清单",
+      "image": "/images/beginner-chapters/data-decision/data-cleaning.webp"
+    },
+    {
+      "order": 3,
+      "day": 1,
+      "slug": "data-quality",
+      "title": "数据质量验证",
+      "objective": "对 Day 1 模块 2 的清洗结果进行三步核查",
+      "takeaway": "质量验证清单、异常处理模板",
+      "image": "/images/beginner-chapters/data-decision/data-quality.webp"
+    },
+    {
+      "order": 4,
+      "day": 2,
+      "slug": "customer-analysis",
+      "title": "客户数据分析与跟进",
+      "objective": "用示例客户数据建立分级跟进表",
+      "takeaway": "客户跟进表模板、客户分级规则",
+      "image": "/images/beginner-chapters/data-decision/customer-analysis.webp"
+    },
+    {
+      "order": 5,
+      "day": 2,
+      "slug": "sales-funnel",
+      "title": "销售漏斗与转化分析",
+      "objective": "分析示例销售数据，找到漏斗卡点并给出优化建议",
+      "takeaway": "漏斗分析模板、转化诊断清单",
+      "image": "/images/beginner-chapters/data-decision/sales-funnel.webp"
+    },
+    {
+      "order": 6,
+      "day": 2,
+      "slug": "ops-dashboard",
+      "title": "运营数据看板搭建",
+      "objective": "把 3 张分散数据表汇总成一张运营看板",
+      "takeaway": "看板搭建模板、指标定义表",
+      "image": "/images/beginner-chapters/data-decision/ops-dashboard.webp"
+    },
+    {
+      "order": 7,
+      "day": 3,
+      "slug": "data-insights",
+      "title": "从数据到洞察",
+      "objective": "分析一份销售下降数据，用归因框架找到 3 个原因",
+      "takeaway": "洞察生成模板、归因分析框架",
+      "image": "/images/beginner-chapters/data-decision/data-insights.webp"
+    },
+    {
+      "order": 8,
+      "day": 3,
+      "slug": "data-visualization",
+      "title": "数据可视化与图表",
+      "objective": "为 Day 2 的分析结果选对图表并制作可视化",
+      "takeaway": "图表选择指南、可视化模板",
+      "image": "/images/beginner-chapters/data-decision/data-visualization.webp"
+    },
+    {
+      "order": 9,
+      "day": 3,
+      "slug": "data-report",
+      "title": "数据汇报与决策建议",
+      "objective": "把 3 天分析成果做成 5 页汇报 PPT 和决策建议书",
+      "takeaway": "汇报 PPT 模板、决策建议书模板",
+      "image": "/images/beginner-chapters/data-decision/data-report.webp"
+    },
+    {
+      "order": 10,
+      "day": 3,
+      "slug": "capstone-project",
+      "title": "数据驱动决策系统实战",
+      "objective": "从合成业务数据走到可复核的分析、建议和汇报。",
+      "takeaway": "毕业作品、核验记录、复用说明",
+      "image": "/images/beginner-chapters/data-decision/capstone-project.webp"
+    }
+  ],
+  "trainingMinutesPerDay": 600,
+  "assessment": "assessment-rubric.md",
+  "generatedFrom": "data-decision/camp-materials.json"
+}

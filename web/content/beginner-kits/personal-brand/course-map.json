@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "course": "AI 个人品牌",
+  "campRoute": "/personal-brand-camp",
+  "lessons": [
+    {
+      "order": 1,
+      "day": 1,
+      "slug": "brand-positioning",
+      "title": "品牌定位三角模型",
+      "objective": "用三角模型完成个人定位画布，产出 3 个目标用户画像",
+      "takeaway": "定位画布、用户画像模板",
+      "image": "/images/beginner-chapters/personal-brand/brand-positioning.webp"
+    },
+    {
+      "order": 2,
+      "day": 1,
+      "slug": "ai-persona",
+      "title": "AI 人设包快速搭建",
+      "objective": "5 分钟内用 AI 生成个人简介、标签体系和 10 条金句",
+      "takeaway": "人设模板、金句库",
+      "image": "/images/beginner-chapters/personal-brand/ai-persona.webp"
+    },
+    {
+      "order": 3,
+      "day": 1,
+      "slug": "competitor-analysis",
+      "title": "竞品分析与差异化",
+      "objective": "分析 10 个对标账号，找到 3 个内容空白区和你的独特卖点",
+      "takeaway": "竞品分析模板、差异化策略卡",
+      "image": "/images/beginner-chapters/personal-brand/competitor-analysis.webp"
+    },
+    {
+      "order": 4,
+      "day": 2,
+      "slug": "xiaohongshu",
+      "title": "小红书爆款笔记工作流",
+      "objective": "用 AI 工作流生成一篇完整的小红书笔记（标题+封面+正文+标签）",
+      "takeaway": "小红书笔记模板、爆款标题库",
+      "image": "/images/beginner-chapters/personal-brand/xiaohongshu.webp"
+    },
+    {
+      "order": 5,
+      "day": 2,
+      "slug": "wechat-article",
+      "title": "公众号深度文章工作流",
+      "objective": "从选题到排版，用 AI 生成一篇 3000 字深度文章",
+      "takeaway": "公众号文章模板、排版指南",
+      "image": "/images/beginner-chapters/personal-brand/wechat-article.webp"
+    },
+    {
+      "order": 6,
+      "day": 2,
+      "slug": "video-script",
+      "title": "短视频脚本一体化",
+      "objective": "生成一个 60 秒短视频脚本（含配音提示、字幕和封面文案）",
+      "takeaway": "短视频脚本模板、配音提示词库",
+      "image": "/images/beginner-chapters/personal-brand/video-script.webp"
+    },
+    {
+      "order": 7,
+      "day": 3,
+      "slug": "acquisition-funnel",
+      "title": "AI 获客漏斗搭建",
+      "objective": "搭建从公域曝光到私域成交的完整获客链路",
+      "takeaway": "获客漏斗模板、转化话术",
+      "image": "/images/beginner-chapters/personal-brand/acquisition-funnel.webp"
+    },
+    {
+      "order": 8,
+      "day": 3,
+      "slug": "private-domain",
+      "title": "私域运营与用户互动",
+      "objective": "建立社群运营 SOP 和 AI 自动回复体系",
+      "takeaway": "私域运营 SOP、自动回复模板",
+      "image": "/images/beginner-chapters/personal-brand/private-domain.webp"
+    },
+    {
+      "order": 9,
+      "day": 3,
+      "slug": "brand-sop",
+      "title": "品牌 SOP 与数据复盘",
+      "objective": "建立可复用的内容生产 SOP 和数据驱动的复盘系统",
+      "takeaway": "品牌运营 SOP、复盘模板、数据看板",
+      "image": "/images/beginner-chapters/personal-brand/brand-sop.webp"
+    },
+    {
+      "order": 10,
+      "day": 3,
+      "slug": "capstone-project",
+      "title": "个人品牌运营系统上线",
+      "objective": "把真实专业经验组织成定位、内容、互动和复盘系统。",
+      "takeaway": "毕业作品、核验记录、复用说明",
+      "image": "/images/beginner-chapters/personal-brand/capstone-project.webp"
+    }
+  ],
+  "trainingMinutesPerDay": 600,
+  "assessment": "assessment-rubric.md",
+  "generatedFrom": "personal-brand/camp-materials.json"
+}

@@ -5,9 +5,9 @@ import "./camp.css";
 import campModules from "@/content/content-creator/camp-modules.json";
 
 export const metadata: Metadata = {
-  title: "AI 内容创作训战营｜3 天从选题枯竭到日更不是梦",
+  title: "AI 内容创作训战营｜3 天搭建可复用的内容工作流",
   description:
-    "华为退休金牌讲师带练，零基础从真实创作任务出发，3 天练会 AI 内容创作工作流、爆款公式和质量验收方法，带走模板与 SOP。",
+    "华为退休金牌讲师带练，零基础从真实创作任务出发，系统练习选题、文案、脚本、多平台适配与质量核验，带走模板和内容 SOP。",
 };
 
 const lessonSlugs = [
@@ -19,9 +19,9 @@ const lessonSlugs = [
 const preAssessment = [
   { q: "你每周需要产出 3 条以上内容（文章/视频/笔记）吗？", yes: "高频创作者，急需提效", no: "低频也没关系，学完能帮你提频" },
   { q: "你是否经常为选题发愁，对着空白页不知道写什么？", yes: "这门课第一步就解决选题枯竭", no: "说明你已经有选题灵感了" },
-  { q: "你的内容阅读量/播放量一直不稳定？", yes: "课程教你用爆款公式稳定质量", no: "恭喜，你的内容质量已经不错" },
+  { q: "你希望内容更贴近目标读者的问题吗？", yes: "课程会练习如何从真实需求提炼选题", no: "也可以从已有选题开始优化结构" },
   { q: "你想建立可复用的内容生产系统，而不是每次从零开始？", yes: "这正是课程最终目标", no: "你可能更适合入门级课程" },
-  { q: "你希望用 AI 把内容生产效率提升 3 倍以上？", yes: "3 天就能练出这套方法", no: "如果你不需要提速，可能不是目标学员" },
+  { q: "你想减少重复整理、改写和发布准备吗？", yes: "课程会把这些步骤沉淀为模板和流程", no: "也可以重点练习事实核验与表达" },
 ];
 
 const painPoints = [
@@ -38,7 +38,7 @@ const painPoints = [
   {
     icon: "😰",
     title: "质量不稳定",
-    body: "偶尔写出爆款，但不知道怎么复制，下次又回到平庸。",
+    body: "内容表现有起伏，却没有记录受众反馈和可复用的做法。",
   },
   {
     icon: "🧩",
@@ -56,13 +56,13 @@ const diffRows = [
 ];
 
 const learningPath = [
-  { day: "01", title: "先写出 10 条能用的文案", result: "爆款文案与选题库", detail: "把选题说清楚，给足素材，让 AI 先出 50 个选题和 10 条初稿。" },
+  { day: "01", title: "从需求做出内容初稿", result: "选题库与文案结构", detail: "围绕目标读者生成选题备选，筛选后完成一条有依据的内容初稿。" },
   { day: "02", title: "把多平台内容做稳", result: "短视频脚本与多平台适配", detail: "练习小红书、公众号、短视频三大平台的 AI 内容生产工作流。" },
   { day: "03", title: "让好方法能复用", result: "个人内容 SOP", detail: "把步骤沉淀为模板、SOP 和批量生产工具。" },
 ];
 
 const samplePreviews = [
-  { label: "实战课例 01", title: "爆款文案，从选题到终稿", image: "/content-creator-camp/viral-copywriting-preview.webp", alt: "AI 内容创作爆款文案实战课程页面预览", detail: "生成选题库 → 套用爆款公式 → 对照验证清单验收" },
+  { label: "实战课例 01", title: "内容文案，从选题到定稿", image: "/content-creator-camp/viral-copywriting-preview.webp", alt: "AI 内容创作从选题、结构到事实核验的课程预览", detail: "整理受众问题 → 搭建表达结构 → 对照核验清单验收" },
   { label: "实战课例 02", title: "短视频脚本，全链路 AI", image: "/content-creator-camp/video-script-preview.webp", alt: "AI 内容创作短视频脚本实战课程页面预览", detail: "选题确认 → 分镜脚本 → 配音提示词 → 字幕检查" },
   { label: "实战课例 03", title: "多平台内容，一鱼多吃", image: "/content-creator-camp/multi-platform-preview.webp", alt: "AI 内容创作多平台适配实战课程页面预览", detail: "1 个选题变 5 种内容 → 平台适配 → 批量验证" },
 ];
@@ -70,15 +70,15 @@ const samplePreviews = [
 const faqs = [
   {
     q: "我完全不会写文案，能跟上吗？",
-    a: "课程从零基础开始。Day 1 会带你完成第一条完整的爆款文案，不需要写作天赋，会复制粘贴就能开始。",
+    a: "课程从零基础开始。Day 1 会带你把一个具体主题整理成有结构、可核验的内容初稿，再按读者和平台要求修改。",
   },
   {
     q: "学完能带走什么？",
-    a: "15 个模板、10 份验证清单和可复用的提示词。包括选题生成器、爆款标题公式卡、短视频脚本模板、多平台适配指南等。",
+    a: "课程实战包包含章节练习单、提示词模板、核验清单、短视频脚本模板和多平台适配指南。",
   },
   {
     q: "和其他 AI 写作课有什么区别？",
-    a: "大多数课程教提示词技巧。这门课从创作场景倒推，每个场景配三件套：提示词模板 + 验证清单 + 常见错误库。学完带走的不是笔记，是可以直接复用的内容资产。",
+    a: "课程从具体创作任务出发，把提示词、事实核验和平台适配放在同一流程里练习。学员带走可编辑模板，并按自己的内容方向调整使用。",
   },
   {
     q: "课程怎么上？",
@@ -103,9 +103,9 @@ export default function ContentCreatorCampPage() {
           <div className="cc-hero-copy">
             <p className="cc-eyebrow">线下集训 · 华为退休金牌讲师 · 3 天全封闭训战</p>
             <h1>
-              3 天，从选题枯竭
+              3 天，从选题到发布
               <br />
-              <span>到日更不是梦。</span>
+              <span>搭建可复用的内容流程。</span>
             </h1>
             <p className="cc-hero-sub">
               线下连续 30 小时沉浸训练。零基础也能跟上：讲师现场拆解，学员拿真实创作任务动手练，当面验收与复盘，练出一套自己的 AI 内容生产方法。
@@ -122,6 +122,9 @@ export default function ContentCreatorCampPage() {
               <Link href="#samples" className="btn btn-ghost">
                 先看真实课例 ↓
               </Link>
+              <a href="/downloads/beginner-kits/content-creator.zip" className="btn btn-ghost" download>
+                下载课程实战工具包 ↓
+              </a>
             </div>
             <dl className="cc-hero-stats">
               <div>
@@ -148,16 +151,16 @@ export default function ContentCreatorCampPage() {
             <div className="cc-card-body">
               <p className="cc-card-label">任务</p>
               <div className="cc-card-code">
-                任务：帮我写 10 条小红书爆款标题
+                任务：围绕目标读者的问题生成 10 条标题备选
               </div>
               <p className="cc-card-label">AI 返回</p>
               <div className="cc-card-code">
-                爆款标题初稿 · 选题扩展建议 · 可验证的爆款公式
+                标题备选 · 结构建议 · 事实与受众核验点
               </div>
               <p className="cc-card-label">你带走</p>
               <ul className="cc-card-checklist">
                 <li>✓ 一套清楚、可复用的创作提示词</li>
-                <li>✓ 一份检查爆款要素的验证清单</li>
+                <li>✓ 一份检查准确性、受众匹配与平台要求的清单</li>
                 <li>✓ 一条下次能照着走的内容生产流程</li>
               </ul>
             </div>
@@ -181,9 +184,9 @@ export default function ContentCreatorCampPage() {
             </figure>
             <figure className="cc-brand-poster">
               <Link href="#pricing" aria-label="查看三天成长路径与训战营报名信息">
-                <Image src="/content-creator-camp/hobel-campaign-02.webp" alt="HoBel AI 内容创作训战营学习路径：从爆款文案到个人内容 SOP" width={720} height={1279} sizes="(max-width: 720px) 88vw, 380px" />
+                <Image src="/content-creator-camp/hobel-campaign-02.webp" alt="HoBel AI 内容创作训战营学习路径：从内容初稿到个人内容 SOP" width={720} height={1279} sizes="(max-width: 720px) 88vw, 380px" />
               </Link>
-              <figcaption>从第一条爆款文案，走到个人内容 SOP</figcaption>
+              <figcaption>从第一条内容初稿，走到个人内容 SOP</figcaption>
             </figure>
           </div>
         </div>
@@ -472,7 +475,7 @@ export default function ContentCreatorCampPage() {
         <div className="container cc-final-inner">
           <h2>30 小时后，带走你的第一套 AI 内容生产系统。</h2>
           <p>
-            从第一条爆款文案开始，到一套能反复用的个人内容生产系统。讲师全程带练、练习现场验收，报名后当天可看课程大纲。
+            从一条有依据的内容初稿开始，逐步搭建可复用的个人内容生产系统。讲师带练，练习现场验收，报名后可查看课程大纲。
           </p>
           <div className="cc-final-actions">
             <Link href="#pricing" className="btn btn-primary">

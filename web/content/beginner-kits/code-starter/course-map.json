@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "course": "AI 编程入门",
+  "campRoute": "/code-starter-camp",
+  "lessons": [
+    {
+      "order": 1,
+      "day": 1,
+      "slug": "ai-coding-mindset",
+      "title": "AI 编程认知重构",
+      "objective": "用 AI 完成一个完整的小任务，体验从描述到出结果的全流程",
+      "takeaway": "AI 编程思维图、常见误区清单",
+      "image": "/images/beginner-chapters/code-starter/ai-coding-mindset.webp"
+    },
+    {
+      "order": 2,
+      "day": 1,
+      "slug": "dev-setup",
+      "title": "开发环境一键搭建",
+      "objective": "装好 Cursor + Git + 终端，跑通第一个命令",
+      "takeaway": "环境搭建清单、快捷键卡片",
+      "image": "/images/beginner-chapters/code-starter/dev-setup.webp"
+    },
+    {
+      "order": 3,
+      "day": 1,
+      "slug": "first-website",
+      "title": "第一个网页上线",
+      "objective": "从 Hello World 到部署上线，让任何人能访问你的网页",
+      "takeaway": "网页模板、部署检查清单",
+      "image": "/images/beginner-chapters/code-starter/first-website.webp"
+    },
+    {
+      "order": 4,
+      "day": 2,
+      "slug": "portfolio-site",
+      "title": "个人网站 / 作品集",
+      "objective": "用 AI 从设计到上线，完成一个个人网站",
+      "takeaway": "个人网站模板、自定义指南",
+      "image": "/images/beginner-chapters/code-starter/portfolio-site.webp"
+    },
+    {
+      "order": 5,
+      "day": 2,
+      "slug": "automation-scripts",
+      "title": "自动化脚本实战",
+      "objective": "写一个脚本：自动整理文件或批量处理 Excel",
+      "takeaway": "自动化脚本模板库、自动化需求清单",
+      "image": "/images/beginner-chapters/code-starter/automation-scripts.webp"
+    },
+    {
+      "order": 6,
+      "day": 2,
+      "slug": "mini-tools",
+      "title": "实用小工具开发",
+      "objective": "做一个记账/待办/数据转换小工具",
+      "takeaway": "小工具开发模板、测试验证清单",
+      "image": "/images/beginner-chapters/code-starter/mini-tools.webp"
+    },
+    {
+      "order": 7,
+      "day": 3,
+      "slug": "api-calling",
+      "title": "API 调用与数据获取",
+      "objective": "调一个公开 API，把数据整理成表格",
+      "takeaway": "API 调用模板、数据获取脚本",
+      "image": "/images/beginner-chapters/code-starter/api-calling.webp"
+    },
+    {
+      "order": 8,
+      "day": 3,
+      "slug": "debugging",
+      "title": "AI 辅助调试与代码理解",
+      "objective": "故意引入 3 个 Bug，用 AI 定位并修复",
+      "takeaway": "调试话术库、常见错误速查",
+      "image": "/images/beginner-chapters/code-starter/debugging.webp"
+    },
+    {
+      "order": 9,
+      "day": 3,
+      "slug": "dev-workflow",
+      "title": "个人开发工作流",
+      "objective": "建立个人开发 SOP，规划持续学习路径",
+      "takeaway": "个人开发 SOP、学习路线图",
+      "image": "/images/beginner-chapters/code-starter/dev-workflow.webp"
+    },
+    {
+      "order": 10,
+      "day": 3,
+      "slug": "capstone-project",
+      "title": "个人 AI 工具集上线",
+      "objective": "从需求卡出发，做出能运行、能检查、能继续维护的小作品。",
+      "takeaway": "毕业作品、核验记录、复用说明",
+      "image": "/images/beginner-chapters/code-starter/capstone-project.webp"
+    }
+  ],
+  "trainingMinutesPerDay": 600,
+  "assessment": "assessment-rubric.md",
+  "generatedFrom": "code-starter/camp-materials.json"
+}

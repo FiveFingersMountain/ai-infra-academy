@@ -1,3 +1,4 @@
+import { BeginnerChapterInfographic } from "@/app/components/beginner-chapter-infographic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -40,6 +41,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <span className="lesson-scenario-label">📌 场景</span>
         <p>{lesson.scenario}</p>
       </div>
+      <BeginnerChapterInfographic course="data-decision" slug={slug} title={lesson.title} />
       <div className="lesson-content">
         <section className="lesson-section">
           <h2><span className="lesson-section-icon">🎯</span>学习步骤</h2>

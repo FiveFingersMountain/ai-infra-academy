@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "course": "WorkBuddy 办公入门",
+  "campRoute": "/workbuddy-camp",
+  "lessons": [
+    {
+      "order": 1,
+      "day": 1,
+      "slug": "competitive-analysis",
+      "title": "AI 办公认知重构",
+      "objective": "选 2 个竞品，完成对比分析",
+      "takeaway": "竞品分析模板、验证清单",
+      "image": "/images/beginner-chapters/workbuddy/competitive-analysis.webp"
+    },
+    {
+      "order": 2,
+      "day": 1,
+      "slug": "weekly-report",
+      "title": "第一个 AI 工作流",
+      "objective": "整理本周工作，生成周报",
+      "takeaway": "周报模板、验证清单",
+      "image": "/images/beginner-chapters/workbuddy/weekly-report.webp"
+    },
+    {
+      "order": 3,
+      "day": 1,
+      "slug": "quality-verification",
+      "title": "质量验证方法",
+      "objective": "验证 Day 1 的前 2 个输出",
+      "takeaway": "质量验证模板、自检提示词",
+      "image": "/images/beginner-chapters/workbuddy/quality-verification.webp"
+    },
+    {
+      "order": 4,
+      "day": 2,
+      "slug": "meeting-notes",
+      "title": "会议场景工作流",
+      "objective": "整理一场会议，发送跟进邮件",
+      "takeaway": "会议纪要模板、跟进邮件模板",
+      "image": "/images/beginner-chapters/workbuddy/meeting-notes.webp"
+    },
+    {
+      "order": 5,
+      "day": 2,
+      "slug": "proposal-outline",
+      "title": "文档场景工作流",
+      "objective": "写一份方案大纲，完成质量检查",
+      "takeaway": "方案大纲模板、写作检查清单",
+      "image": "/images/beginner-chapters/workbuddy/proposal-outline.webp"
+    },
+    {
+      "order": 6,
+      "day": 2,
+      "slug": "data-analysis",
+      "title": "数据场景工作流",
+      "objective": "分析一份数据，提炼 3 个洞察",
+      "takeaway": "数据分析模板、洞察生成提示词",
+      "image": "/images/beginner-chapters/workbuddy/data-analysis.webp"
+    },
+    {
+      "order": 7,
+      "day": 3,
+      "slug": "workflow-map",
+      "title": "工作流串联",
+      "objective": "绘制个人工作流地图",
+      "takeaway": "个人 AI 工作流地图",
+      "image": "/images/beginner-chapters/workbuddy/workflow-map.webp"
+    },
+    {
+      "order": 8,
+      "day": 3,
+      "slug": "batch-generation",
+      "title": "批量处理技巧",
+      "objective": "批量生成 10 封个性化邮件",
+      "takeaway": "批量生成模板、变量替换提示词",
+      "image": "/images/beginner-chapters/workbuddy/batch-generation.webp"
+    },
+    {
+      "order": 9,
+      "day": 3,
+      "slug": "template-library",
+      "title": "个人 AI 系统搭建",
+      "objective": "建立个人模板库，完成课程复盘",
+      "takeaway": "个人 AI 模板库结构、自检提示词、复盘模板",
+      "image": "/images/beginner-chapters/workbuddy/template-library.webp"
+    },
+    {
+      "order": 10,
+      "day": 3,
+      "slug": "capstone-project",
+      "title": "WorkBuddy 工作流毕业实战",
+      "objective": "把一项真实办公任务做成可核验、可复用的工作流。",
+      "takeaway": "毕业作品、核验记录、复用说明",
+      "image": "/images/beginner-chapters/workbuddy/capstone-project.webp"
+    }
+  ],
+  "trainingMinutesPerDay": 600,
+  "assessment": "assessment-rubric.md",
+  "generatedFrom": "workbuddy-camp-materials.json"
+}

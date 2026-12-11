@@ -4,6 +4,7 @@ import { Catalog } from "../components/catalog";
 import { PracticeCard } from "../components/learning-paths";
 import { programs } from "@/lib/academy";
 import { guidedPractices, learningPaths } from "@/lib/learning-paths";
+import { TeachingEdge } from "@/app/components/teaching-edge";
 
 const professionalTracks = [
   {
@@ -80,6 +81,7 @@ export default function CoursesPage() {
           <span>从真实任务出发，按你的目标选择办公入门、岗位应用或专业工程路线。</span>
         </div>
       </header>
+      <TeachingEdge />
 
       <section className="container paths-section" id="beginner" aria-labelledby="beginner-title">
         <div className="paths-section-heading">

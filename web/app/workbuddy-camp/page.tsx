@@ -114,6 +114,9 @@ export default function WorkBuddyCampPage() {
               <Link href="#samples" className="btn btn-ghost">
                 先看真实课例 ↓
               </Link>
+              <a href="/downloads/beginner-kits/workbuddy.zip" className="btn btn-ghost" download>
+                下载课程实战工具包 ↓
+              </a>
             </div>
             <dl className="camp-hero-stats">
               <div>

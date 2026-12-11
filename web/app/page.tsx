@@ -10,6 +10,7 @@ import { QuickDiagnosis } from "./components/quick-diagnosis";
 import { ReviewQueue } from "./components/review-queue";
 import { PracticeBand } from "./components/practice-band";
 import { FAQ } from "./components/academy";
+import { TeachingEdge } from "./components/teaching-edge";
 
 const featuredPrograms = ["rag", "p1", "p4"].map((sku) => programs.find((program) => program.sku === sku)!);
 
@@ -52,6 +53,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      <TeachingEdge />
       <LearningPathCards />
       <StudyAdvisor />
 

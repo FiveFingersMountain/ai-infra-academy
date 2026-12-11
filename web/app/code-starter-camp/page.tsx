@@ -5,9 +5,9 @@ import "./camp.css";
 import campModules from "@/content/code-starter/camp-modules.json";
 
 export const metadata: Metadata = {
-  title: "AI 编程入门训战营｜3 天零基础做出第一个软件",
+  title: "AI 编程入门训战营｜3 天完成第一个可运行作品",
   description:
-    "华为退休金牌讲师带练，零基础从真实项目出发，用 AI 编程工具 3 天做出个人网站、自动化脚本和实用小工具，带走代码模板和开发 SOP。",
+    "华为退休金牌讲师带练，从需求拆解、AI 协作到运行测试与安全检查，完成网页、自动化和小工具练习，带走可运行代码与开发 SOP。",
 };
 
 const lessonSlugs = [
@@ -18,10 +18,10 @@ const lessonSlugs = [
 
 const preAssessment = [
   { q: "你有重复性的工作任务想要自动化吗？", yes: "课程 Day 2 就能帮你做出自动化脚本", no: "即使没有，学编程也能创造新的可能" },
-  { q: "你是否想学编程但觉得太难、不知从何开始？", yes: "这门课专为零基础设计，AI 帮你写 80% 代码", no: "说明你已经有编程基础了" },
+  { q: "你是否想学编程但觉得太难、不知从何开始？", yes: "课程从需求拆解和最小功能开始练习", no: "也适合已有基础的人练 AI 协作流程" },
   { q: "你的工作中需要处理大量 Excel/数据吗？", yes: "Day 2 教你用代码自动处理 Excel 和数据", no: "即使不多，编程技能也会让你更灵活" },
   { q: "你想拥有自己的个人网站或小工具？", yes: "Day 1 就能让你的第一个网站上线", no: "学完编程后你可能就会想做了" },
-  { q: "你希望用 AI 辅助，快速做出能用的程序？", yes: "3 天做出 3 个真实项目", no: "如果你更想做数据分析，看看数据营" },
+  { q: "你希望用 AI 辅助完成一个能运行的程序？", yes: "课程包含网页、自动化与工具项目练习", no: "如果你更想做数据分析，看看数据营" },
 ];
 
 const painPoints = [
@@ -70,7 +70,7 @@ const samplePreviews = [
 const faqs = [
   {
     q: "我完全不会编程，能跟上吗？",
-    a: "课程专为零基础设计。AI 帮你写 80% 的代码，你只需要用大白话描述想要什么。Day 1 就能让你的第一个网页上线。",
+    a: "课程从零基础开始，先学会用清楚的输入、规则和验收条件描述需求，再让 AI 协助生成代码。网页从本地预览起步，部署前会按检查清单复核。",
   },
   {
     q: "学完能带走什么？",
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: "和其他编程课有什么区别？",
-    a: "传统编程课教你背语法。这门课教你用 AI 写代码——你描述需求，AI 生成代码，你负责测试和修改。3 天就能做出真实软件。",
+    a: "课程把 AI 编程放进完整工程流程：需求拆解、代码生成、运行验证、修改和文档沉淀。每位学员都需要独立完成关键步骤。",
   },
   {
     q: "课程怎么上？",
@@ -108,7 +108,7 @@ export default function CodeStarterCampPage() {
               <span>做出你的第一个软件。</span>
             </h1>
             <p className="cs-hero-sub">
-              线下连续 30 小时沉浸训练。不需要编程基础：AI 帮你写 80% 的代码，你只需要描述想要什么。从个人网站到自动化脚本，3 天做出 3 个真实项目。
+              线下连续 30 小时沉浸训练。不需要编程基础：从需求拆解开始，学习让 AI 协助写代码，并亲自运行、检查和修改，完成网页、自动化与小工具项目练习。
             </p>
             <div className="cs-hero-points" aria-label="课程特点">
               <span>华为退休金牌讲师全程带练</span>
@@ -122,6 +122,9 @@ export default function CodeStarterCampPage() {
               <Link href="#samples" className="btn btn-ghost">
                 先看真实课例 ↓
               </Link>
+              <a href="/downloads/beginner-kits/code-starter.zip" className="btn btn-ghost" download>
+                下载课程实战工具包 ↓
+              </a>
             </div>
             <dl className="cs-hero-stats">
               <div>

@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "course": "AI 内容创作",
+  "campRoute": "/content-creator-camp",
+  "lessons": [
+    {
+      "order": 1,
+      "day": 1,
+      "slug": "topic-generation",
+      "title": "AI 内容创作认知重构",
+      "objective": "用 AI 生成 50 个选题，筛选出 10 个高潜力选题",
+      "takeaway": "选题生成模板、100 个选题库",
+      "image": "/images/beginner-chapters/content-creator/topic-generation.webp"
+    },
+    {
+      "order": 2,
+      "day": 1,
+      "slug": "viral-copywriting",
+      "title": "爆款标题与文案公式",
+      "objective": "用 5 种标题公式，为同一选题写出 10 个标题",
+      "takeaway": "标题公式卡、爆款文案模板",
+      "image": "/images/beginner-chapters/content-creator/viral-copywriting.webp"
+    },
+    {
+      "order": 3,
+      "day": 1,
+      "slug": "quality-verification",
+      "title": "内容质量验证与改写",
+      "objective": "验证 Day 1 前 2 个模块的输出，完成改写",
+      "takeaway": "质量验证清单、改写话术库",
+      "image": "/images/beginner-chapters/content-creator/quality-verification.webp"
+    },
+    {
+      "order": 4,
+      "day": 2,
+      "slug": "video-script",
+      "title": "短视频脚本 AI 工作流",
+      "objective": "为一个选题写完整的 60 秒短视频脚本（含分镜）",
+      "takeaway": "短视频脚本模板、分镜提示词模板",
+      "image": "/images/beginner-chapters/content-creator/video-script.webp"
+    },
+    {
+      "order": 5,
+      "day": 2,
+      "slug": "multi-platform",
+      "title": "多平台内容适配",
+      "objective": "把同一选题改编为小红书笔记 + 公众号推文",
+      "takeaway": "小红书笔记模板、公众号推文模板",
+      "image": "/images/beginner-chapters/content-creator/multi-platform.webp"
+    },
+    {
+      "order": 6,
+      "day": 2,
+      "slug": "ai-visual",
+      "title": "AI 配图提示词与视觉内容",
+      "objective": "用 AI 生成 3 张配图，完成 1 个封面设计",
+      "takeaway": "AI 配图提示词库、封面文案模板",
+      "image": "/images/beginner-chapters/content-creator/ai-visual.webp"
+    },
+    {
+      "order": 7,
+      "day": 3,
+      "slug": "content-matrix",
+      "title": "个人内容矩阵搭建",
+      "objective": "绘制个人内容矩阵，1 个选题衍生 5 种内容",
+      "takeaway": "内容矩阵地图、选题复用模板",
+      "image": "/images/beginner-chapters/content-creator/content-matrix.webp"
+    },
+    {
+      "order": 8,
+      "day": 3,
+      "slug": "batch-production",
+      "title": "批量内容生产技巧",
+      "objective": "批量生成 10 条个性化朋友圈文案",
+      "takeaway": "批量生成模板、变量替换提示词",
+      "image": "/images/beginner-chapters/content-creator/batch-production.webp"
+    },
+    {
+      "order": 9,
+      "day": 3,
+      "slug": "content-sop",
+      "title": "内容 SOP 与持续迭代系统",
+      "objective": "建立个人内容 SOP，完成课程复盘",
+      "takeaway": "个人内容 SOP、自检提示词、复盘模板",
+      "image": "/images/beginner-chapters/content-creator/content-sop.webp"
+    },
+    {
+      "order": 10,
+      "day": 3,
+      "slug": "capstone-project",
+      "title": "个人内容创业系统上线",
+      "objective": "把定位、创作、发布与复盘串成可持续的内容流程。",
+      "takeaway": "毕业作品、核验记录、复用说明",
+      "image": "/images/beginner-chapters/content-creator/capstone-project.webp"
+    }
+  ],
+  "trainingMinutesPerDay": 600,
+  "assessment": "assessment-rubric.md",
+  "generatedFrom": "content-creator/camp-materials.json"
+}

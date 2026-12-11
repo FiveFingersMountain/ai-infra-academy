@@ -301,3 +301,18 @@
   .beginner-course-poster { min-height: 200px; }
   .beginner-course-poster img { height: auto; object-fit: initial; object-position: initial; }
 }
+.teaching-edge { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(3rem, 7vw, 6rem); }
+.teaching-edge-heading { max-width: 760px; margin-bottom: 2rem; }
+.teaching-edge-heading h2 { margin: .4rem 0 .8rem; color: #f7f4ed; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.12; letter-spacing: -.035em; }
+.teaching-edge-heading > p:last-child { max-width: 620px; color: #b9c4cc; font-size: 1.05rem; }
+.teaching-edge-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; }
+.teaching-edge-card { position: relative; min-height: 218px; padding: 1.15rem; border: 1px solid rgba(178, 195, 194, .18); border-radius: 18px; background: linear-gradient(145deg, rgba(24, 49, 63, .92), rgba(16, 27, 41, .96)); }
+.teaching-edge-number { color: #d2ad61; font: 700 .78rem/1 ui-monospace, monospace; letter-spacing: .12em; }
+.teaching-edge-card h3 { margin: 1rem 0 .65rem; color: #f7f4ed; font-size: 1.05rem; line-height: 1.35; }
+.teaching-edge-card p { min-height: 4.8em; color: #bac7cd; font-size: .9rem; line-height: 1.65; }
+.teaching-edge-card strong { display: block; margin-top: .85rem; color: #70d1c1; font-size: .8rem; }
+.teaching-edge-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid rgba(177, 193, 185, .18); border-radius: 14px; background: rgba(12, 21, 33, .78); color: #ecdfbd; font-size: .9rem; }
+.teaching-edge-footer b { color: #69c7b7; }
+.teaching-edge-footer a { margin-left: auto; }
+@media (max-width: 1000px) { .teaching-edge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .teaching-edge-grid { grid-template-columns: 1fr; } .teaching-edge-card { min-height: auto; } .teaching-edge-card p { min-height: auto; } .teaching-edge-footer { align-items: flex-start; gap: .45rem; } .teaching-edge-footer a { flex-basis: 100%; margin: .4rem 0 0; } }
