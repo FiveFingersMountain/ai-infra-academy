@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/ai-infra-academy/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/ai-infra-academy/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:I[22016,["$3","$4"],""]
+e:I[97367,["$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"ac-page-hero","children":["$","div",null,{"className":"container","children":[["$","div",null,{"className":"ac-breadcrumb","children":["$","$Ld",null,{"href":"/curriculum#engineering-labs","children":"课程地图"}]}],["$","h1",null,{"children":"PyTorch 单机训练基础"}],["$","p",null,{"className":"ac-muted","children":"在 CPU 上完成数据切分、梯度更新、独立验证和精确续训。"}]]}]}],["$","section",null,{"className":"container ac-section cm-planned-body","children":[["$","div",null,{"children":[["$","h2",null,{"children":"先修与环境"}],["$","p",null,{"children":"Python 3.11+ 和 PyTorch 2.6+，按 PyTorch 安装说明选择 CPU 包。"}],["$","h2",null,{"children":"工作原理"}],["$","p",null,{"children":"训练在每批数据上计算损失和梯度，优化器根据梯度与自身状态更新参数。验证使用固定的留出集和推理模式。续训需要恢复模型、优化器、轮次与采样随机状态，并用相同的数据切分。"}],["$","h2",null,{"children":"实验步骤"}],["$","ol",null,{"children":[["$","li","训练二分类模型",{"children":[["$","h3",null,{"children":"训练二分类模型"}],["$","p",null,{"children":"记录初始化和每轮的验证损失及准确率。指出生成标签使用的非线性项和隐藏层的作用。"}],["$","pre",null,{"style":{"overflowX":"auto"},"children":["$","code",null,{"children":"python train_cpu.py --epochs 12 --checkpoint continuous.pt"}]}]]}],["$","li","模拟训练中断",{"children":[["$","h3",null,{"children":"模拟训练中断"}],["$","p",null,{"children":"先训练 6 轮，再从保存的状态续训至 12 轮。观察续跑开始时的损失是否与第 6 轮一致。"}],["$","pre",null,{"style":{"overflowX":"auto"},"children":["$","code",null,{"children":"python train_cpu.py --epochs 6 --checkpoint split.pt\npython train_cpu.py --epochs 12 --checkpoint split.pt --resume"}]}]]}],["$","li","验证恢复证据",{"children":[["$","h3",null,{"children":"验证恢复证据"}],["$","p",null,{"children":"比较两次运行第 12 轮的验证指标。复制状态后移除 RNG 恢复，再观察采样顺序和结果变化。记录 Python、PyTorch 版本和种子。"}],"$undefined"]}]]}],["$","h2",null,{"children":"验收要求"}],["$","p",null,{"children":"用同一环境证明连续训练与分段续训的模型参数一致。说明为何单独恢复权重无法恢复 AdamW 的动量及采样顺序。"}]]}],["$","aside",null,{"children":[["$","h2",null,{"children":"实验文件"}],[["$","a","train_cpu.py",{"href":"/ai-infra-academy/code/engineering-labs/train_cpu.py","download":true,"children":"下载 PyTorch 训练脚本"}]],["$","h3",null,{"children":"参考文档"}],[["$","a","https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",{"href":"https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html","children":"PyTorch 保存与恢复训练状态"}]]]}]]}]],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"pytorch-training-basics","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"engineering-labs","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"PyTorch 单机训练基础 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"在 CPU 上完成数据切分、梯度更新、独立验证和精确续训。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/ai-infra-academy/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/ai-infra-academy/icon.svg?icon.1g7j3k-b4naiw.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/ai-infra-academy/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L16","14",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"1FHNHORgdjD3rjKHh7Ngc"}
+10:null
+19:true
+9:300
+9:C
+18:0
+b:"$undefined"
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

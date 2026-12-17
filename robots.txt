@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://academy.example.com/sitemap.xml
+Sitemap: https://academy.example.com/ai-infra-academy/sitemap.xml

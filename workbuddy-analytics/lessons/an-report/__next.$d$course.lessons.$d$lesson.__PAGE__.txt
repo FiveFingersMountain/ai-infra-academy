@@ -1,0 +1,40 @@
+2:"$Sreact.fragment"
+3:"/ai-infra-academy/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/ai-infra-academy/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js"
+10:I[22016,["$3","$4","$f"],""]
+11:I[5500,["$3","$4","$f"],"Image"]
+12:I[62375,["$3","$4","$f"],"PracticePrompt"]
+13:I[62375,["$3","$4","$f"],"PracticeCheck"]
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4"],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"container applied-lesson applied-course","data-course":"analytics","children":[["$","header",null,{"children":[["$","nav",null,{"className":"applied-breadcrumb","aria-label":"当前位置","children":[["$","$L10",null,{"href":"/courses#applied","children":"应用级"}]," / ",["$","$L10",null,{"href":"/workbuddy-analytics#lessons","children":"数据分析实战"}]]}],["$","p",null,{"className":"applied-meta","children":["第 ",4," 天 · 第 ",7," 章 · ",45," 分钟"]}],["$","h1",null,{"children":"从数据写到可执行建议"}],["$","p",null,{"className":"applied-hero-lede","children":"以结论、依据、限制和试验行动形成经营简报。"}]]}],["$","figure",null,{"className":"applied-guide","children":["$","$L11",null,{"src":"/ai-infra-academy/images/intermediate-chapters/analytics/an-report.webp","alt":"从数据写到可执行建议导学图，汇总下文的目标、步骤与验收条件","width":1440,"height":810}]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-sample-title","children":[["$","h2",null,{"id":"applied-sample-title","children":"准备练习材料"}],["$","p",null,{"children":["项目为「","门店月度经营诊断","」。","在 营收对比图与转化表 的基础上继续练习。"]}],["$","details",null,{"className":"applied-disclosure","children":[["$","summary",null,{"children":["查看本章样例 ","events.md"]}],["$","pre",null,{"children":"# 经营事件记录（合成）\n\n- E01：5 月上旬西店门口施工，持续日期仍待店长确认。\n- E02：西店更新了客流采集表，5 月两条记录需复核。\n- E03：东店 5 月安排了店内活动，未记录对照门店和客群变化。\n"}]]}],["$","$L10",null,{"href":"/workbuddy-analytics#samples","children":"查看同项目的全部样例"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-steps-title","children":[["$","h2",null,{"id":"applied-steps-title","children":"完成练习"}],["$","ol",null,{"className":"applied-steps","children":[["$","li","写结论",{"children":[["$","h3",null,{"children":"写结论"}],["$","p",null,{"children":"先给可证实的发现，明确 5 月数字仅来自有效记录。"}]]}],["$","li","写证据",{"children":[["$","h3",null,{"children":"写证据"}],["$","p",null,{"children":"附对比值与验证路径，把假设与事实分开。"}]]}],["$","li","写行动",{"children":[["$","h3",null,{"children":"写行动"}],["$","p",null,{"children":"用“谁、何时、收到什么证据再决定”收束汇报。"}]]}]]}],["$","$L12",null,{"text":"你在协助完成「门店月度经营诊断」的练习。\n本次目标：以结论、依据、限制和试验行动形成经营简报。\n输入：以下贴入的是虚构样例或获准使用的材料。\n{{本章样例、关联项目材料与前序产物}}\n\n按下列顺序协助处理：\n1. 先给可证实的发现，明确 5 月数字仅来自有效记录。\n2. 附对比值与验证路径，把假设与事实分开。\n3. 用“谁、何时、收到什么证据再决定”收束汇报。\n\n输出：一页经营简报。\n验收要求：至少一条建议引用记录或公式，并写负责人、复核日期和触发条件。\n逐项列出来源、待确认事项和检查方式。遇到缺项先标记，保留原始材料。只生成可编辑草稿和核对记录，所有发送、权限变化和实际发布交人工处理。"}],"$undefined"]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-challenge-title","children":[["$","h2",null,{"id":"applied-challenge-title","children":"独立挑战"}],["$","p",null,{"className":"applied-meta","children":[15," 分钟"]}],["$","p",null,{"children":"假设月会上必须当场决定是否加预算，写一条能执行的暂缓或小范围验证建议，注明复核条件。"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-check-title","children":[["$","h2",null,{"id":"applied-check-title","children":"核验本章交付"}],["$","p",null,{"className":"applied-lesson-output","children":"一页经营简报"}],["$","p",null,{"children":"至少一条建议引用记录或公式，并写负责人、复核日期和触发条件。"}],["$","p",null,{"children":"保存产物版本、核验证据和修订记录后再做自测。"}],["$","$L13",null,{"check":{"question":"哪种做法符合本章交付要求？","options":["把施工写成已证明的下降原因，直接建议大幅调整预算。","建议店长核查西店客流统计和施工时段，补齐两条记录后再定投放动作。"],"answer":1,"explanation":"建议店长核查西店客流统计和施工时段，补齐两条记录后再定投放动作。"}}],false]}],["$","nav",null,{"className":"applied-lesson-nav","aria-label":"章节导航","children":[["$","$L10",null,{"href":"/workbuddy-analytics/lessons/an-viz","children":"← 上一章 · 用图表呈现可核对的结论"}],["$","$L10",null,{"href":"/workbuddy-analytics/lessons/an-dashboard","children":"下一章 · 设计可复查的指标看板 →"}]]}],"$L14"]}],["$L15","$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"lesson","t":"d","k":"an-report","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"lessons","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":{"n":"course","t":"d","k":"workbuddy-analytics","s":["about","admin","assessment","blog","checkout","code-starter-camp","components","content-creator-camp","courses","curriculum","data-decision-camp","engineering-labs","fieldguide","guided-practice","instructors","learn","login","methodology","personal-brand-camp","practice","preview","privacy","projects","purchase-guide","refund","terms","workbuddy","workbuddy-agents","workbuddy-analytics","workbuddy-automation","workbuddy-camp","workbuddy-ppt","workbuddy-writing","workspaces"]},"h":196672,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"从数据写到可执行建议｜数据分析实战 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"以结论、依据、限制和试验行动形成经营简报。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/ai-infra-academy/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/ai-infra-academy/icon.svg?icon.1g7j3k-b4naiw.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/ai-infra-academy/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L1e","14",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$9"}},"a":"$@20","u":"$@21","b":"1FHNHORgdjD3rjKHh7Ngc"}
+22:I[97367,["$3","$4"],"OutletBoundary"]
+:HL["/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","style"]
+14:["$","div",null,{"className":"applied-actions","children":["$","a",null,{"className":"btn btn-ghost","href":"/ai-infra-academy/downloads/wb-analytics-kit.zip","download":true,"children":"下载实战工具包"}]}]
+15:["$","link","0",{"rel":"stylesheet","href":"/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","precedence":"next"}]
+16:["$","script","script-0",{"src":"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js","async":true}]
+17:["$","$L22",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+21:true
+9:300
+23:null
+9:C
+20:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+18:"$undefined"

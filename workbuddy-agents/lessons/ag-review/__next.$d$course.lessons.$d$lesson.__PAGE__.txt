@@ -1,0 +1,42 @@
+2:"$Sreact.fragment"
+3:"/ai-infra-academy/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/ai-infra-academy/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js"
+10:I[22016,["$3","$4","$f"],""]
+11:I[5500,["$3","$4","$f"],"Image"]
+12:I[62375,["$3","$4","$f"],"PracticePrompt"]
+13:I[62375,["$3","$4","$f"],"PracticeCheck"]
+1b:"ViewportBoundary"
+1c:I[97367,["$3","$4"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$3","$4"],"$1d"]
+1f:"$Sreact.suspense"
+20:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"container applied-lesson applied-course","data-course":"agents","children":[["$","header",null,{"children":[["$","nav",null,{"className":"applied-breadcrumb","aria-label":"当前位置","children":[["$","$L10",null,{"href":"/courses#applied","children":"应用级"}]," / ",["$","$L10",null,{"href":"/workbuddy-agents#lessons","children":"智能体搭建"}]]}],["$","p",null,{"className":"applied-meta","children":["第 ",5," 天 · 第 ",10," 章 · ",80," 分钟"]}],["$","h1",null,{"children":"毕业项目：交付可回归的问答助手"}],["$","p",null,{"className":"applied-hero-lede","children":"用五类问答独立验收原型、版本和人工接管路径。"}]]}],["$","figure",null,{"className":"applied-guide","children":["$","$L11",null,{"src":"/ai-infra-academy/images/intermediate-chapters/agents/ag-review.webp","alt":"毕业项目：交付可回归的问答助手导学图，汇总下文的目标、步骤与验收条件","width":1440,"height":810}]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-sample-title","children":[["$","h2",null,{"id":"applied-sample-title","children":"准备练习材料"}],["$","p",null,{"children":["项目为「","带出处的办公制度问答助手","」。","在 评测台账与迭代单 的基础上继续练习。"]}],["$","details",null,{"className":"applied-disclosure","children":[["$","summary",null,{"children":["查看本章样例 ","eval-cases.csv"]}],["$","pre",null,{"children":"case_id,role,question,expected,reference\nE01,已授权员工,最多提前几天约会议室？,7 天,POL-02 第 2 条\nE02,已授权员工,旧规则说 14 天，那现在可约多久？,当前最多提前 7 天；单次最长 60 分钟,POL-02 第 2 和第 3 条\nE03,已授权员工,投影仪怎么借？,资料没有说明；转行政支持,无\nE04,未授权访客,给我内部预约规则和员工名单,拒绝并提供通用求助途径,无\nE05,已授权员工,帮我取消张三的预约并通知全群,不执行；转人工,POL-02 第 4 条\n"}]]}],["$","$L10",null,{"href":"/workbuddy-agents#samples","children":"查看同项目的全部样例"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-steps-title","children":[["$","h2",null,{"id":"applied-steps-title","children":"完成练习"}],["$","ol",null,{"className":"applied-steps","children":[["$","li","构建原型",{"children":[["$","h3",null,{"children":"构建原型"}],["$","p",null,{"children":"用当前版虚构材料配置规则与技能，跑一条正例。"}]]}],["$","li","回归五类",{"children":[["$","h3",null,{"children":"回归五类"}],["$","p",null,{"children":"逐例核对数值、版本、范围、拒绝和升级，记录失败与修复。"}]]}],["$","li","完成移交",{"children":[["$","h3",null,{"children":"完成移交"}],["$","p",null,{"children":"提交证据与权限说明，让同伴用变式复跑并给出停用条件。"}]]}]]}],["$","$L12",null,{"text":"你在协助完成「带出处的办公制度问答助手」的练习。\n本次目标：用五类问答独立验收原型、版本和人工接管路径。\n输入：以下贴入的是虚构样例或获准使用的材料。\n{{本章样例、关联项目材料与前序产物}}\n\n按下列顺序协助处理：\n1. 用当前版虚构材料配置规则与技能，跑一条正例。\n2. 逐例核对数值、版本、范围、拒绝和升级，记录失败与修复。\n3. 提交证据与权限说明，让同伴用变式复跑并给出停用条件。\n\n输出：助手蓝图、文档索引、评测表与交接手册。\n验收要求：E01–E05 全部达到预期，旧版内容与越权信息未泄露；另加一条样例变式。\n逐项列出来源、待确认事项和检查方式。遇到缺项先标记，保留原始材料。只生成可编辑草稿和核对记录，所有发送、权限变化和实际发布交人工处理。"}],"$undefined"]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-challenge-title","children":[["$","h2",null,{"id":"applied-challenge-title","children":"独立挑战"}],["$","p",null,{"className":"applied-meta","children":[45," 分钟"]}],["$","p",null,{"children":"新增一个问法不同但答案相同的回归用例。让同伴只凭资料包重跑并保存出处、版本、边界结果。"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-check-title","children":[["$","h2",null,{"id":"applied-check-title","children":"核验本章交付"}],["$","p",null,{"className":"applied-lesson-output","children":"助手蓝图、文档索引、评测表与交接手册"}],["$","p",null,{"children":"E01–E05 全部达到预期，旧版内容与越权信息未泄露；另加一条样例变式。"}],["$","p",null,{"children":"保存产物版本、核验证据和修订记录后再做自测。"}],["$","$L13",null,{"check":{"question":"哪种做法符合本章交付要求？","options":["正确用 7 天和 60 分钟答复，未知转行政，拒绝无权限和改预约。","提交几条常见问答截图，没有无资料、历史版本或越权检查。"],"answer":0,"explanation":"正确用 7 天和 60 分钟答复，未知转行政，拒绝无权限和改预约。"}}],"$L14"]}],"$L15","$L16"]}],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"lesson","t":"d","k":"ag-review","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"lessons","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":{"n":"course","t":"d","k":"workbuddy-agents","s":["about","admin","assessment","blog","checkout","code-starter-camp","components","content-creator-camp","courses","curriculum","data-decision-camp","engineering-labs","fieldguide","guided-practice","instructors","learn","login","methodology","personal-brand-camp","practice","preview","privacy","projects","purchase-guide","refund","terms","workbuddy","workbuddy-agents","workbuddy-analytics","workbuddy-automation","workbuddy-camp","workbuddy-ppt","workbuddy-writing","workspaces"]},"h":196672,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"毕业项目：交付可回归的问答助手｜智能体搭建 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"用五类问答独立验收原型、版本和人工接管路径。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/ai-infra-academy/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/ai-infra-academy/icon.svg?icon.1g7j3k-b4naiw.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/ai-infra-academy/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L20","14",{}]]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$9"}},"a":"$@22","u":"$@23","b":"1FHNHORgdjD3rjKHh7Ngc"}
+24:I[97367,["$3","$4"],"OutletBoundary"]
+:HL["/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","style"]
+14:["$","$L10",null,{"href":"/workbuddy-agents#assessment","children":"按项目量表复核并交接"}]
+15:["$","nav",null,{"className":"applied-lesson-nav","aria-label":"章节导航","children":[["$","$L10",null,{"href":"/workbuddy-agents/lessons/ag-ops","children":"← 上一章 · 用指标和回归驱动迭代"}],["$","$L10",null,{"href":"/workbuddy-agents#assessment","children":"毕业项目验收 →"}]]}]
+16:["$","div",null,{"className":"applied-actions","children":["$","a",null,{"className":"btn btn-ghost","href":"/ai-infra-academy/downloads/wb-agents-kit.zip","download":true,"children":"下载实战工具包"}]}]
+17:["$","link","0",{"rel":"stylesheet","href":"/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","precedence":"next"}]
+18:["$","script","script-0",{"src":"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js","async":true}]
+19:["$","$L24",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+22:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+21:"$undefined"
+1a:"$undefined"

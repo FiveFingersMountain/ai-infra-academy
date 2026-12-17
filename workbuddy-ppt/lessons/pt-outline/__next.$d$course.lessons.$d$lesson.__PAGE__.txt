@@ -1,0 +1,41 @@
+2:"$Sreact.fragment"
+3:"/ai-infra-academy/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/ai-infra-academy/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js"
+10:I[22016,["$3","$4","$f"],""]
+11:I[5500,["$3","$4","$f"],"Image"]
+12:I[62375,["$3","$4","$f"],"PracticePrompt"]
+13:I[62375,["$3","$4","$f"],"PracticeCheck"]
+1a:"ViewportBoundary"
+1b:I[97367,["$3","$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$3","$4"],"$1c"]
+1e:"$Sreact.suspense"
+1f:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"container applied-lesson applied-course","data-course":"ppt","children":[["$","header",null,{"children":[["$","nav",null,{"className":"applied-breadcrumb","aria-label":"当前位置","children":[["$","$L10",null,{"href":"/courses#applied","children":"应用级"}]," / ",["$","$L10",null,{"href":"/workbuddy-ppt#lessons","children":"汇报 PPT 高手"}]]}],["$","p",null,{"className":"applied-meta","children":["第 ",2," 天 · 第 ",4," 章 · ",45," 分钟"]}],["$","h1",null,{"children":"把故事线改成六页脚本"}],["$","p",null,{"className":"applied-hero-lede","children":"给每页一个能独立复述的标题及对应证据。"}]]}],["$","figure",null,{"className":"applied-guide","children":["$","$L11",null,{"src":"/ai-infra-academy/images/intermediate-chapters/ppt/pt-outline.webp","alt":"把故事线改成六页脚本导学图，汇总下文的目标、步骤与验收条件","width":1440,"height":810}]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-sample-title","children":[["$","h2",null,{"id":"applied-sample-title","children":"准备练习材料"}],["$","p",null,{"children":["项目为「","试点扩围决策汇报","」。","在 故事线及主张证据映射 的基础上继续练习。"]}],["$","details",null,{"className":"applied-disclosure","children":[["$","summary",null,{"children":["查看本章样例 ","stakeholders.md"]}],["$","pre",null,{"children":"# 评审角色（合成案例）\n\n- 业务负责人：试点值得继续吗？预计要做什么决策？\n- 交付负责人：人力与工时从何而来？范围变化如何回退？\n- 合规同事：是否跨组共享数据？如何发现误共享？\n- 评审安排：正文最多 6 页，演示 6 分钟，问答 3 分钟；附录单独保留。\n"}]]}],["$","$L10",null,{"href":"/workbuddy-ppt#samples","children":"查看同项目的全部样例"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-steps-title","children":[["$","h2",null,{"id":"applied-steps-title","children":"完成练习"}],["$","ol",null,{"className":"applied-steps","children":[["$","li","排页",{"children":[["$","h3",null,{"children":"排页"}],["$","p",null,{"children":"按听众的决策顺序安排 6 页，次要材料放附录。"}]]}],["$","li","写标题",{"children":[["$","h3",null,{"children":"写标题"}],["$","p",null,{"children":"用完整句表达发现、条件或决定，明确样本范围。"}]]}],["$","li","标证据",{"children":[["$","h3",null,{"children":"标证据"}],["$","p",null,{"children":"标注每页使用的数据行、纪要条目或假设。"}]]}]]}],["$","$L12",null,{"text":"你在协助完成「试点扩围决策汇报」的练习。\n本次目标：给每页一个能独立复述的标题及对应证据。\n输入：以下贴入的是虚构样例或获准使用的材料。\n{{本章样例、关联项目材料与前序产物}}\n\n按下列顺序协助处理：\n1. 按听众的决策顺序安排 6 页，次要材料放附录。\n2. 用完整句表达发现、条件或决定，明确样本范围。\n3. 标注每页使用的数据行、纪要条目或假设。\n\n输出：六页大纲与页级证据表。\n验收要求：6 页覆盖请求、背景、结果、局限、行动与批准项；至少一条证据可定位。\n逐项列出来源、待确认事项和检查方式。遇到缺项先标记，保留原始材料。只生成可编辑草稿和核对记录，所有发送、权限变化和实际发布交人工处理。"}],"$undefined"]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-challenge-title","children":[["$","h2",null,{"id":"applied-challenge-title","children":"独立挑战"}],["$","p",null,{"className":"applied-meta","children":[15," 分钟"]}],["$","p",null,{"children":"打乱同伴的六页大纲，再只凭标题恢复论证顺序。若两页承担了同一个问题，合并后补缺失的取舍说明。"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-check-title","children":[["$","h2",null,{"id":"applied-check-title","children":"核验本章交付"}],["$","p",null,{"className":"applied-lesson-output","children":"六页大纲与页级证据表"}],["$","p",null,{"children":"6 页覆盖请求、背景、结果、局限、行动与批准项；至少一条证据可定位。"}],["$","p",null,{"children":"保存产物版本、核验证据和修订记录后再做自测。"}],["$","$L13",null,{"check":{"question":"哪种做法符合本章交付要求？","options":["把“数据”写成“B 组观察完成率为 70%，样本口径需一起看”。","标题都写成目录词，页面间没有论证关系。"],"answer":0,"explanation":"把“数据”写成“B 组观察完成率为 70%，样本口径需一起看”。"}}],false]}],["$","nav",null,{"className":"applied-lesson-nav","aria-label":"章节导航","children":[["$","$L10",null,{"href":"/workbuddy-ppt/lessons/pt-story","children":"← 上一章 · 用故事线组织试点证据"}],"$L14"]}],"$L15"]}],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"lesson","t":"d","k":"pt-outline","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"lessons","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":{"n":"course","t":"d","k":"workbuddy-ppt","s":["about","admin","assessment","blog","checkout","code-starter-camp","components","content-creator-camp","courses","curriculum","data-decision-camp","engineering-labs","fieldguide","guided-practice","instructors","learn","login","methodology","personal-brand-camp","practice","preview","privacy","projects","purchase-guide","refund","terms","workbuddy","workbuddy-agents","workbuddy-analytics","workbuddy-automation","workbuddy-camp","workbuddy-ppt","workbuddy-writing","workspaces"]},"h":196672,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"把故事线改成六页脚本｜汇报 PPT 高手 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"给每页一个能独立复述的标题及对应证据。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/ai-infra-academy/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/ai-infra-academy/icon.svg?icon.1g7j3k-b4naiw.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/ai-infra-academy/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L1f","14",{}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$9"}},"a":"$@21","u":"$@22","b":"1FHNHORgdjD3rjKHh7Ngc"}
+23:I[97367,["$3","$4"],"OutletBoundary"]
+:HL["/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","style"]
+14:["$","$L10",null,{"href":"/workbuddy-ppt/lessons/pt-single","children":"下一章 · 制作只讲一个观点的样页 →"}]
+15:["$","div",null,{"className":"applied-actions","children":["$","a",null,{"className":"btn btn-ghost","href":"/ai-infra-academy/downloads/wb-ppt-kit.zip","download":true,"children":"下载实战工具包"}]}]
+16:["$","link","0",{"rel":"stylesheet","href":"/ai-infra-academy/_next/static/chunks/1u4rwp_ihua_q.css","precedence":"next"}]
+17:["$","script","script-0",{"src":"/ai-infra-academy/_next/static/chunks/3w_syw_vkig9k.js","async":true}]
+18:["$","$L23",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+22:true
+9:300
+24:null
+9:C
+21:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+20:"$undefined"
+19:"$undefined"
