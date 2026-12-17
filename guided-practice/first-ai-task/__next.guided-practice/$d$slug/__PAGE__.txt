@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:"/_next/static/chunks/2hi_o4gtnbdye.js"
+e:I[22016,["$3","$4","$d"],""]
+f:I[62375,["$3","$4","$d"],"PracticePrompt"]
+10:I[62375,["$3","$4","$d"],"PracticeCheck"]
+11:I[97367,["$3","$4"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$3","$4"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4"],"$17"]
+19:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"paths-lesson","children":[["$","header",null,{"className":"paths-lesson-heading","children":["$","div",null,{"className":"container","children":[["$","$Le",null,{"href":"/courses#beginner","className":"paths-link","children":["← ","入门级","课程"]}],["$","h1",null,{"children":"第一次把 AI 任务说清楚"}],["$","p",null,{"children":"把一句“帮我整理一下”写成有材料、有要求、可检查的办公任务。"}],["$","dl",null,{"className":"paths-lesson-facts","children":[["$","div",null,{"children":[["$","dt",null,{"children":"预计用时"}],["$","dd",null,{"children":[10," 分钟"]}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"开始前需要"}],["$","dd",null,{"children":"会复制和粘贴文字即可。"}]]}],["$","div",null,{"children":[["$","dt",null,{"children":"最终成果"}],["$","dd",null,{"children":"一条可以重复使用的任务说明"}]]}]]}]]}]}],["$","div",null,{"className":"container paths-lesson-grid","children":[["$","div",null,{"children":[["$","section",null,{"aria-labelledby":"practice-steps","children":[["$","h2",null,{"id":"practice-steps","children":"跟练步骤"}],["$","p",null,{"children":"使用 WorkBuddy 或你手边的 AI 助手，先写自己的任务说明，再对照参考提示词。"}],["$","ol",null,{"className":"paths-steps","children":[["$","li","把原始材料一次给齐",{"children":[["$","h3",null,{"children":"把原始材料一次给齐"}],["$","p",null,{"children":"把三行记录贴进对话，说明它们是本周的全部材料。"}]]}],["$","li","写下用途和输出格式",{"children":[["$","h3",null,{"children":"写下用途和输出格式"}],["$","p",null,{"children":"告诉助手这是给主管看的周报，按已完成、待确认和下周计划分栏。"}]]}],["$","li","逐条对回原文",{"children":[["$","h3",null,{"children":"逐条对回原文"}],["$","p",null,{"children":"核对 8 次回访和 2 个续约意向。报价模板仍待确认，不能写成已经批准。"}]]}]]}],["$","$Lf",null,{"text":"请根据下面的记录，写一份给主管的简短周报。按「已完成」「待确认」「下周计划」三部分输出。只用材料里的信息，缺项标为「待确认」，保留原始数字。\n\n更新了客户回访表，完成 8 次回访。\n报价模板已整理到第二版，等主管确认。\n下周拟跟进 2 个有续约意向的客户。"}]]}],["$","section",null,{"className":"paths-lesson-check","aria-labelledby":"practice-check-title","children":[["$","h2",null,{"id":"practice-check-title","children":"检查你的判断"}],["$","$L10",null,{"check":{"question":"助手把“等主管确认”写成“报价模板已批准”，你怎么处理？","options":["直接交付，因为模板已经写到第二版","改回待确认，并核对其他结论是否有材料支持","删掉本周所有尚未完成的事项"],"answer":1,"explanation":"“已经整理”和“已经批准”是两个状态。把审批标回待确认，才能让这份周报准确反映工作进展。"}}],["$","details",null,{"className":"paths-disclosure","children":[["$","summary",null,{"children":"查看参考成果"}],["$","dl",null,{"children":[["$","div","已完成",{"children":[["$","dt",null,{"children":"已完成"}],["$","dd",null,{"children":"更新回访表，完成 8 次回访"}]]}],["$","div","待确认",{"children":[["$","dt",null,{"children":"待确认"}],["$","dd",null,{"children":"报价模板第二版，等待主管确认"}]]}],["$","div","下周计划",{"children":[["$","dt",null,{"children":"下周计划"}],["$","dd",null,{"children":"跟进 2 个有续约意向的客户"}]]}]]}]]}]]}],["$","$Le",null,{"href":"/guided-practice/meeting-actions","className":"paths-link","children":["下一项练习 · ","把会议纪要做成行动清单"," →"]}]]}],["$","aside",null,{"className":"paths-materials","aria-label":"练习材料","children":[["$","section",null,{"children":[["$","h2",null,{"children":"本周工作记录"}],["$","ul",null,{"children":[["$","li","更新了客户回访表，完成 8 次回访。",{"children":"更新了客户回访表，完成 8 次回访。"}],["$","li","报价模板已整理到第二版，等主管确认。",{"children":"报价模板已整理到第二版，等主管确认。"}],["$","li","下周拟跟进 2 个有续约意向的客户。",{"children":"下周拟跟进 2 个有续约意向的客户。"}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"交付前核对"}],["$","ul",null,{"children":[["$","li","任务写清用途、材料、输出结构和缺项处理。",{"children":"任务写清用途、材料、输出结构和缺项处理。"}],["$","li","原始数字与事项状态可逐条核对。",{"children":"原始数字与事项状态可逐条核对。"}]]}]]}]]}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2hi_o4gtnbdye.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"first-ai-task","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"guided-practice","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"第一次把 AI 任务说清楚 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"把一句“帮我整理一下”写成有材料、有要求、可检查的办公任务。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L19","14",{}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$9"}},"a":"$@1b","u":"$@1c","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+13:null
+1c:true
+9:300
+9:C
+1b:0
+b:"$undefined"
+7:"$undefined"
+1a:"$undefined"
+14:"$undefined"

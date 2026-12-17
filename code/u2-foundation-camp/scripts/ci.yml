@@ -1,0 +1,17 @@
+# ci.yml —— 提交即构建镜像；镜像 tag = commit sha
+name: build
+on: {push: {branches: [main]}}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build & push
+        env:
+          IMAGE: registry.example/qa-svc
+          SHA: ${{ github.sha }}
+          TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          docker build -t $IMAGE:$SHA .
+          echo "$TOKEN" | docker login --username ci --password-stdin
+          docker push $IMAGE:$SHA

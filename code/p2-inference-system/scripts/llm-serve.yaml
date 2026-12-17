@@ -1,0 +1,30 @@
+# llm-serve.yaml —— 推理 Deployment + PodDisruptionBudget
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-serve
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: llm-serve}}
+  template:
+    metadata: {labels: {app: llm-serve}}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.11.0
+          args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--tensor-parallel-size", "2",
+                 "--max-model-len", "8192", "--gpu-memory-utilization", "0.85"]
+          resources:
+            limits: {nvidia.com/gpu: "2"}
+          readinessProbe:            # 模型加载完才接流量，避免打到冷启动副本
+            httpGet: {path: /v1/models, port: 8000}
+            initialDelaySeconds: 60
+            periodSeconds: 10
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: llm-serve-pdb
+spec:
+  minAvailable: 2                   # 任意时刻至少 2 个副本可用
+  selector: {matchLabels: {app: llm-serve}}

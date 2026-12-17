@@ -1,0 +1,6 @@
+# 实验矩阵：Track A 优化组合
+- 固定项：Qwen/Qwen2.5-7B-Instruct AWQ，输入 512±8 tokens，输出 256，并发 32
+- 变量：{quantization ∈ {awq, fp8}} × {prefix_cache ∈ {on, off}} × {chunked_prefill ∈ {on, off}}
+- 每格重复 ≥3 次，采 3 分钟稳定窗口
+- 记录：吞吐、TTFT P50/P95、TPOT P50/P95、错误率、显存峰值
+- 分析：先找单一变量主效应，再谈交互；用 check_n.py 确认差异不是噪声

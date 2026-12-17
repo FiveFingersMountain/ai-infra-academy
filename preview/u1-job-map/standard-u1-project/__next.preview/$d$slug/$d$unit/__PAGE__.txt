@@ -1,0 +1,102 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"$Sreact.suspense"
+10:"/_next/static/chunks/05c33_i-9x2wb.js"
+11:"/_next/static/chunks/1u64un3i3coj0.js"
+12:"/_next/static/chunks/3c9pgyy2movl4.js"
+13:"/_next/static/chunks/3ke6x75g2sfyl.js"
+14:I[22016,["$3","$4","$10","$11","$12","$13"],""]
+15:I[49987,["$3","$4","$10","$11","$12","$13"],"ChapterDelivery"]
+16:"CourseStandardHeader"
+17:I[53580,["$3","$4","$10","$11","$12","$13"],"$16"]
+18:I[10461,["$3","$4","$10","$11","$12","$13"],"MermaidDiagram"]
+56:"ViewportBoundary"
+57:I[97367,["$3","$4"],"$56"]
+58:"MetadataBoundary"
+59:I[97367,["$3","$4"],"$58"]
+5a:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$f",null,{"fallback":["$","div",null,{"className":"container ac-section","role":"status","children":"正在打开样课…"}],"children":["$","div",null,{"className":"container ac-preview-layout","children":[["$","div",null,{"className":"ac-preview-main","children":[["$","div",null,{"className":"ac-breadcrumb","children":[["$","$L14",null,{"href":"/courses","children":"课程"}],["$","span",null,{"children":"/"}],["$","$L14",null,{"href":"/courses/u1-job-map","children":"找到你的 AI 学习路线"}],["$","span",null,{"children":"/"}],["$","span",null,{"children":"公开样课"}]]}],["$","header",null,{"className":"ac-preview-header","children":[["$","span",null,{"className":"ac-free-label","children":"免费图文样课 · 无需登录"}],["$","h1",null,{"children":"项目任务书与验收｜岗位地图与学习诊断"}],["$","p",null,{"children":["建议阅读与推演 ",12," 分钟 · 实验时间另计 · ","用目标任务和已有作品证据定位学习缺口，形成可以复盘的行动计划。"]}]]}],false,["$","article",null,{"className":"lesson-article","children":[["$","div",null,{"className":"md-body","children":[["$","details",null,{"className":"cm-lesson-outline","children":[["$","summary",null,{"children":["本节路线 · ",22," 个小节 · 点击定位"]}],["$","ol",null,{"children":[["$","li","section-1",{"children":["$","a",null,{"href":"#section-1","children":"目标、先修与可交付范围"}]}],["$","li","section-2",{"children":["$","a",null,{"href":"#section-2","children":"系统总览与实践档位"}]}],["$","li","section-3",{"children":["$","a",null,{"href":"#section-3","children":"一条命令，生成本课任务证据"}]}],["$","li","section-4",{"children":["$","a",null,{"href":"#section-4","children":"三组故障诊断与反证"}]}],["$","li","section-5",{"children":["$","a",null,{"href":"#section-5","children":"真实环境怎样关联"}]}],["$","li","section-6",{"children":["$","a",null,{"href":"#section-6","children":"提交结构"}]}],["$","li","section-7",{"children":["$","a",null,{"href":"#section-7","children":"100 分自检与硬性边界"}]}],["$","li","section-8",{"children":["$","a",null,{"href":"#section-8","children":"从跟做到独立交付"}]}],["$","li","section-9",{"children":["$","a",null,{"href":"#section-9","children":"专家签审与学员试学"}]}],["$","li","section-10",{"children":["$","a",null,{"href":"#section-10","children":"资料依据与版本"}]}],["$","li","section-11",{"children":["$","a",null,{"href":"#section-11","children":"本课项目交付合同与逐阶段门禁"}]}],["$","li","section-12",{"children":["$","a",null,{"href":"#section-12","children":"本课贯穿任务"}]}],["$","li","section-13",{"children":["$","a",null,{"href":"#section-13","children":"一个必须能解释的例子"}]}],["$","li","section-14",{"children":["$","a",null,{"href":"#section-14","children":"最终决定"}]}],["$","li","section-15",{"children":["$","a",null,{"href":"#section-15","children":"不可用其他分数抵消的边界"}]}],["$","li","section-16",{"children":["$","a",null,{"href":"#section-16","children":"项目链与阶段证据"}]}],["$","li","section-17",{"children":["$","a",null,{"href":"#section-17","children":"独立课包如何执行"}]}],["$","li","section-18",{"children":["$","a",null,{"href":"#section-18","children":"提交清单与复核顺序"}]}],["$","li","section-19",{"children":["$","a",null,{"href":"#section-19","children":"评分建议"}]}],["$","li","section-20",{"children":["$","a",null,{"href":"#section-20","children":"AI辅助生成的代码能写进作品吗？"}]}],["$","li","section-21",{"children":["$","a",null,{"href":"#section-21","children":"如何判断能跳过基础课？"}]}],["$","li","section-22",{"children":["$","a",null,{"href":"#section-22","children":"环境更新怎么做"}]}]]}]]}],[["$","h1","k0",{"id":"section-0","className":"md-h md-h1","children":["项目任务书与验收 · 岗位地图与学习诊断"]}],["$","$L15","chapter-standard-u1-project-1",{"uid":"standard-u1-project"}],["$","blockquote","k2",{"children":[["$","p","0",{"children":["用目标任务和已有作品证据定位学习缺口，形成可以复盘的行动计划。 本页是整门课的实践主线；按章节完成任务，最后回到同一个交付目标。"]}]]}],["$","$L17","standard-u1-3",{"sku":"u1","task":"project"}],["$","h2","k4",{"id":"section-1","className":"md-h md-h2","children":["目标、先修与可交付范围"]}],["$","p","k5",{"children":["先修：无。开始前请用自己的输入解释一次流程，找出一处可能失败的位置；若连输入与输出都说不清，先回目标地图或工程底座补齐。"]}],["$","p","k6",{"children":["最终交付：能力证据表、先修检查、任务选择与阶段复盘。独立判断重点：自评不是能力认证；岗位样例是教学输入，不是实时招聘统计。"]}],["$","p","k7",{"children":["本课实验边界：规则只核对输入与证据完备性，不预测录用、薪资或个人职业结果。。工具通过、真实环境通过、专家评审和学员效果分别记录，不能由一个 PASS 互相替代。"]}],["$","h2","k8",{"id":"section-2","className":"md-h md-h2","children":["系统总览与实践档位"]}],["$","$L18","k9",{"source":"flowchart LR\n N0[\"目标任务\"]\n N1[\"先修盘点\"]\n N2[\"作品证据\"]\n N3[\"缺口与任务\"]\n N4[\"实践反馈\"]\n N5[\"更新计划\"]\n N0 --> N1\n N1 --> N2\n N2 --> N3\n N3 --> N4\n N4 --> N5\n I[\"输入与环境依据\"] -.-> N0\n N5 -.-> E[\"原始产物与验收\"]"}],"$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37","$L38","$L39","$L3a","$L3b","$L3c","$L3d","$L3e","$L3f","$L40","$L41","$L42","$L43","$L44","$L45","$L46","$L47","$L48","$L49","$L4a","$L4b"]]}],"$L4c"]}],"$L4d","$L4e"]}],"$L4f"]}]}],["$L50","$L51","$L52","$L53"],"$L54"]}],"p":"$@55","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"unit","t":"d","k":"standard-u1-project","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"u1-job-map","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"preview","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L57",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L59",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"免费样课：项目任务书与验收｜岗位地图与学习诊断 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"用目标任务和已有作品证据定位学习缺口，形成可以复盘的行动计划。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L5a","14",{}]]}]}],null]}],null]}],"p":"$@5b","v":null,"s":"$9"}},"a":"$@5c","u":"$@5d","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+5e:"CourseDiagnostics"
+5f:I[53580,["$3","$4","$10","$11","$12","$13"],"$5e"]
+60:I[66045,["$3","$4","$10","$11","$12","$13"],"ReadingTools"]
+61:I[97367,["$3","$4"],"OutletBoundary"]
+19:["$","p","k10",{"children":["档位：A 教学案例 → B 个人/团队实际证据 → C 新场景独立复核。先完成最小可执行任务，再减少提示、改变一个条件，最后处理一个未见场景。没有硬件时可完成方法验证，不能填写虚构的设备结果。"]}]
+1a:["$","h2","k11",{"id":"section-3","className":"md-h md-h2","children":["一条命令，生成本课任务证据"]}]
+1b:["$","p","k12",{"children":["下载本课新版实训包并解压，Python 3.11+ 仅标准库。在目录中执行："]}]
+1c:["$","pre","k13",{"className":"md-code","children":["$","code",null,{"children":"python run_course.py"}]}]
+1d:["$","p","k14",{"children":["程序读取可编辑的 inputs.json，按本课任务生成逐项 JSON、环境、HTML 报告与 SHA-256 清单。每次创建新输出目录。报告区分实际 CPU 方法执行、教学计算、构造轨迹和未验证设备结果；不能直接把输出截图当作你的独立结论。"]}]
+1e:["$","div","k15",{"className":"md-table-scroll","children":["$","table",null,{"className":"md-table","children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"children":["步骤"]}],["$","th","1",{"children":["核心任务"]}],["$","th","2",{"children":["要留下的证据"]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":["01"]}],["$","td","1",{"children":["你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）"]}],["$","td","2",{"children":["目标任务、产出、先修与来源"]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":["02"]}],["$","td","1",{"children":["三条判断依据（每条可核对，不是感觉）"]}],["$","td","2",{"children":["作品索引、运行记录、解释与待补项"]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":["03"]}],["$","td","1",{"children":["两条路的结果（摆事实，不喊口号）"]}],["$","td","2",{"children":["路径对照、时间预算、退出条件"]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":["04"]}],["$","td","1",{"children":["行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）"]}],["$","td","2",{"children":["任务、预计与实际耗时、产物、复盘"]}]]}]]}]]}]}]
+1f:["$","p","k16",{"children":["单项运行使用 ",["$","code","p16-i0",{"children":"python run_course.py --task 任务名"}],"，任务名见下方章节或课包 course.json。先预测结果，再运行，最后引用字段解释与你预测不一致的地方。"]}]
+20:["$","h2","k17",{"id":"section-4","className":"md-h md-h2","children":["三组故障诊断与反证"]}]
+21:["$","$L5f","diagnostic-u1-18",{"sku":"u1"}]
+22:["$","p","k19",{"children":["案例材料明确标为构造输入，不是客户日志或设备实测。每次回答：观察到什么、至少两个候选解释、哪项检查能区分它们、什么现象会推翻你的假设。不要靠猜术语获得分数。"]}]
+23:["$","h2","k20",{"id":"section-5","className":"md-h md-h2","children":["真实环境怎样关联"]}]
+24:["$","p","k21",{"children":["B 档用你自己的任务、作品、实际时间和授权材料替换教学输入，并请同伴或团队核对。C 档换一个未见场景重新完成。规则程序只检查依赖、字段和预算，不自动认定能力、研究结论或企业方案通过。"]}]
+25:["$","p","k22",{"children":["环境与资料集中在 profiles/environment.json、inputs.json 和 RUNBOOK.md。更换环境先复制新档案，核对依赖、数据、版本、权限与观测，再重建基线。旧实验保留，不把不同环境混成单变量收益。"]}]
+26:["$","h2","k23",{"id":"section-6","className":"md-h md-h2","children":["提交结构"]}]
+27:["$","pre","k24",{"className":"md-code","children":["$","code",null,{"children":"submission/\n  problem-card.md\n  environment.json\n  commands.txt\n  raw/\n  report.md\n  manifest.json\n  limitations.md\n  review.md"}]}]
+28:["$","p","k25",{"children":["report.md 写问题、方法、证据、失败、决定和未验证项；每个关键结论至少引用一个原始字段或实际文件。manifest 只帮助核对一致性，不能证明数据真实。费用未核实时写未定价，不写免费。"]}]
+29:["$","h2","k26",{"id":"section-7","className":"md-h md-h2","children":["100 分自检与硬性边界"]}]
+2a:["$","div","k27",{"className":"md-table-scroll","children":["$","table",null,{"className":"md-table","children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"children":["维度"]}],["$","th","1",{"children":["分值"]}],["$","th","2",{"children":["证据要求"]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":["机制与口径"]}],["$","td","1",{"children":["30"]}],["$","td","2",{"children":["能说明部件、定义、分母与边界；本课关键原则：自评不是能力认证；岗位样例是教学输入，不是实时招聘统计。"]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":["实践与对照"]}],["$","td","1",{"children":["25"]}],["$","td","2",{"children":["输入、命令、环境、单变量或场景差异、失败记录完整"]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":["决策与反证"]}],["$","td","1",{"children":["25"]}],["$","td","2",{"children":["同时解释收益、代价、替代假设和不支持的结论"]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":["复现与表达"]}],["$","td","1",{"children":["20"]}],["$","td","2",{"children":["他人可按记录检查；能独立解释并迁移"]}]]}]]}]]}]}]
+2b:["$","p","k28",{"children":["建议自检线 80 分，仅作课程建议。三个硬性边界：不伪造数据来源；不删除不喜欢的失败；不把未知或未执行写成通过。违反边界先修订，不以其他分数抵消。"]}]
+2c:["$","h2","k29",{"id":"section-8","className":"md-h md-h2","children":["从跟做到独立交付"]}]
+2d:["$","p","k30",{"children":["第一轮按命令跟做并解释一个失败；第二轮只看任务说明，修改输入并提交对照；第三轮换一个未见输入或环境，写迁移报告。每轮都先写判断，再展开对应章节参考解析。"]}]
+2e:["$","p","k31",{"children":["答辩用三分钟回答：你测到/核对了什么、最不可靠的证据是什么、哪个观察会推翻结论、只补一个任务会选什么。自测五题不替代项目验收，缺设备或专家意见保持待验证。"]}]
+2f:["$","h2","k32",{"id":"section-9","className":"md-h md-h2","children":["专家签审与学员试学"]}]
+30:["$","p","k33",{"children":["课包 review-and-pilot.md 记录工程师技术审查、学生/在职工程师的实际耗时、卡点、帮助次数和未见任务完成情况。当前提供表单与工具证据，不预填真实评审、学习提升率、客户评价或认证结果。"]}]
+31:["$","h2","k34",{"id":"section-10","className":"md-h md-h2","children":["资料依据与版本"]}]
+32:["$","ul","k35",{"children":[["$","li","0",{"children":[["$","a","ul35-0-i0",{"href":"https://www.cmu.edu/teaching/assessment/basics/alignment.html","target":"_blank","rel":"noreferrer","children":"原始资料 1"}]]}],["$","li","1",{"children":[["$","a","ul35-1-i0",{"href":"https://csed.acm.org/","target":"_blank","rel":"noreferrer","children":"原始资料 2"}]]}]]}]
+33:["$","p","k36",{"children":["教学组织借鉴目标、活动与评估对齐；本课任务与评分为自主设计，不代表上述机构审定或合作。资料有版本差异，真实执行时记录所选版本与查询日期。"]}]
+34:["$","h2","k37",{"id":"section-11","className":"md-h md-h2","children":["本课项目交付合同与逐阶段门禁"]}]
+35:["$","h3","k38",{"id":"section-12","className":"md-h md-h3","children":["本课贯穿任务"]}]
+36:["$","p","k39",{"children":["把目标岗位拆成作品、排障与迁移任务，引用已有证据找到最小缺口，再安排可复盘行动。"]}]
+37:["$","h3","k40",{"id":"section-13","className":"md-h md-h3","children":["一个必须能解释的例子"]}]
+38:["$","p","k41",{"children":["基础路线10小时、专项14小时，12小时预算先调整范围；自评高分不替代实际任务与同伴复现。"]}]
+39:["$","h3","k42",{"id":"section-14","className":"md-h md-h3","children":["最终决定"]}]
+3a:["$","p","k43",{"children":["每周一份作品增量与一次未见输入，把任务反馈用于选课，而不是堆框架名称。"]}]
+3b:["$","h3","k44",{"id":"section-15","className":"md-h md-h3","children":["不可用其他分数抵消的边界"]}]
+3c:["$","p","k45",{"children":["岗位样例不是实时招聘统计，课程进度不是能力认证或录用保证。"]}]
+3d:["$","h3","k46",{"id":"section-16","className":"md-h md-h3","children":["项目链与阶段证据"]}]
+3e:["$","div","k47",{"className":"md-table-scroll","children":["$","table",null,{"className":"md-table","children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"children":["顺序"]}],["$","th","1",{"children":["工作环节"]}],["$","th","2",{"children":["最小证据"]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":["01"]}],["$","td","1",{"children":["你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）"]}],["$","td","2",{"children":["目标任务、产出、先修与来源"]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":["02"]}],["$","td","1",{"children":["三条判断依据（每条可核对，不是感觉）"]}],["$","td","2",{"children":["作品索引、运行记录、解释与待补项"]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":["03"]}],["$","td","1",{"children":["两条路的结果（摆事实，不喊口号）"]}],["$","td","2",{"children":["路径对照、时间预算、退出条件"]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":["04"]}],["$","td","1",{"children":["行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）"]}],["$","td","2",{"children":["任务、预计与实际耗时、产物、复盘"]}]]}]]}]]}]}]
+3f:["$","h3","k48",{"id":"section-17","className":"md-h md-h3","children":["独立课包如何执行"]}]
+40:["$","pre","k49",{"className":"md-code","children":["$","code",null,{"children":"python run_chapter.py --case baseline --out evidence-baseline\npython run_chapter.py --case fault --out evidence-fault\npython run_chapter.py --case transfer --out evidence-transfer"}]}]
+41:["$","p","k50",{"children":["本页课包将本课各章基线按依赖组合执行，并沿用人工指定的字段规则；故障改动第一个阶段的输入，规则仍保持基线约定，应暴露不匹配；迁移移除一个必要阶段，应报告缺项。method_gate_passed只是教学方法门禁，不是学员、业务或硬件验收。"]}]
+42:["$","h3","k51",{"id":"section-18","className":"md-h md-h3","children":["提交清单与复核顺序"]}]
+43:["$","p","k52",{"children":["先检查问题与边界，再核对环境和输入；逐条复算关键结果，保留异常、拒绝与超时；最后让另一人从新目录复现。提交README、环境清单、命令、raw目录、结果、决定、局限、SHA256清单和复核记录。"]}]
+44:["$","h3","k53",{"id":"section-19","className":"md-h md-h3","children":["评分建议"]}]
+45:["$","p","k54",{"children":["机制与计量30、复现与对照25、诊断与反证25、迁移与表达20。建议80分且关键边界无违规；该量表为课程设计，不是第三方认证。硬件未提供时设备部分保持待验，不用CPU得分补齐。"]}]
+46:["$","h3","k55",{"id":"section-20","className":"md-h md-h3","children":["AI辅助生成的代码能写进作品吗？"]}]
+47:["$","p","k56",{"children":["可以使用，但需说明贡献、理解关键路径，独立复现与处理新故障。"]}]
+48:["$","h3","k57",{"id":"section-21","className":"md-h md-h3","children":["如何判断能跳过基础课？"]}]
+49:["$","p","k58",{"children":["用相关依赖任务的运行、解释、诊断与迁移证据判断，不凭看过教程。"]}]
+4a:["$","h3","k59",{"id":"section-22","className":"md-h md-h3","children":["环境更新怎么做"]}]
+4b:["$","p","k60",{"children":["新增profile并保留旧版；替换服务地址、资源键、设备版本和采集器，先协议、质量与失败探针，再负载。不同环境不要混作单变量收益。"]}]
+4c:["$","$L60",null,{"unitId":"standard-u1-project"}]
+4d:["$","div",null,{"className":"ac-preview-next","children":[["$","$L14",null,{"href":"/preview/u1-job-map/revised-u1-overview","className":"btn btn-ghost","children":"再看一节公开内容 →"}],["$","$L14",null,{"href":"/courses/u1-job-map#syllabus","className":"btn btn-primary","children":"查看这门课的完整路径 ↗"}]]}]
+4e:["$","div",null,{"className":"ac-learning-callout","children":["$","p",null,{"children":"读懂这一节只是第一步。完整课程会把这些知识连接到实验、对照、故障和最终项目，让你能独立说明自己的工程决策。"}]}]
+4f:["$","aside",null,{"className":"ac-preview-sidebar","children":[["$","span",null,{"className":"ac-tiny","children":"YOU ARE EXPLORING"}],["$","h2",null,{"children":"找到你的 AI 学习路线"}],[["$","div","01 · 目标与全局地图",{"children":[["$","h3",null,{"children":"01 · 目标与全局地图"}],[["$","$L14","revised-u1-overview",{"href":"/preview/u1-job-map/revised-u1-overview","children":["使用场景与决策地图"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}],["$","div","02 · 决策与行动步骤",{"children":[["$","h3",null,{"children":"02 · 决策与行动步骤"}],[["$","$L14","revised-u1-step-01",{"href":"/preview/u1-job-map/revised-u1-step-01","children":["你的处境（对号入座，详细版） / 一张决策图（怎么用：三步走法 + 边界）"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L14","revised-u1-step-02",{"href":"/preview/u1-job-map/revised-u1-step-02","children":["三条判断依据（每条可核对，不是感觉）"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L14","revised-u1-step-03",{"href":"/preview/u1-job-map/revised-u1-step-03","children":["两条路的结果（摆事实，不喊口号）"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L14","revised-u1-step-04",{"href":"/preview/u1-job-map/revised-u1-step-04","children":["行动清单（本周 / 4 周 / 8 周，三步可执行） / 常见误判（⚠️ 3 条）"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}],["$","div","03 · 配套阅读与实践",{"children":[["$","h3",null,{"children":"03 · 配套阅读与实践"}],[["$","$L14","standard-u1-project",{"href":"/preview/u1-job-map/standard-u1-project","aria-current":"page","children":["项目任务书与验收｜岗位地图与学习诊断"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L14","direction-map",{"href":"/preview/u1-job-map/direction-map","children":["方向地图：应用、推理、平台与训练如何衔接"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L14","learning-plan",{"href":"/preview/u1-job-map/learning-plan","children":["学习计划：让每周投入换成一份作品增量"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}],["$","div","04 · 验收与复盘",{"children":[["$","h3",null,{"children":"04 · 验收与复盘"}],[["$","$L14","revised-u1-review",{"href":"/preview/u1-job-map/revised-u1-review","children":["总结、速查与五题自测"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}],["$","div","补充参考 · 原讲义与学习安排",{"children":[["$","h3",null,{"children":"补充参考 · 原讲义与学习安排"}],[["$","$L14","source-u1-handbook",{"href":"/preview/u1-job-map/source-u1-handbook","children":["完整讲义与学习安排｜岗位地图与学习诊断"," ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}]],["$","$L14",null,{"className":"btn btn-primary","href":"/courses/u1-job-map","children":"了解完整课程 →"}]]}]
+50:["$","script","script-0",{"src":"/_next/static/chunks/05c33_i-9x2wb.js","async":true}]
+51:["$","script","script-1",{"src":"/_next/static/chunks/1u64un3i3coj0.js","async":true}]
+52:["$","script","script-2",{"src":"/_next/static/chunks/3c9pgyy2movl4.js","async":true}]
+53:["$","script","script-3",{"src":"/_next/static/chunks/3ke6x75g2sfyl.js","async":true}]
+54:["$","$L61",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@62"}]}]
+5d:true
+9:300
+62:null
+9:C
+5c:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+5b:"$undefined"
+55:"$undefined"

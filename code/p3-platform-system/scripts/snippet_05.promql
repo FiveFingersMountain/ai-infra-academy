@@ -1,0 +1,5 @@
+# PromQL 示例（1 分钟均值，避免瞬时值骗人）
+avg_over_time(dcgm_gpu_utilization[1m])
+avg_over_time(dcgm_fi_dev_fb_used[1m])
+# 告警：温度 > 85°C 持续 5 分钟
+avg_over_time(dcgm_gpu_temp[5m]) > 85

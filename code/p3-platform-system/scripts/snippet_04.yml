@@ -1,0 +1,20 @@
+# dcgm-exporter DaemonSet（生产必须锁定 tag，此处 latest 仅作示例）
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dcgm-exporter
+  namespace: gpu-monitoring
+spec:
+  selector: {matchLabels: {app: dcgm-exporter}}
+  template:
+    metadata: {labels: {app: dcgm-exporter}}
+    spec:
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists}
+      containers:
+        - name: dcgm-exporter
+          image: nvcr.io/nvidia/k8s/dcgm-exporter:latest
+          ports: [{containerPort: 9400, name: metrics}]
+          env:
+            - name: DCGM_EXPORTER_INTERVAL
+              value: "60000"     # 60 秒采样，匹配 6.3 口径

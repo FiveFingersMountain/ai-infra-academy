@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="844" viewBox="0 0 1500 844" role="img" aria-labelledby="title desc">
+<title id="title">vLLM / SGLang 推理优化｜步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）</title>
+<desc id="desc">权重格式 → 容量估算 → 硬件支持 → 质量门槛。本节提交：位宽与字节、模型来源、支持/质量清单</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7" fill="none" stroke="#56636D" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="844" fill="#FFFFFF"/>
+<text x="54" y="44" class="small" fill="#C00000">vLLM / SGLang 推理优化 · 课程机制图</text>
+<text x="54" y="104" class="title" style="font-size:39.0px">步骤⑤ 省死账：量化 AWQ / GPTQ / FP8（权重瘦身，KV 池立刻变宽）</text>
+<text x="56" y="150" class="body"><tspan x="56" dy="0">权重量化与KV量化不同，格式名称不代表目标NPU已支持或性能更好。</tspan></text>
+<text x="58" y="216" class="label">主流程 · 按编号顺序检查输入、处理和产物</text>
+<path d="M 394 296 H 409" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 739 296 H 754" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 1084 296 H 1099" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="88" y="272" class="small" fill="#C00000">01</text><rect x="415" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="433" y="272" class="small" fill="#C00000">02</text><rect x="760" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="778" y="272" class="small" fill="#C00000">03</text><rect x="1105" y="238" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1123" y="272" class="small" fill="#C00000">04</text>
+<text x="232" y="321" text-anchor="middle" class="node"><tspan x="232" dy="0">权重格式</tspan></text><text x="577" y="321" text-anchor="middle" class="node"><tspan x="577" dy="0">容量估算</tspan></text><text x="922" y="321" text-anchor="middle" class="node"><tspan x="922" dy="0">硬件支持</tspan></text><text x="1267" y="321" text-anchor="middle" class="node"><tspan x="1267" dy="0">质量门槛</tspan></text>
+<rect x="70" y="398" width="1360" height="2" fill="#DCE3EA"/>
+<text x="74" y="444" class="label">本节要解决的问题</text>
+<text x="74" y="484" class="body"><tspan x="74" dy="0">比较位宽的理论字节，列出量化元数据、支持矩阵和质量回归待测项。</tspan></text>
+<rect x="70" y="548" width="660" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="92" y="584" class="small" fill="#C00000">判断原则</text>
+<text x="92" y="628" class="body"><tspan x="92" dy="0">只能报告理论容量变化；没有同环境测量时不填写吞吐提</tspan><tspan x="92" dy="34">升。</tspan></text>
+<rect x="750" y="548" width="680" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="772" y="584" class="small" fill="#C00000">迁移与边界</text>
+<text x="772" y="628" class="body"><tspan x="772" dy="0">换昇腾设备时先验证相应量化模型和算子。</tspan></text>
+<rect x="70" y="746" width="1360" height="64" rx="5" fill="#F1F1F1"/>
+<text x="90" y="786" class="small" fill="#C00000">提交证据</text>
+<text x="225" y="787" class="body">位宽与字节、模型来源、支持/质量清单</text>
+<style>.title{font:700 39px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#C00000}.body{font:23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}.node{font:600 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172B3A}.small{font:600 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}.label{font:700 20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}</style>
+</svg>

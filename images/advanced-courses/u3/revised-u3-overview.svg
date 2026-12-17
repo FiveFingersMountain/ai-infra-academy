@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="844" viewBox="0 0 1500 844" role="img" aria-labelledby="title desc">
+<title id="title">AI Infra 作品集实战营｜课程总览与最终交付</title>
+<desc id="desc">业务与范围 → 质量基线 → 检索推理 → 部署观测 → 故障与取舍 → 作品答辩。本节提交：项目证据索引、质量报告、容量假设、故障复盘与答辩</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7" fill="none" stroke="#56636D" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="844" fill="#FFFFFF"/>
+<text x="54" y="44" class="small" fill="#176B87">AI Infra 作品集实战营 · 课程机制图</text>
+<text x="54" y="104" class="title" style="font-size:39.0px">课程总览与最终交付</text>
+<text x="56" y="150" class="body"><tspan x="56" dy="0">把企业材料助手做成能被复查的工程作品，串起检索、服务、性能与交付。</tspan></text>
+<text x="58" y="216" class="label">主流程 · 按编号顺序检查输入、处理和产物</text>
+<path d="M 279 296 H 294" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 509 296 H 524" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 739 296 H 754" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 969 296 H 984" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 1199 296 H 1214" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="88" y="272" class="small" fill="#176B87">01</text><rect x="300" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="318" y="272" class="small" fill="#176B87">02</text><rect x="530" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="548" y="272" class="small" fill="#176B87">03</text><rect x="760" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="778" y="272" class="small" fill="#176B87">04</text><rect x="990" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1008" y="272" class="small" fill="#176B87">05</text><rect x="1220" y="238" width="209" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="1238" y="272" class="small" fill="#176B87">06</text>
+<text x="174" y="321" text-anchor="middle" class="node"><tspan x="174" dy="0">业务与范围</tspan></text><text x="404" y="321" text-anchor="middle" class="node"><tspan x="404" dy="0">质量基线</tspan></text><text x="634" y="321" text-anchor="middle" class="node"><tspan x="634" dy="0">检索推理</tspan></text><text x="864" y="321" text-anchor="middle" class="node"><tspan x="864" dy="0">部署观测</tspan></text><text x="1094" y="321" text-anchor="middle" class="node"><tspan x="1094" dy="0">故障与取舍</tspan></text><text x="1324" y="321" text-anchor="middle" class="node"><tspan x="1324" dy="0">作品答辩</tspan></text>
+<rect x="70" y="398" width="1360" height="2" fill="#DCE3EA"/>
+<text x="74" y="444" class="label">本节要解决的问题</text>
+<text x="74" y="484" class="body"><tspan x="74" dy="0">推理服务 + RAG 评测 + 压测报告 + 故障演练组成的作品集。</tspan></text>
+<rect x="70" y="548" width="660" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="92" y="584" class="small" fill="#176B87">判断原则</text>
+<text x="92" y="628" class="body"><tspan x="92" dy="0">作品引用真实产物；CPU执行、教学推演与设备实测分</tspan><tspan x="92" dy="34">别标记。</tspan></text>
+<rect x="750" y="548" width="680" height="170" rx="5" fill="#F7F8FA" stroke="#DCE3EA"/>
+<text x="772" y="584" class="small" fill="#176B87">迁移与边界</text>
+<text x="772" y="628" class="body"><tspan x="772" dy="0">完成底座营或具备等价工程能力</tspan></text>
+<rect x="70" y="746" width="1360" height="64" rx="5" fill="#F1F1F1"/>
+<text x="90" y="786" class="small" fill="#176B87">提交证据</text>
+<text x="225" y="787" class="body">项目证据索引、质量报告、容量假设、故障复盘与答辩</text>
+<style>.title{font:700 39px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#C00000}.body{font:23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}.node{font:600 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172B3A}.small{font:600 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}.label{font:700 20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}</style>
+</svg>

@@ -1,0 +1,30 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/_next/static/chunks/3gajpkn44lueh.js"
+c:"/_next/static/chunks/3ke6x75g2sfyl.js"
+d:"CourseStandardsGrid"
+e:I[53580,["$3","$4","$b","$c"],"$d"]
+f:I[97367,["$3","$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4"],"$15"]
+17:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"container cs-practice-hero","children":[["$","p",null,{"className":"ac-eyebrow","children":"A SHARED STANDARD. DISTINCT ENGINEERING WORK."}],["$","h1",null,{"children":["从系统地图，",["$","br",null,{}],["$","em",null,{"children":"走到独立交付。"}]]}],["$","p",null,{"children":"13 门课程围绕各自的问题展开：先理解全局，再逐步做实验，最后用原始产物解释决定。已有讲义与代码复用，设备、专家与学员验证分别记录。"}],["$","div",null,{"className":"cs-hero-facts","children":[["$","div",null,{"children":[["$","b",null,{"children":"13"}],["$","span",null,{"children":"门课程实践主线"}]]}],["$","div",null,{"children":[["$","b",null,{"children":"80"}],["$","span",null,{"children":"分步任务"}]]}],["$","div",null,{"children":[["$","b",null,{"children":"39"}],["$","span",null,{"children":"构造诊断案例"}]]}],["$","div",null,{"children":[["$","b",null,{"children":"106"}],["$","span",null,{"children":"主线课节图解与验收"}]]}]]}]]}],["$","$Le",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/3gajpkn44lueh.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3ke6x75g2sfyl.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+1:[["children",{"s":"practice","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"全部课程 · 实战主线与交付 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"13 门课程、80 项实践任务、39 个诊断案例。按目标、系统、实验、证据和独立迁移组织学习。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L17","14",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$9"}},"a":"$@19","u":"$@1a","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+11:null
+1a:true
+9:300
+9:C
+19:0
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"

@@ -1,0 +1,33 @@
+# infer.yaml —— GPU 资源、就绪探针、HPA 看队列而不是 CPU
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: infer}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: infer}}
+  template:
+    metadata: {labels: {app: infer}}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.11.0
+          args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--quantization", "awq",
+                 "--max-model-len", "8192", "--max-num-seqs", "64"]
+          resources:
+            limits: {nvidia.com/gpu: "1", memory: "24Gi"}
+            requests: {nvidia.com/gpu: "1", memory: "24Gi"}
+          readinessProbe: {httpGet: {path: /v1/models, port: 8000}, initialDelaySeconds: 60, periodSeconds: 10}
+          livenessProbe:  {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 120, periodSeconds: 20}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: infer}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: infer}
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: vllm_num_requests_waiting}   # 队列深度，不是 CPU
+        target: {type: AverageValue, averageValue: "4"}

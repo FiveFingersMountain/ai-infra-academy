@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[22016,["$3","$4"],""]
+c:I[97367,["$3","$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"ac-page-hero","children":["$","div",null,{"className":"container","children":[["$","p",null,{"className":"ac-eyebrow","children":"REFUND POLICY"}],["$","h1",null,{"children":"退款规则"}],["$","p",null,{"className":"ac-muted","children":"以下为本站默认退款规则，具体以订单确认页、服务条款及实际班期说明为准。"}]]}]}],["$","div",null,{"className":"container ac-document","children":[["$","section",null,{"children":[["$","h2",null,{"children":"¥99 资料包（数字商品）"}],["$","p",null,{"children":["付款后 ",["$","b",null,{"children":"7 日内"}],"且",["$","b",null,{"children":"未完成下载"}],"，可申请全额退款。"]}],["$","p",null,{"children":"已完成下载的资料包不支持退款。"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"图文课"}],["$","p",null,{"children":["付款后 ",["$","b",null,{"children":"7 日内"}],"且已学进度 ",["$","b",null,{"children":"≤ 20%"}],"，可申请全额退款。"]}],["$","p",null,{"children":"已学进度超过 20% 的，不支持退款。"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"小班 / 训练营"}],["$","ol",null,{"className":"ac-checklist","children":[["$","li",null,{"children":[["$","b",null,{"children":"开班前"}],"：可全额退款。"]}],["$","li",null,{"children":[["$","b",null,{"children":"开班后"}],"：按已上课时比例退款，或免费顺延至下一期（学员自选）。"]}],["$","li",null,{"children":"已消耗的 GPU 额度按实际用量扣减后退还剩余部分。"}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"退款流程"}],["$","ol",null,{"className":"ac-checklist","children":[["$","li",null,{"children":["通过客服邮箱（",["$","span",null,{"className":"ac-muted","children":"运营中"}],"）或微信发起退款申请，注明订单号与退款原因。"]}],["$","li",null,{"children":["我们将在 ",["$","b",null,{"children":"7 个工作日内"}],"完成审核。"]}],["$","li",null,{"children":"审核通过后，退款将原路退回至付款账户。"}]]}]]}],["$","section",null,{"children":[["$","p",null,{"className":"ac-muted","children":["以上为本站默认规则，具体以订单确认页、",["$","$Lb",null,{"href":"/terms","className":"ac-text-link","children":"《服务条款》"}],"及实际班期说明为准；运营可在正式上线前调整并在站内公示。"]}],["$","$Lb",null,{"href":"/purchase-guide","className":"btn btn-ghost","style":{"marginRight":12},"children":"购买与服务说明"}],["$","$Lb",null,{"href":"/terms","className":"btn btn-ghost","children":"查看服务条款"}]]}]]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$9"}}]]
+1:[["children",{"s":"refund","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"退款规则 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L14","14",{}]]}]}],null]}],null]}],"p":"$@15","v":null,"s":"$9"}},"a":"$@16","u":"$@17","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+e:null
+17:true
+9:300
+9:C
+16:0
+7:"$undefined"
+15:"$undefined"
+f:"$undefined"

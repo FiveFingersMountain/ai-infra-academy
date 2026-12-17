@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="660" viewBox="0 0 1500 660" role="img" aria-labelledby="title desc">
+<title id="title">分布式训练与 RL Infra｜步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）</title>
+<desc id="desc">状态字节 → 集体通信 → 拓扑 → 时间下界。本节提交：原始字节、带宽假设、下界与未覆盖项</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7" fill="none" stroke="#56636D" stroke-width="1.2"/></marker></defs>
+<rect width="1500" height="660" fill="#FFFFFF"/>
+<text x="54" y="44" class="small" fill="#68479A">分布式训练与 RL Infra · 课程机制图</text>
+<text x="54" y="104" class="title">步骤③ 算通信：3D 并行与通信量估算（墙 3：并行后通信慢）</text>
+<text x="56" y="150" class="body">字节/带宽给理想下界，不能承诺真实all-reduce或多卡加速。</text>
+<text x="58" y="202" class="label">主流程 · 按编号顺序检查输入、处理和产物</text>
+<path d="M 294 282 H 309" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 539 282 H 554" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/><path d="M 784 282 H 799" stroke="#56636D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="224" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="88" y="258" class="small" fill="#68479A">01</text><text x="88" y="297" class="node">状态字节</text><rect x="315" y="224" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="333" y="258" class="small" fill="#68479A">02</text><text x="333" y="297" class="node">集体通信</text><rect x="560" y="224" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="578" y="258" class="small" fill="#68479A">03</text><text x="578" y="297" class="node">拓扑</text><rect x="805" y="224" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AAB8CA" stroke-width="2"/><text x="823" y="258" class="small" fill="#68479A">04</text><text x="823" y="297" class="node">时间下界</text>
+<rect x="70" y="398" width="1360" height="2" fill="#DCE3EA"/>
+<text x="74" y="444" class="label">本节任务</text>
+<text x="74" y="484" class="body">改变world size与假设带宽，记录估算，再列出重叠<wbr/>与尾部等待。</text>
+<rect x="70" y="530" width="1360" height="74" rx="5" fill="#F1F1F1"/>
+<text x="90" y="559" class="small" fill="#68479A">提交证据</text>
+<text x="225" y="574" class="body">原始字节、带宽假设、下界与未覆盖项</text>
+<style>.title{font:700 39px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#C00000}.body{font:23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}.node{font:600 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172B3A}.small{font:600 18px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif}.label{font:700 20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#111111}</style>
+</svg>

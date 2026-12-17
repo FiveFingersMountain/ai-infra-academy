@@ -1,0 +1,42 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/_next/static/chunks/2p6l5el-j0mlt.js"
+10:I[22016,["$3","$4","$f"],""]
+11:I[5500,["$3","$4","$f"],"Image"]
+12:I[62375,["$3","$4","$f"],"PracticePrompt"]
+13:I[62375,["$3","$4","$f"],"PracticeCheck"]
+1b:"ViewportBoundary"
+1c:I[97367,["$3","$4"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$3","$4"],"$1d"]
+1f:"$Sreact.suspense"
+20:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"container applied-lesson applied-course","data-course":"writing","children":[["$","header",null,{"children":[["$","nav",null,{"className":"applied-breadcrumb","aria-label":"当前位置","children":[["$","$L10",null,{"href":"/courses#applied","children":"应用级"}]," / ",["$","$L10",null,{"href":"/workbuddy-writing#lessons","children":"商务写作进阶"}]]}],["$","p",null,{"className":"applied-meta","children":["第 ",1," 天 · 第 ",2," 章 · ",50," 分钟"]}],["$","h1",null,{"children":"用金字塔结构组织论证"}],["$","p",null,{"className":"applied-hero-lede","children":"把结论、理由与证据分层，并标出需要补证的节点。"}]]}],["$","figure",null,{"className":"applied-guide","children":["$","$L11",null,{"src":"/images/intermediate-chapters/writing/wr-structure.webp","alt":"用金字塔结构组织论证导学图，汇总下文的目标、步骤与验收条件","width":1440,"height":810}]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-sample-title","children":[["$","h2",null,{"id":"applied-sample-title","children":"准备练习材料"}],["$","p",null,{"children":["项目为「","服务试点提案与沟通稿","」。","在 写作任务卡与事实台账 的基础上继续练习。"]}],["$","details",null,{"className":"applied-disclosure","children":[["$","summary",null,{"children":["查看本章样例 ","meeting-notes.md"]}],["$","pre",null,{"children":"# 服务流程试点评审前纪要（合成）\n\n- M1：拟用一线服务组做 2 周小规模试点，候选小组尚未同意。\n- M2：建议预算上限 8,000 元，待负责人批准。\n- M3：复核组计划抽查 20 条合成记录；只有获准的脱敏数据进入演练。\n- M4：出现非授权个人信息时立即停止并转人工核查。\n- M5：本周四 17:00 前收内部评审意见；启动日期待确认。\n"}]]}],["$","$L10",null,{"href":"/workbuddy-writing#samples","children":"查看同项目的全部样例"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-steps-title","children":[["$","h2",null,{"id":"applied-steps-title","children":"完成练习"}],["$","ol",null,{"className":"applied-steps","children":[["$","li","写顶层结论",{"children":[["$","h3",null,{"children":"写顶层结论"}],["$","p",null,{"children":"说明行动与审批所需的信息，避免代替决策者作结论。"}]]}],["$","li","并列论点",{"children":[["$","h3",null,{"children":"并列论点"}],["$","p",null,{"children":"将资源、风险和试点价值分开，避免理由重复。"}]]}],["$","li","逐项溯源",{"children":[["$","h3",null,{"children":"逐项溯源"}],["$","p",null,{"children":"给论点加来源 ID，缺口标待确认。"}]]}]]}],["$","$L12",null,{"text":"你在协助完成「服务试点提案与沟通稿」的练习。\n本次目标：把结论、理由与证据分层，并标出需要补证的节点。\n输入：以下贴入的是虚构样例或获准使用的材料。\n{{本章样例、关联项目材料与前序产物}}\n\n按下列顺序协助处理：\n1. 说明行动与审批所需的信息，避免代替决策者作结论。\n2. 将资源、风险和试点价值分开，避免理由重复。\n3. 给论点加来源 ID，缺口标待确认。\n\n输出：结论先行大纲。\n验收要求：开头包含拟试点范围、请求的决定与限制；每个理由关联原会议条目。\n逐项列出来源、待确认事项和检查方式。遇到缺项先标记，保留原始材料。只生成可编辑草稿和核对记录，所有发送、权限变化和实际发布交人工处理。"}],"$undefined"]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-challenge-title","children":[["$","h2",null,{"id":"applied-challenge-title","children":"独立挑战"}],["$","p",null,{"className":"applied-meta","children":[20," 分钟"]}],["$","p",null,{"children":"请同伴只读标题和首段，复述要批什么、根据什么。如果他误以为已批准，改写第一段的动词与条件。"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-check-title","children":[["$","h2",null,{"id":"applied-check-title","children":"核验本章交付"}],["$","p",null,{"className":"applied-lesson-output","children":"结论先行大纲"}],["$","p",null,{"children":"开头包含拟试点范围、请求的决定与限制；每个理由关联原会议条目。"}],["$","p",null,{"children":"保存产物版本、核验证据和修订记录后再做自测。"}],["$","$L13",null,{"check":{"question":"哪种做法符合本章交付要求？","options":["开场写“请评审两周试点方案”，下设资源、风险、核验三条理由。","将“背景、成果、计划”堆成目录，看不出要读者批准什么。"],"answer":0,"explanation":"开场写“请评审两周试点方案”，下设资源、风险、核验三条理由。"}}],false]}],["$","nav",null,{"className":"applied-lesson-nav","aria-label":"章节导航","children":["$L14","$L15"]}],"$L16"]}],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"lesson","t":"d","k":"wr-structure","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"lessons","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":{"n":"course","t":"d","k":"workbuddy-writing","s":["about","admin","assessment","blog","checkout","code-starter-camp","components","content-creator-camp","courses","curriculum","data-decision-camp","engineering-labs","fieldguide","guided-practice","instructors","learn","login","methodology","personal-brand-camp","practice","preview","privacy","projects","purchase-guide","refund","terms","workbuddy","workbuddy-agents","workbuddy-analytics","workbuddy-automation","workbuddy-camp","workbuddy-ppt","workbuddy-writing","workspaces"]},"h":196672,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"用金字塔结构组织论证｜商务写作进阶 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"把结论、理由与证据分层，并标出需要补证的节点。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L20","14",{}]]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$9"}},"a":"$@22","u":"$@23","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+24:I[97367,["$3","$4"],"OutletBoundary"]
+:HL["/_next/static/chunks/1u4rwp_ihua_q.css","style"]
+14:["$","$L10",null,{"href":"/workbuddy-writing/lessons/wr-overview","children":"← 上一章 · 先厘清写作任务和证据"}]
+15:["$","$L10",null,{"href":"/workbuddy-writing/lessons/wr-long","children":"下一章 · 分段起草并拼接长文档 →"}]
+16:["$","div",null,{"className":"applied-actions","children":["$","a",null,{"className":"btn btn-ghost","href":"/downloads/wb-writing-kit.zip","download":true,"children":"下载实战工具包"}]}]
+17:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1u4rwp_ihua_q.css","precedence":"next"}]
+18:["$","script","script-0",{"src":"/_next/static/chunks/2p6l5el-j0mlt.js","async":true}]
+19:["$","$L24",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+22:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+21:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,33 @@
+# tenant-quota.yaml —— 租户 A：上限 8 卡；高优任务可抢占
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: tenant-a
+spec:
+  hard:
+    requests.nvidia.com/gpu: "8"
+    limits.nvidia.com/gpu: "8"
+    pods: "20"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: online-infer
+value: 1000
+globalDefault: false
+description: "线上推理，可抢占离线任务"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: online-infer-1
+  namespace: tenant-a
+spec:
+  priorityClassName: online-infer
+  containers:
+    - name: vllm
+      image: vllm/vllm-openai:v0.11.0
+      resources:
+        requests: {nvidia.com/gpu: "1"}
+        limits:   {nvidia.com/gpu: "1"}

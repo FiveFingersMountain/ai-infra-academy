@@ -1,0 +1,40 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/_next/static/chunks/2p6l5el-j0mlt.js"
+10:I[22016,["$3","$4","$f"],""]
+11:I[5500,["$3","$4","$f"],"Image"]
+12:I[62375,["$3","$4","$f"],"PracticePrompt"]
+13:I[62375,["$3","$4","$f"],"PracticeCheck"]
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4"],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"container applied-lesson applied-course","data-course":"writing","children":[["$","header",null,{"children":[["$","nav",null,{"className":"applied-breadcrumb","aria-label":"当前位置","children":[["$","$L10",null,{"href":"/courses#applied","children":"应用级"}]," / ",["$","$L10",null,{"href":"/workbuddy-writing#lessons","children":"商务写作进阶"}]]}],["$","p",null,{"className":"applied-meta","children":["第 ",3," 天 · 第 ",5," 章 · ",45," 分钟"]}],["$","h1",null,{"children":"用证据写阶段报告"}],["$","p",null,{"className":"applied-hero-lede","children":"做一份可追问的短报告，区分观察和建议。"}]]}],["$","figure",null,{"className":"applied-guide","children":["$","$L11",null,{"src":"/images/intermediate-chapters/writing/wr-report.webp","alt":"用证据写阶段报告导学图，汇总下文的目标、步骤与验收条件","width":1440,"height":810}]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-sample-title","children":[["$","h2",null,{"id":"applied-sample-title","children":"准备练习材料"}],["$","p",null,{"children":["项目为「","服务试点提案与沟通稿","」。","在 可评审提案与责任表 的基础上继续练习。"]}],["$","details",null,{"className":"applied-disclosure","children":[["$","summary",null,{"children":["查看本章样例 ","pilot-metrics.csv"]}],["$","pre",null,{"children":"metric,scope,numerator,denominator,status\n初审通过率,合成演练记录,15,20,已核对\n待复核记录占比,合成演练记录,5,20,待分类\n"}]]}],["$","$L10",null,{"href":"/workbuddy-writing#samples","children":"查看同项目的全部样例"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-steps-title","children":[["$","h2",null,{"id":"applied-steps-title","children":"完成练习"}],["$","ol",null,{"className":"applied-steps","children":[["$","li","列证据",{"children":[["$","h3",null,{"children":"列证据"}],["$","p",null,{"children":"记录样例数量、通过数、阶段和来源。"}]]}],["$","li","写解释",{"children":[["$","h3",null,{"children":"写解释"}],["$","p",null,{"children":"明确观察在演练样例内，列出待分析原因。"}]]}],["$","li","给行动",{"children":[["$","h3",null,{"children":"给行动"}],["$","p",null,{"children":"正文只承诺复核动作，补负责人和完成时间。"}]]}]]}],["$","$L12",null,{"text":"你在协助完成「服务试点提案与沟通稿」的练习。\n本次目标：做一份可追问的短报告，区分观察和建议。\n输入：以下贴入的是虚构样例或获准使用的材料。\n{{本章样例、关联项目材料与前序产物}}\n\n按下列顺序协助处理：\n1. 记录样例数量、通过数、阶段和来源。\n2. 明确观察在演练样例内，列出待分析原因。\n3. 正文只承诺复核动作，补负责人和完成时间。\n\n输出：阶段报告与复算表。\n验收要求：写清 15/20=75%，明确演练样例范围和 5 条待校核。\n逐项列出来源、待确认事项和检查方式。遇到缺项先标记，保留原始材料。只生成可编辑草稿和核对记录，所有发送、权限变化和实际发布交人工处理。"}],"$undefined"]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-challenge-title","children":[["$","h2",null,{"id":"applied-challenge-title","children":"独立挑战"}],["$","p",null,{"className":"applied-meta","children":[15," 分钟"]}],["$","p",null,{"children":"假设第二次抽查只复核了 10 条中的 8 条。给指标命名、写明分子分母，再判断能否和初审数据同列比较。"}]]}],["$","section",null,{"className":"applied-lesson-section","aria-labelledby":"applied-check-title","children":[["$","h2",null,{"id":"applied-check-title","children":"核验本章交付"}],["$","p",null,{"className":"applied-lesson-output","children":"阶段报告与复算表"}],["$","p",null,{"children":"写清 15/20=75%，明确演练样例范围和 5 条待校核。"}],["$","p",null,{"children":"保存产物版本、核验证据和修订记录后再做自测。"}],["$","$L13",null,{"check":{"question":"哪种做法符合本章交付要求？","options":["只写“达到 75% 效率”，读者无从理解分子和分母。","75% 是样例初审通过率，缺失 5 条不代表客户满意度或提效。"],"answer":1,"explanation":"75% 是样例初审通过率，缺失 5 条不代表客户满意度或提效。"}}],false]}],["$","nav",null,{"className":"applied-lesson-nav","aria-label":"章节导航","children":[["$","$L10",null,{"href":"/workbuddy-writing/lessons/wr-proposal","children":"← 上一章 · 让方案可以被批准或退回"}],["$","$L10",null,{"href":"/workbuddy-writing/lessons/wr-email","children":"下一章 · 写明请求与回执的商务邮件 →"}]]}],"$L14"]}],["$L15","$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"lesson","t":"d","k":"wr-report","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"lessons","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":{"n":"course","t":"d","k":"workbuddy-writing","s":["about","admin","assessment","blog","checkout","code-starter-camp","components","content-creator-camp","courses","curriculum","data-decision-camp","engineering-labs","fieldguide","guided-practice","instructors","learn","login","methodology","personal-brand-camp","practice","preview","privacy","projects","purchase-guide","refund","terms","workbuddy","workbuddy-agents","workbuddy-analytics","workbuddy-automation","workbuddy-camp","workbuddy-ppt","workbuddy-writing","workspaces"]},"h":196672,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"用证据写阶段报告｜商务写作进阶 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"做一份可追问的短报告，区分观察和建议。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L1e","14",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$9"}},"a":"$@20","u":"$@21","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+22:I[97367,["$3","$4"],"OutletBoundary"]
+:HL["/_next/static/chunks/1u4rwp_ihua_q.css","style"]
+14:["$","div",null,{"className":"applied-actions","children":["$","a",null,{"className":"btn btn-ghost","href":"/downloads/wb-writing-kit.zip","download":true,"children":"下载实战工具包"}]}]
+15:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1u4rwp_ihua_q.css","precedence":"next"}]
+16:["$","script","script-0",{"src":"/_next/static/chunks/2p6l5el-j0mlt.js","async":true}]
+17:["$","$L22",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+21:true
+9:300
+23:null
+9:C
+20:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+18:"$undefined"

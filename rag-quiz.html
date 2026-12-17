@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RAG 21 题自测 · 你能上生产吗</title>
+<meta name="description" content="21 道题检验你的 RAG 工程能力：分块、向量、混合检索、重排、拒答、评测、权限与防注入。做完给分数和弱项定位。" />
+<style>
+  :root { --bg:#0b1020; --card:#141b2e; --line:#243049; --text:#e8edf7; --muted:#93a1bd; --accent:#4f8cff; --ok:#2ecc71; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:linear-gradient(160deg,#0b1020,#111a30 60%,#0d1426); color:var(--text); font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; min-height:100vh; }
+  .wrap { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
+  .kicker { color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:13px; }
+  h1 { font-size:30px; margin:8px 0 6px; }
+  .sub { color:var(--muted); margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .bar { height:6px; background:#1b2540; border-radius:6px; overflow:hidden; margin-bottom:18px; }
+  .bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,#4f8cff,#7aa7ff); transition:width .3s; }
+  .qmeta { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .q { font-size:19px; font-weight:600; margin-bottom:16px; }
+  ul.opts { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  ul.opts li { border:1px solid var(--line); border-radius:10px; padding:12px 14px; cursor:pointer; transition:.15s; background:#101830; }
+  ul.opts li:hover { border-color:#3a4b73; transform:translateY(-1px); }
+  ul.opts li.sel { border-color:var(--accent); }
+  ul.opts li.ok { border-color:var(--ok); background:rgba(46,204,113,.12); }
+  ul.opts li.bad { border-color:var(--bad); background:rgba(255,107,107,.12); }
+  ul.opts li.lock { cursor:default; transform:none; }
+  .fb { margin-top:14px; font-size:14px; color:var(--muted); display:none; }
+  .fb.show { display:block; }
+  .fb b { color:var(--text); }
+  .btn { margin-top:18px; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px 20px; font-size:15px; font-weight:600; cursor:pointer; display:none; }
+  .btn.show { display:inline-block; }
+  .result h2 { margin:0 0 6px; font-size:26px; }
+  .score { font-size:44px; font-weight:800; color:var(--accent); }
+  .tier { display:inline-block; margin:8px 0 16px; padding:4px 12px; border-radius:999px; background:rgba(79,140,255,.15); color:#9cbcff; font-size:13px; }
+  .miss { color:var(--muted); font-size:14px; margin:14px 0; }
+  a.cta { display:inline-block; margin-top:10px; background:#fff; color:#0b1020; font-weight:700; text-decoration:none; padding:12px 20px; border-radius:10px; }
+  .ghost { color:var(--muted); font-size:13px; margin-top:14px; }
+  .ghost a { color:#9cbcff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">RAG · 自测</div>
+  <h1>RAG 21 题自测</h1>
+  <div class="sub">分块、向量、混合检索、重排、拒答、评测、权限、防注入——看看你的 RAG 能不能上生产。</div>
+
+  <div class="card" id="quiz">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="qmeta" id="qmeta"></div>
+    <div class="q" id="q"></div>
+    <ul class="opts" id="opts"></ul>
+    <div class="fb" id="fb"></div>
+    <button class="btn" id="next">下一题</button>
+  </div>
+
+  <div class="card result" id="result" hidden>
+    <h2>你的得分</h2>
+    <div class="score" id="score"></div>
+    <div class="tier" id="tier"></div>
+    <p class="miss" id="miss"></p>
+    <p style="color:var(--muted);font-size:14px">这类题背后是一整条工程链：分块策略、混合检索、重排、拒答与评测。想系统补齐，从这门课开始：</p>
+    <a class="cta" id="cta" href="/courses/rag-production">RAG 从入门到生产 · 看课程</a>
+    <div class="ghost">配套可跑工程：<a id="repo" href="https://github.com/FiveFingersMountain/docpilot" target="_blank" rel="noopener">github.com/FiveFingersMountain/docpilot</a>（教学合成项目）</div>
+  </div>
+</div>
+
+<script>
+const COURSE_URL = "/courses/rag-production";
+
+const QUESTIONS = [
+  { q: "RAG 的两大阶段是？", o: ["训练阶段 / 推理阶段", "离线建索引 / 在线问答", "召回阶段 / 排序阶段", "分词阶段 / 生成阶段"], a: 1, e: "RAG 先离线把文档切块、向量化建索引，再在线检索并生成答案。" },
+  { q: "文档分块时设置重叠（overlap）主要是为了？", o: ["减少存储", "加快检索", "防止答案被切断在两个块之间", "让向量维度更小"], a: 2, e: "重叠让相邻窗口共享一部分内容，避免关键句子正好被切开。" },
+  { q: "固定长度（如每 512 token）一刀切分块，最大的问题是？", o: ["速度太慢", "破坏语义边界，可能把章节或句子切断", "显存占用高", "无法建立索引"], a: 1, e: "工业手册的答案常跨短段，按结构（标题/章节）切更稳。" },
+  { q: "Embedding 在 RAG 里的作用是？", o: ["把文本压成摘要", "把文本映射成向量，支持语义相似检索", "统计词频", "生成答案"], a: 1, e: "向量让「换种说法」也能被召回，这是语义检索的基础。" },
+  { q: "已经有向量检索了，为什么还要 BM25？", o: ["为了省内存", "补足型号、编号、专有名词等关键词的精确匹配", "BM25 更准", "用于生成答案"], a: 1, e: "向量对稀有专有名词不敏感，BM25 补关键词这一路。" },
+  { q: "RRF（Reciprocal Rank Fusion）解决什么问题？", o: ["融合多路检索的排名，避免分数量纲不一致", "压缩向量维度", "加速分词", "替代重排"], a: 0, e: "两路分数不可直接相加，用排名做融合更稳。" },
+  { q: "Cross-Encoder 重排相比向量检索的优势是？", o: ["更快", "对 query 与文档逐对精算，精度更高但更慢", "更省显存", "不需要模型"], a: 1, e: "重排把「检索候选」再精排一次，代价是延迟，所以只排 top-N。" },
+  { q: "增量索引主要解决什么问题？", o: ["文档更新后答案过期", "向量维度不一致", "分词错误", "权限不足"], a: 0, e: "文档会变，索引必须能增量更新，否则答案永远停在旧版本。" },
+  { q: "答案里带「引用出处」的核心价值是？", o: ["让答案更长", "可溯源、可核查，降低幻觉带来的误信", "提高检索速度", "减少 token"], a: 1, e: "引用让用户能点回原文核对，这是知识库助手的信任基础。" },
+  { q: "「拒答三层」通常指？", o: ["检索无候选 / 置信不足 / 生成层守边界", "分块 / 向量 / 生成", "召回 / 排序 / 生成", "日志 / 指标 / 告警"], a: 0, e: "三层分别在不同环节拦住「不知道却硬答」。" },
+  { q: "什么时候应该拒答？", o: ["问题太长时", "资料不足以回答时", "检索到多条时", "用户是新人时"], a: 1, e: "资料不足就说不确定，并说明缺什么，不要硬编。" },
+  { q: "检索时的元数据过滤（如 tenant）主要防什么？", o: ["重复文档", "越权泄漏", "向量漂移", "慢查询"], a: 1, e: "不同团队/租户的文档要隔离，检索前先按权限过滤。" },
+  { q: "评测指标 recall@k 衡量的是？", o: ["答案有多长", "正确文档是否出现在前 k 条召回里", "生成速度", "拒答率"], a: 1, e: "recall@k 看检索层有没有把该找的文档找回来。" },
+  { q: "Bad Case 分类树的作用是？", o: ["自动修复问题", "定位问题出在分块/检索/生成哪一层", "压缩日志", "提高并发"], a: 1, e: "把坏例子归类，才能针对性地改，而不是盲调参数。" },
+  { q: "RAG 与微调的主要区别是？", o: ["RAG 注入外部知识，微调改变模型行为/风格", "RAG 不需要模型", "微调不能用于问答", "两者完全一样"], a: 0, e: "知识更新用 RAG，行为/领域风格用微调，二者可组合。" },
+  { q: "上下文窗口越大越好吗？", o: ["是，越长越准", "不是，噪声与成本增加，需要精选片段", "与效果无关", "只在训练时重要"], a: 1, e: "塞满窗口会引入噪声、推高成本，精选比堆量重要。" },
+  { q: "Prompt 注入的风险主要来自？", o: ["用户输入太长", "文档内容被模型当成指令执行", "向量维度太高", "索引太大"], a: 1, e: "检索进来的文档可能含恶意指令，要做隔离、校验与权限控制。" },
+  { q: "多轮对话里做检索，通常要先做什么？", o: ["直接拿原句检索", "先改写问题（指代消解）再检索", "禁用检索", "只取第一轮"], a: 1, e: "「它多少钱」这类指代要先结合上文改写，检索才准。" },
+  { q: "看服务延迟为什么用 P95/P99 而不是均值？", o: ["均值算不出来", "均值会掩盖长尾，P95/P99 更接近真实体验", "P95 更省资源", "两者等价"], a: 1, e: "少数慢请求会被均值稀释，尾延迟才决定用户感受。" },
+  { q: "混合检索时，两路候选一般怎么处理？", o: ["只保留向量那一路", "两路各取 top-k 后融合", "两路分数直接相加", "随机选一路"], a: 1, e: "先各自召回，再用 RRF 融合，而不是拿原始分数硬加。" },
+  { q: "上线后持续优化 RAG，最可靠的依据是？", o: ["感觉", "评测集 + bad case 回收 + 线上指标", "模型越大越好", "换更贵的显卡"], a: 1, e: "有评测基线和指标，优化才可验证、可复现。" }
+];
+
+let idx = 0, score = 0, answered = false, wrongTopics = [];
+const $ = (id) => document.getElementById(id);
+
+function render() {
+  const item = QUESTIONS[idx];
+  answered = false;
+  $("qmeta").textContent = `第 ${idx + 1} / ${QUESTIONS.length} 题`;
+  $("bar").style.width = `${(idx / QUESTIONS.length) * 100}%`;
+  $("q").textContent = item.q;
+  $("fb").className = "fb";
+  $("fb").innerHTML = "";
+  $("next").className = "btn";
+  $("next").textContent = idx === QUESTIONS.length - 1 ? "看结果" : "下一题";
+  const ul = $("opts");
+  ul.innerHTML = "";
+  item.o.forEach((text, i) => {
+    const li = document.createElement("li");
+    li.textContent = String.fromCharCode(65 + i) + ". " + text;
+    li.onclick = () => choose(i, li);
+    ul.appendChild(li);
+  });
+}
+
+function choose(i, li) {
+  if (answered) return;
+  answered = true;
+  const item = QUESTIONS[idx];
+  const lis = [...document.querySelectorAll("#opts li")];
+  lis.forEach((el) => el.classList.add("lock"));
+  lis[item.a].classList.add("ok");
+  if (i === item.a) { score++; } else { li.classList.add("bad"); wrongTopics.push(item.q); }
+  $("fb").className = "fb show";
+  $("fb").innerHTML = `<b>${i === item.a ? "答对了。" : "再想想。"}</b> ${item.e}`;
+  $("next").className = "btn show";
+}
+
+$("next").onclick = () => {
+  idx++;
+  if (idx < QUESTIONS.length) { render(); } else { finish(); }
+};
+
+function finish() {
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  $("score").textContent = `${score} / ${QUESTIONS.length}（${pct}%）`;
+  let tier = "入门：先把分块、向量、检索这条线走通";
+  if (pct >= 85) tier = "生产级：可以带项目了";
+  else if (pct >= 65) tier = "进阶：补混合检索、重排与拒答";
+  else if (pct >= 40) tier = "有基础：缺的是工程闭环与评测";
+  $("tier").textContent = tier;
+  $("miss").textContent = wrongTopics.length
+    ? "建议重点补：" + [...new Set(wrongTopics)].slice(0, 5).join("；")
+    : "全对。下一步建议直接看生产级评测与故障演练。";
+  $("cta").href = COURSE_URL;
+}
+
+render();
+</script>
+</body>
+</html>

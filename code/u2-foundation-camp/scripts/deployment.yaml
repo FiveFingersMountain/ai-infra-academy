@@ -1,0 +1,22 @@
+# deployment.yaml —— 就绪才接流量，资源有上限
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qa-svc
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: qa-svc}}
+  template:
+    metadata: {labels: {app: qa-svc}}
+    spec:
+      containers:
+        - name: app
+          image: registry.example/qa-svc:<COMMIT_SHA>   # 用 commit sha，不用 latest
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: "250m", memory: "256Mi"}
+            limits:   {cpu: "500m", memory: "512Mi"}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 10

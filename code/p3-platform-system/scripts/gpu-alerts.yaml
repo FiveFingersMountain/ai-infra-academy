@@ -1,0 +1,23 @@
+# gpu-alerts.yaml —— P1 硬件/可用性，P2 性能，P3 治理
+groups:
+  - name: gpu-platform
+    rules:
+      - alert: GPUTempHigh
+        expr: avg_over_time(dcgm_gpu_temp[5m]) > 85
+        for: 5m
+        labels: {severity: P2}
+        annotations: {summary: "GPU 温度过高 {{ $labels.instance }}"}
+      - alert: GPUXidError
+        expr: increase(dcgm_fi_dev_xid_errors[5m]) > 0
+        labels: {severity: P1}          # XID 错误通常意味着硬件/驱动故障
+        annotations: {summary: "GPU XID 错误，需立即排查"}
+      - alert: GPUUtilLowWhileAllocated
+        expr: avg_over_time(dcgm_gpu_utilization[30m]) < 10
+        for: 30m
+        labels: {severity: P3}          # 分配了但没在用 → 闲置治理
+        annotations: {summary: "GPU 分配后长期低利用，触发闲置回收"}
+      - alert: QueueDepthHigh
+        expr: avg_over_time(llm_queue_depth[5m]) > 64
+        for: 5m
+        labels: {severity: P2}
+        annotations: {summary: "推理队列积压，考虑扩容"}

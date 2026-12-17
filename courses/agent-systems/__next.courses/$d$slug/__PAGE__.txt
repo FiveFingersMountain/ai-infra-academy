@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:"$Sreact.suspense"
+e:"/_next/static/chunks/3_dzb2wrdimzl.js"
+f:"/_next/static/chunks/3ke6x75g2sfyl.js"
+10:I[22016,["$3","$4","$e","$f"],""]
+11:"WorkspaceLaunchSection"
+12:I[64992,["$3","$4","$e","$f"],"$11"]
+13:I[97367,["$3","$4"],"OutletBoundary"]
+16:"ViewportBoundary"
+17:I[97367,["$3","$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$3","$4"],"$18"]
+1a:I[27201,["$3","$4"],"IconMark"]
+:HL["/_next/static/chunks/3o7eblw8l97u0.css","style"]
+:HL["/_next/static/chunks/1renyogufw0-t.css","style"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$d",null,{"fallback":["$","div",null,{"className":"container","style":{"padding":64,"color":"var(--text-dim)"},"children":"加载中…"}],"children":[["$","section",null,{"className":"ac-page-hero","children":["$","div",null,{"className":"container","children":[["$","div",null,{"className":"ac-breadcrumb","children":[["$","$L10",null,{"href":"/curriculum","children":"完整课程体系"}],["$","span",null,{"children":"/"}],["$","span",null,{"children":"RAG 与 Agent"}]]}],["$","p",null,{"className":"ac-eyebrow","children":"CURRICULUM ROADMAP / 待上线"}],["$","h1",null,{"children":"Agent 工具与工作流工程"}],["$","p",null,{"className":"ac-muted","children":"将现有 RAG 中的工具边界主题扩展为独立、可验证的 Agent 工程课程。"}],["$","span",null,{"className":"cm-status","children":"待上线 · 尚未开放报名"}]]}]}],["$","section",null,{"className":"container ac-section cm-planned-body","children":[["$","div",null,{"children":[["$","h2",null,{"children":"规划中的能力目标"}],["$","ul",null,{"children":[["$","li","组织有边界的工具调用与工作流",{"children":"组织有边界的工具调用与工作流"}],["$","li","处理重试、状态与人工确认节点",{"children":"处理重试、状态与人工确认节点"}],["$","li","建立工具失败、权限与任务完成度评测",{"children":"建立工具失败、权限与任务完成度评测"}]]}],["$","h2",null,{"children":"拟定主题"}],["$","ol",null,{"children":[["$","li","工具契约与权限边界",{"children":"工具契约与权限边界"}],["$","li","工作流、状态与恢复",{"children":"工作流、状态与恢复"}],["$","li","人工确认与失败处理",{"children":"人工确认与失败处理"}],["$","li","任务级评测与观测",{"children":"任务级评测与观测"}]]}],["$","h3",null,{"children":"建议先修"}],["$","p",null,{"children":"完成 RAG 应用或具备等价 API、检索与评测经验。"}],["$","p",null,{"className":"ac-muted","children":"内容与上线时间尚未确定。本页用于说明体系中的能力缺口，暂不提供付费入口。"}],["$","$L10",null,{"href":"/curriculum","className":"btn btn-ghost","children":"回到所属技术领域 ↗"}]]}],["$","aside",null,{"children":[["$","h2",null,{"children":"现在可以先学什么？"}],["$","$L10",null,{"href":"/engineering-labs/agent-systems","children":["打开独立实训 · ","Agent 平台与状态恢复"," ↗"]}],["$","p",null,{"children":"以下为相关资料或专题，不等同于本门独立课程。"}],[["$","$L10","rag",{"href":"/courses/rag-production","children":["RAG 知识库实战"," ↗"]}],["$","$L10","u2",{"href":"/courses/u2-foundation-camp","children":["AI 工程入门"," ↗"]}]],["$","$L10",null,{"href":"/curriculum#paths","children":"查看六层课程地图 ↗"}]]}]]}]]}],["$","$d",null,{"fallback":null,"children":["$","$L12",null,{"slug":"agent-systems"}]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3o7eblw8l97u0.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1renyogufw0-t.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3_dzb2wrdimzl.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3ke6x75g2sfyl.js","async":true}]],["$","$L13",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"agent-systems","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"courses","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Agent 工具与工作流工程 · 待上线 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"将现有 RAG 中的工具边界主题扩展为独立、可验证的 Agent 工程课程。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L1a","14",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$9"}},"a":"$@1c","u":"$@1d","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+14:null
+1d:true
+9:300
+9:C
+1c:0
+b:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

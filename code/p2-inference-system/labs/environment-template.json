@@ -1,0 +1,17 @@
+{
+  "status": "template-not-measured",
+  "timestamp_utc": "FILL",
+  "os": "FILL",
+  "cpu_ram": "FILL",
+  "gpu_model_count_memory": "FILL or CPU-only",
+  "driver_cuda": "FILL or not applicable",
+  "container_digest": "FILL",
+  "python_framework_versions": "FILL",
+  "model_revision_tokenizer_revision": "FILL or not applicable",
+  "dataset_version_and_split": "FILL",
+  "commands_file": "commands.txt",
+  "measurement_window": "FILL",
+  "warmup_policy": "FILL",
+  "load_shape_and_seed": "FILL",
+  "failures_and_exclusions": "FILL"
+}

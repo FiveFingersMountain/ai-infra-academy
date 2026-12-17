@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/19y9m5hg1q-y2.js"
+4:"/_next/static/chunks/33z9g9t-cru7m.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:I[22016,["$3","$4"],""]
+e:I[97367,["$3","$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"ac-page-hero","children":["$","div",null,{"className":"container","children":[["$","div",null,{"className":"ac-breadcrumb","children":["$","$Ld",null,{"href":"/curriculum#engineering-labs","children":"课程地图"}]}],["$","h1",null,{"children":"模型与数据基础"}],["$","p",null,{"className":"ac-muted","children":"训练一元与二元语言模型，比较不同上下文和数据切分对预测的影响。"}]]}]}],["$","section",null,{"className":"container ac-section cm-planned-body","children":[["$","div",null,{"children":[["$","h2",null,{"children":"先修与环境"}],["$","p",null,{"children":"Python 3.11+。能阅读列表、字典和自然对数表达式。"}],["$","h2",null,{"children":"工作原理"}],["$","p",null,{"children":"词表由训练集构建。训练时累计上下文和下一个 token 的频次，评估时计算独立文本的平均负对数似然。对同一词表、分词方式和评估集，困惑度更低表示模型给真实 token 分配了更高概率。现代 Transformer 使用可学习的表示和 Attention 来利用更长的上下文。"}],["$","h2",null,{"children":"实验步骤"}],["$","ol",null,{"children":[["$","li","建立基线",{"children":[["$","h3",null,{"children":"建立基线"}],["$","p",null,{"children":"运行默认语料。记录一元模型与二元模型的验证 token 数、未知词数和困惑度。解释二元模型在哪个上下文中获得额外信息。"}],["$","pre",null,{"style":{"overflowX":"auto"},"children":["$","code",null,{"children":"python model_basics.py"}]}]]}],["$","li","改变平滑强度",{"children":[["$","h3",null,{"children":"改变平滑强度"}],["$","p",null,{"children":"在相同数据上改变平滑系数，比较从未出现的上下文与低频词。正的平滑系数让未知事件仍有正概率。"}],["$","pre",null,{"style":{"overflowX":"auto"},"children":["$","code",null,{"children":"python model_basics.py --alpha 0.1\npython model_basics.py --alpha 2.0"}]}]]}],["$","li","换一批数据",{"children":[["$","h3",null,{"children":"换一批数据"}],["$","p",null,{"children":"准备训练和验证文本，每行一句，词之间用空格分隔。往验证集加入领域外词汇，比较未知词比例。用相同词表和切分做对照。"}],["$","pre",null,{"style":{"overflowX":"auto"},"children":["$","code",null,{"children":"python model_basics.py --train train.txt --eval validation.txt"}]}]]}]]}],["$","h2",null,{"children":"验收要求"}],["$","p",null,{"children":"提交语料切分、两个模型的指标和一次单变量对照。推导平均负对数似然与困惑度的关系，说明改变词表后为什么要重新建立可比较的基线。"}]]}],["$","aside",null,{"children":[["$","h2",null,{"children":"实验文件"}],[["$","a","model_basics.py",{"href":"/code/engineering-labs/model_basics.py","download":true,"children":"下载语言模型实验"}]],false,[]]}]]}]],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"model-foundations","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"engineering-labs","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"模型与数据基础 | HoBel AI Academy"}],["$","meta","1",{"name":"description","content":"训练一元与二元语言模型，比较不同上下文和数据切分对预测的影响。"}],["$","meta","2",{"name":"application-name","content":"HoBel AI Academy"}],["$","meta","3",{"property":"og:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","4",{"property":"og:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","meta","5",{"property":"og:site_name","content":"HoBel AI Academy"}],["$","meta","6",{"property":"og:locale","content":"zh_CN"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary"}],["$","meta","9",{"name":"twitter:title","content":"HoBel AI Academy｜AI 入门、应用项目与专业工程课程"}],["$","meta","10",{"name":"twitter:description","content":"从 WorkBuddy 办公入门，到可复用的应用项目，再到推理、训练与 AI 基础设施专业课程。按当前能力和目标选择起点。"}],["$","link","11",{"rel":"icon","href":"/favicon.ico?favicon.0kfhccqsx_b0c.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.04an0yuqq-yd8.svg","sizes":"any","type":"image/svg+xml"}],["$","link","13",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3q8r58iqbyfbz.png","sizes":"180x180","type":"image/png"}],["$","$L16","14",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"sLdHPpG6eLAfOqkVzAJ6s"}
+10:null
+19:true
+9:300
+9:C
+18:0
+b:"$undefined"
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"
