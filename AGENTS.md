@@ -80,7 +80,7 @@ docker compose --env-file .env -f deploy/prod/docker-compose.yml -f C:\Users\wan
 3. **compose 要 `--env-file .env`**：`.env` 在仓库根，prod compose 在 `deploy/prod/`，不传会报 `required variable ... missing`。
 4. **Next 16 与训练数据不同**：写 `web/` 代码前先读 `web/node_modules/next/dist/docs/`；`web/AGENTS.md` 由 `next dev` 自动维护，**不要手改/不要提交**（否则反复出现未提交变更）。
 5. **前端验证**：dev(Turbopack) 的 chunk 不落 `.next`，要抓页面实际引用的 JS/HTML 核对内容，不能只看构建目录。
-6. **ollama**：`ollama.exe` 在 `%LOCALAPPDATA%\Programs\Ollama\ollama.exe`（不在 PATH）；拉模型需 Clash 代理 `127.0.0.1:7897`；已装 `bge-m3`（向量）+ `qwen3:4b`（选择）。容器访问宿主机 Ollama 用 `host.docker.internal:11434`。4B CPU 推理约 15-20s/次，是体验瓶颈。
+6. **ollama**：`ollama.exe` 在 `%LOCALAPPDATA%\Programs\Ollama\ollama.exe`（不在 PATH）；**模型库在 `D:\Ollama\Models`**（用户环境变量 `OLLAMA_MODELS=D:\Ollama\Models`，2026-12 迁移后由桌面版 serve，勿再用旧的 `D:\agentwork\ollama\models`——那是迁移前路径，曾导致 bad manifest/404）；拉模型需 Clash 代理 `127.0.0.1:7897`；已装 `bge-m3`（向量）+ `qwen3:4b`（选择）+ `glm-5.3-flash:cloud`。容器访问宿主机 Ollama 用 `host.docker.internal:11434`。选择阶段已提速到 ~2s/次（见 §3）。
 7. **不要动用户未提交的改动**：`web/app/courses/page.tsx`、`web/app/hobel-experience.css`、`web/app/page.tsx`、`web/lib/course-posters.ts`、`web/public/images/ai-career-roadmap.png`、`web/public/metro-map/`。`web/tsconfig.json`/`web/AGENTS.md` 的变更通常是用户或工具产生的，提交时只 `git add` 自己改的文件。
 
 ## 5. 客服知识库维护流程
