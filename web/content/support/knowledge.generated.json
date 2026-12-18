@@ -291,6 +291,369 @@
       ]
     },
     {
+      "id": "payment-methods",
+      "section": "service",
+      "topic": "payment",
+      "question": "支持哪些支付方式？",
+      "aliases": [
+        "怎么支付？",
+        "可以用微信或支付宝吗？",
+        "付款方式有哪些"
+      ],
+      "answer": "下单后在支付页选择微信支付或支付宝，扫码完成付款；支付成功返回页面即开通对应课程访问。已购课程在「我的学习」查看，订单与支付状态可在订单工单中查询。",
+      "links": [
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        },
+        {
+          "label": "我的学习",
+          "href": "/learn"
+        }
+      ],
+      "sources": [
+        "app/checkout/[slug]/checkout-client.tsx",
+        "app/learn/page.tsx"
+      ]
+    },
+    {
+      "id": "refund-window",
+      "section": "service",
+      "topic": "refund",
+      "question": "开课前多久可以全额退款？",
+      "aliases": [
+        "开课前能退吗？",
+        "训战营退款规则",
+        "能全额退款吗"
+      ],
+      "answer": "训战营开课前 48 小时可全额退款；开课后按当期班期与订单协议处理，部分情况可协商改期或转让名额。专业课与资料包的退款以订单和购买与服务说明为准，涉及具体订单时提交退款工单核对。",
+      "links": [
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        },
+        {
+          "label": "退款与售后工单",
+          "href": "/support?topic=refund#request"
+        }
+      ],
+      "sources": [
+        "app/content-creator-camp/page.tsx",
+        "app/code-starter-camp/page.tsx"
+      ],
+      "handoff": "已开课、已交付或涉及具体订单的退款，转人工核对班期与协议。"
+    },
+    {
+      "id": "professional-course-price",
+      "section": "selection",
+      "topic": "course",
+      "question": "专业课怎么收费？",
+      "aliases": [
+        "专业方向课多少钱？",
+        "课程价格是多少？",
+        "学费多少？",
+        "每门课多少钱"
+      ],
+      "answer": "专业方向课按课程单独定价：入门与地图类 ¥99 起，应用与基础课约 ¥690–¥1980，进阶专业方向课约 ¥2980–¥6980；高阶训练与企业定制需咨询确认。价格以课程页和确认的方案为参考，实际费用以结算为准。",
+      "links": [
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        },
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        }
+      ],
+      "sources": [
+        "content/academy.json",
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "intermediate-course-list",
+      "section": "selection",
+      "topic": "course",
+      "question": "数据分析、自动化这些应用课都有哪些？",
+      "aliases": [
+        "应用课有哪些？",
+        "WorkBuddy 应用课学什么",
+        "数据分析和自动化课"
+      ],
+      "answer": "WorkBuddy 应用系列共 5 门：数据分析实战、自动化流程、汇报 PPT 进阶、公文写作、智能体搭建，均围绕真实办公任务练习，学完能产出一份可用的办公成果。",
+      "links": [
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        },
+        {
+          "label": "WorkBuddy 入门",
+          "href": "/workbuddy"
+        }
+      ],
+      "sources": [
+        "content/wb-analytics.json",
+        "content/wb-automation.json",
+        "content/wb-ppt.json",
+        "content/wb-writing.json",
+        "content/wb-agents.json"
+      ]
+    },
+    {
+      "id": "learning-order",
+      "section": "selection",
+      "topic": "course",
+      "question": "零基础应该按什么顺序学？",
+      "aliases": [
+        "先学哪门？",
+        "学习顺序怎么安排？",
+        "从哪开始学"
+      ],
+      "answer": "建议顺序：先 WorkBuddy 办公入门熟悉 AI 办事，再按工作场景选 1–2 门应用课（数据分析、自动化、PPT、写作、智能体），需要体系化提升时再进训战营或专业方向课。完整路线见「学习路线」和课程目录。",
+      "links": [
+        {
+          "label": "学习路线",
+          "href": "/curriculum"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        }
+      ],
+      "sources": [
+        "app/curriculum/page.tsx",
+        "lib/learning-paths.ts"
+      ]
+    },
+    {
+      "id": "free-courses",
+      "section": "selection",
+      "topic": "course",
+      "question": "有哪些课程是免费的？",
+      "aliases": [
+        "免费课有哪些？",
+        "不花钱能学什么？",
+        "有没有免费课程"
+      ],
+      "answer": "WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课；学院首页与课程目录可免费试看部分课节。训战营与专业方向课需按课程开通后学习。",
+      "links": [
+        {
+          "label": "WorkBuddy 入门",
+          "href": "/workbuddy"
+        },
+        {
+          "label": "学习路线",
+          "href": "/curriculum"
+        }
+      ],
+      "sources": [
+        "content/academy.json",
+        "content/beginner-camps.json"
+      ]
+    },
+    {
+      "id": "camp-list",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "训战营都有哪些？",
+      "aliases": [
+        "有哪几个训战营？",
+        "训战营有哪些方向？",
+        "5 个训战营都是什么"
+      ],
+      "answer": "共 5 个训战营：WorkBuddy 办公实战营、AI 内容创作训战营、AI 数据决策训战营、AI 代码入门训战营、AI 个人品牌训战营。每个围绕一个可交付成果，3 天全实战集训，具体班期与费用以当期咨询为准。",
+      "links": [
+        {
+          "label": "入门与训战营",
+          "href": "/courses#beginner"
+        },
+        {
+          "label": "班期咨询",
+          "href": "/support?topic=enrollment#request"
+        }
+      ],
+      "sources": [
+        "content/beginner-camps.json"
+      ]
+    },
+    {
+      "id": "camp-difference",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "训战营和普通课程有什么区别？",
+      "aliases": [
+        "训战营和课不一样吗？",
+        "为什么要上训战营"
+      ],
+      "answer": "训战营是班期制的 3 天全实战集训，围绕一个真实任务带练出作品；普通课程是自由节奏的图文与实验学习。想短期集中产出成果选训战营，想系统学习选专业方向课。",
+      "links": [
+        {
+          "label": "入门与训战营",
+          "href": "/courses#beginner"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        }
+      ],
+      "sources": [
+        "content/beginner-camps.json"
+      ]
+    },
+    {
+      "id": "camp-length",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "训战营一期学多久？",
+      "aliases": [
+        "训战营几天？",
+        "训战营要学多久",
+        "一个营多长时间"
+      ],
+      "answer": "训战营以 3 天全实战集训为主，配合课后练习与答疑；实际排期、每天时长与线上/线下形式以当期班期咨询确认的为准。",
+      "links": [
+        {
+          "label": "入门与训战营",
+          "href": "/courses#beginner"
+        },
+        {
+          "label": "班期咨询",
+          "href": "/support?topic=enrollment#request"
+        }
+      ],
+      "sources": [
+        "content/beginner-camps.json"
+      ]
+    },
+    {
+      "id": "camp-transfer",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "开课后还能转让名额吗？",
+      "aliases": [
+        "能改期吗？",
+        "名额可以转给别人吗"
+      ],
+      "answer": "训战营开课前 48 小时可全额退款；开课后是否可改期或转让名额，按当期班期和订单协议处理，需提交工单由运营核对。",
+      "links": [
+        {
+          "label": "退款与售后工单",
+          "href": "/support?topic=refund#request"
+        },
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        }
+      ],
+      "sources": [
+        "app/content-creator-camp/page.tsx",
+        "app/code-starter-camp/page.tsx"
+      ],
+      "handoff": "改期与转让涉及具体订单，转人工确认班期与协议。"
+    },
+    {
+      "id": "enterprise-process",
+      "section": "enterprise",
+      "topic": "team",
+      "question": "企业培训怎么对接？",
+      "aliases": [
+        "公司培训怎么合作？",
+        "企业合作流程",
+        "团队培训怎么开始"
+      ],
+      "answer": "先通过「团队培训」提交咨询，说明目标、学员规模、数据和实验环境；可以先做小范围试点（真实项目或知识库问答），确认范围后再定制课程与交付方案。",
+      "links": [
+        {
+          "label": "团队培训",
+          "href": "/teams"
+        },
+        {
+          "label": "提交团队咨询",
+          "href": "/support?topic=team&audience=team#request"
+        }
+      ],
+      "sources": [
+        "app/teams/page.tsx"
+      ]
+    },
+    {
+      "id": "enterprise-quote",
+      "section": "enterprise",
+      "topic": "team",
+      "question": "企业培训怎么报价？",
+      "aliases": [
+        "企业培训多少钱？",
+        "公司培训费用",
+        "企业课怎么收费"
+      ],
+      "answer": "企业培训按学员规模、内容范围和交付物定制，不套用个人课价格；提交团队咨询后由运营按确认的方案报价，企业定制课以最终方案与协议为准。",
+      "links": [
+        {
+          "label": "团队培训",
+          "href": "/teams"
+        },
+        {
+          "label": "提交团队咨询",
+          "href": "/support?topic=team&audience=team#request"
+        }
+      ],
+      "sources": [
+        "app/teams/page.tsx",
+        "content/academy.json"
+      ],
+      "handoff": "企业报价与合同条款转人工确认。"
+    },
+    {
+      "id": "enterprise-course-access",
+      "section": "enterprise",
+      "topic": "team",
+      "question": "企业课个人能报名吗？",
+      "aliases": [
+        "个人能买企业课程吗？",
+        "企业课程个人能学吗"
+      ],
+      "answer": "企业培训课面向企业和团队按方案交付；个人建议选择专业方向课与应用课。如需系统学习 AI 工程能力，可先咨询确认合适的学习路径。",
+      "links": [
+        {
+          "label": "团队培训",
+          "href": "/teams"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        }
+      ],
+      "sources": [
+        "content/academy.json"
+      ]
+    },
+    {
+      "id": "fieldguide-price",
+      "section": "selection",
+      "topic": "course",
+      "question": "AI Infra 图解手册多少钱？包含什么？",
+      "aliases": [
+        "图解手册多少钱？",
+        "图解手册包含什么",
+        "资料包怎么买"
+      ],
+      "answer": "图解手册为 3 份共 277 页的 AI Infra 图文资料，价格 ¥99；购买后在「我的学习」或手册学习页查看下载。内容覆盖专业与方向地图、工程判断和阅读路径，适合入门定位与查阅。",
+      "links": [
+        {
+          "label": "手册学习页",
+          "href": "/fieldguide#inside"
+        },
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        }
+      ],
+      "sources": [
+        "content/fieldguide.json",
+        "app/components/fieldguide-page.tsx"
+      ]
+    },
+    {
       "id": "choose-track",
       "section": "selection",
       "topic": "course",

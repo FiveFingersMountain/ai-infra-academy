@@ -1,6 +1,6 @@
 # HoBel 数字客服标准问答
 
-共 48 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
+共 62 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
 
 课程内容、先修、公开样课和作品要求以当前课程页为依据。班期、席位、实付价、开票、退款资格、到账及账号权限需要核实具体班期或订单。
 
@@ -38,6 +38,46 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 - 常见问法　总共有几门课？／你们有几门课？／课程一共有多少门？／一共多少门课／学院有多少课程
 - 页面入口　课程目录 `/courses#course-directory`、学习路线 `/curriculum`
 - 站内依据　[content/academy.json](../../content/academy.json)、[content/beginner-camps.json](../../content/beginner-camps.json)、[content/course-names.json](../../content/course-names.json)
+
+### 专业课怎么收费？
+
+专业方向课按课程单独定价：入门与地图类 ¥99 起，应用与基础课约 ¥690–¥1980，进阶专业方向课约 ¥2980–¥6980；高阶训练与企业定制需咨询确认。价格以课程页和确认的方案为参考，实际费用以结算为准。
+
+- 常见问法　专业方向课多少钱？／课程价格是多少？／学费多少？／每门课多少钱
+- 页面入口　课程目录 `/courses#course-directory`、购买与服务说明 `/purchase-guide`
+- 站内依据　[content/academy.json](../../content/academy.json)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 数据分析、自动化这些应用课都有哪些？
+
+WorkBuddy 应用系列共 5 门：数据分析实战、自动化流程、汇报 PPT 进阶、公文写作、智能体搭建，均围绕真实办公任务练习，学完能产出一份可用的办公成果。
+
+- 常见问法　应用课有哪些？／WorkBuddy 应用课学什么／数据分析和自动化课
+- 页面入口　课程目录 `/courses#course-directory`、WorkBuddy 入门 `/workbuddy`
+- 站内依据　[content/wb-analytics.json](../../content/wb-analytics.json)、[content/wb-automation.json](../../content/wb-automation.json)、[content/wb-ppt.json](../../content/wb-ppt.json)、[content/wb-writing.json](../../content/wb-writing.json)、[content/wb-agents.json](../../content/wb-agents.json)
+
+### 零基础应该按什么顺序学？
+
+建议顺序：先 WorkBuddy 办公入门熟悉 AI 办事，再按工作场景选 1–2 门应用课（数据分析、自动化、PPT、写作、智能体），需要体系化提升时再进训战营或专业方向课。完整路线见「学习路线」和课程目录。
+
+- 常见问法　先学哪门？／学习顺序怎么安排？／从哪开始学
+- 页面入口　学习路线 `/curriculum`、课程目录 `/courses#course-directory`
+- 站内依据　[app/curriculum/page.tsx](../../app/curriculum/page.tsx)、[lib/learning-paths.ts](../../lib/learning-paths.ts)
+
+### 有哪些课程是免费的？
+
+WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课；学院首页与课程目录可免费试看部分课节。训战营与专业方向课需按课程开通后学习。
+
+- 常见问法　免费课有哪些？／不花钱能学什么？／有没有免费课程
+- 页面入口　WorkBuddy 入门 `/workbuddy`、学习路线 `/curriculum`
+- 站内依据　[content/academy.json](../../content/academy.json)、[content/beginner-camps.json](../../content/beginner-camps.json)
+
+### AI Infra 图解手册多少钱？包含什么？
+
+图解手册为 3 份共 277 页的 AI Infra 图文资料，价格 ¥99；购买后在「我的学习」或手册学习页查看下载。内容覆盖专业与方向地图、工程判断和阅读路径，适合入门定位与查阅。
+
+- 常见问法　图解手册多少钱？／图解手册包含什么／资料包怎么买
+- 页面入口　手册学习页 `/fieldguide#inside`、购买与服务说明 `/purchase-guide`
+- 站内依据　[content/fieldguide.json](../../content/fieldguide.json)、[app/components/fieldguide-page.tsx](../../app/components/fieldguide-page.tsx)
 
 ### 入门、应用和专业三级怎么选？
 
@@ -234,6 +274,39 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 
 ## 训战营与班期
 
+### 训战营都有哪些？
+
+共 5 个训战营：WorkBuddy 办公实战营、AI 内容创作训战营、AI 数据决策训战营、AI 代码入门训战营、AI 个人品牌训战营。每个围绕一个可交付成果，3 天全实战集训，具体班期与费用以当期咨询为准。
+
+- 常见问法　有哪几个训战营？／训战营有哪些方向？／5 个训战营都是什么
+- 页面入口　入门与训战营 `/courses#beginner`、班期咨询 `/support?topic=enrollment#request`
+- 站内依据　[content/beginner-camps.json](../../content/beginner-camps.json)
+
+### 训战营和普通课程有什么区别？
+
+训战营是班期制的 3 天全实战集训，围绕一个真实任务带练出作品；普通课程是自由节奏的图文与实验学习。想短期集中产出成果选训战营，想系统学习选专业方向课。
+
+- 常见问法　训战营和课不一样吗？／为什么要上训战营
+- 页面入口　入门与训战营 `/courses#beginner`、课程目录 `/courses#course-directory`
+- 站内依据　[content/beginner-camps.json](../../content/beginner-camps.json)
+
+### 训战营一期学多久？
+
+训战营以 3 天全实战集训为主，配合课后练习与答疑；实际排期、每天时长与线上/线下形式以当期班期咨询确认的为准。
+
+- 常见问法　训战营几天？／训战营要学多久／一个营多长时间
+- 页面入口　入门与训战营 `/courses#beginner`、班期咨询 `/support?topic=enrollment#request`
+- 站内依据　[content/beginner-camps.json](../../content/beginner-camps.json)
+
+### 开课后还能转让名额吗？
+
+训战营开课前 48 小时可全额退款；开课后是否可改期或转让名额，按当期班期和订单协议处理，需提交工单由运营核对。
+
+- 常见问法　能改期吗？／名额可以转给别人吗
+- 页面入口　退款与售后工单 `/support?topic=refund#request`、购买与服务说明 `/purchase-guide`
+- 转人工　改期与转让涉及具体订单，转人工确认班期与协议。
+- 站内依据　[app/content-creator-camp/page.tsx](../../app/content-creator-camp/page.tsx)、[app/code-starter-camp/page.tsx](../../app/code-starter-camp/page.tsx)
+
 ### WorkBuddy 办公实战营学什么？
 
 这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「会复制粘贴文字即可，无需编程基础。」课程成果包括周报、会议行动清单与可复用的办公流程。可以先体验公开课例，再确认个人或团队班期。
@@ -308,6 +381,31 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 
 ## 企业培训
 
+### 企业培训怎么对接？
+
+先通过「团队培训」提交咨询，说明目标、学员规模、数据和实验环境；可以先做小范围试点（真实项目或知识库问答），确认范围后再定制课程与交付方案。
+
+- 常见问法　公司培训怎么合作？／企业合作流程／团队培训怎么开始
+- 页面入口　团队培训 `/teams`、提交团队咨询 `/support?topic=team&audience=team#request`
+- 站内依据　[app/teams/page.tsx](../../app/teams/page.tsx)
+
+### 企业培训怎么报价？
+
+企业培训按学员规模、内容范围和交付物定制，不套用个人课价格；提交团队咨询后由运营按确认的方案报价，企业定制课以最终方案与协议为准。
+
+- 常见问法　企业培训多少钱？／公司培训费用／企业课怎么收费
+- 页面入口　团队培训 `/teams`、提交团队咨询 `/support?topic=team&audience=team#request`
+- 转人工　企业报价与合同条款转人工确认。
+- 站内依据　[app/teams/page.tsx](../../app/teams/page.tsx)、[content/academy.json](../../content/academy.json)
+
+### 企业课个人能报名吗？
+
+企业培训课面向企业和团队按方案交付；个人建议选择专业方向课与应用课。如需系统学习 AI 工程能力，可先咨询确认合适的学习路径。
+
+- 常见问法　个人能买企业课程吗？／企业课程个人能学吗
+- 页面入口　团队培训 `/teams`、课程目录 `/courses#course-directory`
+- 站内依据　[content/academy.json](../../content/academy.json)
+
 ### 可以给公司做团队培训吗？
 
 可以按团队的真实任务设计小范围试点。业务团队可以从销售周报和复核流程入手，技术团队可以从可检验的知识库问答入手。先确认目标、参与者、工具环境和验收人，再讨论课程与交付安排。
@@ -343,6 +441,23 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 - 站内依据　[app/teams/page.tsx](../../app/teams/page.tsx)、[app/support/request-form.tsx](../../app/support/request-form.tsx)
 
 ## 登录、购买与售后
+
+### 支持哪些支付方式？
+
+下单后在支付页选择微信支付或支付宝，扫码完成付款；支付成功返回页面即开通对应课程访问。已购课程在「我的学习」查看，订单与支付状态可在订单工单中查询。
+
+- 常见问法　怎么支付？／可以用微信或支付宝吗？／付款方式有哪些
+- 页面入口　课程目录 `/courses#course-directory`、我的学习 `/learn`
+- 站内依据　[app/checkout/[slug]/checkout-client.tsx](../../app/checkout/[slug]/checkout-client.tsx)、[app/learn/page.tsx](../../app/learn/page.tsx)
+
+### 开课前多久可以全额退款？
+
+训战营开课前 48 小时可全额退款；开课后按当期班期与订单协议处理，部分情况可协商改期或转让名额。专业课与资料包的退款以订单和购买与服务说明为准，涉及具体订单时提交退款工单核对。
+
+- 常见问法　开课前能退吗？／训战营退款规则／能全额退款吗
+- 页面入口　购买与服务说明 `/purchase-guide`、退款与售后工单 `/support?topic=refund#request`
+- 转人工　已开课、已交付或涉及具体订单的退款，转人工核对班期与协议。
+- 站内依据　[app/content-creator-camp/page.tsx](../../app/content-creator-camp/page.tsx)、[app/code-starter-camp/page.tsx](../../app/code-starter-camp/page.tsx)
 
 ### 没有账号，怎么注册和登录？
 
