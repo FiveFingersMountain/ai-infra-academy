@@ -25,6 +25,8 @@ COMPOSE_PROFILES=support-ai
 SUPPORT_OLLAMA_URL=http://ollama:11434
 SUPPORT_OLLAMA_MODEL=qwen3:4b
 SUPPORT_AI_RULES=涉及具体客户的退款、班期和企业报价一律交给人工确认
+# CPU 推理或小规格服务器可放宽到 60-90（秒），避免首次请求超时
+SUPPORT_AI_TIMEOUT=90
 ```
 
 从仓库根目录启动 Ollama 并下载模型，再按正常流程部署网站：

@@ -59,7 +59,7 @@ def _select(question: str, candidates: list[dict]) -> list[dict]:
     cards = [{key: row[key] for key in ("id", "question", "aliases", "answer")} for row in candidates]
     response = httpx.post(
         settings.support_ollama_url.rstrip("/") + "/api/chat",
-        timeout=httpx.Timeout(16.0, connect=2.0),
+        timeout=httpx.Timeout(settings.support_ai_timeout, connect=2.0),
         trust_env=False,
         json={
             "model": settings.support_ollama_model,

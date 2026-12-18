@@ -93,6 +93,8 @@ class Settings(BaseSettings):
     support_ollama_url: str = ""
     support_ollama_model: str = "qwen3:4b"
     support_ai_rules: str = ""
+    # 单次模型请求超时（秒）。CPU 推理或小规格服务器可放宽到 60-90。
+    support_ai_timeout: float = 16.0
 
     # Course material attachments root (code samples, zips). In prod this is
     # served by COS/CDN instead; the API route is a dev fallback.
