@@ -1,6 +1,6 @@
 # HoBel 数字客服标准问答
 
-共 47 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
+共 48 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
 
 课程内容、先修、公开样课和作品要求以当前课程页为依据。班期、席位、实付价、开票、退款资格、到账及账号权限需要核实具体班期或订单。
 
@@ -30,6 +30,14 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 - 常见问法　你们是做什么的／学院主要教什么
 - 页面入口　学院首页 `/`、课程目录 `/courses#course-directory`
 - 站内依据　[app/page.tsx](../../app/page.tsx)、[lib/learning-paths.ts](../../lib/learning-paths.ts)
+
+### 你们一共有多少课程？
+
+目前共 19 门课程、5 个训战营和 1 份图解手册资料：1 门免费入门（WorkBuddy 办公入门）、5 门应用课（数据分析、自动化、PPT、写作、智能体）、13 门专业方向课（AI Infra 工程、推理与训练系统、进阶方向及企业培训等）。5 个训战营覆盖办公、内容、数据、代码和个人品牌，具体班期与费用以课程页和确认的班期为准。
+
+- 常见问法　总共有几门课？／你们有几门课？／课程一共有多少门？／一共多少门课／学院有多少课程
+- 页面入口　课程目录 `/courses#course-directory`、学习路线 `/curriculum`
+- 站内依据　[content/academy.json](../../content/academy.json)、[content/beginner-camps.json](../../content/beginner-camps.json)、[content/course-names.json](../../content/course-names.json)
 
 ### 入门、应用和专业三级怎么选？
 

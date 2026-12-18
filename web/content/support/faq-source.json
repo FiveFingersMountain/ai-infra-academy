@@ -34,6 +34,35 @@
       ]
     },
     {
+      "id": "course-count",
+      "section": "selection",
+      "topic": "course",
+      "question": "你们一共有多少课程？",
+      "aliases": [
+        "总共有几门课？",
+        "你们有几门课？",
+        "课程一共有多少门？",
+        "一共多少门课",
+        "学院有多少课程"
+      ],
+      "answer": "目前共 19 门课程、5 个训战营和 1 份图解手册资料：1 门免费入门（WorkBuddy 办公入门）、5 门应用课（数据分析、自动化、PPT、写作、智能体）、13 门专业方向课（AI Infra 工程、推理与训练系统、进阶方向及企业培训等）。5 个训战营覆盖办公、内容、数据、代码和个人品牌，具体班期与费用以课程页和确认的班期为准。",
+      "links": [
+        {
+          "label": "课程目录",
+          "href": "/courses#course-directory"
+        },
+        {
+          "label": "学习路线",
+          "href": "/curriculum"
+        }
+      ],
+      "sources": [
+        "content/academy.json",
+        "content/beginner-camps.json",
+        "content/course-names.json"
+      ]
+    },
+    {
       "id": "choose-track",
       "section": "selection",
       "topic": "course",
