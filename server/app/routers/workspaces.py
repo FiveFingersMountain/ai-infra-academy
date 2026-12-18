@@ -6,12 +6,14 @@ Admin    (/admin/workspaces): overview, list+force ops, quotas, costs, alerts,
 """
 
 from datetime import datetime, timedelta
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.deps import get_current_admin, get_current_user, require_roles
 from app.models import AdminRole, AdminUser, Course, Entitlement, User
@@ -27,37 +29,10 @@ from app.models_workspaces import (
     WsStatus,
 )
 from app.services import workspaces as ws
+from app.services.admin_ops import record_operation as _record_op
 
 router = APIRouter(prefix="/workspaces", tags=["workspaces"])
 admin_router = APIRouter(prefix="/admin/workspaces", tags=["admin-workspaces"])
-
-
-def _record_op(
-    db: Session,
-    admin: AdminUser,
-    action: str,
-    target_type: str = "",
-    target_id: str | int = "",
-    detail: dict | None = None,
-) -> None:
-    """写一条后台操作审计（随请求事务一起提交）。
-
-    只在破坏性 / 涉钱操作上调用：开班、扩容、一键回收、强制停止/重置、
-    额度加购、告警规则变更等，便于事后追溯「谁在何时做了什么」。
-    """
-    import json
-
-    db.add(
-        AdminOpLog(
-            admin_id=admin.id,
-            admin_name=admin.username,
-            action=action,
-            target_type=target_type,
-            target_id=str(target_id),
-            detail=json.dumps(detail or {}, ensure_ascii=False)[:1000],
-        )
-    )
-    db.flush()
 
 
 # ---------------------------------------------------------------------------
@@ -428,6 +403,14 @@ def _admin_get(workspace_id: int, db: Session) -> Workspace:
     return w
 
 
+workspace_operator = require_roles(AdminRole.OWNER, AdminRole.OPS)
+
+
+def require_operation_confirmation(confirmed: bool) -> None:
+    if settings.environment != "dev" and not confirmed:
+        raise HTTPException(422, "请确认算力操作后再提交")
+
+
 @admin_router.post("/{workspace_id}/suspend")
 def admin_suspend(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
     w = _admin_get(workspace_id, db)
@@ -447,7 +430,11 @@ def admin_resume(workspace_id: int, admin: AdminUser = Depends(get_current_admin
 
 
 @admin_router.post("/{workspace_id}/stop")
-def admin_stop(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
+def admin_stop(
+    workspace_id: int, confirmed: bool = False, admin: AdminUser = Depends(workspace_operator),
+    db: Session = Depends(get_db),
+) -> dict:
+    require_operation_confirmation(confirmed)
     w = _admin_get(workspace_id, db)
     ws.stop_workspace(db, w)
     _record_op(db, admin, "workspace.stop", "workspace", w.id,
@@ -456,7 +443,11 @@ def admin_stop(workspace_id: int, admin: AdminUser = Depends(get_current_admin),
 
 
 @admin_router.post("/{workspace_id}/reset")
-def admin_reset(workspace_id: int, admin: AdminUser = Depends(get_current_admin), db: Session = Depends(get_db)) -> dict:
+def admin_reset(
+    workspace_id: int, confirmed: bool = False, admin: AdminUser = Depends(workspace_operator),
+    db: Session = Depends(get_db),
+) -> dict:
+    require_operation_confirmation(confirmed)
     w = _admin_get(workspace_id, db)
     ws.reset_workspace(db, w)
     _record_op(db, admin, "workspace.reset", "workspace", w.id,
@@ -467,8 +458,9 @@ def admin_reset(workspace_id: int, admin: AdminUser = Depends(get_current_admin)
 @admin_router.post("/recycle-now")
 def recycle_now(
     course_slug: str | None = None,
-    mode: str = "pause",
-    admin: AdminUser = Depends(require_roles(AdminRole.OWNER, AdminRole.OPS)),
+    mode: Literal["pause", "stop"] = "pause",
+    confirmed: bool = False,
+    admin: AdminUser = Depends(workspace_operator),
     db: Session = Depends(get_db),
 ) -> dict:
     """Ops 一键回收。
@@ -477,6 +469,9 @@ def recycle_now(
     传 course_slug：针对该课程「下课」——mode=stop（默认，停止并保留数据，
     不再计费）或 mode=pause（仅挂起）。回收不会销毁学员数据卷。
     """
+    require_operation_confirmation(confirmed)
+    if mode == "stop" and not course_slug:
+        raise HTTPException(422, "停止环境时请选择课程")
     now = datetime.utcnow()
     query = select(Workspace).where(
         Workspace.status.in_([WsStatus.RUNNING, WsStatus.PAUSED, WsStatus.STARTING])

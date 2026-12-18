@@ -1,39 +1,56 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+import { type FormEvent, useEffect, useState } from "react";
+import { browserApiUrl } from "@/lib/browser-api";
+import { safeAdminReturn } from "../admin-api";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [passwordChanged, setPasswordChanged] = useState(false);
 
-  async function login() {
+  useEffect(() => {
+    setPasswordChanged(new URLSearchParams(window.location.search).get("password") === "changed");
+  }, []);
+
+  async function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
     setError("");
-    const res = await fetch(`${API_BASE}/admin/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    if (!res.ok) {
-      setError("用户名或密码错误");
-      return;
+    setBusy(true);
+    try {
+      const res = await fetch(browserApiUrl("/admin/login"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!res.ok) {
+        setError(res.status === 401 ? "用户名或密码错误" : "运营服务暂不可用");
+        return;
+      }
+      const body = await res.json();
+      window.localStorage.setItem("admin_token", body.access_token);
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.replace(safeAdminReturn(next));
+    } catch (exception) {
+      setError(exception instanceof Error ? exception.message : "运营服务暂不可用");
+    } finally {
+      setBusy(false);
     }
-    const body = await res.json();
-    window.localStorage.setItem("admin_token", body.access_token);
-    router.push("/admin");
   }
 
   return (
-    <div className="container" style={{ maxWidth: 420, paddingTop: 120 }}>
-      <div className="login-card">
-        <h1 style={{ fontSize: 24, marginBottom: 24 }}>管理后台</h1>
+    <div className="ops-login">
+      <form className="login-card ops-form" onSubmit={login}>
+        <h1>登录 HoBel 运营后台</h1>
+        {passwordChanged && <p role="status">密码已更新，请使用新密码登录。</p>}
         <label className="field">
           <span>用户名</span>
-          <input value={username} onChange={(e) => setUsername(e.target.value)} />
+          <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
         </label>
         <label className="field">
           <span>密码</span>
@@ -41,17 +58,15 @@ export default function AdminLoginPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && login()}
+            autoComplete="current-password"
+            required
           />
         </label>
-        {error && <p className="form-error">{error}</p>}
-        <button className="btn btn-primary" style={{ width: "100%" }} onClick={login}>
-          登录
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="btn btn-primary" type="submit" disabled={busy}>
+          {busy ? "正在登录…" : "登录"}
         </button>
-        <p style={{ fontSize: 12.5, color: "var(--text-dim)", marginTop: 14 }}>
-          首次部署：调用 POST /admin/bootstrap 生成 owner 初始密码（仅一次）。
-        </p>
-      </div>
+      </form>
     </div>
   );
 }

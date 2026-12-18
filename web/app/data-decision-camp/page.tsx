@@ -1,3 +1,6 @@
+import { supportHref } from "@/lib/support";
+import { CourseBrief } from "@/app/components/course-brief";
+import { beginnerCamps } from "@/lib/course-directory";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -11,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const lessonSlugs = [
-  ["data-mindset", "data-cleaning", "quality-verification"],
+  ["data-mindset", "data-cleaning", "data-quality"],
   ["customer-analysis", "sales-funnel", "ops-dashboard"],
   ["data-insights", "data-visualization", "data-report", "capstone-project"],
 ];
@@ -167,6 +170,7 @@ export default function DataDecisionCampPage() {
           </aside>
         </div>
       </section>
+      <CourseBrief brief={beginnerCamps["data-decision-camp"]} />
 
       <section className="dd-section dd-brand-gallery" aria-labelledby="dd-brand-gallery-title">
         <div className="container">
@@ -423,8 +427,8 @@ export default function DataDecisionCampPage() {
                 <li>6 个月模板更新</li>
                 <li>校友答疑社群</li>
               </ul>
-              <Link href="/login?next=checkout/data-camp-personal" className="btn btn-primary dd-price-cta">
-                报名个人版 →
+              <Link href={supportHref("enrollment", "data-decision-camp", "personal")} className="btn btn-primary dd-price-cta">
+                咨询个人班期 →
               </Link>
             </article>
 
@@ -444,7 +448,7 @@ export default function DataDecisionCampPage() {
                 <li>团队进度看板</li>
                 <li>6 个月模板更新</li>
               </ul>
-              <Link href="/login?next=checkout/data-camp-team" className="btn btn-primary dd-price-cta">
+              <Link href={supportHref("team", "data-decision-camp", "team")} className="btn btn-primary dd-price-cta">
                 咨询团队版 →
               </Link>
             </article>

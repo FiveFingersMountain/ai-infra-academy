@@ -19,12 +19,8 @@ export function TeachingEdge() {
               <span className="teaching-edge-brand-mark"><BrandMark /></span>
               <span><strong>HoBel</strong><small>AI ACADEMY · 教学体系</small></span>
             </div>
-            <p className="teaching-edge-kicker">从想法到可用成果</p>
-            <h2 id="teaching-edge-title">学会用 Imagen，<br /><span>把想法做成作品。</span></h2>
-            <p className="teaching-edge-intro">不止生成一张图。你会从需求和提示词开始，练习生成、判断、修改，再把成果整理成能带回岗位的方法。</p>
-            <div className="teaching-edge-tags" aria-label="课程特点">
-              <span>专家带练</span><span>真实任务</span><span>成果可复用</span>
-            </div>
+            <h2 id="teaching-edge-title">一张品牌物料，<br /><span>从简报做到审核。</span></h2>
+            <p className="teaching-edge-intro">以宣传图为例，用 Imagen 探索构图和画面。选出方案后，核对文字、品牌标识与发布尺寸，再保存提示词和检查清单。</p>
           </div>
           <figure className="teaching-edge-visual">
             <Image
@@ -34,7 +30,7 @@ export function TeachingEdge() {
               height={1024}
               sizes="(max-width: 760px) 100vw, 56vw"
             />
-            <figcaption><span>IMAGEN VISUAL LAB</span><b>生成只是开始，核验后才能交付。</b></figcaption>
+            <figcaption><b>Imagen 视觉课例</b><span>示例流程</span></figcaption>
           </figure>
         </div>
 
@@ -50,7 +46,7 @@ export function TeachingEdge() {
 
         <div className="teaching-edge-footer">
           <span>真实任务</span><b>→</b><span>Imagen 生成</span><b>→</b><span>质量核验</span><b>→</b><span>岗位复用</span>
-          <Link href="/courses#beginner" className="paths-link">按目标选课程 <span aria-hidden="true">→</span></Link>
+          <Link href="/content-creator-camp/lessons/ai-visual" className="paths-link">打开 AI 视觉课例 <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

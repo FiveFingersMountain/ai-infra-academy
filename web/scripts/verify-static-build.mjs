@@ -24,9 +24,13 @@ const INTERMEDIATE_TRACKS = ["analytics", "automation", "ppt", "writing", "agent
 const REQUIRED_PAGES = [
   "index.html",
   "courses.html",
+  "course-materials.html",
   "workbuddy.html",
   "workbuddy-camp.html",
   "about.html",
+  "teams.html",
+  "support.html",
+  "guided-practice/meeting-actions.html",
   ...INTERMEDIATE_TRACKS.map((track) => `workbuddy-${track}.html`),
 ];
 
@@ -90,6 +94,17 @@ for (const track of INTERMEDIATE_TRACKS) {
   }
 }
 
+console.log("\n📥 检查团队试点资料...");
+const teamsPage = join(outDir, "teams.html");
+if (existsSync(teamsPage)) {
+  const html = readFileSync(teamsPage, "utf8");
+  for (const file of ["team-pilot-plan.txt", "team-pilot-review.csv", "team-pilot-example.txt"]) {
+    if (!html.includes(`href="${basePath}/downloads/${file}"`)) {
+      report("error", teamsPage, `团队资料缺少下载入口 ${file}`);
+    }
+  }
+}
+
 // ── 2. 检查必须图片 ──────────────────────────────────────
 console.log("\n🖼️  检查必须存在的图片资源...");
 for (const img of REQUIRED_IMAGES) {
@@ -136,7 +151,7 @@ const dirPattern = PUBLIC_DIRS.join("|");
 // 错误模式：引用了 public 资源但没有 basePath 前缀
 // 例如："/images/foo.png" 应该是 "/ai-infra-academy/images/foo.png"
 const badPathRe = new RegExp(
-  `(["'])/(${dirPattern})/`,
+  `(["'])/(${dirPattern})/(?!lessons/)`,
   "g"
 );
 
@@ -177,6 +192,21 @@ for (const htmlFile of htmlFiles) {
     if (!existsSync(fullImgPath)) {
       const lineNum = src.slice(0, imgMatch.index).split("\n").length;
       report("warning", htmlFile, `L${lineNum}: 图片不存在 ${imgPath}`);
+    }
+  }
+
+  for (const [, href] of src.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/g)) {
+    const localPath = basePath && href.startsWith(basePath + "/") ? href.slice(basePath.length) : href;
+    if (/^\/(?:workbuddy|content-creator|data-decision|code-starter|personal-brand)-camp\/lessons\//.test(localPath)) {
+      const lessonPath = localPath.split(/[?#]/)[0];
+      if (!href.startsWith(basePath + "/") || !existsSync(join(outDir, lessonPath + ".html"))) {
+        report("error", htmlFile, `训战营课例链接无效 ${href}`);
+      }
+    }
+    if (!localPath.startsWith("/downloads/")) continue;
+    const archive = join(outDir, localPath);
+    if (!existsSync(archive) || !statSync(archive).isFile() || statSync(archive).size === 0) {
+      report("error", htmlFile, `下载链接目标缺失或为空 ${href}`);
     }
   }
 }

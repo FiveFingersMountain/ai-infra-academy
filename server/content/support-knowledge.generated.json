@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "academy-overview",
+    "question": "HoBel AI Academy 主要教什么？",
+    "aliases": [
+      "你们是做什么的",
+      "学院主要教什么"
+    ],
+    "answer": "HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课程。你可以先做与工作相关的样课，再按已有基础、目标成果和学习形式选课。",
+    "links": [
+      {
+        "label": "学院首页",
+        "href": "/"
+      },
+      {
+        "label": "课程目录",
+        "href": "/courses#course-directory"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "choose-track",
+    "question": "入门、应用和专业三级怎么选？",
+    "aliases": [
+      "我应该先选哪门课",
+      "三级课程有什么区别",
+      "怎么选课程"
+    ],
+    "answer": "如果需要先学会用 AI 做文档、表格和汇报，从入门开始。已有使用经验、想完成一个岗位作品，可选应用项目。要做知识库、模型推理或算力系统，可按工程先修进入专业课。已有相关基础时，可以直接选择对应层级。",
+    "links": [
+      {
+        "label": "课程目录",
+        "href": "/courses#course-directory"
+      },
+      {
+        "label": "专业工程地图",
+        "href": "/curriculum"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "beginner-no-code",
+    "question": "零基础怎么选课？",
+    "aliases": [
+      "不会编程能学吗",
+      "零基础学AI",
+      "小白从哪开始"
+    ],
+    "answer": "可以先学免费的 WorkBuddy 办公入门。用浏览器就能从一个真实的办公任务开始，先把要求说清，再核对 AI 输出。完成第一个跟练后，可以按自己最常做的文档、报表或汇报任务选下一门课。",
+    "links": [
+      {
+        "label": "免费办公入门",
+        "href": "/workbuddy"
+      },
+      {
+        "label": "练习第一项 AI 任务",
+        "href": "/guided-practice/first-ai-task"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "python-foundation",
+    "question": "会 Python，但没部署过服务，先学哪门？",
+    "aliases": [
+      "会Python怎么选课",
+      "初学部署学哪门"
+    ],
+    "answer": "建议先看「AI 工程入门」，从代码、实验、部署到项目验收补齐工程基础。页面列出了先修和公开样课，你可以先试读，再判断能否独立跟上。",
+    "links": [
+      {
+        "label": "工程入门",
+        "href": "/courses/u2-foundation-camp"
+      },
+      {
+        "label": "读免费样课",
+        "href": "/preview/u2-foundation-camp/revised-u2-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "student-path",
+    "question": "高中生或准大学生可以先看什么？",
+    "aliases": [
+      "高中生适合哪门课",
+      "大一前怎么学AI",
+      "大学先修怎么选"
+    ],
+    "answer": "先看「AI 方向怎么选」了解 AI 方向。想实际动手做一个入门作品，可以再看「动手做第一个 AI 项目」及其样课。课程页面提供先修和预期成果。",
+    "links": [
+      {
+        "label": "方向地图",
+        "href": "/courses/g1-major-map"
+      },
+      {
+        "label": "大学先修课",
+        "href": "/courses/g2-prep-camp"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "study-time",
+    "question": "课程的天数和阅读时长怎么理解？",
+    "aliases": [
+      "课程学时怎么算",
+      "图文阅读时长",
+      "每周要学多久"
+    ],
+    "answer": "课程页的天数、周数或学时用于安排学习。阅读估时对应图文内容，做实验、写作品和复盘需要另外留时间。选课时可以先试做一节，根据自己的实际用时安排。",
+    "links": [
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "课程目录",
+        "href": "/courses#course-directory"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "instructor-credential",
+    "question": "谁来讲课？能拿到官方认证吗？",
+    "aliases": [
+      "具体讲师是谁",
+      "华为官方认证吗",
+      "有职业资格证书吗",
+      "能包就业吗"
+    ],
+    "answer": "可先查看讲师团队和已公开的教学案例。具体班期由谁授课或评审，以班期说明为准。课程属于非学历教育，结业材料不属于职业资格认证。教学目标是积累可复查的作品与工程记录。",
+    "links": [
+      {
+        "label": "讲师团队",
+        "href": "/instructors"
+      },
+      {
+        "label": "关于学院",
+        "href": "/about"
+      },
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "free-access",
+    "question": "可以免费试学哪些内容？",
+    "aliases": [
+      "有哪些免费样课",
+      "需要注册才能试学吗",
+      "先试学再买"
+    ],
+    "answer": "可以先做公开的第一项 AI 任务、会议行动清单或销售周报，也可以从课程目录进入标有公开样课的课节。公开样课可以直接浏览，正式课程和随课服务按对应课程与订单开通。",
+    "links": [
+      {
+        "label": "免费实战练习",
+        "href": "/practice"
+      },
+      {
+        "label": "公开样课",
+        "href": "/courses#samples"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "meeting-actions",
+    "question": "怎么试做会议纪要？",
+    "aliases": [
+      "试做会议纪要",
+      "会议行动清单怎么做",
+      "会议纪要课例"
+    ],
+    "answer": "先做会议行动清单样课。你会用会议原话核对任务、负责人和截止时间，把缺少依据的项目标为待确认。首页核验练习完成后还可以下载示例清单。",
+    "links": [
+      {
+        "label": "练习会议行动清单",
+        "href": "/guided-practice/meeting-actions"
+      },
+      {
+        "label": "首页核验与下载",
+        "href": "/#try-a-task"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "weekly-sales",
+    "question": "怎么试做销售周报？",
+    "aliases": [
+      "想学做销售周报",
+      "销售周报练习",
+      "核对表格和销售金额"
+    ],
+    "answer": "可以做销售周报样课，用订单明细核对销售金额和统计口径。完成后继续做数据决策营的质量验证课例，练习抽样复算、核查逻辑和标记异常。",
+    "links": [
+      {
+        "label": "练习销售周报",
+        "href": "/guided-practice/weekly-sales-report"
+      },
+      {
+        "label": "数据质量验证课例",
+        "href": "/data-decision-camp/lessons/data-quality"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "applied-analytics",
+    "question": "想做数据分析和报表，选哪门应用课？",
+    "aliases": [
+      "岗位数据分析课程",
+      "数据报表应用课"
+    ],
+    "answer": "可以看「数据分析实战」。作品要求是门店月度经营诊断，先从公开的第一章入手，再到课程页核对项目验收要求。",
+    "links": [
+      {
+        "label": "看应用课",
+        "href": "/workbuddy-analytics"
+      },
+      {
+        "label": "试读第一章",
+        "href": "/workbuddy-analytics/lessons/an-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "applied-automation",
+    "question": "想把重复工作自动化，选哪门应用课？",
+    "aliases": [
+      "工作流程自动化课程",
+      "文件批处理应用课"
+    ],
+    "answer": "可以看「自动化工作流」。作品要求是周报草稿生成与人工签发，先从公开的第一章入手，再到课程页核对项目验收要求。",
+    "links": [
+      {
+        "label": "看应用课",
+        "href": "/workbuddy-automation"
+      },
+      {
+        "label": "试读第一章",
+        "href": "/workbuddy-automation/lessons/au-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "applied-ppt",
+    "question": "想用 AI 做汇报 PPT，选哪门应用课？",
+    "aliases": [
+      "想学AI做PPT",
+      "汇报演示应用课"
+    ],
+    "answer": "可以看「汇报 PPT 高手」。作品要求是试点扩围决策汇报，先从公开的第一章入手，再到课程页核对项目验收要求。",
+    "links": [
+      {
+        "label": "看应用课",
+        "href": "/workbuddy-ppt"
+      },
+      {
+        "label": "试读第一章",
+        "href": "/workbuddy-ppt/lessons/pt-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "applied-writing",
+    "question": "想写正式邮件和商务文档，选哪门应用课？",
+    "aliases": [
+      "AI写商务邮件",
+      "职场文档写作课"
+    ],
+    "answer": "可以看「商务写作进阶」。作品要求是服务试点提案与沟通稿，先从公开的第一章入手，再到课程页核对项目验收要求。",
+    "links": [
+      {
+        "label": "看应用课",
+        "href": "/workbuddy-writing"
+      },
+      {
+        "label": "试读第一章",
+        "href": "/workbuddy-writing/lessons/wr-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "applied-agents",
+    "question": "想做岗位智能体，选哪门应用课？",
+    "aliases": [
+      "做岗位智能体",
+      "Agent工作流应用课"
+    ],
+    "answer": "可以看「智能体搭建」。作品要求是带出处的办公制度问答助手，先从公开的第一章入手，再到课程页核对项目验收要求。",
+    "links": [
+      {
+        "label": "看应用课",
+        "href": "/workbuddy-agents"
+      },
+      {
+        "label": "试读第一章",
+        "href": "/workbuddy-agents/lessons/ag-overview"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "rag-path",
+    "question": "想做企业知识库问答，有什么课？",
+    "aliases": [
+      "想学RAG",
+      "企业知识库课程",
+      "用文档做问答"
+    ],
+    "answer": "可以从「RAG 知识库实战」开始。先核对课程先修，再看公开样课和代码，了解如何搭建检索与问答、记录来源并评价结果。要用企业生产环境或自有数据时，可以先咨询团队试点。",
+    "links": [
+      {
+        "label": "RAG 知识库课程",
+        "href": "/courses/rag-production"
+      },
+      {
+        "label": "试读知识库样课",
+        "href": "/preview/rag-production/revised-rag-overview"
+      },
+      {
+        "label": "团队培训",
+        "href": "/teams"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "inference-path",
+    "question": "大模型推理加速和服务上线怎么选？",
+    "aliases": [
+      "推理加速和推理上线区别",
+      "vLLM部署好了下一步学什么",
+      "推理方向推荐"
+    ],
+    "answer": "遇到单模型服务速度、吞吐和容量问题，先看「大模型推理加速」。已有部署经验，想做多副本、路由、监控和可靠性，可看「大模型服务上线」。进入课程前核对先修与实验环境。",
+    "links": [
+      {
+        "label": "推理加速",
+        "href": "/courses/p1-inference-specialty"
+      },
+      {
+        "label": "服务上线",
+        "href": "/courses/p2-inference-system"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "platform-path",
+    "question": "想学 GPU 算力调度或昇腾适配，选哪门？",
+    "aliases": [
+      "想学GPU平台",
+      "Kubernetes GPU调度",
+      "昇腾适配课"
+    ],
+    "answer": "可以看「GPU 与昇腾实战」。课程先修为Linux + Docker + Kubernetes 基础。先看平台部署和异构适配内容，再按设备、运行时、资源和验收要求检查自己的环境。",
+    "links": [
+      {
+        "label": "GPU 与昇腾课程",
+        "href": "/courses/p3-platform-system"
+      },
+      {
+        "label": "专业工程地图",
+        "href": "/curriculum"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "training-path",
+    "question": "想学分布式训练或 RL Infra，能直接选吗？",
+    "aliases": [
+      "分布式训练先修",
+      "RL Infra 技术评估",
+      "训练实战有没有门槛"
+    ],
+    "answer": "「大模型训练实战」需要 PyTorch 训练和多卡基础，并有技术评估。建议先看训练样课和项目要求，再提交已有训练经验、能投入的时间以及设备环境供运营核对。",
+    "links": [
+      {
+        "label": "训练课程与先修",
+        "href": "/courses/p4-training-rl-infra"
+      },
+      {
+        "label": "咨询先修",
+        "href": "/support?topic=course&course=p4-training-rl-infra#request"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "planned-products",
+    "question": "模型基础、PyTorch 基础或 Agent 系统课能报名吗？",
+    "aliases": [
+      "模型基础课何时上线",
+      "Agent系统课能报名吗",
+      "PyTorch基础独立课上线了吗"
+    ],
+    "answer": "这些独立课程可以先看规划页上的目标、先修和现有学习建议。若计划近期开始学习，可先从课程目录筛选已经开放的相关内容，具体上架时间以课程页更新为准。",
+    "links": [
+      {
+        "label": "专业工程地图",
+        "href": "/curriculum"
+      },
+      {
+        "label": "模型基础规划",
+        "href": "/courses/model-foundations"
+      },
+      {
+        "label": "PyTorch 基础规划",
+        "href": "/courses/pytorch-training-basics"
+      },
+      {
+        "label": "Agent 系统规划",
+        "href": "/courses/agent-systems"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "choose-workspace",
+    "question": "没 GPU 能学吗？CPU 和 GPU 沙箱怎么选？",
+    "aliases": [
+      "需要自己购买GPU吗",
+      "没有显卡能学吗",
+      "CPU沙箱免费吗"
+    ],
+    "answer": "可先阅读样课、做方案推演和 CPU 示例。课程页标有免费 CPU 沙箱时可按该课说明使用。需要 GPU 的实验，请在对应课程「实战环境」区块核对卡型、额度和使用条件，按实验任务选环境。",
+    "links": [
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "实战环境指南",
+        "href": "/workspaces/guide"
+      },
+      {
+        "label": "我的实战环境",
+        "href": "/workspaces"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "workspace-access",
+    "question": "实战环境怎么启动？",
+    "aliases": [
+      "怎么开实验环境",
+      "打开云上VS Code",
+      "实验代码在哪里"
+    ],
+    "answer": "登录后进入「我的实战环境」，按课程选择启动。环境就绪后点击「打开环境」，在浏览器版 VS Code 中按讲义运行预置代码。需要随课额度的环境会按对应权限开通。",
+    "links": [
+      {
+        "label": "我的实战环境",
+        "href": "/workspaces"
+      },
+      {
+        "label": "实战环境指南",
+        "href": "/workspaces/guide"
+      }
+    ],
+    "topic": "account"
+  },
+  {
+    "id": "workspace-troubleshoot",
+    "question": "实战环境排队、停了或打不开怎么办？",
+    "aliases": [
+      "GPU排队怎么办",
+      "实验环境打不开",
+      "GPU额度用完了"
+    ],
+    "answer": "请先在「我的实战环境」检查状态、剩余额度和错误提示。排队时等待系统补位，已挂起时按页面提示恢复。重置会恢复课程预置状态，请先下载自己的作品。仍打不开或需要补额度时，可以提交课程、状态和错误摘要供人工核查。",
+    "links": [
+      {
+        "label": "查看环境状态",
+        "href": "/workspaces"
+      },
+      {
+        "label": "实战环境指南",
+        "href": "/workspaces/guide"
+      },
+      {
+        "label": "人工工单",
+        "href": "/support#request"
+      }
+    ],
+    "topic": "account"
+  },
+  {
+    "id": "project-assessment",
+    "question": "工程课的项目怎样算通过？",
+    "aliases": [
+      "项目验收标准",
+      "怎么证明我学会了",
+      "可以做作品集吗"
+    ],
+    "answer": "先查对应课的作品要求。工程项目通常要保留输入、代码版本、复现步骤、测试数据和方案取舍。可以对照公开验收标准自检，课程总成绩或人工评审按对应课程和班期安排。",
+    "links": [
+      {
+        "label": "作品验收标准",
+        "href": "/projects"
+      },
+      {
+        "label": "课程目录",
+        "href": "/courses#course-directory"
+      }
+    ],
+    "topic": "course"
+  },
+  {
+    "id": "camp-office",
+    "question": "WorkBuddy 办公实战营学什么？",
+    "aliases": [
+      "WorkBuddy实战营适合谁",
+      "办公训战营学什么"
+    ],
+    "answer": "这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「会复制粘贴文字即可，无需编程基础。」课程成果包括周报、会议行动清单与可复用的办公流程。可以先体验公开课例，再确认个人或团队班期。",
+    "links": [
+      {
+        "label": "课程详情",
+        "href": "/workbuddy-camp"
+      },
+      {
+        "label": "公开课例",
+        "href": "/guided-practice/meeting-actions"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-content",
+    "question": "AI 内容创作训战营学什么？",
+    "aliases": [
+      "内容创作训练营适合谁",
+      "短视频内容创作班"
+    ],
+    "answer": "这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「无需 AI 或剪辑经验，带一个希望创作的主题即可。」课程成果包括选题库、文案、短视频脚本和内容发布流程。可以先体验公开课例，再确认个人或团队班期。",
+    "links": [
+      {
+        "label": "课程详情",
+        "href": "/content-creator-camp"
+      },
+      {
+        "label": "公开课例",
+        "href": "/content-creator-camp#samples"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-data",
+    "question": "AI 数据决策训战营学什么？",
+    "aliases": [
+      "数据决策营适合谁",
+      "不懂编程学数据决策"
+    ],
+    "answer": "这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「能读懂简单表格即可，无需编程基础。」课程成果包括口径清楚、结果可复核的数据分析与决策汇报。可以先体验公开课例，再确认个人或团队班期。",
+    "links": [
+      {
+        "label": "课程详情",
+        "href": "/data-decision-camp"
+      },
+      {
+        "label": "公开课例",
+        "href": "/data-decision-camp#samples"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-code",
+    "question": "AI 编程入门训战营学什么？",
+    "aliases": [
+      "零基础编程训战营",
+      "AI编程班适合谁"
+    ],
+    "answer": "这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「会使用电脑和浏览器即可，无需编程基础。」课程成果包括个人网站、自动化脚本与一个可运行的小工具。可以先体验公开课例，再确认个人或团队班期。",
+    "links": [
+      {
+        "label": "课程详情",
+        "href": "/code-starter-camp"
+      },
+      {
+        "label": "公开课例",
+        "href": "/code-starter-camp#samples"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-brand",
+    "question": "AI 个人品牌训战营学什么？",
+    "aliases": [
+      "个人品牌训练营适合谁",
+      "做IP和内容矩阵有哪些课"
+    ],
+    "answer": "这门训战营面向希望完成实际任务的学习者。开始前建议具备的条件是「准备一个想长期经营的专业方向或业务场景。」课程成果包括个人定位、内容矩阵与一套可复查的运营方案。可以先体验公开课例，再确认个人或团队班期。",
+    "links": [
+      {
+        "label": "课程详情",
+        "href": "/personal-brand-camp"
+      },
+      {
+        "label": "公开课例",
+        "href": "/personal-brand-camp#samples"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-format",
+    "question": "训战营是线上还是线下？",
+    "aliases": [
+      "训战营怎么上课",
+      "三天班怎么安排",
+      "线下集训时长"
+    ],
+    "answer": "训战营页面展示三天集中实战的学习安排，围绕指定任务跟练、复核与验收。实际开课形式、每日安排、授课地点和出勤要求请在报名咨询时核对。想先自行体验的同学可以从公开样课开始。",
+    "links": [
+      {
+        "label": "入门与训战营",
+        "href": "/courses#beginner"
+      },
+      {
+        "label": "个人班期咨询",
+        "href": "/support?topic=enrollment#request"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "class-date",
+    "question": "怎么报名？下一期什么时候开？",
+    "aliases": [
+      "怎么报名",
+      "下个月有班吗",
+      "武汉什么时候开班",
+      "班期地点和剩余名额"
+    ],
+    "answer": "在对应训战营页面点「咨询个人班期」或「咨询团队版」，表单会带上课程和咨询对象。请写明意向城市、可参加时间和学习目标，便于确认实际开班与席位。提交工单可拿到编号。",
+    "links": [
+      {
+        "label": "入门与训战营",
+        "href": "/courses#beginner"
+      },
+      {
+        "label": "班期工单",
+        "href": "/support?topic=enrollment#request"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "camp-pricing",
+    "question": "训战营多少钱？有早鸟价吗？",
+    "aliases": [
+      "个人班费用",
+      "有早鸟优惠吗",
+      "训战营价目表"
+    ],
+    "answer": "课程页价格用于选课参考。个人班实际费用、优惠和服务请以确认的班期及结算说明为准。团队培训还需要按人数、交付范围和技术环境确定方案。",
+    "links": [
+      {
+        "label": "入门与训战营",
+        "href": "/courses#beginner"
+      },
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "咨询价格与班期",
+        "href": "/support?topic=enrollment#request"
+      }
+    ],
+    "topic": "enrollment"
+  },
+  {
+    "id": "team-pilot",
+    "question": "可以给公司做团队培训吗？",
+    "aliases": [
+      "企业内训怎么做",
+      "团队培训",
+      "公司培训方案"
+    ],
+    "answer": "可以按团队的真实任务设计小范围试点。业务团队可以从销售周报和复核流程入手，技术团队可以从可检验的知识库问答入手。先确认目标、参与者、工具环境和验收人，再讨论课程与交付安排。",
+    "links": [
+      {
+        "label": "团队培训",
+        "href": "/teams"
+      },
+      {
+        "label": "团队试点资料",
+        "href": "/teams#team-materials"
+      },
+      {
+        "label": "提交团队试点",
+        "href": "/support?topic=team&audience=team#request"
+      }
+    ],
+    "topic": "team"
+  },
+  {
+    "id": "team-deliverables",
+    "question": "团队试点交付什么？怎样验收？",
+    "aliases": [
+      "团队培训产出",
+      "企业项目怎么验收",
+      "课后有没有复测"
+    ],
+    "answer": "团队页展示的试点方案包含一份作品、一张验收表和一套交接材料。训练前记录起点，训练中做作品并评审，结课核对证据，课后按约定换材料复测。具体轮次和交付深度以该次方案为准。",
+    "links": [
+      {
+        "label": "团队培训",
+        "href": "/teams"
+      },
+      {
+        "label": "团队试点资料",
+        "href": "/teams#team-materials"
+      }
+    ],
+    "topic": "team"
+  },
+  {
+    "id": "team-templates",
+    "question": "团队试点资料有哪些？可以先下载吗？",
+    "aliases": [
+      "怎么下载团队验收表",
+      "试点计划模板",
+      "企业培训成果示例"
+    ],
+    "answer": "团队培训页提供试点计划、成果验收表和填写示例，可先下载用于内部讨论。填写示例使用演示材料，便于参考写法和证据录入方式。",
+    "links": [
+      {
+        "label": "团队试点资料",
+        "href": "/teams#team-materials"
+      }
+    ],
+    "topic": "team"
+  },
+  {
+    "id": "team-how-to-submit",
+    "question": "提交企业需求需要准备什么？",
+    "aliases": [
+      "企业咨询填什么",
+      "企业项目怎么报价",
+      "可以用我们公司的材料吗"
+    ],
+    "answer": "可以准备试点任务、参与人数、工具或算力环境、预计时间和验收人。企业材料请先确认授权并脱敏。详细报价、数据权限和是否能使用真实系统由双方沟通确认。",
+    "links": [
+      {
+        "label": "发起团队试点",
+        "href": "/support?topic=team&audience=team#request"
+      },
+      {
+        "label": "团队试点资料",
+        "href": "/teams#team-materials"
+      }
+    ],
+    "topic": "team"
+  },
+  {
+    "id": "register",
+    "question": "没有账号，怎么注册和登录？",
+    "aliases": [
+      "如何注册账号",
+      "登录要邮箱吗",
+      "怎么登录"
+    ],
+    "answer": "在登录页输入中国大陆手机号并获取短信验证码，首次登录会自动注册。已购买课程时，请用下单手机号进入「我的学习」。公开样课可以直接浏览。",
+    "links": [
+      {
+        "label": "登录 / 注册",
+        "href": "/login"
+      },
+      {
+        "label": "我的学习",
+        "href": "/learn"
+      }
+    ],
+    "topic": "account"
+  },
+  {
+    "id": "sms-help",
+    "question": "收不到验证码怎么办？",
+    "aliases": [
+      "验证码收不到",
+      "短信不来",
+      "登录验证码失败"
+    ],
+    "answer": "请核对手机号，检查系统或运营商的短信拦截，等待 60 秒后再尝试发送。如果仍失败，可以提交工单说明错误提示和发生时间。请妥善保管你的短信验证码。",
+    "links": [
+      {
+        "label": "登录 / 注册",
+        "href": "/login"
+      },
+      {
+        "label": "登录问题工单",
+        "href": "/support?topic=account#request"
+      }
+    ],
+    "topic": "account"
+  },
+  {
+    "id": "course-entitlements",
+    "question": "付费后去哪里学习？",
+    "aliases": [
+      "买了课怎么看",
+      "付费课程入口",
+      "我的课在哪里"
+    ],
+    "answer": "用下单手机号登录后进入「我的学习」，选择对应课程。付款确认后会开通订单所含的课程权限。若付款渠道已显示成功但课程未出现，请提交课程名和订单号核对。",
+    "links": [
+      {
+        "label": "我的学习",
+        "href": "/learn"
+      },
+      {
+        "label": "课程访问工单",
+        "href": "/support?topic=account#request"
+      }
+    ],
+    "topic": "account"
+  },
+  {
+    "id": "delivery-scope",
+    "question": "买的是直播、录播，还是图文？",
+    "aliases": [
+      "买到的是图文课还是录播",
+      "有老师答疑和作业批改吗",
+      "课可以一直看吗"
+    ],
+    "answer": "课程页面提供图文讲义、实验、自检和作品验收说明。直播、回放、讲师答疑、作业批改、访问期限和随课环境，以具体课程和订单列出的交付范围为准。付款前请核对需要的服务。",
+    "links": [
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "课程目录",
+        "href": "/courses#course-directory"
+      }
+    ],
+    "topic": "payment"
+  },
+  {
+    "id": "fieldguide-contents",
+    "question": "AI 工程图解手册包含什么？",
+    "aliases": [
+      "99元资料包",
+      "资料包多少页",
+      "手册有哪些PDF"
+    ],
+    "answer": "图解资料包有 3 份 PDF，共 277 页，资料页标价 ¥99，适合个人离线自学。可以先看公开内页。视频、人工答疑与 GPU 服务需按对应课程另行确认。",
+    "links": [
+      {
+        "label": "资料包与内页",
+        "href": "/fieldguide#inside"
+      },
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      }
+    ],
+    "topic": "payment"
+  },
+  {
+    "id": "fieldguide-download",
+    "question": "付款后怎么下载资料包？",
+    "aliases": [
+      "付款后怎么下载",
+      "购买手册后在哪下载",
+      "PDF下载不动"
+    ],
+    "answer": "用购买时的手机号登录，到「我的学习」打开图解手册下载。资料包约 447 MB，建议在电脑或稳定的 Wi-Fi 下操作。系统显示已付款却无法下载时，请提交课程名称、订单号和错误提示。",
+    "links": [
+      {
+        "label": "进入手册学习页",
+        "href": "/learn/ai-infra-fieldguide"
+      },
+      {
+        "label": "下载问题工单",
+        "href": "/support?topic=payment&course=ai-infra-fieldguide#request"
+      }
+    ],
+    "topic": "payment"
+  },
+  {
+    "id": "order-and-payment",
+    "question": "怎么付款？已经扣款还显示待付款怎么办？",
+    "aliases": [
+      "怎么下单",
+      "付款成功但没有课程",
+      "重复扣款",
+      "订单还是未支付"
+    ],
+    "answer": "请在课程确认页核对实际金额、交付范围和服务说明，按页面显示的渠道付款。已经扣款但订单状态未更新时，先核对原支付渠道的记录，再提交订单号和错误提示供运营核查。确认原订单前请保留支付记录。",
+    "links": [
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "支付问题工单",
+        "href": "/support?topic=payment#request"
+      }
+    ],
+    "topic": "payment"
+  },
+  {
+    "id": "refund-request",
+    "question": "如何申请退款？",
+    "aliases": [
+      "退费怎么申请",
+      "买错课想退",
+      "开课前能退款吗",
+      "能顺延或转让吗"
+    ],
+    "answer": "请在人工工单选择「退款与售后」，填写订单号、课程和诉求。退款、转让和顺延按购买时确认的订单或服务协议核实，运营会回复可选方案。",
+    "links": [
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      },
+      {
+        "label": "退款与售后工单",
+        "href": "/support?topic=refund#request"
+      }
+    ],
+    "topic": "refund"
+  },
+  {
+    "id": "refund-status",
+    "question": "退款多久到账？怎么查退款进度？",
+    "aliases": [
+      "退款还没到账",
+      "什么时候退回",
+      "查询退款进度"
+    ],
+    "answer": "可在原支付渠道查看退款记录。需要学院协助核实的，请提交订单号和现象。退款是否成功和实际到账时间以渠道记录为准。",
+    "links": [
+      {
+        "label": "退款进度工单",
+        "href": "/support?topic=refund#request"
+      },
+      {
+        "label": "购买与服务说明",
+        "href": "/purchase-guide"
+      }
+    ],
+    "topic": "refund"
+  },
+  {
+    "id": "receipt-invoice",
+    "question": "能开发票或对公付款吗？",
+    "aliases": [
+      "怎么开发票",
+      "需要公司抬头",
+      "支持对公打款么"
+    ],
+    "answer": "可以向运营咨询开票或对公办理方式。已有订单请在工单填写订单号并说明需求，先确认适用的购买渠道和所需资料，再通过运营给出的渠道办理。",
+    "links": [
+      {
+        "label": "订单及开票咨询",
+        "href": "/support?topic=payment#request"
+      },
+      {
+        "label": "企业培训咨询",
+        "href": "/support?topic=team&audience=team#request"
+      }
+    ],
+    "topic": "payment"
+  },
+  {
+    "id": "human-support",
+    "question": "怎样联系人工客服？",
+    "aliases": [
+      "转人工",
+      "联系运营",
+      "提交工单后怎么知道成功"
+    ],
+    "answer": "在「客服与课程咨询」选择问题类型，填写可回访的邮箱或中国大陆手机号及问题。页面显示「工单已收到」并生成编号后，运营可以在后台查看，再通过所留渠道联系你。请妥善保管验证码和支付密码。",
+    "links": [
+      {
+        "label": "人工工单",
+        "href": "/support#request"
+      }
+    ],
+    "topic": "other"
+  }
+]

@@ -1,13 +1,12 @@
 "use client";
 import {presentCourseData} from "./course-names";
+import { browserApiUrl, browserRoute, currentAppRoute } from "./browser-api";
 
 // Browser-side API client (learner app): attaches JWT, stores session.
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-
 export async function localCoursePreviewEnabled(): Promise<boolean> {
   try {
-    const response=await fetch(`${API_BASE}/learning/local-preview/status`,{cache:"no-store"});
+    const response=await fetch(browserApiUrl("/learning/local-preview/status"),{cache:"no-store"});
     return response.ok && (await response.json()).enabled===true;
   } catch {return false;}
 }
@@ -27,7 +26,7 @@ export const tokenStore = {
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const token = tokenStore.get();
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(browserApiUrl(path), {
     ...init,
     headers: {
       "Content-Type": "application/json",
@@ -37,8 +36,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (res.status === 401 && !path.startsWith("/auth/")) {
     tokenStore.clear();
-    const next = window.location.pathname + window.location.search;
-    window.location.href = `/login?next=${encodeURIComponent(next)}`;
+    window.location.href = browserRoute(`/login?next=${encodeURIComponent(currentAppRoute())}`);
     throw new Error("unauthorized");
   }
   if (!res.ok) {

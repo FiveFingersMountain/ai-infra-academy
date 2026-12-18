@@ -1,0 +1,71 @@
+{
+  "workbuddy-camp": {
+    "title": "WorkBuddy 办公实战营",
+    "result": "周报、会议行动清单与可复用的办公流程",
+    "prerequisite": "会复制粘贴文字即可，无需编程基础。",
+    "method": "三天线下集中实战，围绕文档、表格和汇报练习。",
+    "status": "查看班期",
+    "href": "/workbuddy-camp",
+    "sample": {
+      "label": "试做会议行动清单",
+      "href": "/guided-practice/meeting-actions"
+    },
+    "review": {
+      "label": "看质量核验课例",
+      "href": "/workbuddy-camp/lessons/quality-verification"
+    },
+    "topics": "AI 办公 提效 周报 会议纪要 表格 汇报 PPT WorkBuddy 会议行动清单"
+  },
+  "content-creator-camp": {
+    "title": "AI 内容创作训战营",
+    "result": "选题库、文案、短视频脚本和内容发布流程",
+    "prerequisite": "无需 AI 或剪辑经验，带一个希望创作的主题即可。",
+    "method": "从选题、创作到复核和发布，完成自己的内容工作流。",
+    "status": "查看班期",
+    "href": "/content-creator-camp",
+    "sample": {
+      "label": "看内容创作课例",
+      "href": "/content-creator-camp#samples"
+    },
+    "topics": "内容 创作 短视频 运营 小红书 宣传 文案 脚本 Imagen 图像"
+  },
+  "data-decision-camp": {
+    "title": "AI 数据决策训战营",
+    "result": "口径清楚、结果可复核的数据分析与决策汇报",
+    "prerequisite": "能读懂简单表格即可，无需编程基础。",
+    "method": "整理数据、明确统计口径、验证结论，再写决策汇报。",
+    "status": "查看班期",
+    "href": "/data-decision-camp",
+    "sample": {
+      "label": "看数据决策课例",
+      "href": "/data-decision-camp#samples"
+    },
+    "topics": "数据分析 Excel 表格 可视化 销售 决策 经营 报表"
+  },
+  "code-starter-camp": {
+    "title": "AI 编程入门训战营",
+    "result": "个人网站、自动化脚本与一个可运行的小工具",
+    "prerequisite": "会使用电脑和浏览器即可，无需编程基础。",
+    "method": "用 AI 辅助拆任务、读代码、排错和验收。",
+    "status": "查看班期",
+    "href": "/code-starter-camp",
+    "sample": {
+      "label": "看 AI 编程课例",
+      "href": "/code-starter-camp#samples"
+    },
+    "topics": "AI 编程 零基础 网站 HTML 脚本 自动化 小工具"
+  },
+  "personal-brand-camp": {
+    "title": "AI 个人品牌训战营",
+    "result": "个人定位、内容矩阵与一套可复查的运营方案",
+    "prerequisite": "准备一个想长期经营的专业方向或业务场景。",
+    "method": "从定位到内容制作和复盘，逐步完善品牌运营方案。",
+    "status": "查看班期",
+    "href": "/personal-brand-camp",
+    "sample": {
+      "label": "看品牌运营课例",
+      "href": "/personal-brand-camp#samples"
+    },
+    "topics": "品牌 内容矩阵 自媒体 私域 小红书 获客 运营"
+  }
+}

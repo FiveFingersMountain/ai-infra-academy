@@ -1,9 +1,8 @@
 "use client";
 import {presentCourseData} from "./course-names";
+import { browserApiUrl } from "./browser-api";
 
 // Shared API client + types for the workspace environment platform.
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
 export interface WorkspacePlan {
   course_slug: string;
@@ -52,7 +51,7 @@ export async function wsApi<T = unknown>(
   const auth = token !== undefined ? token : null;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (auth) headers.Authorization = `Bearer ${auth}`;
-  const res = await fetch(`${API_BASE}${path}`, { ...init, headers });
+  const res = await fetch(browserApiUrl(path), { ...init, headers });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     const detail =

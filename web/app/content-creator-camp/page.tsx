@@ -1,3 +1,6 @@
+import { supportHref } from "@/lib/support";
+import { CourseBrief } from "@/app/components/course-brief";
+import { beginnerCamps } from "@/lib/course-directory";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -167,6 +170,7 @@ export default function ContentCreatorCampPage() {
           </aside>
         </div>
       </section>
+      <CourseBrief brief={beginnerCamps["content-creator-camp"]} />
 
       <section className="cc-section cc-brand-gallery" aria-labelledby="cc-brand-gallery-title">
         <div className="container">
@@ -423,8 +427,8 @@ export default function ContentCreatorCampPage() {
                 <li>6 个月模板更新</li>
                 <li>校友答疑社群</li>
               </ul>
-              <Link href="/login?next=checkout/content-camp-personal" className="btn btn-primary cc-price-cta">
-                报名个人版 →
+              <Link href={supportHref("enrollment", "content-creator-camp", "personal")} className="btn btn-primary cc-price-cta">
+                咨询个人班期 →
               </Link>
             </article>
 
@@ -444,7 +448,7 @@ export default function ContentCreatorCampPage() {
                 <li>团队进度看板</li>
                 <li>6 个月模板更新</li>
               </ul>
-              <Link href="/login?next=checkout/content-camp-team" className="btn btn-primary cc-price-cta">
+              <Link href={supportHref("team", "content-creator-camp", "team")} className="btn btn-primary cc-price-cta">
                 咨询团队版 →
               </Link>
             </article>

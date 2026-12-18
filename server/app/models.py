@@ -70,6 +70,32 @@ class SmsLoginChallenge(Base):
     code_digest: Mapped[str | None] = mapped_column(String(64))
 
 
+class SupportRequest(Base):
+    __tablename__ = "support_requests"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    topic: Mapped[str] = mapped_column(String(20))
+    course: Mapped[str] = mapped_column(String(64))
+    audience: Mapped[str] = mapped_column(String(8))
+    contact: Mapped[str] = mapped_column(String(160), index=True)
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_now, index=True)
+    handled_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
+    revision: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class SupportNotification(Base):
+    __tablename__ = "support_notifications"
+
+    ticket_id: Mapped[str] = mapped_column(
+        ForeignKey("support_requests.id", ondelete="CASCADE"), primary_key=True,
+    )
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime, default=_now, index=True)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
 class Course(Base):
     __tablename__ = "courses"
 
@@ -139,6 +165,7 @@ class Order(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
     paid_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     refund_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    refund_reference: Mapped[str | None] = mapped_column(String(96), nullable=True)
 
     user: Mapped[User] = relationship(back_populates="orders")
     course: Mapped[Course] = relationship()
@@ -191,6 +218,7 @@ class AdminUser(Base):
     username: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     password_hash: Mapped[str] = mapped_column(String(200))
     role: Mapped[AdminRole] = mapped_column(SAEnum(AdminRole), default=AdminRole.OPS)
+    token_version: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
 
 

@@ -1,29 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AnalyticsPanel } from "./analytics";
 import { WorkspacePanel } from "./workspace-panel";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-
-async function adminApi<T = unknown>(path: string, init?: RequestInit): Promise<T> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("admin_token") : null;
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
-  if (res.status === 401) {
-    window.location.href = "/admin/login";
-    throw new Error("unauthorized");
-  }
-  if (!res.ok) throw new Error(`request failed: ${res.status}`);
-  return (await res.json()) as T;
-}
+import { SupportInbox } from "./support-inbox";
+import { Operations } from "./operations";
+import { CourseReview } from "./course-review";
+import { adminApi, adminLoginHref } from "./admin-api";
+import { PasswordSettings } from "./password-settings";
+import "./mobile-operations.css";
 
 interface Totals {
   users: number;
@@ -34,60 +21,105 @@ interface Totals {
 }
 
 const TABS = [
-  { key: "dashboard", label: "数据看板" },
-  { key: "analytics", label: "运营数据" },
-  { key: "workspaces", label: "算力环境" },
-  { key: "courses", label: "课程管理" },
-  { key: "orders", label: "订单" },
-  { key: "learners", label: "学员" },
-  { key: "content", label: "内容分发" },
-  { key: "coursegen", label: "课程生成" },
+  { key: "operations", label: "待办", operator: true, primary: true },
+  { key: "support", label: "客服工单", operator: true, primary: true },
+  { key: "enterprise", label: "企业咨询", operator: true, primary: true },
+  { key: "review", label: "上架审核", operator: true, primary: true },
+  { key: "courses", label: "课程管理", operator: false, primary: false },
+  { key: "orders", label: "订单", operator: false, primary: false },
+  { key: "workspaces", label: "算力环境", operator: true, primary: false },
+  { key: "dashboard", label: "数据看板", operator: false, primary: false },
+  { key: "analytics", label: "运营数据", operator: false, primary: false },
+  { key: "learners", label: "学员", operator: false, primary: false },
+  { key: "content", label: "内容分发", operator: false, primary: false },
+  { key: "coursegen", label: "课程生成", operator: false, primary: false },
 ] as const;
+
+type Tab = (typeof TABS)[number]["key"];
+type AdminProfile = { role: "owner" | "ops" | "ta"; username: string };
 
 export default function AdminPage() {
   const router = useRouter();
-  const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("dashboard");
+  const [profile, setProfile] = useState<AdminProfile | null>(null);
+  const [error, setError] = useState("");
+  const [tab, setTab] = useState<Tab>("operations");
+  const [ticketId, setTicketId] = useState<string>();
 
   useEffect(() => {
-    if (!localStorage.getItem("admin_token")) router.push("/admin/login");
+    if (!localStorage.getItem("admin_token")) {
+      router.replace(adminLoginHref());
+      return;
+    }
+    const controller = new AbortController();
+    adminApi<AdminProfile>("/admin/me", { signal: controller.signal }).then((account) => {
+      if (controller.signal.aborted) return;
+      const params = new URLSearchParams(window.location.search);
+      const requested = TABS.find((item) => item.key === params.get("tab") && (!item.operator || account.role !== "ta"));
+      setTab(requested?.key ?? (account.role === "ta" ? "dashboard" : "operations"));
+      setTicketId(params.get("ticket") ?? undefined);
+      setProfile(account);
+    }).catch((reason: Error) => { if (!controller.signal.aborted) setError(reason.message); });
+    return () => controller.abort();
   }, [router]);
 
+  function navigate(nextTab: Tab, nextTicket?: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", nextTab);
+    if (nextTicket) url.searchParams.set("ticket", nextTicket);
+    else url.searchParams.delete("ticket");
+    window.history.replaceState(null, "", url);
+    setTab(nextTab);
+    setTicketId(nextTicket);
+    window.scrollTo({ top: 0 });
+  }
+
+  function signOut() {
+    localStorage.removeItem("admin_token");
+    router.replace("/admin/login");
+  }
+
+  if (!profile) return <div className="container ops-load" role="status">{error || "正在读取运营账号…"}</div>;
+  const canOperate = profile.role !== "ta";
+  const visibleTabs = TABS.filter((item) => !item.operator || canOperate);
+  const primary = visibleTabs.filter((item) => item.primary);
+  const other = visibleTabs.filter((item) => !item.primary);
+
   return (
-    <div className="admin-shell">
-      <aside className="admin-side">
-        <h2 style={{ fontSize: 17, padding: "20px 20px 12px" }}>运营后台</h2>
-        <nav>
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              className={`side-item ${tab === t.key ? "active" : ""}`}
-              onClick={() => setTab(t.key)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
-        <button
-          className="side-item"
-          style={{ marginTop: "auto", color: "#f87171" }}
-          onClick={() => {
-            localStorage.removeItem("admin_token");
-            router.push("/admin/login");
-          }}
-        >
-          退出
-        </button>
+    <div className="admin-shell ops-shell">
+      <aside className="admin-side ops-desktop-nav">
+        <div className="ops-account"><strong>HoBel 运营后台</strong><span>{profile.username}</span></div>
+        <nav aria-label="后台功能">{visibleTabs.map((item) => (
+          <button key={item.key} type="button" className={`side-item ${tab === item.key ? "active" : ""}`} aria-current={tab === item.key ? "page" : undefined} onClick={() => navigate(item.key)}>{item.label}</button>
+        ))}</nav>
+        <PasswordSettings onChanged={() => router.replace("/admin/login?password=changed")} />
+        <button className="side-item ops-signout" type="button" onClick={signOut}>退出</button>
       </aside>
-      <main className="admin-main">
+      <header className="ops-mobile-nav">
+        <div className="ops-account"><strong>HoBel 运营后台</strong><button type="button" onClick={signOut}>退出</button></div>
+        {primary.length > 0 && <nav aria-label="常用功能">{primary.map((item) => (
+          <button key={item.key} type="button" aria-current={tab === item.key ? "page" : undefined} onClick={() => navigate(item.key)}>{item.label}</button>
+        ))}</nav>}
+        <div className="ops-tools">
+          <PasswordSettings onChanged={() => router.replace("/admin/login?password=changed")} />
+          <label><span className="sr-only">更多运营功能</span><select value={other.some((item) => item.key === tab) ? tab : ""} onChange={(event) => { if (event.target.value) navigate(event.target.value as Tab); }}>
+            <option value="">更多运营功能</option>
+            {other.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+          </select></label>
+          <details><summary>添加到主屏幕</summary><p>iPhone 在 Safari 分享菜单选择「添加到主屏幕」。安卓在 Chrome 菜单选择「安装和创建快捷方式」。</p></details>
+        </div>
+      </header>
+      <div className="admin-main ops-main">
+        {tab === "operations" && <Operations onOpen={navigate} />}
         {tab === "dashboard" && <Dashboard />}
         {tab === "analytics" && <AnalyticsPanel />}
         {tab === "workspaces" && <WorkspacePanel />}
-        {tab === "courses" && <Courses />}
-        {tab === "orders" && <Orders />}
+        {(tab === "courses" || tab === "review") && <CourseReview key={tab} pendingOnly={tab === "review"} canOperate={canOperate} canDecide={profile.role === "owner"} />}
+        {tab === "orders" && <Orders canOperate={canOperate} />}
+        {(tab === "support" || tab === "enterprise") && <SupportInbox key={tab} ticketId={ticketId} enterprise={tab === "enterprise"} selectTicket={(id) => navigate(tab, id)} />}
         {tab === "learners" && <Learners />}
         {tab === "content" && <ContentDist />}
         {tab === "coursegen" && <CourseGen />}
-      </main>
+      </div>
     </div>
   );
 }
@@ -154,109 +186,86 @@ function Bars({ data }: { data: [string, number][] }) {
   );
 }
 
-/* ---------------- Courses ---------------- */
-
-interface AdminCourse {
-  id: number;
-  slug: string;
-  title: string;
-  price_cents: number;
-  published: boolean;
-  difficulty: string;
-}
-
-function Courses() {
-  const [list, setList] = useState<AdminCourse[] | null>(null);
-  const [saving, setSaving] = useState<number | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    adminApi<AdminCourse[]>("/admin/courses").then(setList).catch((e) => setError(e.message));
-  }, []);
-
-  async function togglePublish(course: AdminCourse) {
-    setSaving(course.id);
-    setError("");
-    try {
-    await adminApi(`/admin/courses/${course.id}`, {
-      method: "PATCH",
-      body: JSON.stringify({
-        slug: course.slug,
-        title: course.title,
-        price_cents: course.price_cents,
-        published: !course.published,
-      }),
-    });
-    setList((prev) =>
-      prev ? prev.map((c) => (c.id === course.id ? { ...c, published: !c.published } : c)) : prev
-    );
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "保存失败");
-    } finally { setSaving(null); }
-  }
-
-  if (!list) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
-  return (
-    <section>
-      <h1 style={{ fontSize: 24, marginBottom: 20 }}>课程管理</h1>
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>ID</th><th>标题</th><th>Slug</th><th>价格</th><th>状态</th><th>操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          {list.map((c) => (
-            <tr key={c.id}>
-              <td>{c.id}</td>
-              <td>{c.title}</td>
-              <td style={{ color: "var(--text-dim)" }}>{c.slug}</td>
-              <td>¥{(c.price_cents / 100).toFixed(0)}</td>
-              <td>
-                <span className={c.published ? "badge-free" : "badge-lock"}>
-                  {c.published ? "已上架" : "草稿"}
-                </span>
-              </td>
-              <td>
-                <button className="btn btn-ghost" onClick={() => togglePublish(c)} disabled={saving === c.id}>
-                  {c.published ? "下架" : "上架"}
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
-}
-
 /* ---------------- Orders ---------------- */
 
-function Orders() {
+function Orders({ canOperate }: { canOperate: boolean }) {
   const [error, setError] = useState("");
-  const [data, setData] = useState<{ total: number; items: Record<string, string | number>[] } | null>(null);
+  const [recording, setRecording] = useState("");
+  const [data, setData] = useState<{ total: number; items: Record<string, string | number | null>[] } | null>(null);
   useEffect(() => {
-    adminApi<{ total: number; items: Record<string, string | number>[] }>("/admin/orders")
+    adminApi<{ total: number; items: Record<string, string | number | null>[] }>("/admin/orders")
       .then(setData)
       .catch((e) => setError(e.message));
   }, []);
+
+  async function recordRefund(event: FormEvent<HTMLFormElement>, orderNo: string) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (recording || form.get("confirmed") !== "on") return;
+    const reference = String(form.get("reference") ?? "").trim();
+    setRecording(orderNo);
+    setError("");
+    try {
+      const updated = await adminApi<{ status: string; refund_reference: string }>(
+        `/admin/orders/${encodeURIComponent(orderNo)}/refund`,
+        { method: "POST", body: JSON.stringify({ reference, confirmed: true }) },
+      );
+      setData((current) => current && {
+        ...current,
+        items: current.items.map((order) => order.order_no === orderNo ? { ...order, ...updated } : order),
+      });
+    } catch {
+      setError("退款登记失败，请核对订单状态和退款凭证号。");
+    } finally {
+      setRecording("");
+    }
+  }
+
   if (!data) return <p className="empty-hint" role="status">{error || "加载中…"}</p>;
   return (
     <section>
       <h1 style={{ fontSize: 24, marginBottom: 20 }}>订单（共 {data.total}）</h1>
-      <table className="admin-table">
+      {error && <p role="alert">{error}</p>}
+      <div className="ops-order-list">
+        {data.items.map((o) => (
+          <article className="ops-card ops-order-card" key={String(o.order_no)}>
+            <div className="ops-section-head"><strong>订单 {o.order_no}</strong><span className="ops-state">{({ paid: "已支付", pending: "待支付", refunded: "已退款", closed: "已关闭" } as Record<string, string>)[String(o.status)] ?? o.status}</span></div>
+            <dl><div><dt>用户</dt><dd>#{o.user_id}</dd></div><div><dt>金额</dt><dd>¥{(Number(o.amount_cents) / 100).toFixed(2)}</dd></div><div><dt>渠道</dt><dd>{o.channel === "wechat" ? "微信支付" : o.channel === "alipay" ? "支付宝" : o.channel}</dd></div><div><dt>时间</dt><dd>{String(o.created_at).slice(0, 16)}</dd></div></dl>
+            {canOperate && o.status === "paid" ? <details>
+              <summary>登记已成功的原路退款</summary>
+              <form className="ops-form" onSubmit={(event) => recordRefund(event, String(o.order_no))}>
+                <p>请先在原支付渠道确认退款成功。登记后会撤销课程访问权限。</p>
+                <label>退款凭证号 <input name="reference" required minLength={4} maxLength={96} /></label>
+                <label className="ops-confirm"><input name="confirmed" type="checkbox" required />已在原支付渠道确认退款成功</label>
+                <button type="submit" className="btn btn-ghost" disabled={Boolean(recording)}>确认登记</button>
+              </form>
+            </details> : o.refund_reference && <p>退款凭证：{o.refund_reference}</p>}
+          </article>
+        ))}
+      </div>
+      {/* Desktop table retained for wide screens. */}
+      <table className="admin-table ops-order-table">
         <thead>
-          <tr><th>订单号</th><th>用户</th><th>金额</th><th>状态</th><th>渠道</th><th>时间</th></tr>
+          <tr><th>订单号</th><th>用户</th><th>金额</th><th>状态</th><th>渠道</th><th>时间</th><th>退款登记</th></tr>
         </thead>
         <tbody>
           {data.items.map((o) => (
             <tr key={String(o.order_no)}>
-              <td>{o.order_no}</td>
-              <td>#{o.user_id}</td>
-              <td>¥{(Number(o.amount_cents) / 100).toFixed(0)}</td>
-              <td>{o.status}</td>
-              <td>{o.channel}</td>
-              <td style={{ color: "var(--text-dim)" }}>{String(o.created_at).slice(0, 16)}</td>
+              <td data-label="订单号">{o.order_no}</td>
+              <td data-label="用户">#{o.user_id}</td>
+              <td data-label="金额">¥{(Number(o.amount_cents) / 100).toFixed(2)}</td>
+              <td data-label="状态">{({ paid: "已支付", pending: "待支付", refunded: "已退款", closed: "已关闭" } as Record<string, string>)[String(o.status)] ?? o.status}</td>
+              <td data-label="渠道">{o.channel === "wechat" ? "微信支付" : o.channel === "alipay" ? "支付宝" : o.channel}</td>
+              <td data-label="时间">{String(o.created_at).slice(0, 16)}</td>
+              <td>{canOperate && o.status === "paid" ? <details>
+                <summary>登记已成功的原路退款</summary>
+                <form className="ops-form" onSubmit={(event) => recordRefund(event, String(o.order_no))}>
+                  <p>请先在原支付渠道确认退款成功。登记后会撤销课程访问权限。</p>
+                  <label>退款凭证号 <input name="reference" required minLength={4} maxLength={96} /></label>
+                  <label className="ops-confirm"><input name="confirmed" type="checkbox" required />已在原支付渠道确认退款成功</label>
+                  <button type="submit" className="btn btn-ghost" disabled={Boolean(recording)}>确认登记</button>
+                </form>
+              </details> : o.refund_reference}</td>
             </tr>
           ))}
         </tbody>

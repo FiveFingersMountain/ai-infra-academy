@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me-jwt"
     jwt_expire_minutes: int = 60 * 24 * 14  # 14 days
     admin_session_secret: str = "change-me-admin"
+    admin_bootstrap_token: str = ""
 
     # Payments (fill with real credentials in prod)
     wechat_pay_mch_id: str = ""
@@ -85,6 +86,13 @@ class Settings(BaseSettings):
     wechat_mp_app_id: str = ""
     wechat_mp_secret: str = ""
     wechat_mp_thumb_media_id: str = ""  # permanent cover material id for draft/add
+
+    # Private WeCom group bot and public HTTPS admin entry for support alerts.
+    support_wecom_webhook: str = ""
+    support_admin_url: str = ""
+    support_ollama_url: str = ""
+    support_ollama_model: str = "qwen3:4b"
+    support_ai_rules: str = ""
 
     # Course material attachments root (code samples, zips). In prod this is
     # served by COS/CDN instead; the API route is a dev fallback.

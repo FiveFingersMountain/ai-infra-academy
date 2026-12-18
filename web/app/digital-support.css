@@ -1,0 +1,83 @@
+.ds-launcher {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 65;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #537495;
+    border-radius: 28px;
+    padding: 11px 16px;
+    min-height: 46px;
+    background: #10273f;
+    box-shadow: 0 4px 16px #10273f35;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ds-speech {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 16px;
+    border: 1px solid #f4b64f;
+    border-radius: 5px 5px 5px 1px;
+    color: #f4b64f;
+    line-height: 1;
+}
+
+.ds-dialog {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+    margin: 0;
+    width: min(404px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #c5d8e7;
+    border-radius: 16px;
+    background: #fff;
+    color: #153149;
+    box-shadow: 0 16px 42px #10273f4d;
+}
+
+.ds-dialog::backdrop { background: #10273f48; }
+.ds-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; color: #fff; background: #10273f; }
+.ds-dialog-header h2 { font-size: 18px; color: #fff; }
+.ds-dialog-header p { font-size: 13px; color: #d2e3f4; }
+.ds-close { min-width: 40px; min-height: 40px; padding: 0; border: 1px solid #7893ac; border-radius: 7px; color: #fff; background: transparent; font-size: 26px; cursor: pointer; }
+.ds-dialog-body { display: grid; gap: 12px; padding: 14px 16px 0; }
+.ds-prompts, .ds-links { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.ds-prompts button { min-height: 34px; padding: 4px 9px; border: 1px solid #b9d0e0; border-radius: 6px; background: #edf5fb; color: #154f80; font: inherit; font-size: 13px; cursor: pointer; }
+.ds-prompts button[aria-pressed="true"] { border-color: #235c92; background: #235c92; color: #fff; }
+.ds-answer { display: grid; gap: 5px; padding: 10px 12px; border-radius: 7px; background: #f2f6f8; font-size: 14px; overflow-wrap: anywhere; }
+.ds-question { color: #194d7e; }
+.ds-links a { color: #235c92; font-size: 14px; font-weight: 700; }
+.ds-query { display: flex; align-items: stretch; gap: 7px; padding: 14px 16px 0; }
+.ds-query .btn { flex-shrink: 0; padding-inline: 12px; }
+.ds-query input, .ds-request :is(input, select, textarea) { min-width: 0; border: 1px solid #a8c0cc; border-radius: 7px; padding: 8px 10px; color: #153149; background: #fff; font: inherit; }
+.ds-query input { width: 100%; font-size: 16px; }
+.ds-footnote { color: #405b6d; font-size: 12px; padding: 7px 16px 14px; }
+.ds-dialog :is(button, a, input):focus-visible, .ds-launcher:focus-visible { outline: 2px solid #d68a24; outline-offset: 2px; }
+
+.ds-request { display: grid; gap: 12px; max-width: 660px; padding: clamp(16px, 3vw, 28px); border: 1px solid #c5d8e7; border-radius: 10px; background: #f5f9fb; }
+.ds-request-fields { display: grid; gap: 12px; }
+.ds-request label:not(.ds-consent) { display: grid; gap: 3px; font-weight: 650; }
+.ds-request .ds-consent { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.ds-request textarea { min-height: 102px; resize: vertical; }
+.ds-request a { overflow-wrap: anywhere; }
+.ds-action-row { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.ds-ticket { overflow-wrap: anywhere; }
+.ds-admin-list { display: grid; gap: 10px; }
+.ds-admin-list .panel { min-width: 0; overflow-wrap: anywhere; }
+.ds-admin-list .panel p { margin-block: 5px; white-space: pre-wrap; }
+
+@media (max-width: 500px) {
+    .ds-launcher { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+    .ds-dialog { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+}

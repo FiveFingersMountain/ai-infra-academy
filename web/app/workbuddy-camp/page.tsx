@@ -1,3 +1,6 @@
+import { supportHref } from "@/lib/support";
+import { CourseBrief } from "@/app/components/course-brief";
+import { beginnerCamps } from "@/lib/course-directory";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -159,6 +162,7 @@ export default function WorkBuddyCampPage() {
           </aside>
         </div>
       </section>
+      <CourseBrief brief={beginnerCamps["workbuddy-camp"]} />
 
       <section className="camp-section camp-brand-gallery" aria-labelledby="camp-brand-gallery-title">
         <div className="container">
@@ -396,8 +400,8 @@ export default function WorkBuddyCampPage() {
                 <li>6 个月模板更新</li>
                 <li>校友答疑社群</li>
               </ul>
-              <Link href="/login?next=checkout/camp-personal" className="btn btn-primary camp-price-cta">
-                报名个人版 →
+              <Link href={supportHref("enrollment", "workbuddy-camp", "personal")} className="btn btn-primary camp-price-cta">
+                咨询个人班期 →
               </Link>
             </article>
 
@@ -417,7 +421,7 @@ export default function WorkBuddyCampPage() {
                 <li>团队进度看板</li>
                 <li>6 个月模板更新</li>
               </ul>
-              <Link href="/login?next=checkout/camp-team" className="btn btn-primary camp-price-cta">
+              <Link href={supportHref("team", "workbuddy-camp", "team")} className="btn btn-primary camp-price-cta">
                 咨询团队版 →
               </Link>
             </article>

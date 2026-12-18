@@ -1,133 +1,99 @@
 import Link from "next/link";
-import Image from "next/image";
-import { programs } from "@/lib/academy";
-import { guidedPractices } from "@/lib/learning-paths";
 import { ArchitectureCourseCard } from "./components/architecture";
-import { LearningPathCards, MeetingWorkSample, PracticeCard } from "./components/learning-paths";
-import { StudyAdvisor } from "./components/study-advisor";
+import { FAQ } from "./components/academy";
+import { CourseSystem, WorkExamples, getMeetingPractice } from "./components/course-system";
+import { CampaignShowcase } from "./components/course-poster";
+import { MeetingWorkSample } from "./components/meeting-work-sample";
+import { PracticeBand } from "./components/practice-band";
 import { InstructorStrip } from "./components/project-origin";
 import { QuickDiagnosis } from "./components/quick-diagnosis";
 import { ReviewQueue } from "./components/review-queue";
-import { PracticeBand } from "./components/practice-band";
-import { FAQ } from "./components/academy";
+import { StudyAdvisor } from "./components/study-advisor";
 import { TeachingEdge } from "./components/teaching-edge";
+import { programs } from "@/lib/academy";
 
-const featuredPrograms = ["rag", "p1", "p4"].map((sku) => programs.find((program) => program.sku === sku)!);
+const engineeringSelections = ["rag", "p1", "p3", "p4"]
+    .map((sku) => programs.find((program) => program.sku === sku)!);
 
 export default function HomePage() {
-  return (
-    <div className="ax-page lp-home paths-home">
-      <section className="container paths-hero">
-        <div className="paths-hero-copy">
-          <h1>从会用 AI，<br />到能交付项目。</h1>
-          <p>用 WorkBuddy 完成第一个办公任务，练会可复用的工作流，再按方向学习 AI 工程。</p>
-          <div className="paths-actions">
-            <Link href="/workbuddy-camp" className="btn btn-primary">WorkBuddy 实战营 <span aria-hidden="true">→</span></Link>
-            <Link href="#learning-levels" className="btn btn-ghost">查看三级课程</Link>
-          </div>
-        </div>
-        <MeetingWorkSample />
-      </section>
+    return (
+        <div className="ax-page paths-home hb-home">
+            <section className="hb-brand-stage" aria-labelledby="home-title">
+                <div className="container paths-hero hb-hero">
+                    <div className="paths-hero-copy">
+                        <span className="hb-eyebrow">HoBel AI Academy</span>
+                        <h1 id="home-title">从 AI 办公到<br />AI 工程实训</h1>
+                        <p>从手边的任务开始，练习做出成品、核对结果，再把方法用到新的工作和工程项目里。</p>
+                        <div className="paths-actions">
+                            <Link href="#try-a-task" className="btn btn-primary">先试做一道样课 <span aria-hidden="true">→</span></Link>
+                            <Link href="/courses" className="btn btn-ghost">浏览课程</Link>
+                        </div>
+                        <Link href="/teams" className="hb-text-link hb-hero-team">了解团队培训 <span aria-hidden="true">→</span></Link>
+                    </div>
+                    <MeetingWorkSample practice={getMeetingPractice()} />
+                </div>
+            </section>
 
-      <section className="container home-audience-paths" aria-labelledby="home-audience-title">
-        <div className="home-audience-heading">
-          <p className="professional-poster-eyebrow">选择适合自己的学习方式</p>
-          <h2 id="home-audience-title">你想解决一个岗位问题，还是深入 AI 工程？</h2>
-          <p>从真实任务开始，根据工作目标和技术基础进入不同的学习路径。</p>
-        </div>
-        <div className="home-audience-grid">
-          <article className="home-audience-card home-audience-business">
-            <span>企业团队 · 职场学习者</span>
-            <h3>把 AI 用进日常工作流程</h3>
-            <p>用办公、内容、数据和岗位实战练习，完成任务并检查结果，再沉淀可复用的模板与流程。</p>
-            <ul>
-              <li>适合业务岗位与团队培训</li>
-              <li>零基础可从免费任务开始</li>
-              <li>需要企业培训时，可先整理团队需求</li>
-            </ul>
-            <div className="home-audience-actions">
-              <Link href="/courses#beginner" className="btn btn-primary">按岗位目标选课 <span aria-hidden="true">→</span></Link>
-              <Link href="/about#contact" className="paths-link">了解团队培训咨询方式 ↗</Link>
-            </div>
-          </article>
-          <article className="home-audience-card home-audience-engineering">
-            <span>开发者 · AI 工程学习者</span>
-            <h3>构建并验证 AI 工程项目</h3>
-            <p>从先修和系统基础进入推理、算力平台或训练方向，通过实验、故障诊断与项目交付检验自己的方案。</p>
-            <ul>
-              <li>先读免费技术样课，确认内容深度</li>
-              <li>选择推理、平台或训练主线</li>
-              <li>课程先修和实训环境逐项说明</li>
-            </ul>
-            <div className="home-audience-actions">
-              <Link href="/courses#professional" className="btn btn-primary">浏览工程课程 <span aria-hidden="true">→</span></Link>
-              <Link href="/curriculum" className="paths-link">查看工程学习路线 ↗</Link>
-            </div>
-          </article>
-        </div>
-      </section>
+            <section className="container hb-section hb-pathways" id="applied-projects" aria-labelledby="home-audience-title">
+                <div className="hb-section-title"><div><h2 id="home-audience-title">按你想解决的问题选路线</h2></div></div>
+                <div className="home-audience-grid">
+                    <article className="home-audience-card home-audience-business">
+                        <span>办公与业务岗位</span>
+                        <h3>把日常任务做成可复用工作流</h3>
+                        <p>从会议、文档、报表和内容入手。学会说明要求、核对事实和数据，再带走模板与复核清单。</p>
+                        <div className="home-audience-actions">
+                            <Link href="/courses#beginner" className="hb-text-link">从入门任务开始 →</Link>
+                            <Link href="/courses?track=applied#course-directory" className="hb-text-link">按岗位选应用课 →</Link>
+                        </div>
+                    </article>
+                    <article className="home-audience-card home-audience-engineering">
+                        <span>开发者与工程团队</span>
+                        <h3>把模型应用做成可验证的系统</h3>
+                        <p>从 RAG、推理、算力平台或分布式训练选方向。用版本、实验记录和验收结果说明作品怎么运行。</p>
+                        <div className="home-audience-actions">
+                            <Link href="/courses?track=professional#course-directory" className="hb-text-link">筛选工程课程 →</Link>
+                            <Link href="/curriculum" className="hb-text-link">查看六层工程地图 →</Link>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-      <section className="container home-beginner-feature" aria-labelledby="home-beginner-title">
-        <div className="home-beginner-copy">
-          <p className="professional-poster-eyebrow">入门级 · 线下 WorkBuddy 训战营</p>
-          <h2 id="home-beginner-title">三天，从第一次使用 AI 到做出能复用的工作流程。</h2>
-          <p>华为退休金牌讲师线下带练，连续三天、每天十小时。拿真实办公任务练习，现场核验成果，带走模板、检查清单和自己的工作流。</p>
-          <div className="home-beginner-proof">
-            <span><strong>30 小时</strong>连续实战</span>
-            <span><strong>15 份</strong>课程模板</span>
-            <span><strong>6 个月</strong>案例模板更新</span>
-          </div>
-          <div className="paths-actions">
-            <Link href="/workbuddy-camp" className="btn btn-primary">查看训战营与真实课例 <span aria-hidden="true">→</span></Link>
-            <Link href="/courses#beginner" className="btn btn-ghost">浏览入门课程</Link>
-          </div>
-        </div>
-        <div className="home-beginner-posters">
-          <Link href="/courses#beginner" className="home-beginner-poster home-beginner-poster-main" aria-label="查看 AI 入门级课程地图和五个学习方向">
-            <Image src="/images/beginner-courses/overview.webp" alt="AI 入门课程地图：办公、内容创作、数据决策、编程和个人品牌" width={900} height={1599} sizes="(max-width: 700px) 42vw, 270px" />
-          </Link>
-          <Link href="/workbuddy-camp" className="home-beginner-poster home-beginner-poster-path" aria-label="查看 WorkBuddy 三天线下训战营">
-            <Image src="/workbuddy-camp/hobel-campaign-01.webp" alt="WorkBuddy 三天全封闭线下训战营介绍海报" width={720} height={1279} sizes="(max-width: 700px) 38vw, 240px" />
-          </Link>
-        </div>
-      </section>
-      <TeachingEdge />
-      <LearningPathCards />
-      <StudyAdvisor />
+            <CourseSystem />
+            <WorkExamples />
+            <CampaignShowcase />
+            <TeachingEdge />
 
-      <section className="paths-band" id="applied-projects">
-        <div className="container paths-section">
-          <div className="paths-section-heading paths-heading-action">
-            <div><h2>应用级项目</h2><p>选一个真实工作场景，从材料处理做到结果复核。</p></div>
-            <Link href="/courses#applied" className="paths-link">查看应用级项目 →</Link>
-          </div>
-          <div className="paths-grid paths-grid-two">
-            {guidedPractices.filter((practice) => practice.level === "applied").map((practice) => <PracticeCard key={practice.slug} practice={practice} />)}
-          </div>
-        </div>
-      </section>
+            <section className="container hb-section" id="popular-courses" aria-labelledby="hb-engineering-title">
+                <div className="hb-section-title">
+                    <div><h2 id="hb-engineering-title">专业工程的四个选课方向</h2><p>知识库、推理、平台和训练可以分别学习。进入课程先看先修、设备和结业作品。</p></div>
+                    <Link href="/curriculum" className="hb-text-link">查看专业学习顺序 →</Link>
+                </div>
+                <div className="ax-course-grid">
+                    {engineeringSelections.map((program) => <ArchitectureCourseCard key={program.sku} program={program} />)}
+                </div>
+            </section>
 
-      <section className="container paths-section" id="popular-courses">
-        <div className="paths-section-heading paths-heading-action">
-          <div><h2>专业级 AI 工程课程</h2><p>按知识库应用、推理优化或分布式训练选方向，查看先修与项目要求。</p></div>
-          <div className="paths-professional-links">
-            <Link href="/courses#professional" className="paths-link">浏览专业级课程 →</Link>
-            <Link href="/curriculum" className="paths-link">六层工程地图 →</Link>
-          </div>
-        </div>
-        <div className="ax-course-grid">{featuredPrograms.map((program) => <ArchitectureCourseCard key={program.sku} program={program} />)}</div>
-      </section>
+            <section className="container hb-section" aria-labelledby="home-team-title">
+                <div className="hb-team-callout">
+                    <div>
+                        <h2 id="home-team-title">团队培训从一个可验收的任务开始</h2>
+                        <p>业务团队可以练一项岗位流程，技术团队可以做一次工程试点。先对齐材料、成果和验收，再确定授课、辅导与课后复测安排。</p>
+                    </div>
+                    <Link href="/teams" className="btn btn-primary">查看团队试点与验收表 →</Link>
+                </div>
+            </section>
 
-      <PracticeBand />
-      <div className="container jg-strip-wrap"><InstructorStrip /></div>
-      <section className="container qd-wrap" id="quick-diagnosis">
-        <div className="ax-section-title">
-          <h2>专业级能力自测</h2>
-          <Link href="/assessment" className="paths-link">完整能力测评 →</Link>
+            <StudyAdvisor />
+            <PracticeBand />
+            <div className="container jg-strip-wrap"><InstructorStrip /></div>
+            <section className="container qd-wrap" id="quick-diagnosis">
+                <div className="ax-section-title">
+                    <h2>专业级能力自测</h2>
+                    <Link href="/assessment" className="paths-link">完整能力测评 →</Link>
+                </div>
+                <div className="qd-grid"><QuickDiagnosis /><ReviewQueue /></div>
+            </section>
+            <FAQ />
         </div>
-        <div className="qd-grid"><QuickDiagnosis /><ReviewQueue /></div>
-      </section>
-      <FAQ />
-    </div>
-  );
+    );
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { api, tokenStore } from "@/lib/client-api";
+import { legacyCampSupportHref, supportHref } from "@/lib/support";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -50,7 +52,10 @@ export default function LoginPage() {
       });
       tokenStore.set(res.access_token);
       const next = new URLSearchParams(window.location.search).get("next");
-      router.push(next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/learn");
+      const legacySlug = next?.match(/^\/?checkout\/([a-z-]+)\/?$/)?.[1];
+      const consultation = legacySlug && legacyCampSupportHref(legacySlug);
+      const appRoute = next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/learn";
+      router.push(consultation || appRoute);
     } catch (e) {
       setError(e instanceof Error ? e.message : "登录失败");
     } finally {
@@ -92,6 +97,7 @@ export default function LoginPage() {
         <button className="btn btn-primary" style={{ width: "100%" }} onClick={login} disabled={busy}>
           {busy ? "登录中…" : "登录"}
         </button>
+        <Link className="hb-text-link" href={supportHref("account")}>遇到登录问题？提交工单 →</Link>
       </div>
     </div>
   );

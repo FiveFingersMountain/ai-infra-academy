@@ -71,9 +71,17 @@ function createValidOut(outDir, basePath = "/ai-infra-academy") {
   // 必须页面
   writeHtml(outDir, "index.html", `<img src="${basePath}/images/hero.png">`);
   writeHtml(outDir, "courses.html", `<p>课程列表</p>`);
+  writeHtml(outDir, "course-materials.html", "<p>课程海报与路线图</p>");
   writeHtml(outDir, "workbuddy.html", `<p>WorkBuddy</p>`);
   writeHtml(outDir, "workbuddy-camp.html", `<p>Camp</p>`);
   writeHtml(outDir, "about.html", `<p>关于</p>`);
+  writeHtml(outDir, "support.html", `<p>客服与课程咨询</p>`);
+  writeHtml(outDir, "guided-practice/meeting-actions.html", "<p>会议行动清单</p>");
+  const teamFiles = ["team-pilot-plan.txt", "team-pilot-review.csv", "team-pilot-example.txt"];
+  writeHtml(outDir, "teams.html", teamFiles.map((file) => `<a href="${basePath}/downloads/${file}" download>${file}</a>`).join(""));
+  for (const file of teamFiles) {
+    writeFile(outDir, `downloads/${file}`, "sample");
+  }
   for (const track of ["analytics", "automation", "ppt", "writing", "agents"]) {
     const archive = `downloads/wb-${track}-kit.zip`;
     writeHtml(outDir, `workbuddy-${track}.html`, `<a href="${basePath}/${archive}" download>工具包</a>`);
@@ -190,6 +198,7 @@ describe("fix-static-paths 核心修复", () => {
       `<script src="/_next/static/chunk.js"></script>`,
       `<a href="/courses">课程</a>`,
       `<a href="/workbuddy-analytics">数据分析</a>`,
+      `<script>const lesson = "/workbuddy-camp/lessons/quality-verification";</script>`,
     ].join("\n"));
     const out = runFix(outDir, { NEXT_PUBLIC_BASE_PATH: BASE });
     assert.match(out, /fixed 0 paths/);
@@ -213,6 +222,20 @@ test("中级课程工具包缺失时阻止发布", () => {
     const result = runVerify(outDir, { NEXT_PUBLIC_BASE_PATH: basePath });
     assert.equal(result.code, 1);
     assert.match(result.stdout, /wb-analytics-kit\.zip: 课程工具包缺失/);
+  } finally {
+    cleanup(outDir);
+  }
+});
+
+test("团队验收表下载指向缺失文件时阻止发布", () => {
+  const outDir = createFakeOut();
+  const basePath = "/academy";
+  try {
+    createValidOut(outDir, basePath);
+    rmSync(join(outDir, "downloads", "team-pilot-review.csv"));
+    const result = runVerify(outDir, { NEXT_PUBLIC_BASE_PATH: basePath });
+    assert.equal(result.code, 1);
+    assert.match(result.stdout, /下载链接目标缺失或为空 .*\/team-pilot-review\.csv/);
   } finally {
     cleanup(outDir);
   }

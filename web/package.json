@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "npm run build:knowledge",
     "build": "next build",
+    "prebuild": "npm run build:knowledge",
+    "build:knowledge": "node scripts/build-support-knowledge.mjs",
     "start": "next start",
-    "build:pages": "next build && node scripts/build-pages.mjs",
+    "build:pages": "npm run build:knowledge && node scripts/build-pages.mjs --build",
     "test": "node --test scripts/static-paths.test.mjs",
     "verify": "node scripts/verify-static-build.mjs"
   },

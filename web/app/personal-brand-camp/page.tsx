@@ -1,3 +1,6 @@
+import { supportHref } from "@/lib/support";
+import { CourseBrief } from "@/app/components/course-brief";
+import { beginnerCamps } from "@/lib/course-directory";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -167,6 +170,7 @@ export default function PersonalBrandCampPage() {
           </aside>
         </div>
       </section>
+      <CourseBrief brief={beginnerCamps["personal-brand-camp"]} />
 
       <section className="pb-section pb-brand-gallery" aria-labelledby="pb-brand-gallery-title">
         <div className="container">
@@ -423,8 +427,8 @@ export default function PersonalBrandCampPage() {
                 <li>6 个月模板更新</li>
                 <li>校友答疑社群</li>
               </ul>
-              <Link href="/login?next=checkout/camp-personal" className="btn btn-primary pb-price-cta">
-                报名个人版 →
+              <Link href={supportHref("enrollment", "personal-brand-camp", "personal")} className="btn btn-primary pb-price-cta">
+                咨询个人班期 →
               </Link>
             </article>
 
@@ -444,7 +448,7 @@ export default function PersonalBrandCampPage() {
                 <li>团队进度看板</li>
                 <li>6 个月模板更新</li>
               </ul>
-              <Link href="/login?next=checkout/camp-team" className="btn btn-primary pb-price-cta">
+              <Link href={supportHref("team", "personal-brand-camp", "team")} className="btn btn-primary pb-price-cta">
                 咨询团队版 →
               </Link>
             </article>

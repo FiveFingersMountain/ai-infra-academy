@@ -1,5 +1,7 @@
 """Admin API + course-generation pipeline tests."""
 
+from uuid import uuid4
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -7,8 +9,11 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
+from app.config import settings
 from app.main import app
-from app.models import AdminRole, AdminUser, Course, User
+from app.models import AdminRole, AdminUser, Course, OrderStatus, PayChannel, SupportNotification, User
+from app.services import orders
+from app.services import support_notifications
 from app.services.auth import hash_password
 from app.services.coursegen import (
     ContentPoint,
@@ -68,9 +73,132 @@ def test_admin_login_rejects_wrong_password(client):
     assert resp.status_code == 401
 
 
+def test_password_change_invalidates_existing_admin_sessions(client, admin_headers):
+    http, _ = client
+    response = http.post("/admin/password", headers=admin_headers, json={
+        "current_password": "secret123", "new_password": "a-longer-new-password-2026",
+    })
+    assert response.status_code == 200
+    assert http.get("/admin/me", headers=admin_headers).status_code == 401
+    login = http.post("/admin/login", json={"username": "owner", "password": "a-longer-new-password-2026"})
+    assert login.status_code == 200
+    new_headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+    assert http.get("/admin/me", headers=new_headers).status_code == 200
+
+
 def test_admin_requires_auth(client):
     http, _ = client
     assert http.get("/admin/courses").status_code == 401
+
+
+def test_support_request_is_idempotent_and_visible_to_operators(client, admin_headers):
+    http, _ = client
+    ticket = str(uuid4())
+    payload = {
+        "id": ticket, "topic": "team", "course": "workbuddy-camp", "audience": "team",
+        "contact": "pilot@example.com", "message": "想为运营团队试点销售周报。", "consent": True,
+    }
+    route = "/support/requests"
+    inbox = "/admin/support/requests"
+    assert http.post(route, json={**payload, "consent": False}).status_code == 422
+    assert http.post(route, json={**payload, "contact": "bad"}).status_code == 422
+    assert http.post(route, json=payload).json() == {"id": ticket}
+    assert http.post(route, json=payload).json() == {"id": ticket}
+    assert http.post(route, json={**payload, "message": "different request"}).status_code == 409
+    assert http.get(inbox).status_code == 401
+
+    ta = AdminUser(username="teacher", password_hash=hash_password("teacher-password"), role=AdminRole.TA)
+    client[1].add(ta)
+    client[1].commit()
+    token = http.post("/admin/login", json={"username": "teacher", "password": "teacher-password"}).json()["access_token"]
+    assert http.get(inbox, headers={"Authorization": f"Bearer {token}"}).status_code == 403
+
+    response = http.get(inbox, headers=admin_headers)
+    assert response.headers["cache-control"] == "no-store"
+    assert response.json()["total"] == 1
+    assert response.json()["items"][0]["contact"] == payload["contact"]
+    assert http.patch(f"{inbox}/{ticket}/handle", headers=admin_headers).json()["handled"]
+    assert http.get(inbox, headers=admin_headers).json()["total"] == 0
+    assert http.get(f"{inbox}?handled=true", headers=admin_headers).json()["total"] == 1
+
+
+def test_support_notification_outbox_sends_redacted_mobile_link(client, monkeypatch):
+    http, db = client
+    monkeypatch.setattr(support_notifications, "SessionLocal", sessionmaker(bind=db.get_bind(), expire_on_commit=False))
+    monkeypatch.setattr(settings, "support_wecom_webhook", "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=test-secret")
+    monkeypatch.setattr(settings, "support_admin_url", "https://academy.example/admin")
+    ticket = str(uuid4())
+    payload = {
+        "id": ticket, "topic": "team", "course": "workbuddy-camp", "audience": "team",
+        "contact": "pilot@example.com", "message": "有一段不应进入群通知的私密咨询正文", "consent": True,
+    }
+    assert http.post("/support/requests", json=payload).status_code == 201
+    queued = db.get(SupportNotification, ticket)
+    assert queued is not None and queued.sent_at is None
+    sent = []
+    monkeypatch.setattr(support_notifications, "_deliver", lambda items: sent.extend(items))
+    support_notifications.dispatch_due()
+    assert sent == [(ticket, "team")]
+    db.expire_all()
+    assert db.get(SupportNotification, ticket).sent_at is not None
+
+
+def test_wecom_message_contains_only_topic_and_private_admin_link(monkeypatch):
+    monkeypatch.setattr(settings, "support_wecom_webhook", "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=test-secret")
+    monkeypatch.setattr(settings, "support_admin_url", "https://academy.example/admin")
+    captured = {}
+
+    class Response:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"errcode": 0}
+
+    class Client:
+        def __init__(self, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url, json):
+            captured["url"] = url
+            captured["message"] = json["markdown"]["content"]
+            return Response()
+
+    monkeypatch.setattr(support_notifications.httpx, "Client", Client)
+    ticket = str(uuid4())
+    support_notifications._deliver([(ticket, "team")])
+    assert ticket in captured["message"]
+    assert "academy.example/admin?tab=support" in captured["message"]
+    assert "pilot@example.com" not in captured["message"]
+    assert "私密咨询正文" not in captured["message"]
+    assert "test-secret" not in captured["message"]
+
+
+def test_production_refund_record_requires_merchant_reference(client, admin_headers, monkeypatch):
+    http, db = client
+    monkeypatch.setattr(settings, "environment", "prod")
+    learner = User(phone="13800001234")
+    course = Course(slug="refund-test", title="Refund Test")
+    db.add_all([learner, course])
+    db.flush()
+    order = orders.create_order(db, learner.id, course.id, 9900, PayChannel.WECHAT)
+    orders.apply_payment(db, order.order_no, "trade-test")
+    db.commit()
+
+    path = f"/admin/orders/{order.order_no}/refund"
+    assert http.post(path, headers=admin_headers).status_code == 422
+    assert order.status == OrderStatus.PAID
+    payload = {"reference": "refund-test-123", "confirmed": True}
+    response = http.post(path, headers=admin_headers, json=payload)
+    assert response.json()["refund_reference"] == payload["reference"]
+    assert response.json()["status"] == "refunded"
+    assert http.post(path, headers=admin_headers, json=payload).status_code == 200
 
 
 def test_course_crud_flow(client, admin_headers):
@@ -92,7 +220,7 @@ def test_course_crud_flow(client, admin_headers):
     )
     assert dup.status_code == 400
 
-    # update + fetch detail
+    # An edit cannot publish directly; publishing requires the review flow.
     upd = http.patch(
         f"/admin/courses/{course_id}",
         headers=admin_headers,
@@ -103,8 +231,19 @@ def test_course_crud_flow(client, admin_headers):
             "published": True,
         },
     )
-    assert upd.status_code == 200
-    assert upd.json()["published"] is True
+    assert upd.status_code == 409
+
+    saved = http.patch(
+        f"/admin/courses/{course_id}", headers=admin_headers,
+        json={"slug": "rag-201", "title": "RAG 进阶（2026 版）", "price_cents": 199000, "published": False},
+    )
+    assert saved.status_code == 200
+
+    submit = http.post(f"/admin/courses/{course_id}/submit-review", headers=admin_headers, json={"note": "内容和价格已核对"})
+    assert submit.status_code == 200
+    decision = http.post(f"/admin/courses/{course_id}/review", headers=admin_headers, json={"decision": "approve", "note": "审核通过"})
+    assert decision.status_code == 200
+    assert decision.json()["published"] is True
 
     detail = http.get(f"/admin/courses/{course_id}", headers=admin_headers)
     assert detail.status_code == 200

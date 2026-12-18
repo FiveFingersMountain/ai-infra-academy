@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { IntermediateCourse } from "@/lib/intermediate-courses";
+import { applicationBrief } from "@/lib/course-directory";
+import { CourseBrief } from "./course-brief";
 import "../intermediate-course.css";
 
 export function IntermediateKit({ course }: { course: IntermediateCourse }) {
@@ -33,11 +35,11 @@ export function IntermediateCoursePage({ course }: { course: IntermediateCourse 
             <p>{course.outcome}</p>
             <dl>
               <dt>适合对象</dt><dd>{course.audience}</dd>
-              <dt>先修要求</dt><dd>{course.prerequisite}</dd>
             </dl>
           </aside>
         </div>
       </header>
+      <CourseBrief brief={applicationBrief(course)} />
 
       <nav className="applied-section-nav container" aria-label="课程内容">
         <a href="#lessons">五天安排</a>

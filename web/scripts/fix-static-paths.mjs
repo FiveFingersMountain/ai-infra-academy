@@ -54,8 +54,9 @@ if (files.length === 0) {
 
 // ── 修复路径 ──────────────────────────────────────────────
 // 匹配 "…/images/… 且前面不是 basePath；同样处理单引号。
-const re = new RegExp(`(?<!${basePath})"/(${PUBLIC_DIRS.join("|")})/`, "g");
-const re2 = new RegExp(`(?<!${basePath})'/(${PUBLIC_DIRS.join("|")})/`, "g");
+// Camp lesson URLs in React's serialized payloads still go through Next Link.
+const re = new RegExp(`(?<!${basePath})"/(${PUBLIC_DIRS.join("|")})/(?!lessons/)`, "g");
+const re2 = new RegExp(`(?<!${basePath})'/(${PUBLIC_DIRS.join("|")})/(?!lessons/)`, "g");
 
 let total = 0;
 let filesFixed = 0;

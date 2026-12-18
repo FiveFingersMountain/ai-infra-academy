@@ -55,6 +55,8 @@ def get_current_admin(
     admin = db.query(AdminUser).filter(AdminUser.username == claims["sub"]).first()
     if admin is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "admin not found")
+    if claims.get("token_version", 0) != admin.token_version:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "admin session expired")
     return admin
 
 

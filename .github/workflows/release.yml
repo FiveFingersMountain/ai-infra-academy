@@ -43,7 +43,8 @@ jobs:
         working-directory: web
         run: |
           npm ci
-          npx next build
+          node scripts/build-support-knowledge.mjs --check
+          npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
 

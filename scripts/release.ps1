@@ -36,8 +36,8 @@ if (-not $SkipTests) {
     Push-Location web
     try {
         $env:NEXT_TELEMETRY_DISABLED = "1"
-        & npx next build
-        if ($LASTEXITCODE -ne 0) { throw "next build 未通过，发布终止" }
+        & npm run build
+        if ($LASTEXITCODE -ne 0) { throw "前端与客服知识库构建未通过，发布终止" }
     } finally { Pop-Location }
 } else {
     Write-Host "==> 跳过测试（-SkipTests），请确保你清楚风险"

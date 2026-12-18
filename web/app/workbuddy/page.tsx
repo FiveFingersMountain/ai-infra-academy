@@ -1,3 +1,5 @@
+import { CourseBrief } from "@/app/components/course-brief";
+import { officeGuide } from "@/lib/course-directory";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Markdown } from "@/lib/markdown";
@@ -245,6 +247,7 @@ export default function WorkBuddyPage() {
           </div>
         </div>
       </section>
+      <CourseBrief brief={officeGuide} />
 
       {/* ROUTE MAP */}
       <section className="wb-route container" id="path">

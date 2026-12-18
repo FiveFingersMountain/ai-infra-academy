@@ -50,7 +50,13 @@ services:
       SECRET_KEY: ${SECRET_KEY:?set in .env}
       JWT_SECRET: ${JWT_SECRET:?set in .env}
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?set in .env}
-      CORS_ORIGINS: '["https://${SITE_DOMAIN}"]'
+      ADMIN_BOOTSTRAP_TOKEN: ${ADMIN_BOOTSTRAP_TOKEN:-}
+      SUPPORT_WECOM_WEBHOOK: ${SUPPORT_WECOM_WEBHOOK:-}
+      SUPPORT_OLLAMA_URL: ${SUPPORT_OLLAMA_URL:-}
+      SUPPORT_OLLAMA_MODEL: ${SUPPORT_OLLAMA_MODEL:-qwen3:4b}
+      SUPPORT_AI_RULES: ${SUPPORT_AI_RULES:-}
+      SUPPORT_ADMIN_URL: ${SUPPORT_ADMIN_URL:-https://${SITE_DOMAIN}/admin}
+      CORS_ORIGINS: '${CORS_ORIGINS:-["https://${SITE_DOMAIN}"]}'
       PAY_NOTIFY_BASE_URL: https://${API_DOMAIN}
       # 商户及短信服务配置。生产环境缺少配置时返回服务不可用。
       WECHAT_PAY_MCH_ID: ${WECHAT_PAY_MCH_ID:-}
@@ -131,8 +137,20 @@ services:
     depends_on:
       - server
 
+  ollama:
+    image: ollama/ollama
+    profiles: ["support-ai"]
+    restart: unless-stopped
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_QUEUE: "2"
+    volumes:
+      - support_models:/root/.ollama
+
 volumes:
   pgdata:
   products:
   caddy_data:
   caddy_config:
+  support_models:

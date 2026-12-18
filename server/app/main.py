@@ -1,12 +1,14 @@
 """FastAPI application entrypoint."""
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import admin, analytics, auth, content, coursegen, coursepack, courses, learning, local_preview, materials, payments, quiz, workspaces
+from app.routers import admin, analytics, auth, content, coursegen, coursepack, courses, learning, local_preview, materials, payments, quiz, support, workspaces
+from app.services.support_notifications import configured, run_notifications
 
 
 @asynccontextmanager
@@ -21,7 +23,14 @@ async def lifespan(_: FastAPI):
         from app.database import Base, engine
 
         Base.metadata.create_all(engine)
-    yield
+    worker = asyncio.create_task(run_notifications()) if configured() else None
+    try:
+        yield
+    finally:
+        if worker:
+            worker.cancel()
+            with suppress(asyncio.CancelledError):
+                await worker
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
@@ -46,6 +55,7 @@ app.include_router(analytics.router)
 app.include_router(coursegen.router)
 app.include_router(content.router)
 app.include_router(quiz.router)
+app.include_router(support.router)
 app.include_router(workspaces.router)
 app.include_router(workspaces.admin_router)
 

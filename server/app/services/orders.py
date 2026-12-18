@@ -54,14 +54,17 @@ def apply_payment(db: Session, order_no: str, out_trade_no: str) -> Order:
     return order
 
 
-def apply_refund(db: Session, order_no: str) -> Order:
-    order = _get_by_order_no(db, order_no)
+def apply_refund(db: Session, order_no: str, reference: str | None = None) -> Order:
+    order = db.query(Order).filter(Order.order_no == order_no).with_for_update().one()
+    if reference and order.status is OrderStatus.REFUNDED and order.refund_reference == reference:
+        return order
     if order.status is not OrderStatus.PAID:
         raise IllegalOrderTransition(
             f"order {order_no}: cannot refund from {order.status.value}"
         )
     order.status = OrderStatus.REFUNDED
     order.refund_at = datetime.utcnow()
+    order.refund_reference = reference
     entitlements.revoke_from_refund(db, order)
     db.flush()
     return order
