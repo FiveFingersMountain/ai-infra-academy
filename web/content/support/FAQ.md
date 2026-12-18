@@ -43,7 +43,7 @@ HoBel 从 AI 办公入门、岗位项目和专业 AI 工程三个层级组织课
 
 专业方向课按课程单独定价：入门与地图类 ¥99 起，应用与基础课约 ¥690–¥1980，进阶专业方向课约 ¥2980–¥6980；高阶训练与企业定制需咨询确认。价格以课程页和确认的方案为参考，实际费用以结算为准。
 
-- 常见问法　专业方向课多少钱？／课程价格是多少？／学费多少？／每门课多少钱
+- 常见问法　专业方向课多少钱？／课程价格是多少？／学费多少？／每门课多少钱／哪个课程最便宜／最便宜的课程／哪个课最便宜／学费最便宜的是哪个／价格最便宜的课／最划算的课程／哪个课程最划算
 - 页面入口　课程目录 `/courses#course-directory`、购买与服务说明 `/purchase-guide`
 - 站内依据　[content/academy.json](../../content/academy.json)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
 
@@ -67,7 +67,7 @@ WorkBuddy 应用系列共 5 门：数据分析实战、自动化流程、汇报 
 
 WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课；学院首页与课程目录可免费试看部分课节。训战营与专业方向课需按课程开通后学习。
 
-- 常见问法　免费课有哪些？／不花钱能学什么？／有没有免费课程
+- 常见问法　免费课有哪些？／不花钱能学什么？／有没有免费课程／有没有免费课／哪个课不要钱／哪些课程不要钱／免费学什么
 - 页面入口　WorkBuddy 入门 `/workbuddy`、学习路线 `/curriculum`
 - 站内依据　[content/academy.json](../../content/academy.json)、[content/beginner-camps.json](../../content/beginner-camps.json)
 
