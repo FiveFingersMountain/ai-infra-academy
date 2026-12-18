@@ -74,11 +74,13 @@ def _embed_call(payload: dict) -> dict | None:
     if not settings.support_embed_model:
         return None
     try:
+        body = dict(payload)
+        body.setdefault("keep_alive", "30m")
         response = httpx.post(
             settings.support_ollama_url.rstrip("/") + "/api/embed",
             timeout=httpx.Timeout(settings.support_embed_timeout, connect=2.0),
             trust_env=False,
-            json=payload,
+            json=body,
         )
         response.raise_for_status()
         return response.json()
@@ -205,6 +207,7 @@ def _select(question: str, candidates: list[dict]) -> list[dict]:
                 "num_predict": settings.support_select_num_predict,
                 "num_ctx": settings.support_select_num_ctx,
             },
+            "keep_alive": "30m",
             "messages": [
                 {"role": "system", "content": DEFAULT_RULES + "\n附加规则：" + settings.support_ai_rules[:1000]},
                 {"role": "user", "content": json.dumps({"question": question, "candidates": cards}, ensure_ascii=False)},
