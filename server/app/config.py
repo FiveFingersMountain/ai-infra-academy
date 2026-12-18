@@ -99,6 +99,12 @@ class Settings(BaseSettings):
     support_embed_model: str = "bge-m3"
     # 向量模型首次建目录缓存可能较慢（CPU），单独给更宽裕的超时。
     support_embed_timeout: float = 300.0
+    # 候选召回门槛：无任何候选接近问题时直接转人工，避免 4B 模型“硬选”。
+    # 余弦低于 support_recall_min_cosine（明显无关），或余弦处于中低区间且词项分也
+    # 低于 support_recall_min_bigram 时视为无匹配。明显越界类由 OUT_OF_SCOPE_* 正则先行拦截。
+    support_recall_min_cosine: float = 0.45
+    support_recall_mid_cosine: float = 0.60
+    support_recall_min_bigram: float = 5.0
 
     # Course material attachments root (code samples, zips). In prod this is
     # served by COS/CDN instead; the API route is a dev fallback.

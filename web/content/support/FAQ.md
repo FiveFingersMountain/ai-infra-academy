@@ -91,7 +91,7 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 
 可以先学免费的 WorkBuddy 办公入门。用浏览器就能从一个真实的办公任务开始，先把要求说清，再核对 AI 输出。完成第一个跟练后，可以按自己最常做的文档、报表或汇报任务选下一门课。
 
-- 常见问法　不会编程能学吗／零基础学AI／小白从哪开始
+- 常见问法　不会编程能学吗／零基础学AI／小白从哪开始／没基础能跟上吗／没基础能学会吗／零基础能跟上
 - 页面入口　免费办公入门 `/workbuddy`、练习第一项 AI 任务 `/guided-practice/first-ai-task`
 - 站内依据　[lib/course-directory.ts](../../lib/course-directory.ts)、[lib/learning-paths.ts](../../lib/learning-paths.ts)
 
@@ -123,7 +123,7 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 
 可先查看讲师团队和已公开的教学案例。具体班期由谁授课或评审，以班期说明为准。课程属于非学历教育，结业材料不属于职业资格认证。教学目标是积累可复查的作品与工程记录。
 
-- 常见问法　具体讲师是谁／华为官方认证吗／有职业资格证书吗／能包就业吗
+- 常见问法　具体讲师是谁／讲师是谁／讲师背景／讲师都是什么背景／授课老师背景／华为官方认证吗／有职业资格证书吗／能包就业吗
 - 页面入口　讲师团队 `/instructors`、关于学院 `/about`、购买与服务说明 `/purchase-guide`
 - 转人工　指定讲师、班期评审、认证或就业承诺的请求由运营核实。
 - 站内依据　[app/instructors/page.tsx](../../app/instructors/page.tsx)、[app/about/page.tsx](../../app/about/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
@@ -515,7 +515,7 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 
 请在课程确认页核对实际金额、交付范围和服务说明，按页面显示的渠道付款。已经扣款但订单状态未更新时，先核对原支付渠道的记录，再提交订单号和错误提示供运营核查。确认原订单前请保留支付记录。
 
-- 常见问法　怎么下单／付款成功但没有课程／重复扣款／订单还是未支付
+- 常见问法　怎么下单／付款成功但没有课程／重复扣款／订单还是未支付／订单状态查不到／查不到我的订单／订单没显示
 - 页面入口　购买与服务说明 `/purchase-guide`、支付问题工单 `/support?topic=payment#request`
 - 转人工　涉及扣款、重复支付、金额差异或到期订单必须核对实际交易。
 - 站内依据　[app/checkout/[slug]/checkout-client.tsx](../../app/checkout/[slug]/checkout-client.tsx)、[server/app/routers/payments.py](../../../server/app/routers/payments.py)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)

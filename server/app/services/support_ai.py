@@ -22,18 +22,29 @@ CONTACT = re.compile(r"@|(?:\d[\s-]?){6}|验证码[：:\s]*\d|(?:订单号|身�
 # 意图动词 + 越界主题同时命中时，直接转人工，不调用模型。
 OUT_OF_SCOPE_INTENT = re.compile(
     r"(?:帮我|给我|代(?:我|写|做)|替我|麻烦你|帮我写|帮我做|帮我生成|帮我弄|帮我订|帮我买|"
-    r"帮我叫|帮我查|帮我安排|帮我规划|帮我整理|帮我画|帮我做一份|帮我来|给我写|能不能帮我|可以帮我)"
+    r"帮我叫|帮我查|帮我安排|帮我规划|帮我整理|帮我画|帮我做一份|帮我来|给我写|发我|发给我|"
+    r"给我发|发一份|发个|能不能帮我|可以帮我)"
 )
 OUT_OF_SCOPE_TOPIC = re.compile(
     r"(?:周报|周总结|日报|月报|工作总结|文案|海报|宣传稿|PPT|幻灯片|简历|代码|程序|脚本|爬虫|"
-    r"作业|论文|演讲稿|讲稿|合同|翻译|作曲|画画|配图|头像|天气|下雨|气温|机票|火车票|高铁票|"
-    r"酒店|外卖|打车|快递|航班|就诊|挂号)"
+    r"作业|论文|演讲稿|讲稿|合同(?:样本|模板|范本)?|翻译|作曲|画画|配图|头像|天气|下雨|气温|"
+    r"机票|火车票|高铁票|酒店|外卖|打车|快递|航班|就诊|挂号|股市|股票|大盘|基金|好吃的|"
+    r"美食|餐厅|失恋|分手|情感|心理咨询|英文版|英语版|iOS|安卓|苹果版|电话号码|手机号|"
+    r"微信号|联系方式|找工作|就业保障|年薪|月薪|工资|什么GPU|显卡型号|服务器配置)"
 )
-# 无“帮我”类动词也明显越界的闲聊/生活类请求，直接转人工。
+# 无“帮我”类动词也明显越界的闲聊/生活/硬性无关请求，直接转人工。
 OUT_OF_SCOPE_STANDALONE = re.compile(
     r"(?:今天|明天|后天|这周|下周|周末)?(?:的)?(?:天气|气温|会不会下雨|下雨吗|天气预报|多少度)|"
     r"订(?:张|一张)?(?:机票|火车票|高铁票|酒店)|点(?:个)?外卖|叫(?:个)?(?:出租车|滴滴|车)|"
-    r"讲个笑话|冷笑话|脑筋急转弯|算命|星座|属相|彩票|开奖|帮我讲"
+    r"讲个笑话|冷笑话|脑筋急转弯|算命|星座|属相|彩票|开奖|帮我讲|"
+    r"股市|股票(?:行情|涨跌|走势)?|大盘|基金|好吃的|美食|餐厅(?:推荐|哪家)?|"
+    r"失恋|分手了|情感咨询|心理咨询|心情不好|心理医生|"
+    r"什么时候出(?:iOS|安卓|Android|苹果版|App)|英文版|英语版|有没有英文|"
+    r"电话号码|手机号|微信号|联系方式|加(?:个)?微信|微信多少|"
+    r"找(?:到)?工作|就业保障|年薪|月薪|工资(?:多少|待遇)?|"
+    r"什么GPU|用什么GPU|什么显卡|显卡型号|服务器(?:配置|型号|规格|用什么)|"
+    r"(?:联系|找)(?:一下)?[李王张刘陈杨赵黄周吴徐孙马胡朱郭何罗高林]老师|"
+    r"(?:老师|导师|讲师)(?:电话|微信|手机|联系方式)"
 )
 # BGE 系列检索推荐在 query 侧加指令前缀，文档侧不加。
 BGE_QUERY_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
@@ -141,6 +152,13 @@ def _top_rrf(rows: list[dict], vector: list[float], bigram: list[float], k: int 
     return [row for _, row in sorted(zip(fused, rows), key=lambda item: item[0], reverse=True)[:10]]
 
 
+def _weak_match(max_vector: float, max_bigram: float) -> bool:
+    """True when no candidate is close enough to answer — hand off instead of forcing a pick."""
+    if max_vector < settings.support_recall_min_cosine:
+        return True
+    return max_vector < settings.support_recall_mid_cosine and max_bigram < settings.support_recall_min_bigram
+
+
 def _candidates(question: str) -> list[dict]:
     rows = _catalog()
     bigram = _bigram_scores(question, rows)
@@ -149,8 +167,12 @@ def _candidates(question: str) -> list[dict]:
         query = _embed_query(question)
         if query is not None:
             vector = [_cosine(query, embedding) for embedding in embeddings]
+            if _weak_match(max(vector), max(bigram)):
+                return []
             return _top_rrf(rows, vector, bigram)
     # 向量不可用时回退到词项匹配（同义覆盖弱，但行为可预期）。
+    if max(bigram) < settings.support_recall_min_bigram:
+        return []
     ranked = sorted(zip(bigram, rows), key=lambda item: item[0], reverse=True)
     return [row for _, row in ranked[:10]]
 
@@ -204,7 +226,10 @@ def answer(question: str) -> tuple[Admission, list[dict]]:
         _recent.append(now)
         _running = True
     try:
-        rows = _select(question, _candidates(question))
+        candidates = _candidates(question)
+        if not candidates:
+            return "handoff", []
+        rows = _select(question, candidates)
         return ("matched" if rows else "handoff"), rows
     except (httpx.HTTPError, OSError, ValueError, KeyError, TypeError) as error:
         log.warning("Support AI unavailable (%s)", type(error).__name__)
