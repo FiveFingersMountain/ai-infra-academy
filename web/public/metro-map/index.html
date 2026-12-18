@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览 AI 全栈技术成长路径，查看 50 个学习站点与换乘关系。">
+  <title>AI 全栈技术成长路径 · 地铁图</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; background: #10111c; color: #f5f6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 112rem; margin: auto; padding: clamp(1rem, 2.5vw, 2.5rem); }
+    header { display: flex; gap: 1rem; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 3vw, 2.5rem); }
+    p { margin: 0; color: #bac0d6; }
+    .controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+    button, a { font: inherit; color: inherit; }
+    .controls > * { padding: .5rem .75rem; min-height: 2.65rem; border: 1px solid #3b435c; border-radius: .45rem; background: #1d2032; }
+    button, a { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .48; }
+    button:enabled:hover, a:hover { background: #303650; }
+    :focus-visible { outline: 3px solid #9bc9ff; outline-offset: 2px; }
+    output { min-width: 4rem; text-align: center; }
+    .viewport { overflow: auto; max-height: 78dvh; border: 1px solid #363d58; border-radius: .65rem; background: #17182a; }
+    .viewport img { display: block; width: 100%; max-width: none; height: auto; user-select: none; }
+    .viewport.zoomed { cursor: grab; }
+    .viewport.dragging { cursor: grabbing; }
+    .transfers { margin-top: 1rem; line-height: 1.7; }
+    summary { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>AI 全栈技术成长路径 · 地铁图</h1>
+        <p>50 个学习站点 · 三条主线 · 企业交付支线</p>
+      </div>
+      <div class="controls" role="group" aria-label="地铁图视图控制">
+        <button type="button" id="out" aria-label="缩小">−</button>
+        <output id="level" aria-label="缩放比例">100%</output>
+        <button type="button" id="in" aria-label="放大">+</button>
+        <button type="button" id="fit">适应宽度</button>
+        <a href="./ai-metro-map.png" download>下载原图</a>
+      </div>
+    </header>
+    <div class="viewport" id="viewport" role="region" tabindex="0" aria-label="技术地铁图，放大后可滚动或拖动查看">
+      <img id="map" src="./ai-metro-map.png" alt="深色技术成长地图。绿色是 WorkBuddy 办公快线，橙黄色是工程实战线，红色是专业深潜线，紫色虚线是企业交付支线。" draggable="false">
+    </div>
+    <details class="transfers">
+      <summary>查看换乘关系</summary>
+      <ul>
+        <li>G6 → Y1，从专属 AI 助手进阶到知识库问答。</li>
+        <li>Y8 → Y9，跨层进入推理服务。</li>
+        <li>Y16 → R1，从成本估算进阶到多卡并行。</li>
+        <li>Y16 → B1，从成本估算转向企业工程交付。</li>
+        <li>R5 → R6，跨层进入模型工程。</li>
+        <li>R12 → R13，跨层进入算力基座。</li>
+      </ul>
+    </details>
+  </main>
+  <script>
+    const viewport = document.querySelector('#viewport');
+    const map = document.querySelector('#map');
+    const level = document.querySelector('#level');
+    const zoomOut = document.querySelector('#out');
+    const zoomIn = document.querySelector('#in');
+    const fit = document.querySelector('#fit');
+    let zoom = 1;
+    let drag;
+
+    function setZoom(next) {
+      const previous = zoom;
+      zoom = Math.max(1, Math.min(6, next));
+      const centerX = viewport.scrollLeft + viewport.clientWidth / 2;
+      const centerY = viewport.scrollTop + viewport.clientHeight / 2;
+      map.style.width = `${zoom * 100}%`;
+      viewport.scrollLeft = centerX * zoom / previous - viewport.clientWidth / 2;
+      viewport.scrollTop = centerY * zoom / previous - viewport.clientHeight / 2;
+      level.value = `${zoom * 100}%`;
+      viewport.classList.toggle('zoomed', zoom > 1);
+      zoomOut.disabled = zoom === 1;
+      zoomIn.disabled = zoom === 6;
+    }
+
+    zoomOut.addEventListener('click', () => setZoom(zoom - .5));
+    zoomIn.addEventListener('click', () => setZoom(zoom + .5));
+    fit.addEventListener('click', () => {
+      setZoom(1);
+      viewport.scrollTo(0, 0);
+    });
+    map.addEventListener('pointerdown', (event) => {
+      if (zoom === 1 || event.pointerType === 'touch' || event.button !== 0) return;
+      event.preventDefault();
+      drag = { x: event.clientX + viewport.scrollLeft, y: event.clientY + viewport.scrollTop };
+      map.setPointerCapture(event.pointerId);
+      viewport.classList.add('dragging');
+    });
+    map.addEventListener('pointermove', (event) => {
+      if (drag) viewport.scrollTo(drag.x - event.clientX, drag.y - event.clientY);
+    });
+    map.addEventListener('lostpointercapture', () => {
+      drag = undefined;
+      viewport.classList.remove('dragging');
+    });
+    setZoom(1);
+  </script>
+</body>
+</html>

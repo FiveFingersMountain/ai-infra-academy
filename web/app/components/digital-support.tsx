@@ -80,12 +80,19 @@ export function DigitalSupport() {
     return (
         <div className="digital-support">
             <button type="button" ref={launcher} className="ds-launcher" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="digital-support-dialog" onClick={open}>
-                <span className="ds-speech" aria-hidden="true">···</span> 数字客服
+                <img src="/images/jin-beibei.svg" alt="" className="ds-avatar-sm" aria-hidden="true" />
+                金贝贝
             </button>
             <dialog ref={dialog} id="digital-support-dialog" className="ds-dialog" aria-labelledby="digital-support-title" onClose={() => { setIsOpen(false); launcher.current?.focus(); }}>
                 <header className="ds-dialog-header">
-                    <div><h2 id="digital-support-title">HoBel 数字客服</h2><p>选课、班期、企业培训与订单指引</p></div>
-                    <button type="button" aria-label="关闭数字客服" className="ds-close" onClick={close}>×</button>
+                    <div className="ds-persona">
+                        <img src="/images/jin-beibei.svg" alt="金贝贝头像" className="ds-avatar" />
+                        <div>
+                            <h2 id="digital-support-title">金贝贝</h2>
+                            <p>你好呀，我是金贝贝～选课、班期、企业培训都可以问我</p>
+                        </div>
+                    </div>
+                    <button type="button" aria-label="关闭金贝贝" className="ds-close" onClick={close}>×</button>
                 </header>
                 <div className="ds-dialog-body">
                     <div className="ds-prompts" role="group" aria-label="常见问题">
@@ -93,8 +100,9 @@ export function DigitalSupport() {
                     </div>
                     <div className="ds-answer" aria-live="polite" aria-atomic="true">
                         {question ? <><strong className="ds-question">{question}</strong>
-                            {pending ? <p>正在查找站内答案…</p> : replies.map((reply, index) => <p key={index}>{reply.answer}</p>)}
-                        </> : <p>可以点一个常见问题，也可以输入想了解的内容。</p>}
+                            {pending ? <p className="ds-thinking"><span className="ds-thinking-face">善良的客户请稍等</span><span className="ds-dots" aria-hidden="true"><i /><i /><i /></span></p>
+                                : replies.map((reply, index) => <p className="ds-reply" key={index}>{reply.answer}</p>)}
+                        </> : <p className="ds-idle">可以点一个常见问题，也可以直接问我～</p>}
                     </div>
                     <div className="ds-links">
                         {links.map((link) => <Link key={link.href} href={link.href} onClick={close}>{link.label} →</Link>)}
@@ -106,7 +114,7 @@ export function DigitalSupport() {
                     <input id="digital-support-query" value={query} maxLength={160} onChange={(event) => setQuery(event.target.value)} placeholder="例如：我想学做销售周报" />
                     <button type="submit" className="btn btn-primary" disabled={!query.trim()}>提问</button>
                 </form>
-                <p className="ds-footnote">客服根据站内资料回答。联系方式、订单号请填写在人工工单里。</p>
+                <p className="ds-footnote">金贝贝根据站内公开资料回答。联系方式、订单号请填在人工工单里。</p>
             </dialog>
         </div>
     );

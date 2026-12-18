@@ -105,6 +105,12 @@ class Settings(BaseSettings):
     support_recall_min_cosine: float = 0.45
     support_recall_mid_cosine: float = 0.60
     support_recall_min_bigram: float = 5.0
+    # 选择阶段（qwen3:4b）推理参数。CPU 上耗时几乎全在 prompt 长度：
+    # 候选 10→6 实测约 20s→2s，裁剪卡片文本再降一档；选对率由 quality probe 校验。
+    support_select_candidates: int = 6
+    support_select_num_ctx: int = 8192
+    support_select_num_predict: int = 40
+    support_select_trim: bool = True
 
     # Course material attachments root (code samples, zips). In prod this is
     # served by COS/CDN instead; the API route is a dev fallback.

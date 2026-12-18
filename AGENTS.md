@@ -58,14 +58,16 @@ docker compose --env-file .env -f deploy/prod/docker-compose.yml -f C:\Users\wan
 1. 联系方式/敏感信息正则 → handoff
 2. `OUT_OF_SCOPE_STANDALONE`（生活/闲聊/硬性无关：股市、美食、失恋、老师电话、英文版、iOS、什么GPU…）→ handoff
 3. `OUT_OF_SCOPE_INTENT` × `OUT_OF_SCOPE_TOPIC`（帮我写周报/做 PPT/订机票…）→ handoff
-4. `_candidates()`：bge-m3 向量 + bigram，RRF 取 top10；`_weak_match()` 命中 → 空候选 → handoff
+4. `_candidates()`：bge-m3 向量 + bigram，RRF 取 top6（`support_select_candidates`）；`_weak_match()` 命中 → 空候选 → handoff
 5. `_select()`：qwen3:4b 从候选取 1~2 条；空列表 → handoff
 6. 并发/频率护栏：单请求 + 60s 内最多 12 次，超出返回 `unavailable`
 
-阈值（`server/app/config.py`）：`support_recall_min_cosine=0.45`、`support_recall_mid_cosine=0.60`、`support_recall_min_bigram=5.0`。
+阈值（`server/app/config.py`）：`support_recall_min_cosine=0.45`、`support_recall_mid_cosine=0.60`、`support_recall_min_bigram=5.0`。选择阶段 `support_select_candidates=6`、`num_ctx=8192`、`num_predict=40`、`trim=True`。
 
 **硬约束/结论（实测）**：
-- qwen3:4b 面对 10 个候选**从不返回空**（10/10 越界问题硬选），所以护栏是必需层，不能只靠提示词。
+- 延迟几乎全在候选 prompt 长度：top10→top6 实测 18-23s→2s（本机 16 核 CPU）；`num_ctx/num_predict` 几乎无影响。裁剪卡片（answer[:120]、aliases[:3]）不牺牲选对率（quality probe 11 合法 + 10 越界全过）。FAQ 原文/别名命中走前端本地秒回。
+- Ollama 需 `OLLAMA_KEEP_ALIVE=30m` + `OLLAMA_MAX_LOADED_MODELS=2`，否则 bge/qwen 逐请求换入换出，每次加载 5-10s。
+- qwen3:4b 面对 10 个候选**从不返回空**（10/10 越界问题硬选），所以护栏是必需层，不能只靠提示词；候选降到 6 后必须重跑 quality probe 校验选对率。
 - 分数存在重叠（讲师背景 0.483/9.1 ≈ GPU规格 0.481/7.4），**明显越界类用确定性正则**，不要为提高召回而硬抬门线（会误杀合法问题）。
 - 合法但召回弱的问题，靠给对应条目补 `aliases`（把用户原话写进别名）抬 cos/bigram。
 - 分数校准必须用**生产代码函数**（`_embed_all/_embed_query/_cosine/_bigram_scores`），文档侧不加 BGE 指令前缀、query 侧加；用临时脚本自加前缀会虚高 0.1~0.2。
@@ -92,4 +94,4 @@ docker compose --env-file .env -f deploy/prod/docker-compose.yml -f C:\Users\wan
 ## 6. 当前状态与待办
 
 - 已完成并推送：L1 扩容（62 条 FAQ）、L2 bge-m3 向量召回 + RRF、L4 越界正则 + 分数门（`0d6b871`）、维护手册（`8e7ab23`）。
-- 待办/外部依赖：L3 接云端大模型 API（需网关 key，未启用，可根治 4B 延迟与硬选）；生产部署（华为云 ECS 入口、真实域名、企微 webhook）需用户提供；"周报怎么写""能包就业吗"两条需 ollama 起来后补实测（离线探针已确认映射正确）。
+- 待办/外部依赖：L3 接云端大模型 API（需网关 key，未启用，可根治 4B 延迟与硬选）；生产部署（华为云 ECS 入口、真实域名、企微 webhook）需用户提供。已补实测："周报怎么写"→`weekly-sales`、"能包就业吗"→`instructor-credential`（2026-12 实链路验证）。

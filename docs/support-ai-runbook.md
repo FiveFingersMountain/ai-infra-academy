@@ -96,12 +96,17 @@ def stats(q):
 | `SUPPORT_AI_TIMEOUT` | 16 | 模型单次超时；4B CPU 推理建议 60-120 |
 | `SUPPORT_EMBED_TIMEOUT` | 300 | 首次建目录 embed 缓存可能很慢 |
 | `SUPPORT_AI_RULES` | 空 | 附加规则，只会收紧选择范围 |
+| `SUPPORT_SELECT_CANDIDATES` | 6 | 传给 qwen 的候选数；10→6 实测约 20s→2s |
+| `SUPPORT_SELECT_NUM_CTX` | 8192 | 选择阶段上下文；对延迟几乎无影响 |
+| `SUPPORT_SELECT_NUM_PREDICT` | 40 | 选择阶段最大输出；40 足够输出 ids |
+| `SUPPORT_SELECT_TRIM` | true | 裁剪卡片 answer 到 120 字符、aliases 到 3 条以缩短 prompt |
 
-本地验证 compose：`deploy/prod/docker-compose.yml` + 临时 override（dev 模式、暴露 8000、原生 Ollama、企微无效 key），用 `docker compose --env-file .env -f deploy/prod/docker-compose.yml -f <override> up -d --build --force-recreate server`。
+本地验证 compose：`deploy/prod/docker-compose.yml` + 临时 override（dev 模式、暴露 8000、原生 Ollama、企微无效 key），用 `docker compose --env-file .env -f deploy/prod/docker-compose.yml -f <override> up -d --build --force-recreate server`。Ollama 侧建议 `OLLAMA_KEEP_ALIVE=30m`、`OLLAMA_MAX_LOADED_MODELS=2`（compose 已带默认），避免 bge/qwen 逐请求换入换出（每次加载 5-10s）。
 
 ## 5. 已知边界
 
-- 4B 模型对 10 个候选**从不返回空**（实测 10/10 越界问题全部硬选），所以 L4 护栏是防答非所问的必需层，不能只靠提示词。
-- 4B CPU 推理 ~15-20s/次是体验瓶颈；L3 接云端大模型 API 可根治（需要网关 key，未启用）。
+- 4B 模型面对 10 个候选**从不返回空**（实测 10/10 越界问题全部硬选），所以 L4 护栏是防答非所问的必需层，不能只靠提示词；候选数降到 6 后需重跑 quality probe 校验选对率（见 §3 的实测列表）。
+- 延迟实测（本机 16 核 CPU，2026-12）：候选 10 → 约 18-23s/次；候选 6 + 裁剪 → 约 2s/次（首次含 qwen 加载 5-10s，靠 OLLAMA_KEEP_ALIVE 摊平）。FAQ 原文/别名命中走前端本地秒回，不走模型。
+- 4B CPU 推理仍是体验瓶颈的底线；L3 接云端大模型 API 可根治（需要网关 key，未启用）。
 - 分数门在 embed 不可用时会退化为纯 bigram（覆盖面弱）；正则已覆盖绝大多数明显越界类，剩余风险可接受。
 - 生产部署（华为云 ECS、真实域名、企微 webhook）需要服务器入口与密钥，尚未提供。

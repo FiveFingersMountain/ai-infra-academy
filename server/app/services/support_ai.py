@@ -149,7 +149,8 @@ def _top_rrf(rows: list[dict], vector: list[float], bigram: list[float], k: int 
     rank_v = {i: rank for rank, i in enumerate(sorted(range(len(vector)), key=lambda i: vector[i], reverse=True))}
     rank_b = {i: rank for rank, i in enumerate(sorted(range(len(bigram)), key=lambda i: bigram[i], reverse=True))}
     fused = [1 / (k + rank_v[i]) + 1 / (k + rank_b[i]) for i in range(len(rows))]
-    return [row for _, row in sorted(zip(fused, rows), key=lambda item: item[0], reverse=True)[:10]]
+    top = sorted(zip(fused, rows), key=lambda item: item[0], reverse=True)[: settings.support_select_candidates]
+    return [row for _, row in top]
 
 
 def _weak_match(max_vector: float, max_bigram: float) -> bool:
@@ -174,12 +175,18 @@ def _candidates(question: str) -> list[dict]:
     if max(bigram) < settings.support_recall_min_bigram:
         return []
     ranked = sorted(zip(bigram, rows), key=lambda item: item[0], reverse=True)
-    return [row for _, row in ranked[:10]]
+    return [row for _, row in ranked[: settings.support_select_candidates]]
 
 
 def _select(question: str, candidates: list[dict]) -> list[dict]:
     by_id = {row["id"]: row for row in candidates}
-    cards = [{key: row[key] for key in ("id", "question", "aliases", "answer")} for row in candidates]
+    cards = []
+    for row in candidates:
+        card = {key: row[key] for key in ("id", "question", "aliases", "answer")}
+        if settings.support_select_trim:
+            card["answer"] = card["answer"][:120]
+            card["aliases"] = card["aliases"][:3]
+        cards.append(card)
     response = httpx.post(
         settings.support_ollama_url.rstrip("/") + "/api/chat",
         timeout=httpx.Timeout(settings.support_ai_timeout, connect=2.0),
@@ -193,7 +200,11 @@ def _select(question: str, candidates: list[dict]) -> list[dict]:
                 "required": ["ids"],
                 "properties": {"ids": {"type": "array", "maxItems": 2, "items": {"type": "string", "enum": list(by_id)}}},
             },
-            "options": {"temperature": 0, "num_predict": 96, "num_ctx": 12288},
+            "options": {
+                "temperature": 0,
+                "num_predict": settings.support_select_num_predict,
+                "num_ctx": settings.support_select_num_ctx,
+            },
             "messages": [
                 {"role": "system", "content": DEFAULT_RULES + "\n附加规则：" + settings.support_ai_rules[:1000]},
                 {"role": "user", "content": json.dumps({"question": question, "candidates": cards}, ensure_ascii=False)},
