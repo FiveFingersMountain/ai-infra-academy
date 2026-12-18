@@ -1928,6 +1928,678 @@
         "server/app/routers/support.py"
       ],
       "handoff": "没有生成回执时请保留表单内容，稍后重试或使用页面列出的联系渠道。"
+    },
+    {
+      "id": "about-company",
+      "section": "selection",
+      "topic": "other",
+      "question": "你们是什么公司？",
+      "aliases": [
+        "公司全称是什么",
+        "宏贝智创是什么公司",
+        "你们是谁办的"
+      ],
+      "answer": "HoBel AI Academy 是宏贝智创科技有限公司旗下的 AI 工程教育品牌，面向希望构建、优化和运行 AI 系统的开发者，提供从 AI 办公入门到专业 AI 工程的课程与训战营。",
+      "links": [
+        {
+          "label": "关于学院",
+          "href": "/about"
+        },
+        {
+          "label": "学院首页",
+          "href": "/"
+        }
+      ],
+      "sources": [
+        "app/about/page.tsx"
+      ]
+    },
+    {
+      "id": "about-huawei",
+      "section": "selection",
+      "topic": "other",
+      "question": "你们和华为是什么关系？",
+      "aliases": [
+        "是华为的培训机构吗",
+        "有没有华为官方认证",
+        "团队是华为授权的吗"
+      ],
+      "answer": "团队具备华为昇腾生态使能经验，包含多名退休资深工程师与架构师；但团队经历不等同于华为官方授权、认证或合作关系，课程不以未经授权的官方合作、名校认证或客户案例作背书。",
+      "links": [
+        {
+          "label": "关于学院",
+          "href": "/about"
+        },
+        {
+          "label": "讲师团队",
+          "href": "/instructors"
+        }
+      ],
+      "sources": [
+        "app/about/page.tsx",
+        "content/instructor.json"
+      ]
+    },
+    {
+      "id": "instructor-anon",
+      "section": "selection",
+      "topic": "other",
+      "question": "讲师为什么是匿名的？",
+      "aliases": [
+        "能介绍下主讲导师吗",
+        "导师怎么不带名字",
+        "为什么没有讲师照片"
+      ],
+      "answer": "主讲导师为华为退休资深专家，长期从事昇腾项目系统适配、性能分析与工程交付；页面为匿名介绍，姓名、照片与可公开项目由本人确认后补充。",
+      "links": [
+        {
+          "label": "讲师团队",
+          "href": "/instructors"
+        },
+        {
+          "label": "关于学院",
+          "href": "/about"
+        }
+      ],
+      "sources": [
+        "app/instructors/page.tsx",
+        "content/instructor.json"
+      ]
+    },
+    {
+      "id": "case-sourcing",
+      "section": "selection",
+      "topic": "other",
+      "question": "课程里的案例是真实项目吗？",
+      "aliases": [
+        "案例是不是脱敏的",
+        "性能数据是真的吗",
+        "案例来源可靠吗"
+      ],
+      "answer": "课程题材来自一线项目经验，再按学习目标进行脱敏、拆解和环境适配；昇腾项目的性能、兼容性与上线结论需在具体目标环境重新验收，相同接口不代表不同平台无需重新验收。",
+      "links": [
+        {
+          "label": "关于学院",
+          "href": "/about"
+        },
+        {
+          "label": "专业工程地图",
+          "href": "/curriculum"
+        }
+      ],
+      "sources": [
+        "app/about/page.tsx",
+        "app/components/project-origin.tsx"
+      ]
+    },
+    {
+      "id": "no-cert-promise",
+      "section": "selection",
+      "topic": "other",
+      "question": "为什么你们不承诺包就业或发证书？",
+      "aliases": [
+        "学完有结业证吗",
+        "为什么不保证就业",
+        "结业材料算学历吗"
+      ],
+      "answer": "课程属于非学历教育，结业材料不属于职业资格认证；不承诺就业、薪资、面试结果或固定性能提升，效果取决于基础、投入与实际环境，学习成果以公开验收标准衡量。",
+      "links": [
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        },
+        {
+          "label": "关于学院",
+          "href": "/about"
+        }
+      ],
+      "sources": [
+        "app/about/page.tsx",
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "site-differentiator",
+      "section": "selection",
+      "topic": "other",
+      "question": "你们和其他 AI 课程机构有什么不同？",
+      "aliases": [
+        "你们有什么特色",
+        "为什么要选你们",
+        "和别的AI课比优势在哪"
+      ],
+      "answer": "训战营以「提示词模板+验证清单+常见错误库」三件套交付可直接复用的工作资产而非笔记；工程课以公开验收标准和可复查的真实作品为评价方式；首页分 AI 办公与 AI 工程两条主线，覆盖零基础到工程师。",
+      "links": [
+        {
+          "label": "学院首页",
+          "href": "/"
+        },
+        {
+          "label": "WorkBuddy 办公实战营",
+          "href": "/workbuddy-camp"
+        }
+      ],
+      "sources": [
+        "app/page.tsx",
+        "app/workbuddy-camp/page.tsx"
+      ]
+    },
+    {
+      "id": "methodology-cycle",
+      "section": "selection",
+      "topic": "other",
+      "question": "你们的教学方法或课程设计原理是什么？",
+      "aliases": [
+        "课程是怎么设计的",
+        "教学有什么方法论",
+        "四步学习周期是什么"
+      ],
+      "answer": "四步学习周期：目标与地图→核心工作流→实验与专题→验收与复盘；参考目标与评估对齐、Bloom 认知目标分类、提取练习、Udacity 项目式评审等公开来源；能力四级分层 L0 基础 / L1 系统 / L2 方向 / L3 交付。",
+      "links": [
+        {
+          "label": "教学方法",
+          "href": "/methodology"
+        },
+        {
+          "label": "关于学院",
+          "href": "/about"
+        }
+      ],
+      "sources": [
+        "app/methodology/page.tsx"
+      ]
+    },
+    {
+      "id": "practice-stages",
+      "section": "selection",
+      "topic": "other",
+      "question": "练习是跟老师做还是自己做？",
+      "aliases": [
+        "上课是带做还是独立做",
+        "练习怎么递进",
+        "跟练和独立做的区别"
+      ],
+      "answer": "教学分三阶段、提示程度递减：跟着做（完整算例）→补一段（给约束与部分线索）→独立做（只给业务目标与验收条件）；每个阶段都有自检标准，正式考核依赖真实项目。",
+      "links": [
+        {
+          "label": "教学方法",
+          "href": "/methodology"
+        },
+        {
+          "label": "公开样课",
+          "href": "/courses#samples"
+        }
+      ],
+      "sources": [
+        "app/methodology/page.tsx"
+      ]
+    },
+    {
+      "id": "env-verify",
+      "section": "selection",
+      "topic": "other",
+      "question": "为什么强调要在环境里验证结论？",
+      "aliases": [
+        "为什么要动手做实验",
+        "CPU沙箱和GPU怎么配合",
+        "课程都要实操吗"
+      ],
+      "answer": "同一个想法放进环境才知道是否成立——模型、依赖、设备和负载变化都会改变结果；实践路径为浏览器先体验→CPU 先跑通方法→目标设备（GPU/昇腾）再验收，实验保留原始记录。",
+      "links": [
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        },
+        {
+          "label": "实战环境指南",
+          "href": "/workspaces/guide"
+        }
+      ],
+      "sources": [
+        "app/components/project-origin.tsx",
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "six-layer-map",
+      "section": "engineering",
+      "topic": "course",
+      "question": "六层 AI 工程地图是什么？",
+      "aliases": [
+        "学习路线图是什么",
+        "工程课怎么分层",
+        "六层是哪六层"
+      ],
+      "answer": "六层：底层硬件→算子→推理框架→训练框架→Agent 平台→应用；每层列有对应技术与课程，可分层按需学习；训练与推理是两条相关路径，入门有三种起点（零基础、会写代码、准备工程实践）。",
+      "links": [
+        {
+          "label": "学习路线",
+          "href": "/curriculum"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses"
+        }
+      ],
+      "sources": [
+        "app/curriculum/page.tsx",
+        "lib/architecture.ts"
+      ]
+    },
+    {
+      "id": "course-format",
+      "section": "selection",
+      "topic": "other",
+      "question": "课程是视频课吗？",
+      "aliases": [
+        "上课是什么形式",
+        "有直播或视频吗",
+        "图文课怎么上"
+      ],
+      "answer": "站内课程为图文讲义+实验步骤+自检题+项目验收标准；阅读估时是图文阅读时间，不是录播视频时长；直播、小班、作业批改、讲师答疑仅在对应班期明确列出时提供。",
+      "links": [
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        },
+        {
+          "label": "公开样课",
+          "href": "/courses#samples"
+        }
+      ],
+      "sources": [
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "free-assessment",
+      "section": "selection",
+      "topic": "other",
+      "question": "免费能力测评是什么？",
+      "aliases": [
+        "测评要钱吗",
+        "测评要注册吗",
+        "10分钟测评测什么"
+      ],
+      "answer": "10 分钟 AI 工程能力测评：12 道题，免费、无需注册，答完立刻看到能力画像和补课建议；四维：工程底座、AI 通识、方向认知、项目与表达；报告给出缺口 Top3、对应课程或周次与免费试听入口。",
+      "links": [
+        {
+          "label": "免费能力测评",
+          "href": "/assessment"
+        },
+        {
+          "label": "公开样课",
+          "href": "/courses#samples"
+        }
+      ],
+      "sources": [
+        "app/assessment/page.tsx"
+      ]
+    },
+    {
+      "id": "quick-diagnosis",
+      "section": "selection",
+      "topic": "other",
+      "question": "首页的 3 分钟自测和完整测评有什么区别？",
+      "aliases": [
+        "自测和测评哪个准",
+        "答错的题会怎样",
+        "首页自测是什么"
+      ],
+      "answer": "首页是 3 分钟快速自测（6 题覆盖六层），先在心里说清依据再选答案；答错自动进入复习队列按 1/3/7/14 天回看；自测只用于选择学习起点，不替代项目与实验的能力验收。",
+      "links": [
+        {
+          "label": "免费能力测评",
+          "href": "/assessment"
+        },
+        {
+          "label": "学习路线",
+          "href": "/curriculum"
+        }
+      ],
+      "sources": [
+        "app/components/quick-diagnosis.tsx",
+        "app/assessment/page.tsx"
+      ]
+    },
+    {
+      "id": "app-course-pass",
+      "section": "practice",
+      "topic": "course",
+      "question": "应用课毕业项目怎么算通过？",
+      "aliases": [
+        "应用课作业及格线",
+        "毕业项目多少分过",
+        "应用课怎么验收"
+      ],
+      "answer": "应用课毕业项目五项各 4 分、16/20 分通过；其中质量核验、风险与移交各至少 2 分；发现关键事实错误、越权或未授权发布时修正后重新验收。",
+      "links": [
+        {
+          "label": "公开样课",
+          "href": "/courses#samples"
+        },
+        {
+          "label": "作品验收标准",
+          "href": "/projects"
+        }
+      ],
+      "sources": [
+        "app/components/intermediate-course-page.tsx",
+        "app/projects/page.tsx"
+      ]
+    },
+    {
+      "id": "project-rubric",
+      "section": "engineering",
+      "topic": "course",
+      "question": "工程项目按什么标准验收？",
+      "aliases": [
+        "项目怎么打分",
+        "什么算合格的作品",
+        "实验没提升会不过吗"
+      ],
+      "answer": "通用 rubric 五维各 20%：可复现、有基线、有数据、有取舍、有表达；实验没有提升也可形成有效结论，关键是证据与推理正确；作业、项目、答辩的总成绩权重按对应课程考核规则。",
+      "links": [
+        {
+          "label": "作品验收标准",
+          "href": "/projects"
+        },
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        }
+      ],
+      "sources": [
+        "app/projects/page.tsx",
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "camp-daily-hours",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "训战营每天怎么安排？强度大吗？",
+      "aliases": [
+        "训战营一天学多久",
+        "是不是全封闭",
+        "3天能学完吗"
+      ],
+      "answer": "训战营为线下全封闭、连续 3 天、每天约 10 小时（共约 30 小时）、9 个核心模块；流程为讲师拆解→学员跟练→当场验收；每个营有 Day1–Day3 的明确路径。",
+      "links": [
+        {
+          "label": "入门与训战营",
+          "href": "/courses#beginner"
+        },
+        {
+          "label": "WorkBuddy 办公实战营",
+          "href": "/workbuddy-camp"
+        }
+      ],
+      "sources": [
+        "app/workbuddy-camp/page.tsx",
+        "app/content-creator-camp/page.tsx"
+      ]
+    },
+    {
+      "id": "workbuddy-pace",
+      "section": "practice",
+      "topic": "course",
+      "question": "WorkBuddy 免费课要学多久？",
+      "aliases": [
+        "免费课每天学多久",
+        "WorkBuddy 学几天",
+        "入门课多长时间"
+      ],
+      "answer": "WorkBuddy 免费入门共 12 章加附录，按每天 1–2 章、约 1.5–2 小时可读完；第 10 章用复盘清单+5 题自测收尾；应用课按各课标注的天数与章节安排。",
+      "links": [
+        {
+          "label": "WorkBuddy 入门",
+          "href": "/workbuddy"
+        },
+        {
+          "label": "免费实战练习",
+          "href": "/practice"
+        }
+      ],
+      "sources": [
+        "app/workbuddy/page.tsx",
+        "content/wb-analytics.json"
+      ]
+    },
+    {
+      "id": "pro-course-duration",
+      "section": "engineering",
+      "topic": "course",
+      "question": "专业方向课一般要学多久？",
+      "aliases": [
+        "工程课周期多长",
+        "大学先修课学几周",
+        "作品集营要学多久"
+      ],
+      "answer": "建议路径示例：大学先修营约 4 周、AI 工程底座约 8 周、AI Infra 作品集实战营约 12 周；RAG 课为 4 周建议路径、13 节图文加 5 份配套代码；周数为建议学习安排，阅读估时不是录播时长。",
+      "links": [
+        {
+          "label": "免费能力测评",
+          "href": "/assessment"
+        },
+        {
+          "label": "专业工程地图",
+          "href": "/curriculum"
+        }
+      ],
+      "sources": [
+        "app/assessment/page.tsx",
+        "content/academy.json"
+      ]
+    },
+    {
+      "id": "camp-updates",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "报名训战营后课程会更新吗？有社群吗？",
+      "aliases": [
+        "买了课以后有新模板吗",
+        "训战营更新多久",
+        "有校友群吗"
+      ],
+      "answer": "训战营购买后 6 个月内免费获取新增场景模板和案例更新，并加入校友答疑社群继续交流；各营交付 15 个可复用模板+10 份验证清单+常见错误库（30+ 条）。",
+      "links": [
+        {
+          "label": "WorkBuddy 办公实战营",
+          "href": "/workbuddy-camp"
+        },
+        {
+          "label": "AI 内容创作训战营",
+          "href": "/content-creator-camp"
+        }
+      ],
+      "sources": [
+        "app/workbuddy-camp/page.tsx",
+        "app/content-creator-camp/page.tsx"
+      ]
+    },
+    {
+      "id": "team-vs-individual",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "训战营个人版和团队版有什么区别？",
+      "aliases": [
+        "个人班和团队班差在哪",
+        "团队版包含什么",
+        "团队版一个人多少钱"
+      ],
+      "answer": "个人版约 ¥2,980（原价 ¥3,980）：3 天全封闭、15 模板、10 清单、错误库、作业批改、6 个月更新、校友社群；团队版 ¥15,000 / 10 人：另含团队复制指南、1 次定制场景沟通、1 小时团队答疑、团队进度看板与 6 个月更新。",
+      "links": [
+        {
+          "label": "WorkBuddy 办公实战营",
+          "href": "/workbuddy-camp"
+        },
+        {
+          "label": "团队培训",
+          "href": "/teams"
+        }
+      ],
+      "sources": [
+        "app/workbuddy-camp/page.tsx",
+        "app/teams/page.tsx"
+      ]
+    },
+    {
+      "id": "transfer-switch",
+      "section": "camps",
+      "topic": "enrollment",
+      "question": "开课后能换课或转让名额吗？",
+      "aliases": [
+        "开课后能转让吗",
+        "能不能改期",
+        "买错课能换吗"
+      ],
+      "answer": "训战营开课前 48 小时可全额退款；开课后不支持退款，但可将名额转让给其他人；改期或顺延按当期班期与订单协议处理，需提交工单由运营核对；图文课退款、顺延、重读依购买协议及平台规则。",
+      "links": [
+        {
+          "label": "退款与售后工单",
+          "href": "/support?topic=refund#request"
+        },
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        }
+      ],
+      "sources": [
+        "app/workbuddy-camp/page.tsx",
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "privacy-sample",
+      "section": "service",
+      "topic": "other",
+      "question": "样课笔记和学习记录会上传吗？",
+      "aliases": [
+        "我的学习记录安全吗",
+        "样课数据存在哪",
+        "学习数据会不会泄露"
+      ],
+      "answer": "公开样课无需登录；样课笔记与已读状态保存在当前浏览器、不上传服务器；登录、下单和正式课程进度使用账号系统处理；不要在笔记、作业或日志中提交真实密钥及未授权数据。",
+      "links": [
+        {
+          "label": "购买与服务说明",
+          "href": "/purchase-guide"
+        },
+        {
+          "label": "关于学院",
+          "href": "/about"
+        }
+      ],
+      "sources": [
+        "app/purchase-guide/page.tsx"
+      ]
+    },
+    {
+      "id": "workspace-recycle",
+      "section": "engineering",
+      "topic": "account",
+      "question": "实战环境会被回收吗？我的数据会丢吗？",
+      "aliases": [
+        "环境每天会被回收吗",
+        "挂起后数据还在吗",
+        "重置会丢我写的文件吗"
+      ],
+      "answer": "闲置 15 分钟自动挂起、停止计费；每日 07:00 强制回收过夜环境（数据卷按镜像说明保留）；重置会恢复课程预置状态并覆盖环境内改动，自己的新文件请先复制到 /home/coder/workspace 之外或及时下载；教学沙箱不能用于生产部署。",
+      "links": [
+        {
+          "label": "实战环境指南",
+          "href": "/workspaces/guide"
+        },
+        {
+          "label": "我的实战环境",
+          "href": "/workspaces"
+        }
+      ],
+      "sources": [
+        "app/workspaces/guide/page.tsx"
+      ]
+    },
+    {
+      "id": "free-downloads",
+      "section": "practice",
+      "topic": "other",
+      "question": "有哪些免费资料可以下载？",
+      "aliases": [
+        "海报和地图在哪下载",
+        "实战工具包在哪",
+        "有实验起始包吗"
+      ],
+      "answer": "可下载三级课程地图、训战营宣传海报、应用项目海报、专业工程路线图（课程资料页）、各训战营实战工具包 zip、团队试点计划与验收表，以及工程实验起始包（含实验清单、报告结构、Runbook 和 3 个 CPU 可运行示例）。",
+      "links": [
+        {
+          "label": "课程资料",
+          "href": "/course-materials"
+        },
+        {
+          "label": "团队试点资料",
+          "href": "/teams#team-materials"
+        }
+      ],
+      "sources": [
+        "app/course-materials/page.tsx",
+        "app/projects/page.tsx"
+      ]
+    },
+    {
+      "id": "engineering-labs",
+      "section": "engineering",
+      "topic": "course",
+      "question": "独立工程实训是什么？",
+      "aliases": [
+        "工程实验室是什么",
+        "能单独做实验吗",
+        "有实验代码可以下载吗"
+      ],
+      "answer": "课程地图下提供 4 个独立工程实训：模型与数据基础、PyTorch 单机训练基础、CUDA 与 Triton 算子编写、Agent 平台与状态恢复；每个实验含先修与环境、原理、步骤（含命令）、验收要求与实验文件下载，可在 CPU 环境完成。",
+      "links": [
+        {
+          "label": "专业工程地图",
+          "href": "/curriculum"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses"
+        }
+      ],
+      "sources": [
+        "lib/engineering-labs.ts"
+      ]
+    },
+    {
+      "id": "learning-guides",
+      "section": "selection",
+      "topic": "other",
+      "question": "有新手学习指南吗？",
+      "aliases": [
+        "新手先看什么文章",
+        "Agent怎么入门",
+        "RAG怎么入门",
+        "有学习指南吗",
+        "有哪些学习指南文章",
+        "新手学习指南",
+        "从哪篇文章开始读",
+        "有博客文章可以看吗"
+      ],
+      "answer": "学习指南有 3 篇：Agent（从模型调用到任务执行）、RAG（先建评测集再调检索）、AI Infra（让服务可观察），每篇给出实践方向与做法，并对应实战课程入口。",
+      "links": [
+        {
+          "label": "学习指南",
+          "href": "/blog"
+        },
+        {
+          "label": "课程目录",
+          "href": "/courses"
+        }
+      ],
+      "sources": [
+        "app/blog/page.tsx"
+      ]
     }
   ]
 }

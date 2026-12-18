@@ -1,6 +1,6 @@
 # HoBel 数字客服标准问答
 
-共 62 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
+共 88 条问答，覆盖 24 个课程目录入口。答复由站内课程配置和已整理的客服知识生成。
 
 课程内容、先修、公开样课和作品要求以当前课程页为依据。班期、席位、实付价、开票、退款资格、到账及账号权限需要核实具体班期或订单。
 
@@ -128,6 +128,110 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 - 转人工　指定讲师、班期评审、认证或就业承诺的请求由运营核实。
 - 站内依据　[app/instructors/page.tsx](../../app/instructors/page.tsx)、[app/about/page.tsx](../../app/about/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
 
+### 你们是什么公司？
+
+HoBel AI Academy 是宏贝智创科技有限公司旗下的 AI 工程教育品牌，面向希望构建、优化和运行 AI 系统的开发者，提供从 AI 办公入门到专业 AI 工程的课程与训战营。
+
+- 常见问法　公司全称是什么／宏贝智创是什么公司／你们是谁办的
+- 页面入口　关于学院 `/about`、学院首页 `/`
+- 站内依据　[app/about/page.tsx](../../app/about/page.tsx)
+
+### 你们和华为是什么关系？
+
+团队具备华为昇腾生态使能经验，包含多名退休资深工程师与架构师；但团队经历不等同于华为官方授权、认证或合作关系，课程不以未经授权的官方合作、名校认证或客户案例作背书。
+
+- 常见问法　是华为的培训机构吗／有没有华为官方认证／团队是华为授权的吗
+- 页面入口　关于学院 `/about`、讲师团队 `/instructors`
+- 站内依据　[app/about/page.tsx](../../app/about/page.tsx)、[content/instructor.json](../../content/instructor.json)
+
+### 讲师为什么是匿名的？
+
+主讲导师为华为退休资深专家，长期从事昇腾项目系统适配、性能分析与工程交付；页面为匿名介绍，姓名、照片与可公开项目由本人确认后补充。
+
+- 常见问法　能介绍下主讲导师吗／导师怎么不带名字／为什么没有讲师照片
+- 页面入口　讲师团队 `/instructors`、关于学院 `/about`
+- 站内依据　[app/instructors/page.tsx](../../app/instructors/page.tsx)、[content/instructor.json](../../content/instructor.json)
+
+### 课程里的案例是真实项目吗？
+
+课程题材来自一线项目经验，再按学习目标进行脱敏、拆解和环境适配；昇腾项目的性能、兼容性与上线结论需在具体目标环境重新验收，相同接口不代表不同平台无需重新验收。
+
+- 常见问法　案例是不是脱敏的／性能数据是真的吗／案例来源可靠吗
+- 页面入口　关于学院 `/about`、专业工程地图 `/curriculum`
+- 站内依据　[app/about/page.tsx](../../app/about/page.tsx)、[app/components/project-origin.tsx](../../app/components/project-origin.tsx)
+
+### 为什么你们不承诺包就业或发证书？
+
+课程属于非学历教育，结业材料不属于职业资格认证；不承诺就业、薪资、面试结果或固定性能提升，效果取决于基础、投入与实际环境，学习成果以公开验收标准衡量。
+
+- 常见问法　学完有结业证吗／为什么不保证就业／结业材料算学历吗
+- 页面入口　购买与服务说明 `/purchase-guide`、关于学院 `/about`
+- 站内依据　[app/about/page.tsx](../../app/about/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 你们和其他 AI 课程机构有什么不同？
+
+训战营以「提示词模板+验证清单+常见错误库」三件套交付可直接复用的工作资产而非笔记；工程课以公开验收标准和可复查的真实作品为评价方式；首页分 AI 办公与 AI 工程两条主线，覆盖零基础到工程师。
+
+- 常见问法　你们有什么特色／为什么要选你们／和别的AI课比优势在哪
+- 页面入口　学院首页 `/`、WorkBuddy 办公实战营 `/workbuddy-camp`
+- 站内依据　[app/page.tsx](../../app/page.tsx)、[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)
+
+### 你们的教学方法或课程设计原理是什么？
+
+四步学习周期：目标与地图→核心工作流→实验与专题→验收与复盘；参考目标与评估对齐、Bloom 认知目标分类、提取练习、Udacity 项目式评审等公开来源；能力四级分层 L0 基础 / L1 系统 / L2 方向 / L3 交付。
+
+- 常见问法　课程是怎么设计的／教学有什么方法论／四步学习周期是什么
+- 页面入口　教学方法 `/methodology`、关于学院 `/about`
+- 站内依据　[app/methodology/page.tsx](../../app/methodology/page.tsx)
+
+### 练习是跟老师做还是自己做？
+
+教学分三阶段、提示程度递减：跟着做（完整算例）→补一段（给约束与部分线索）→独立做（只给业务目标与验收条件）；每个阶段都有自检标准，正式考核依赖真实项目。
+
+- 常见问法　上课是带做还是独立做／练习怎么递进／跟练和独立做的区别
+- 页面入口　教学方法 `/methodology`、公开样课 `/courses#samples`
+- 站内依据　[app/methodology/page.tsx](../../app/methodology/page.tsx)
+
+### 为什么强调要在环境里验证结论？
+
+同一个想法放进环境才知道是否成立——模型、依赖、设备和负载变化都会改变结果；实践路径为浏览器先体验→CPU 先跑通方法→目标设备（GPU/昇腾）再验收，实验保留原始记录。
+
+- 常见问法　为什么要动手做实验／CPU沙箱和GPU怎么配合／课程都要实操吗
+- 页面入口　购买与服务说明 `/purchase-guide`、实战环境指南 `/workspaces/guide`
+- 站内依据　[app/components/project-origin.tsx](../../app/components/project-origin.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 课程是视频课吗？
+
+站内课程为图文讲义+实验步骤+自检题+项目验收标准；阅读估时是图文阅读时间，不是录播视频时长；直播、小班、作业批改、讲师答疑仅在对应班期明确列出时提供。
+
+- 常见问法　上课是什么形式／有直播或视频吗／图文课怎么上
+- 页面入口　购买与服务说明 `/purchase-guide`、公开样课 `/courses#samples`
+- 站内依据　[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 免费能力测评是什么？
+
+10 分钟 AI 工程能力测评：12 道题，免费、无需注册，答完立刻看到能力画像和补课建议；四维：工程底座、AI 通识、方向认知、项目与表达；报告给出缺口 Top3、对应课程或周次与免费试听入口。
+
+- 常见问法　测评要钱吗／测评要注册吗／10分钟测评测什么
+- 页面入口　免费能力测评 `/assessment`、公开样课 `/courses#samples`
+- 站内依据　[app/assessment/page.tsx](../../app/assessment/page.tsx)
+
+### 首页的 3 分钟自测和完整测评有什么区别？
+
+首页是 3 分钟快速自测（6 题覆盖六层），先在心里说清依据再选答案；答错自动进入复习队列按 1/3/7/14 天回看；自测只用于选择学习起点，不替代项目与实验的能力验收。
+
+- 常见问法　自测和测评哪个准／答错的题会怎样／首页自测是什么
+- 页面入口　免费能力测评 `/assessment`、学习路线 `/curriculum`
+- 站内依据　[app/components/quick-diagnosis.tsx](../../app/components/quick-diagnosis.tsx)、[app/assessment/page.tsx](../../app/assessment/page.tsx)
+
+### 有新手学习指南吗？
+
+学习指南有 3 篇：Agent（从模型调用到任务执行）、RAG（先建评测集再调检索）、AI Infra（让服务可观察），每篇给出实践方向与做法，并对应实战课程入口。
+
+- 常见问法　新手先看什么文章／Agent怎么入门／RAG怎么入门／有学习指南吗／有哪些学习指南文章／新手学习指南／从哪篇文章开始读／有博客文章可以看吗
+- 页面入口　学习指南 `/blog`、课程目录 `/courses`
+- 站内依据　[app/blog/page.tsx](../../app/blog/page.tsx)
+
 ## 免费样课与岗位项目
 
 ### 可以免费试学哪些内容？
@@ -193,6 +297,30 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 - 常见问法　做岗位智能体／Agent工作流应用课
 - 页面入口　看应用课 `/workbuddy-agents`、试读第一章 `/workbuddy-agents/lessons/ag-overview`
 - 站内依据　[lib/intermediate-courses.ts](../../lib/intermediate-courses.ts)、[content/wb-agents.json](../../content/wb-agents.json)
+
+### 应用课毕业项目怎么算通过？
+
+应用课毕业项目五项各 4 分、16/20 分通过；其中质量核验、风险与移交各至少 2 分；发现关键事实错误、越权或未授权发布时修正后重新验收。
+
+- 常见问法　应用课作业及格线／毕业项目多少分过／应用课怎么验收
+- 页面入口　公开样课 `/courses#samples`、作品验收标准 `/projects`
+- 站内依据　[app/components/intermediate-course-page.tsx](../../app/components/intermediate-course-page.tsx)、[app/projects/page.tsx](../../app/projects/page.tsx)
+
+### WorkBuddy 免费课要学多久？
+
+WorkBuddy 免费入门共 12 章加附录，按每天 1–2 章、约 1.5–2 小时可读完；第 10 章用复盘清单+5 题自测收尾；应用课按各课标注的天数与章节安排。
+
+- 常见问法　免费课每天学多久／WorkBuddy 学几天／入门课多长时间
+- 页面入口　WorkBuddy 入门 `/workbuddy`、免费实战练习 `/practice`
+- 站内依据　[app/workbuddy/page.tsx](../../app/workbuddy/page.tsx)、[content/wb-analytics.json](../../content/wb-analytics.json)
+
+### 有哪些免费资料可以下载？
+
+可下载三级课程地图、训战营宣传海报、应用项目海报、专业工程路线图（课程资料页）、各训战营实战工具包 zip、团队试点计划与验收表，以及工程实验起始包（含实验清单、报告结构、Runbook 和 3 个 CPU 可运行示例）。
+
+- 常见问法　海报和地图在哪下载／实战工具包在哪／有实验起始包吗
+- 页面入口　课程资料 `/course-materials`、团队试点资料 `/teams#team-materials`
+- 站内依据　[app/course-materials/page.tsx](../../app/course-materials/page.tsx)、[app/projects/page.tsx](../../app/projects/page.tsx)
 
 ## 专业工程与实训
 
@@ -271,6 +399,46 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 - 常见问法　项目验收标准／怎么证明我学会了／可以做作品集吗
 - 页面入口　作品验收标准 `/projects`、课程目录 `/courses#course-directory`
 - 站内依据　[app/projects/page.tsx](../../app/projects/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 六层 AI 工程地图是什么？
+
+六层：底层硬件→算子→推理框架→训练框架→Agent 平台→应用；每层列有对应技术与课程，可分层按需学习；训练与推理是两条相关路径，入门有三种起点（零基础、会写代码、准备工程实践）。
+
+- 常见问法　学习路线图是什么／工程课怎么分层／六层是哪六层
+- 页面入口　学习路线 `/curriculum`、课程目录 `/courses`
+- 站内依据　[app/curriculum/page.tsx](../../app/curriculum/page.tsx)、[lib/architecture.ts](../../lib/architecture.ts)
+
+### 工程项目按什么标准验收？
+
+通用 rubric 五维各 20%：可复现、有基线、有数据、有取舍、有表达；实验没有提升也可形成有效结论，关键是证据与推理正确；作业、项目、答辩的总成绩权重按对应课程考核规则。
+
+- 常见问法　项目怎么打分／什么算合格的作品／实验没提升会不过吗
+- 页面入口　作品验收标准 `/projects`、购买与服务说明 `/purchase-guide`
+- 站内依据　[app/projects/page.tsx](../../app/projects/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
+
+### 专业方向课一般要学多久？
+
+建议路径示例：大学先修营约 4 周、AI 工程底座约 8 周、AI Infra 作品集实战营约 12 周；RAG 课为 4 周建议路径、13 节图文加 5 份配套代码；周数为建议学习安排，阅读估时不是录播时长。
+
+- 常见问法　工程课周期多长／大学先修课学几周／作品集营要学多久
+- 页面入口　免费能力测评 `/assessment`、专业工程地图 `/curriculum`
+- 站内依据　[app/assessment/page.tsx](../../app/assessment/page.tsx)、[content/academy.json](../../content/academy.json)
+
+### 实战环境会被回收吗？我的数据会丢吗？
+
+闲置 15 分钟自动挂起、停止计费；每日 07:00 强制回收过夜环境（数据卷按镜像说明保留）；重置会恢复课程预置状态并覆盖环境内改动，自己的新文件请先复制到 /home/coder/workspace 之外或及时下载；教学沙箱不能用于生产部署。
+
+- 常见问法　环境每天会被回收吗／挂起后数据还在吗／重置会丢我写的文件吗
+- 页面入口　实战环境指南 `/workspaces/guide`、我的实战环境 `/workspaces`
+- 站内依据　[app/workspaces/guide/page.tsx](../../app/workspaces/guide/page.tsx)
+
+### 独立工程实训是什么？
+
+课程地图下提供 4 个独立工程实训：模型与数据基础、PyTorch 单机训练基础、CUDA 与 Triton 算子编写、Agent 平台与状态恢复；每个实验含先修与环境、原理、步骤（含命令）、验收要求与实验文件下载，可在 CPU 环境完成。
+
+- 常见问法　工程实验室是什么／能单独做实验吗／有实验代码可以下载吗
+- 页面入口　专业工程地图 `/curriculum`、课程目录 `/courses`
+- 站内依据　[lib/engineering-labs.ts](../../lib/engineering-labs.ts)
 
 ## 训战营与班期
 
@@ -378,6 +546,38 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 - 页面入口　入门与训战营 `/courses#beginner`、购买与服务说明 `/purchase-guide`、咨询价格与班期 `/support?topic=enrollment#request`
 - 转人工　询问实付价、优惠有效期、正式报价或加购金额时转人工。
 - 站内依据　[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)、[app/teams/page.tsx](../../app/teams/page.tsx)
+
+### 训战营每天怎么安排？强度大吗？
+
+训战营为线下全封闭、连续 3 天、每天约 10 小时（共约 30 小时）、9 个核心模块；流程为讲师拆解→学员跟练→当场验收；每个营有 Day1–Day3 的明确路径。
+
+- 常见问法　训战营一天学多久／是不是全封闭／3天能学完吗
+- 页面入口　入门与训战营 `/courses#beginner`、WorkBuddy 办公实战营 `/workbuddy-camp`
+- 站内依据　[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)、[app/content-creator-camp/page.tsx](../../app/content-creator-camp/page.tsx)
+
+### 报名训战营后课程会更新吗？有社群吗？
+
+训战营购买后 6 个月内免费获取新增场景模板和案例更新，并加入校友答疑社群继续交流；各营交付 15 个可复用模板+10 份验证清单+常见错误库（30+ 条）。
+
+- 常见问法　买了课以后有新模板吗／训战营更新多久／有校友群吗
+- 页面入口　WorkBuddy 办公实战营 `/workbuddy-camp`、AI 内容创作训战营 `/content-creator-camp`
+- 站内依据　[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)、[app/content-creator-camp/page.tsx](../../app/content-creator-camp/page.tsx)
+
+### 训战营个人版和团队版有什么区别？
+
+个人版约 ¥2,980（原价 ¥3,980）：3 天全封闭、15 模板、10 清单、错误库、作业批改、6 个月更新、校友社群；团队版 ¥15,000 / 10 人：另含团队复制指南、1 次定制场景沟通、1 小时团队答疑、团队进度看板与 6 个月更新。
+
+- 常见问法　个人班和团队班差在哪／团队版包含什么／团队版一个人多少钱
+- 页面入口　WorkBuddy 办公实战营 `/workbuddy-camp`、团队培训 `/teams`
+- 站内依据　[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)、[app/teams/page.tsx](../../app/teams/page.tsx)
+
+### 开课后能换课或转让名额吗？
+
+训战营开课前 48 小时可全额退款；开课后不支持退款，但可将名额转让给其他人；改期或顺延按当期班期与订单协议处理，需提交工单由运营核对；图文课退款、顺延、重读依购买协议及平台规则。
+
+- 常见问法　开课后能转让吗／能不能改期／买错课能换吗
+- 页面入口　退款与售后工单 `/support?topic=refund#request`、购买与服务说明 `/purchase-guide`
+- 站内依据　[app/workbuddy-camp/page.tsx](../../app/workbuddy-camp/page.tsx)、[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
 
 ## 企业培训
 
@@ -555,6 +755,14 @@ WorkBuddy 办公入门免费学习，AI Infra 岗位地图（u1）为免费课�
 - 页面入口　人工工单 `/support#request`
 - 转人工　没有生成回执时请保留表单内容，稍后重试或使用页面列出的联系渠道。
 - 站内依据　[app/support/page.tsx](../../app/support/page.tsx)、[app/support/request-form.tsx](../../app/support/request-form.tsx)、[server/app/routers/support.py](../../../server/app/routers/support.py)
+
+### 样课笔记和学习记录会上传吗？
+
+公开样课无需登录；样课笔记与已读状态保存在当前浏览器、不上传服务器；登录、下单和正式课程进度使用账号系统处理；不要在笔记、作业或日志中提交真实密钥及未授权数据。
+
+- 常见问法　我的学习记录安全吗／样课数据存在哪／学习数据会不会泄露
+- 页面入口　购买与服务说明 `/purchase-guide`、关于学院 `/about`
+- 站内依据　[app/purchase-guide/page.tsx](../../app/purchase-guide/page.tsx)
 
 ## 课程目录索引
 
