@@ -49,12 +49,13 @@ export function DigitalSupport() {
         setReplies([]);
         setPending(true);
         const fallback = () => setReplies([answerSupport(next)]);
+        const modelTimeout = Number(process.env.NEXT_PUBLIC_SUPPORT_ANSWER_TIMEOUT ?? 19_000);
         const timeout = window.setTimeout(() => {
             if (controller.signal.aborted) return;
             controller.abort();
             fallback();
             setPending(false);
-        }, 19_000);
+        }, modelTimeout);
         try {
             const response = await fetch(browserApiUrl("/support/answer"), {
                 method: "POST",
