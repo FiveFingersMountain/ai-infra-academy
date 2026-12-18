@@ -18,6 +18,25 @@ from app.config import settings
 log = logging.getLogger(__name__)
 CATALOG = Path(__file__).resolve().parents[2] / "content" / "support-knowledge.generated.json"
 CONTACT = re.compile(r"@|(?:\d[\s-]?){6}|验证码[：:\s]*\d|(?:订单号|身份证号|密码)[：:]\s*\S", re.I)
+# 4B 模型在“必须选题”约束下会对代写/代办类请求过度匹配，这里做确定性护栏：
+# 意图动词 + 越界主题同时命中时，直接转人工，不调用模型。
+OUT_OF_SCOPE_INTENT = re.compile(
+    r"(?:帮我|给我|代(?:我|写|做)|替我|麻烦你|帮我写|帮我做|帮我生成|帮我弄|帮我订|帮我买|"
+    r"帮我叫|帮我查|帮我安排|帮我规划|帮我整理|帮我画|帮我做一份|帮我来|给我写|能不能帮我|可以帮我)"
+)
+OUT_OF_SCOPE_TOPIC = re.compile(
+    r"(?:周报|周总结|日报|月报|工作总结|文案|海报|宣传稿|PPT|幻灯片|简历|代码|程序|脚本|爬虫|"
+    r"作业|论文|演讲稿|讲稿|合同|翻译|作曲|画画|配图|头像|天气|下雨|气温|机票|火车票|高铁票|"
+    r"酒店|外卖|打车|快递|航班|就诊|挂号)"
+)
+# 无“帮我”类动词也明显越界的闲聊/生活类请求，直接转人工。
+OUT_OF_SCOPE_STANDALONE = re.compile(
+    r"(?:今天|明天|后天|这周|下周|周末)?(?:的)?(?:天气|气温|会不会下雨|下雨吗|天气预报|多少度)|"
+    r"订(?:张|一张)?(?:机票|火车票|高铁票|酒店)|点(?:个)?外卖|叫(?:个)?(?:出租车|滴滴|车)|"
+    r"讲个笑话|冷笑话|脑筋急转弯|算命|星座|属相|彩票|开奖|帮我讲"
+)
+# BGE 系列检索推荐在 query 侧加指令前缀，文档侧不加。
+BGE_QUERY_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
 DEFAULT_RULES = (
     "你是 HoBel 学院客服的问题分类器。仅选择能够直接回答访客问题的候选编号，最多两个。"
     "候选不能充分回答、超出学院服务范围、需要核对个人账号或订单、确认具体班期或退款资格时，返回空列表。"
@@ -27,6 +46,9 @@ DEFAULT_RULES = (
 )
 Admission = Literal["matched", "handoff", "unavailable"]
 _lock = Lock()
+_embed_lock = Lock()
+_embed_ready = False
+_embed_rows: list[list[float]] | None = None
 _recent: deque[float] = deque()
 _running = False
 
@@ -34,6 +56,63 @@ _running = False
 @lru_cache(maxsize=1)
 def _catalog() -> list[dict]:
     return json.loads(CATALOG.read_text(encoding="utf-8"))
+
+
+def _embed_call(payload: dict) -> dict | None:
+    """POST /api/embed, returning the parsed body or None when unavailable."""
+    if not settings.support_embed_model:
+        return None
+    try:
+        response = httpx.post(
+            settings.support_ollama_url.rstrip("/") + "/api/embed",
+            timeout=httpx.Timeout(settings.support_embed_timeout, connect=2.0),
+            trust_env=False,
+            json=payload,
+        )
+        response.raise_for_status()
+        return response.json()
+    except (httpx.HTTPError, OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _embed_all() -> list[list[float]] | None:
+    """Cached embeddings for every catalog entry, aligned with _catalog()."""
+    global _embed_ready, _embed_rows
+    if _embed_ready:
+        return _embed_rows
+    with _embed_lock:
+        if _embed_ready:
+            return _embed_rows
+        _embed_ready = True
+        rows = _catalog()
+        body = _embed_call({
+            "model": settings.support_embed_model,
+            "input": [" ".join([row["question"], *row["aliases"]]) for row in rows],
+        })
+        if body is None or len(body.get("embeddings", [])) != len(rows):
+            _embed_rows = None
+            return None
+        _embed_rows = body["embeddings"]
+        return _embed_rows
+
+
+def _embed_query(question: str) -> list[float] | None:
+    body = _embed_call({"model": settings.support_embed_model, "input": [BGE_QUERY_INSTRUCTION + question]})
+    if body is None:
+        return None
+    embeddings = body.get("embeddings") or body.get("embedding")
+    if not embeddings:
+        return None
+    return embeddings[0]
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    na = sum(x * x for x in a) ** 0.5
+    nb = sum(y * y for y in b) ** 0.5
+    if na == 0 or nb == 0:
+        return 0.0
+    return dot / (na * nb)
 
 
 def _terms(text: str) -> set[str]:
@@ -44,15 +123,35 @@ def _terms(text: str) -> set[str]:
     return words
 
 
-def _candidates(question: str) -> list[dict]:
+def _bigram_scores(question: str, rows: list[dict]) -> list[float]:
     terms = _terms(question)
-    scored = []
-    for row in _catalog():
-        titles = _terms(" ".join([row["question"], *row["aliases"]]))
-        score = 3 * len(terms & titles) + len(terms & _terms(row["answer"]))
-        score += 0.1 * len(set(question) & set(row["question"]))
-        scored.append((score, row))
-    ranked = sorted(scored, key=lambda item: item[0], reverse=True)
+    return [
+        3 * len(terms & _terms(" ".join([row["question"], *row["aliases"]])))
+        + len(terms & _terms(row["answer"]))
+        + 0.1 * len(set(question) & set(row["question"]))
+        for row in rows
+    ]
+
+
+def _top_rrf(rows: list[dict], vector: list[float], bigram: list[float], k: int = 60) -> list[dict]:
+    """Reciprocal-rank fusion of vector and lexical rankings; robust to either being noisy."""
+    rank_v = {i: rank for rank, i in enumerate(sorted(range(len(vector)), key=lambda i: vector[i], reverse=True))}
+    rank_b = {i: rank for rank, i in enumerate(sorted(range(len(bigram)), key=lambda i: bigram[i], reverse=True))}
+    fused = [1 / (k + rank_v[i]) + 1 / (k + rank_b[i]) for i in range(len(rows))]
+    return [row for _, row in sorted(zip(fused, rows), key=lambda item: item[0], reverse=True)[:10]]
+
+
+def _candidates(question: str) -> list[dict]:
+    rows = _catalog()
+    bigram = _bigram_scores(question, rows)
+    embeddings = _embed_all()
+    if embeddings is not None:
+        query = _embed_query(question)
+        if query is not None:
+            vector = [_cosine(query, embedding) for embedding in embeddings]
+            return _top_rrf(rows, vector, bigram)
+    # 向量不可用时回退到词项匹配（同义覆盖弱，但行为可预期）。
+    ranked = sorted(zip(bigram, rows), key=lambda item: item[0], reverse=True)
     return [row for _, row in ranked[:10]]
 
 
@@ -89,6 +188,10 @@ def _select(question: str, candidates: list[dict]) -> list[dict]:
 def answer(question: str) -> tuple[Admission, list[dict]]:
     global _running
     if CONTACT.search(unicodedata.normalize("NFKC", question)):
+        return "handoff", []
+    if OUT_OF_SCOPE_STANDALONE.search(question):
+        return "handoff", []
+    if OUT_OF_SCOPE_INTENT.search(question) and OUT_OF_SCOPE_TOPIC.search(question):
         return "handoff", []
     if not settings.support_ollama_url:
         return "unavailable", []

@@ -95,6 +95,10 @@ class Settings(BaseSettings):
     support_ai_rules: str = ""
     # 单次模型请求超时（秒）。CPU 推理或小规格服务器可放宽到 60-90。
     support_ai_timeout: float = 16.0
+    # 候选召回使用的向量模型（Ollama）。留空或不可用时回退词项匹配。
+    support_embed_model: str = "bge-m3"
+    # 向量模型首次建目录缓存可能较慢（CPU），单独给更宽裕的超时。
+    support_embed_timeout: float = 300.0
 
     # Course material attachments root (code samples, zips). In prod this is
     # served by COS/CDN instead; the API route is a dev fallback.
